@@ -11,3 +11,20 @@
 .parts/
 docs/
 .claude/
+
+# Vite build manifest; only needed at build time.
+assets/manifest.json
+
+# Vite source and tooling; only the compiled assets/ ship.
+frontend/*
+public/*
+node_modules/*
+package.json
+package-lock.json
+vite.config.mjs
+biome.json
+.stylelintrc.json
+README.md
+CONTRIBUTING.md
+CODE_OF_CONDUCT.md
+LICENSE.md

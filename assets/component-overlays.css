@@ -1,7 +1,6 @@
 /* Centered rounded dialogs for the age gate and newsletter popup. */
-
 .overlay-dialog {
-  width: min(28rem, calc(100vw - 2rem));
+  width: min(28rem, 100vw - 2rem);
   max-height: calc(100dvh - 2rem);
   margin: auto;
   padding: 0;
@@ -13,7 +12,7 @@
 }
 
 .overlay-dialog::backdrop {
-  background: rgb(var(--ink-rgb) / 0.55);
+  background: rgb(var(--ink-rgb)/0.55);
   backdrop-filter: blur(6px);
 }
 
@@ -29,7 +28,7 @@
 }
 
 .overlay-dialog--popup {
-  width: min(44rem, calc(100vw - 2rem));
+  width: min(44rem, 100vw - 2rem);
 }
 
 .overlay-dialog__inner {
@@ -64,7 +63,7 @@
 }
 
 .overlay-dialog__media {
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 4/3;
   border-radius: 0;
 }
 
@@ -78,17 +77,14 @@
     display: grid;
     grid-template-columns: 1fr 1.2fr;
   }
-
   .overlay-dialog--popup .overlay-dialog__media {
     aspect-ratio: auto;
     min-height: 100%;
   }
-
   .overlay-dialog--popup .overlay-dialog__inner {
     align-content: center;
   }
 }
-
 @keyframes overlay-in {
   from {
     transform: translateY(1rem) scale(0.98);

@@ -1,4 +1,4 @@
-{{ 'section-bento.css' | asset_url | stylesheet_tag }}
+{% render 'vite-tag' with '@styles/sections/section-bento.scss' %}
 
 <div
   class="bento-section section color-{{ section.settings.color_scheme }}"

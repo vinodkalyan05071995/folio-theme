@@ -1,5 +1,4 @@
 /* Collage: curated asymmetric layouts; the first item is always the large one. */
-
 .collage__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -21,13 +20,13 @@
 }
 
 .collage__item:first-child {
-  grid-column: 1 / -1;
+  grid-column: 1/-1;
   grid-row: span 2;
 }
 
 .collage__grid--count-3 .collage__item:last-child,
 .collage__grid--count-5 .collage__item:last-child {
-  grid-column: 1 / -1;
+  grid-column: 1/-1;
 }
 
 .collage__media {
@@ -56,7 +55,6 @@
     transform: scale(1.03);
   }
 }
-
 .collage__label {
   display: flex;
   flex-wrap: wrap;
@@ -81,7 +79,7 @@
 }
 
 .collage__link::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -101,54 +99,43 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     grid-auto-rows: minmax(15rem, auto);
   }
-
   .collage__grid--left-large .collage__item:first-child {
-    grid-column: 1 / 3;
-    grid-row: 1 / 3;
+    grid-column: 1/3;
+    grid-row: 1/3;
   }
-
   .collage__grid--right-large .collage__item:first-child {
-    grid-column: 3 / 5;
-    grid-row: 1 / 3;
+    grid-column: 3/5;
+    grid-row: 1/3;
   }
-
   .collage__grid--count-3 .collage__item:not(:first-child),
   .collage__grid--count-3 .collage__item:last-child {
     grid-column: span 2;
   }
-
   .collage__grid--count-5 .collage__item:last-child {
     grid-column: span 4;
   }
-
-  .collage__grid--count-6 .collage__item:nth-child(n + 6) {
+  .collage__grid--count-6 .collage__item:nth-child(n+6) {
     grid-column: span 2;
   }
-
   /* Mosaic: a wide lead, a tall second and the rest flowing around them. */
   .collage__grid--mosaic {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-
   .collage__grid--mosaic .collage__item:first-child {
     grid-column: span 2;
     grid-row: span 1;
   }
-
   .collage__grid--mosaic .collage__item:nth-child(2) {
     grid-row: span 2;
   }
-
   .collage__grid--mosaic.collage__grid--count-3 .collage__item:not(:first-child),
   .collage__grid--mosaic.collage__grid--count-5 .collage__item:last-child {
     grid-column: span 1;
   }
-
   .collage__grid--mosaic.collage__grid--count-3 .collage__item:last-child {
     grid-column: span 2;
   }
-
-  .collage__grid--mosaic.collage__grid--count-6 .collage__item:nth-child(n + 6) {
+  .collage__grid--mosaic.collage__grid--count-6 .collage__item:nth-child(n+6) {
     grid-column: span 1;
   }
 }

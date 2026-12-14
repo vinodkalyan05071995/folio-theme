@@ -1,4 +1,4 @@
-{{ 'section-spread.css' | asset_url | stylesheet_tag }}
+{% render 'vite-tag' with '@styles/sections/section-spread.scss' %}
 
 {%- liquid
   assign eager = false

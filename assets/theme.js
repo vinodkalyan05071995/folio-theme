@@ -1,270 +1,248 @@
-/* Folio — shared runtime. Section components import from this module. */
-
-const config = window.Folio || { routes: {}, strings: {} };
-
+// frontend/entrypoints/theme.js
+var config = window.Folio || {
+	routes: {},
+	strings: {}
+};
 /** Event names used across components. */
-export const EVENTS = {
-  cartUpdated: 'folio:cart-updated',
-  cartError: 'folio:cart-error',
-  variantChanged: 'folio:variant-changed',
+var EVENTS = {
+	cartUpdated: "folio:cart-updated",
+	cartError: "folio:cart-error",
+	variantChanged: "folio:variant-changed"
 };
-
-export function emit(name, detail = {}) {
-  document.dispatchEvent(new CustomEvent(name, { detail }));
+function emit(name, detail = {}) {
+	document.dispatchEvent(new CustomEvent(name, { detail }));
 }
-
-export function on(name, handler) {
-  document.addEventListener(name, handler);
-  return () => document.removeEventListener(name, handler);
+function on(name, handler) {
+	document.addEventListener(name, handler);
+	return () => document.removeEventListener(name, handler);
 }
-
-export function routeUrl(key) {
-  return config.routes[key] || '/';
+function routeUrl(key) {
+	return config.routes[key] || "/";
 }
-
-export function strings() {
-  return config.strings;
+function strings() {
+	return config.strings;
 }
-
-export function debounce(fn, wait = 250) {
-  let timer;
-  return (...args) => {
-    clearTimeout(timer);
-    timer = setTimeout(() => fn(...args), wait);
-  };
+function debounce(fn, wait = 250) {
+	let timer;
+	return (...args) => {
+		clearTimeout(timer);
+		timer = setTimeout(() => fn(...args), wait);
+	};
 }
-
-export function prefersReducedMotion() {
-  return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function prefersReducedMotion() {
+	return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
-
 /** Fetches sections via the Section Rendering API and returns a map of id → Document. */
-export async function fetchSections(url, sectionIds, signal) {
-  const target = new URL(url, window.location.origin);
-  target.searchParams.set('sections', sectionIds.join(','));
-  const response = await fetch(target, { signal });
-  if (!response.ok) throw new Error(`Section request failed: ${response.status}`);
-  const json = await response.json();
-  return parseSections(json);
+async function fetchSections(url, sectionIds, signal) {
+	const target = new URL(url, window.location.origin);
+	target.searchParams.set("sections", sectionIds.join(","));
+	const response = await fetch(target, { signal });
+	if (!response.ok) throw new Error(`Section request failed: ${response.status}`);
+	return parseSections(await response.json());
 }
-
-export function parseSections(json) {
-  const parser = new DOMParser();
-  const docs = {};
-  for (const [id, html] of Object.entries(json || {})) {
-    if (html) docs[id] = parser.parseFromString(html, 'text/html');
-  }
-  return docs;
+function parseSections(json) {
+	const parser = new DOMParser();
+	const docs = {};
+	for (const [id, html] of Object.entries(json || {})) if (html) docs[id] = parser.parseFromString(html, "text/html");
+	return docs;
 }
-
-/** Replaces the element matching `selector` in the live DOM with the one from `doc`. */
-export function swapFrom(doc, selector) {
-  const next = doc.querySelector(selector);
-  const current = document.querySelector(selector);
-  if (next && current) current.replaceWith(next);
-  return next;
-}
-
 /** Section ids that re-render after any cart change; components register theirs. */
-const cartSections = new Set();
-
-export function registerCartSection(id) {
-  if (id) cartSections.add(id);
+var cartSections = /* @__PURE__ */ new Set();
+function registerCartSection(id) {
+	if (id) cartSections.add(id);
 }
-
 async function cartRequest(path, body) {
-  const sections = [...cartSections];
-  const payload = sections.length ? { ...body, sections, sections_url: window.location.pathname } : body;
-  const response = await fetch(`${routeUrl(path)}.js`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  const json = await response.json();
-  if (!response.ok || json.status) {
-    const message = json.description || json.message || strings().cartError;
-    emit(EVENTS.cartError, { message });
-    throw new Error(message);
-  }
-  return json;
+	const sections = [...cartSections];
+	const payload = sections.length ? {
+		...body,
+		sections,
+		sections_url: window.location.pathname
+	} : body;
+	const response = await fetch(`${routeUrl(path)}.js`, {
+		method: "POST",
+		headers: {
+			"Content-Type": "application/json",
+			Accept: "application/json"
+		},
+		body: JSON.stringify(payload)
+	});
+	const json = await response.json();
+	if (!response.ok || json.status) {
+		const message = json.description || json.message || strings().cartError;
+		emit(EVENTS.cartError, { message });
+		throw new Error(message);
+	}
+	return json;
 }
-
-export const cart = {
-  /** Adds a FormData (from a product form) to the cart. */
-  async addForm(formData, source) {
-    const sections = [...cartSections];
-    if (sections.length) {
-      formData.set('sections', sections.join(','));
-      formData.set('sections_url', window.location.pathname);
-    }
-    const response = await fetch(`${routeUrl('cart_add_url')}.js`, {
-      method: 'POST',
-      headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-      body: formData,
-    });
-    const json = await response.json();
-    if (!response.ok || json.status) {
-      const message = json.description || json.message || strings().cartError;
-      emit(EVENTS.cartError, { message, source });
-      throw new Error(message);
-    }
-    emit(EVENTS.cartUpdated, { action: 'add', item: json, sections: parseSections(json.sections), source });
-    return json;
-  },
-
-  async change(line, quantity, source) {
-    const json = await cartRequest('cart_change_url', { line, quantity });
-    emit(EVENTS.cartUpdated, { action: 'change', cart: json, sections: parseSections(json.sections), source });
-    return json;
-  },
-
-  async update(updates, source) {
-    const json = await cartRequest('cart_update_url', updates);
-    emit(EVENTS.cartUpdated, { action: 'update', cart: json, sections: parseSections(json.sections), source });
-    return json;
-  },
+var cart = {
+	/** Adds a FormData (from a product form) to the cart. */
+	async addForm(formData, source) {
+		const sections = [...cartSections];
+		if (sections.length) {
+			formData.set("sections", sections.join(","));
+			formData.set("sections_url", window.location.pathname);
+		}
+		const response = await fetch(`${routeUrl("cart_add_url")}.js`, {
+			method: "POST",
+			headers: {
+				Accept: "application/json",
+				"X-Requested-With": "XMLHttpRequest"
+			},
+			body: formData
+		});
+		const json = await response.json();
+		if (!response.ok || json.status) {
+			const message = json.description || json.message || strings().cartError;
+			emit(EVENTS.cartError, {
+				message,
+				source
+			});
+			throw new Error(message);
+		}
+		emit(EVENTS.cartUpdated, {
+			action: "add",
+			item: json,
+			sections: parseSections(json.sections),
+			source
+		});
+		return json;
+	},
+	async change(line, quantity, source) {
+		const json = await cartRequest("cart_change_url", {
+			line,
+			quantity
+		});
+		emit(EVENTS.cartUpdated, {
+			action: "change",
+			cart: json,
+			sections: parseSections(json.sections),
+			source
+		});
+		return json;
+	},
+	async update(updates, source) {
+		const json = await cartRequest("cart_update_url", updates);
+		emit(EVENTS.cartUpdated, {
+			action: "update",
+			cart: json,
+			sections: parseSections(json.sections),
+			source
+		});
+		return json;
+	}
 };
-
-/* ---------- Dialog openers ----------
-   <button open-dialog="cart-drawer">…</button> opens <dialog id="cart-drawer">.
-   <button close-dialog> closes the enclosing dialog. Native <dialog> handles
-   focus trapping, Escape and focus return. */
-export function openDialog(id, opener) {
-  const dialog = document.getElementById(id);
-  if (!dialog || dialog.open) return dialog;
-  dialog.showModal();
-  if (opener) {
-    opener.setAttribute('aria-expanded', 'true');
-    dialog.addEventListener('close', () => opener.setAttribute('aria-expanded', 'false'), { once: true });
-  }
-  return dialog;
+function openDialog(id, opener) {
+	const dialog = document.getElementById(id);
+	if (!dialog || dialog.open) return dialog;
+	dialog.showModal();
+	if (opener) {
+		opener.setAttribute("aria-expanded", "true");
+		dialog.addEventListener("close", () => opener.setAttribute("aria-expanded", "false"), { once: true });
+	}
+	return dialog;
 }
-
 /** Plays the dialog's exit animation (the [closing] styles) before closing it. */
-export function closeDialog(dialog) {
-  if (!dialog?.open || dialog.hasAttribute('closing')) return;
-  if (prefersReducedMotion()) {
-    dialog.close();
-    return;
-  }
-  dialog.setAttribute('closing', '');
-  let done = false;
-  const finish = () => {
-    if (done) return;
-    done = true;
-    dialog.removeAttribute('closing');
-    dialog.close();
-  };
-  dialog.addEventListener('animationend', finish, { once: true });
-  setTimeout(finish, 400);
+function closeDialog(dialog) {
+	if (!dialog?.open || dialog.hasAttribute("closing")) return;
+	if (prefersReducedMotion()) {
+		dialog.close();
+		return;
+	}
+	dialog.setAttribute("closing", "");
+	let done = false;
+	const finish = () => {
+		if (done) return;
+		done = true;
+		dialog.removeAttribute("closing");
+		dialog.close();
+	};
+	dialog.addEventListener("animationend", finish, { once: true });
+	setTimeout(finish, 400);
 }
-
-document.addEventListener('click', (event) => {
-  const opener = event.target.closest('[open-dialog]');
-  if (opener) {
-    const dialog = openDialog(opener.getAttribute('open-dialog'), opener);
-    if (dialog) event.preventDefault();
-    return;
-  }
-
-  const closer = event.target.closest('[close-dialog]');
-  if (closer) {
-    closeDialog(closer.closest('dialog'));
-    return;
-  }
-
-  // Click on the backdrop (the dialog element itself) closes it.
-  if (event.target instanceof HTMLDialogElement && event.target.hasAttribute('light-dismiss')) {
-    closeDialog(event.target);
-  }
+document.addEventListener("click", (event) => {
+	const opener = event.target.closest("[open-dialog]");
+	if (opener) {
+		if (openDialog(opener.getAttribute("open-dialog"), opener)) event.preventDefault();
+		return;
+	}
+	const closer = event.target.closest("[close-dialog]");
+	if (closer) {
+		closeDialog(closer.closest("dialog"));
+		return;
+	}
+	if (event.target instanceof HTMLDialogElement && event.target.hasAttribute("light-dismiss")) closeDialog(event.target);
 });
-
-// Escape goes through the same exit animation as the close button.
-document.addEventListener(
-  'cancel',
-  (event) => {
-    if (!(event.target instanceof HTMLDialogElement) || prefersReducedMotion()) return;
-    event.preventDefault();
-    closeDialog(event.target);
-  },
-  true
-);
-
-/* ---------- Animated <details> ----------
-   <details details-animate> opens and closes with a height tween instead of a jump. */
-document.addEventListener('click', (event) => {
-  const summary = event.target.closest('summary');
-  const details = summary?.parentElement;
-  if (!details?.hasAttribute('details-animate') || prefersReducedMotion()) return;
-  event.preventDefault();
-  if (details.getAnimations().length) return;
-  const closedHeight = `${summary.offsetHeight}px`;
-  details.style.overflow = 'hidden';
-  if (details.open) {
-    const openHeight = `${details.offsetHeight}px`;
-    details
-      .animate({ height: [openHeight, closedHeight] }, { duration: 220, easing: 'cubic-bezier(0.4, 0, 0.2, 1)' })
-      .finished.then(() => {
-        details.open = false;
-        details.style.overflow = '';
-      });
-  } else {
-    details.style.height = closedHeight;
-    details.open = true;
-    const openHeight = `${details.scrollHeight}px`;
-    details.style.height = '';
-    details
-      .animate({ height: [closedHeight, openHeight] }, { duration: 260, easing: 'cubic-bezier(0.2, 0, 0, 1)' })
-      .finished.then(() => {
-        details.style.overflow = '';
-      });
-  }
+document.addEventListener("cancel", (event) => {
+	if (!(event.target instanceof HTMLDialogElement) || prefersReducedMotion()) return;
+	event.preventDefault();
+	closeDialog(event.target);
+}, true);
+document.addEventListener("click", (event) => {
+	const summary = event.target.closest("summary");
+	const details = summary?.parentElement;
+	if (!details?.hasAttribute("details-animate") || prefersReducedMotion()) return;
+	event.preventDefault();
+	if (details.getAnimations().length) return;
+	const closedHeight = `${summary.offsetHeight}px`;
+	details.style.overflow = "hidden";
+	if (details.open) {
+		const openHeight = `${details.offsetHeight}px`;
+		details.animate({ height: [openHeight, closedHeight] }, {
+			duration: 220,
+			easing: "cubic-bezier(0.4, 0, 0.2, 1)"
+		}).finished.then(() => {
+			details.open = false;
+			details.style.overflow = "";
+		});
+	} else {
+		details.style.height = closedHeight;
+		details.open = true;
+		const openHeight = `${details.scrollHeight}px`;
+		details.style.height = "";
+		details.animate({ height: [closedHeight, openHeight] }, {
+			duration: 260,
+			easing: "cubic-bezier(0.2, 0, 0, 1)"
+		}).finished.then(() => {
+			details.style.overflow = "";
+		});
+	}
 });
-
-/* ---------- Quantity input ---------- */
-class QuantityInput extends HTMLElement {
-  connectedCallback() {
-    this.input = this.querySelector('input');
-    this.addEventListener('click', this.#onClick);
-  }
-
-  disconnectedCallback() {
-    this.removeEventListener('click', this.#onClick);
-  }
-
-  #onClick = (event) => {
-    const button = event.target.closest('[qty-step]');
-    if (!button || !this.input) return;
-    event.preventDefault();
-    const step = Number(this.input.step) || 1;
-    const min = Number(this.input.min) || 0;
-    const max = this.input.max ? Number(this.input.max) : Number.POSITIVE_INFINITY;
-    const delta = button.getAttribute('qty-step') === 'down' ? -step : step;
-    const next = Math.min(max, Math.max(min, (Number(this.input.value) || 0) + delta));
-    if (next === Number(this.input.value)) return;
-    this.input.value = String(next);
-    this.input.dispatchEvent(new Event('change', { bubbles: true }));
-  };
+var QuantityInput = class extends HTMLElement {
+	connectedCallback() {
+		this.input = this.querySelector("input");
+		this.addEventListener("click", this.#onClick);
+	}
+	disconnectedCallback() {
+		this.removeEventListener("click", this.#onClick);
+	}
+	#onClick = (event) => {
+		const button = event.target.closest("[qty-step]");
+		if (!button || !this.input) return;
+		event.preventDefault();
+		const step = Number(this.input.step) || 1;
+		const min = Number(this.input.min) || 0;
+		const max = this.input.max ? Number(this.input.max) : Number.POSITIVE_INFINITY;
+		const delta = button.getAttribute("qty-step") === "down" ? -step : step;
+		const next = Math.min(max, Math.max(min, (Number(this.input.value) || 0) + delta));
+		if (next === Number(this.input.value)) return;
+		this.input.value = String(next);
+		this.input.dispatchEvent(new Event("change", { bubbles: true }));
+	};
+};
+if (!customElements.get("quantity-input")) customElements.define("quantity-input", QuantityInput);
+function announce(message) {
+	const region = document.getElementById("live-region");
+	if (!region) return;
+	region.textContent = "";
+	requestAnimationFrame(() => {
+		region.textContent = message;
+	});
 }
-
-if (!customElements.get('quantity-input')) customElements.define('quantity-input', QuantityInput);
-
-/* ---------- Live announcer ---------- */
-export function announce(message) {
-  const region = document.getElementById('live-region');
-  if (!region) return;
-  region.textContent = '';
-  requestAnimationFrame(() => {
-    region.textContent = message;
-  });
-}
-
-/* ---------- Header height, used by sticky elements ---------- */
 function measureHeader() {
-  const header = document.querySelector('[site-header]');
-  if (header) document.documentElement.style.setProperty('--header-height', `${header.offsetHeight}px`);
+	const header = document.querySelector("[site-header]");
+	if (header) document.documentElement.style.setProperty("--header-height", `${header.offsetHeight}px`);
 }
-
 measureHeader();
-window.addEventListener('resize', debounce(measureHeader, 150));
-document.addEventListener('shopify:section:load', measureHeader);
+window.addEventListener("resize", debounce(measureHeader, 150));
+document.addEventListener("shopify:section:load", measureHeader);
+export { EVENTS, announce, cart, closeDialog, debounce, emit, fetchSections, on, openDialog, prefersReducedMotion, registerCartSection, routeUrl, strings };

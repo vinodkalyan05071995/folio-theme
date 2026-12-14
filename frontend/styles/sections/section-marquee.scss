@@ -1,0 +1,176 @@
+/* Marquee: the track scrolls by one group's width (--marquee-shift) and loops. */
+
+.marquee {
+  --marquee-gap: 2.5rem;
+  --marquee-font: var(--display-md);
+  --marquee-image: 4.5rem;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-inline-end: var(--space-3);
+}
+
+.marquee--small {
+  --marquee-gap: 1.25rem;
+  --marquee-font: var(--text-lg);
+  --marquee-image: 2.25rem;
+}
+
+.marquee--medium {
+  --marquee-gap: 1.75rem;
+  --marquee-font: var(--display-sm);
+  --marquee-image: 3.25rem;
+}
+
+.marquee--tiles {
+  --marquee-gap: calc(var(--marquee-font) * 0.35);
+}
+
+.marquee__viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  padding-block: var(--space-1);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll var(--marquee-duration, 40s) linear infinite;
+}
+
+.marquee--reverse .marquee__track {
+  animation-direction: reverse;
+}
+
+.marquee:hover .marquee__track,
+.marquee:focus-within .marquee__track,
+.marquee[paused] .marquee__track {
+  animation-play-state: paused;
+}
+
+.marquee__group {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--marquee-gap);
+  padding-inline-end: var(--marquee-gap);
+}
+
+.marquee__item {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  font-size: var(--marquee-font);
+  white-space: nowrap;
+}
+
+.marquee__item--text {
+  font-family: var(--font-display-family);
+  font-weight: var(--font-display-weight);
+  letter-spacing: var(--font-display-tracking);
+  line-height: 1;
+}
+
+.marquee__item--outline {
+  color: transparent;
+  -webkit-text-stroke: max(1px, 0.022em) var(--color-foreground);
+}
+
+.marquee__link {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--duration-fast, 150ms) ease;
+}
+
+.marquee__link:hover {
+  color: var(--color-accent);
+}
+
+.marquee__item--outline .marquee__link:hover {
+  -webkit-text-stroke-color: var(--color-accent);
+}
+
+.marquee__link:focus-visible {
+  outline-offset: 0.15em;
+}
+
+.marquee__image {
+  display: block;
+  width: auto;
+  max-width: calc(var(--marquee-image) * 2.4);
+  height: var(--marquee-image);
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+
+/* Tiles: each item sits on its own rounded surface, a bento in a line. */
+.marquee--tiles .marquee__item--text {
+  padding: 0.28em 0.6em 0.32em;
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+
+.marquee--tiles .marquee__item--outline {
+  background: transparent;
+  box-shadow: inset 0 0 0 max(1px, 0.03em) var(--color-foreground);
+}
+
+.marquee--tiles .marquee__image {
+  height: calc(var(--marquee-font) * 1.6);
+  max-width: calc(var(--marquee-font) * 3.6);
+}
+
+.marquee__separator {
+  flex: none;
+  font-size: var(--marquee-font);
+  background: currentcolor;
+}
+
+.marquee__separator--dot {
+  width: 0.3em;
+  height: 0.3em;
+  border-radius: 50%;
+}
+
+.marquee__separator--star {
+  width: 0.55em;
+  height: 0.55em;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+}
+
+.marquee--tiles .marquee__separator {
+  color: var(--color-accent);
+}
+
+.marquee__toggle {
+  flex: none;
+  border: 1px solid currentcolor;
+}
+
+@keyframes marquee-scroll {
+  to {
+    transform: translateX(var(--marquee-shift, -50%));
+  }
+}
+
+/* Reduced motion: one static, wrapping copy. */
+@media (prefers-reduced-motion: reduce) {
+  .marquee__track {
+    width: auto;
+    animation: none;
+  }
+
+  .marquee__group {
+    flex-wrap: wrap;
+    justify-content: center;
+    row-gap: var(--space-3);
+  }
+
+  .marquee__group[marquee-clone],
+  .marquee__toggle {
+    display: none;
+  }
+}

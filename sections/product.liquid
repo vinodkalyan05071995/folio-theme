@@ -1,5 +1,5 @@
-{{ 'section-product.css' | asset_url | stylesheet_tag }}
-<script type="module" src="{{ 'product-info.js' | asset_url }}"></script>
+{% render 'vite-tag' with '@styles/sections/section-product.scss' %}
+{% render 'vite-tag' with 'product-info.js' %}
 
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant

@@ -1,11 +1,10 @@
 /* Cart page and cart drawer. */
-
 cart-items {
   display: block;
 }
 
-cart-items[aria-busy='true'] [cart-lines],
-cart-items[aria-busy='true'] [cart-summary] {
+cart-items[aria-busy=true] [cart-lines],
+cart-items[aria-busy=true] [cart-summary] {
   opacity: 0.5;
   pointer-events: none;
   transition: opacity var(--duration-short);
@@ -33,7 +32,7 @@ cart-items[aria-busy='true'] [cart-summary] {
 }
 
 .cart-line__media {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4/5;
   border-radius: var(--radius-md);
   overflow: hidden;
 }
@@ -127,7 +126,6 @@ cart-items[aria-busy='true'] [cart-summary] {
     gap: var(--space-6);
   }
 }
-
 /* ---------- Summary ---------- */
 .cart-summary {
   display: grid;
@@ -202,18 +200,15 @@ cart-items[aria-busy='true'] [cart-summary] {
     column-gap: var(--gutter);
     align-items: start;
   }
-
   .cart-page__items {
-    grid-column: 1 / 8;
+    grid-column: 1/8;
   }
-
   .cart-page__aside {
-    grid-column: 9 / -1;
+    grid-column: 9/-1;
     position: sticky;
     inset-block-start: calc(var(--header-height) + var(--space-5));
   }
 }
-
 .cart-empty {
   display: grid;
   justify-items: start;

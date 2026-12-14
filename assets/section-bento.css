@@ -1,5 +1,4 @@
 /* Bento: tiles of mixed size and color on a dense 12-column grid. */
-
 .tile__media {
   position: absolute;
   inset: 0;
@@ -24,12 +23,11 @@
     transform: scale(1.03);
   }
 }
-
 .tile__media--overlay::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(var(--ink-rgb) / var(--tile-overlay, 0.35)), transparent 65%);
+  background: linear-gradient(to top, rgb(var(--ink-rgb)/var(--tile-overlay, 0.35)), transparent 65%);
 }
 
 .tile__media--below {
@@ -52,7 +50,7 @@
 }
 
 .tile__body--overlay .tag {
-  background: rgb(255 255 255 / 0.9);
+  background: rgba(255, 255, 255, 0.9);
   color: var(--ink);
 }
 
@@ -116,7 +114,7 @@
 }
 
 .tile__link::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -181,7 +179,7 @@
   inset-block-start: var(--space-3);
   inset-inline-end: var(--space-3);
   z-index: 2;
-  background: rgb(255 255 255 / 0.9);
+  background: rgba(255, 255, 255, 0.9);
   color: var(--ink);
 }
 
@@ -190,23 +188,19 @@
   .js .shopify-section--bento:first-child .tile {
     animation: tile-in var(--duration-long) var(--ease-out) both;
   }
-
   .js .shopify-section--bento:first-child .bento > :nth-child(2) .tile,
   .js .shopify-section--bento:first-child .bento > .tile:nth-child(2) {
     animation-delay: 80ms;
   }
-
   .js .shopify-section--bento:first-child .bento > :nth-child(3) .tile,
   .js .shopify-section--bento:first-child .bento > .tile:nth-child(3) {
     animation-delay: 160ms;
   }
-
-  .js .shopify-section--bento:first-child .bento > :nth-child(n + 4) .tile,
-  .js .shopify-section--bento:first-child .bento > .tile:nth-child(n + 4) {
+  .js .shopify-section--bento:first-child .bento > :nth-child(n+4) .tile,
+  .js .shopify-section--bento:first-child .bento > .tile:nth-child(n+4) {
     animation-delay: 240ms;
   }
 }
-
 @keyframes tile-in {
   from {
     transform: translateY(1.5rem) scale(0.98);

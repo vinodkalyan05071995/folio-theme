@@ -1,0 +1,97 @@
+/* Centered rounded dialogs for the age gate and newsletter popup. */
+
+.overlay-dialog {
+  width: min(28rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  color: var(--color-foreground);
+  overflow: auto;
+}
+
+.overlay-dialog::backdrop {
+  background: rgb(var(--ink-rgb) / 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.overlay-dialog[open] {
+  animation: overlay-in var(--duration-medium) var(--ease-out);
+}
+
+/* Non-modal editor preview sits above the page. */
+.overlay-dialog[open]:not(:modal) {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+}
+
+.overlay-dialog--popup {
+  width: min(44rem, calc(100vw - 2rem));
+}
+
+.overlay-dialog__inner {
+  display: grid;
+  gap: var(--space-4);
+  justify-items: start;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.overlay-dialog__inner:focus {
+  outline: none;
+}
+
+.overlay-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.overlay-dialog__form {
+  display: grid;
+  gap: var(--space-3);
+  width: 100%;
+}
+
+.overlay-dialog__close {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline-end: var(--space-3);
+  z-index: 1;
+  background: var(--color-background);
+}
+
+.overlay-dialog__media {
+  aspect-ratio: 4 / 3;
+  border-radius: 0;
+}
+
+.overlay-dialog__media img {
+  position: absolute;
+  inset: 0;
+}
+
+@media (min-width: 750px) {
+  .overlay-dialog--popup:has(.overlay-dialog__media)[open] {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+  }
+
+  .overlay-dialog--popup .overlay-dialog__media {
+    aspect-ratio: auto;
+    min-height: 100%;
+  }
+
+  .overlay-dialog--popup .overlay-dialog__inner {
+    align-content: center;
+  }
+}
+
+@keyframes overlay-in {
+  from {
+    transform: translateY(1rem) scale(0.98);
+    opacity: 0;
+  }
+}

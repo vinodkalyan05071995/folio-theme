@@ -1,0 +1,140 @@
+/* Image banner: rounded full-width media with a content card in one of nine positions. */
+
+.image-banner {
+  --banner-height: min(64svh, 40rem);
+  padding-block: var(--space-2) var(--section-spacing);
+}
+
+.image-banner--height-small {
+  --banner-height: min(44svh, 26rem);
+}
+
+.image-banner--height-large {
+  --banner-height: min(80svh, 52rem);
+}
+
+.image-banner--height-screen {
+  --banner-height: calc(100svh - var(--header-height) - 1rem);
+}
+
+.image-banner__frame {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: var(--banner-height);
+  margin-inline: clamp(0.5rem, 1.2vw, 1rem);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.image-banner__media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-surface);
+}
+
+.image-banner__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--ink-rgb) / var(--banner-overlay, 0));
+}
+
+.image-banner__media img,
+.image-banner__media picture,
+.image-banner__media svg,
+.image-banner__media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-banner__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  width: min(100%, 34rem);
+  padding: clamp(1.25rem, 2.5vw, 2.25rem);
+  border-radius: var(--radius-lg);
+}
+
+.image-banner__title {
+  max-width: 15ch;
+}
+
+.image-banner__text > * + * {
+  margin-block-start: 0.5em;
+}
+
+.image-banner__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* Plain style drops the card and sets white text straight on the image. */
+.image-banner__frame--plain .image-banner__content {
+  padding: 0;
+  background: transparent;
+  color: #fff;
+  text-shadow: 0 1px 24px rgb(0 0 0 / 0.25);
+}
+
+.image-banner__frame--plain .image-banner__content .tag {
+  background: rgb(255 255 255 / 0.9);
+  color: var(--ink);
+  text-shadow: none;
+}
+
+.image-banner__frame--plain .button {
+  --button-bg: #fff;
+  --button-fg: var(--ink);
+  --button-border: #fff;
+}
+
+.image-banner__frame--plain .button--secondary {
+  --button-bg: transparent;
+  --button-fg: #fff;
+  --button-border: #fff;
+}
+
+/* Nine positions: vertical from the frame, horizontal from the card. */
+.image-banner__frame[class*='--top-'] {
+  justify-content: flex-start;
+}
+
+.image-banner__frame[class*='--center-'] {
+  justify-content: center;
+}
+
+.image-banner__frame[class*='--bottom-'] {
+  justify-content: flex-end;
+}
+
+.image-banner__frame[class*='-start'] .image-banner__content {
+  align-self: flex-start;
+}
+
+.image-banner__frame--top-center .image-banner__content,
+.image-banner__frame--center-center .image-banner__content,
+.image-banner__frame--bottom-center .image-banner__content {
+  align-self: center;
+  align-items: center;
+  text-align: center;
+}
+
+.image-banner__frame[class*='-end'] .image-banner__content {
+  align-self: flex-end;
+}
+
+.image-banner__pause {
+  position: absolute;
+  inset-block-start: var(--space-4);
+  inset-inline-end: var(--space-4);
+  background: rgb(255 255 255 / 0.9);
+  color: var(--ink);
+}

@@ -1,0 +1,215 @@
+/* Filters: drawer, side bar and active pills. Shared by collection and search. */
+
+.facets {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.facets__sort {
+  padding-block-end: var(--space-4);
+}
+
+.facet {
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-foreground) 5%, transparent);
+}
+
+.facet__summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: var(--space-3) var(--space-4);
+  font-weight: var(--font-body-weight-medium);
+  cursor: pointer;
+  list-style: none;
+}
+
+.facet__summary::-webkit-details-marker {
+  display: none;
+}
+
+.facet__active-count {
+  color: var(--color-foreground-muted);
+  font-weight: var(--font-body-weight);
+}
+
+.facet__chevron {
+  margin-inline-start: auto;
+  transition: transform var(--duration-short);
+}
+
+.facet[open] .facet__chevron {
+  transform: rotate(180deg);
+}
+
+.facet__body {
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-4);
+  border: 0;
+  min-width: 0;
+}
+
+/* Options render as chips; the checkbox stays in the DOM for keyboard and screen readers. */
+.facet__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  max-height: 18rem;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.facet__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--color-background);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: background-color var(--duration-short), color var(--duration-short);
+}
+
+.facet__option:has(input:checked) {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+
+.facet__option:has(input:focus-visible) {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+.facet__option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.facet__option:hover {
+  box-shadow: inset 0 0 0 1px var(--color-foreground);
+}
+
+.facet__option--disabled {
+  color: var(--color-foreground-muted);
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+.facet__option--disabled:hover {
+  box-shadow: none;
+}
+
+.facet__count {
+  opacity: 0.7;
+  font-size: var(--text-xs);
+}
+
+.facet__swatch {
+  --swatch-size: 1.25rem;
+}
+
+/* Swatch filters: the checkbox stays for keyboard and screen readers; the swatch shows selection. */
+.facet__list--swatches .facet__option:has(input:checked) .facet__swatch {
+  box-shadow: 0 0 0 2px var(--color-background), 0 0 0 3px var(--color-foreground);
+}
+
+.facet__list--swatches .facet__option:has(input:focus-visible) {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+.facet__price {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.facet__price-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.facet__price-input > span {
+  position: absolute;
+  inset-inline-start: 0.85rem;
+  color: var(--color-foreground-muted);
+  pointer-events: none;
+}
+
+.facet__price-input .input {
+  padding-inline-start: 1.9rem;
+}
+
+.facet__hint {
+  grid-column: 1 / -1;
+}
+
+/* ---------- Drawer ---------- */
+.facets-drawer__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.facets-drawer__footer .button {
+  flex: 1;
+  max-width: 16rem;
+  margin-inline-start: auto;
+}
+
+/* In drawer layout the toolbar's sort control handles sorting from tablet up. */
+@media (min-width: 750px) {
+  .facets-drawer .facets__sort {
+    display: none;
+  }
+}
+
+/* ---------- Active filters ---------- */
+.active-facets:empty {
+  display: none;
+}
+
+.active-facets__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+  margin-block-end: var(--space-6);
+}
+
+.active-facets__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+  padding: 0.35rem 0.7rem 0.35rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: var(--color-surface);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  transition: background-color var(--duration-short), color var(--duration-short);
+}
+
+.active-facets__pill .icon {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.active-facets__pill:hover {
+  background: var(--color-foreground);
+  color: var(--color-background);
+  border-color: var(--color-foreground);
+}
+
+.active-facets__clear {
+  font-size: var(--text-sm);
+}

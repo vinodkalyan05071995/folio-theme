@@ -9,7 +9,7 @@
 -%}
 
 <div quick-view-content>
-  {{ 'section-product.css' | asset_url | stylesheet_tag }}
+  {% render 'vite-tag' with '@styles/sections/section-product.scss' %}
   <product-info
     class="quick-view"
     section-id="quick-view"

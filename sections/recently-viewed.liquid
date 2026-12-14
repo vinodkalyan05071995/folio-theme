@@ -27,7 +27,7 @@
     </ul>
   </div>
 </recently-viewed>
-<script type="module" src="{{ 'recently-viewed.js' | asset_url }}"></script>
+{% render 'vite-tag' with 'recently-viewed.js' %}
 
 {% schema %}
 {

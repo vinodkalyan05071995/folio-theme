@@ -1,0 +1,6 @@
+# Shopify CLI environments: `npm run dev` runs `shopify theme dev --environment development`.
+# Override the port with `npm run dev -- --port 9393` when 9292 is busy.
+
+[environments.development]
+store = "theme-development-fxerjza8.myshopify.com"
+port = 9292

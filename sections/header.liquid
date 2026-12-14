@@ -1,5 +1,5 @@
-{{ 'section-header.css' | asset_url | stylesheet_tag }}
-<script type="module" src="{{ 'header.js' | asset_url }}"></script>
+{% render 'vite-tag' with '@styles/sections/section-header.scss' %}
+{% render 'vite-tag' with 'header.js' %}
 
 {%- liquid
   assign menu = section.settings.menu

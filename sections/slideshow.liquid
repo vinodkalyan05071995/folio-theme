@@ -1,5 +1,5 @@
-{{ 'section-slideshow.css' | asset_url | stylesheet_tag }}
-<script type="module" src="{{ 'slideshow.js' | asset_url }}"></script>
+{% render 'vite-tag' with '@styles/sections/section-slideshow.scss' %}
+{% render 'vite-tag' with 'slideshow.js' %}
 
 {%- liquid
   assign autoplay = section.settings.autoplay

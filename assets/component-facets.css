@@ -1,5 +1,4 @@
 /* Filters: drawer, side bar and active pills. Shared by collection and search. */
-
 .facets {
   display: grid;
   gap: var(--space-2);
@@ -148,7 +147,7 @@
 }
 
 .facet__hint {
-  grid-column: 1 / -1;
+  grid-column: 1/-1;
 }
 
 /* ---------- Drawer ---------- */
@@ -171,7 +170,6 @@
     display: none;
   }
 }
-
 /* ---------- Active filters ---------- */
 .active-facets:empty {
   display: none;

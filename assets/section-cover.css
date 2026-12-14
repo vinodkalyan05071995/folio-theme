@@ -1,5 +1,4 @@
 /* Cover: the image sits on part of the grid; the type panel overlaps its edge. */
-
 .cover {
   --cover-media-height: auto;
   --pad-top: 0.5;
@@ -19,7 +18,7 @@
 }
 
 .cover__media {
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4/5;
 }
 
 .cover__media > img,
@@ -87,18 +86,15 @@
     height: var(--cover-media-height);
     min-height: 30rem;
   }
-
   .cover--height-auto .cover__media {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 4/5;
     height: auto;
     min-height: 0;
   }
-
   .cover--overlap .cover__caption {
     order: 0;
   }
 }
-
 @media (min-width: 1100px) {
   .cover--overlap .cover__inner {
     display: grid;
@@ -106,35 +102,29 @@
     column-gap: var(--gutter);
     align-items: end;
   }
-
   .cover--overlap .cover__figure {
-    grid-column: 5 / -1;
+    grid-column: 5/-1;
     grid-row: 1;
   }
-
   .cover--overlap .cover__panel {
-    grid-column: 1 / 8;
+    grid-column: 1/8;
     grid-row: 1;
     align-self: end;
     margin: 0 0 calc(var(--space-9) * -0.5);
     padding: var(--space-7) var(--space-7) var(--space-6) 0;
   }
-
   .cover--overlap.cover--media-start .cover__figure {
-    grid-column: 1 / 9;
+    grid-column: 1/9;
   }
-
   .cover--overlap.cover--media-start .cover__panel {
-    grid-column: 6 / -1;
+    grid-column: 6/-1;
     padding: var(--space-7) 0 var(--space-6) var(--space-7);
   }
-
   .cover--overlap.cover--media-start .cover__caption {
     justify-self: start;
     text-align: start;
   }
 }
-
 /* Split: half image, half type, the panel never overlaps. */
 .cover--split .cover__panel {
   padding-block-start: var(--space-6);
@@ -147,24 +137,19 @@
     column-gap: var(--gutter);
     align-items: center;
   }
-
   .cover--split.cover--media-start .cover__figure {
     order: -1;
   }
-
   .cover--split.cover--media-end .cover__figure {
     order: 1;
   }
-
   .cover--split .cover__panel {
     padding: var(--space-7) 0;
   }
-
   .cover--split .cover__title {
     font-size: var(--display-lg);
   }
 }
-
 /* Full: image covers the band, type sits at its lower edge over a scrim. */
 .cover--full {
   --pad-top: 0;
@@ -183,7 +168,7 @@
 
 .cover--full .cover__figure,
 .cover--full .cover__panel {
-  grid-area: 1 / 1;
+  grid-area: 1/1;
 }
 
 .cover--full .cover__media {
@@ -192,10 +177,10 @@
 }
 
 .cover--full .cover__media::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(var(--ink-rgb) / var(--cover-overlay)), rgb(var(--ink-rgb) / calc(var(--cover-overlay) * 0.25)) 70%);
+  background: linear-gradient(to top, rgb(var(--ink-rgb)/var(--cover-overlay)), rgb(var(--ink-rgb)/calc(var(--cover-overlay) * 0.25)) 70%);
 }
 
 .cover--full .cover__panel {
@@ -216,13 +201,11 @@
   .js .shopify-section--cover:first-child .cover__title {
     animation: cover-rise var(--duration-long) var(--ease-out) both;
   }
-
   .js .shopify-section--cover:first-child .cover__text,
   .js .shopify-section--cover:first-child .cover__actions {
     animation: cover-rise var(--duration-long) var(--ease-out) 120ms both;
   }
 }
-
 @keyframes cover-rise {
   from {
     transform: translateY(0.35em);

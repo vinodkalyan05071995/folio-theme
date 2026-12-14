@@ -1,0 +1,389 @@
+{
+  "frontend/entrypoints/announcement-bar.js": {
+    "file": "announcement-bar.js",
+    "name": "announcement-bar",
+    "src": "frontend/entrypoints/announcement-bar.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
+  "frontend/entrypoints/base.scss": {
+    "file": "base.css",
+    "name": "base",
+    "names": [
+      "base.css"
+    ],
+    "src": "frontend/entrypoints/base.scss",
+    "isEntry": true
+  },
+  "frontend/entrypoints/before-after.js": {
+    "file": "before-after.js",
+    "name": "before-after",
+    "src": "frontend/entrypoints/before-after.js",
+    "isEntry": true
+  },
+  "frontend/entrypoints/cart.js": {
+    "file": "cart.js",
+    "name": "cart",
+    "src": "frontend/entrypoints/cart.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
+  "frontend/entrypoints/collection-tabs.js": {
+    "file": "collection-tabs.js",
+    "name": "collection-tabs",
+    "src": "frontend/entrypoints/collection-tabs.js",
+    "isEntry": true
+  },
+  "frontend/entrypoints/contents-list.js": {
+    "file": "contents-list.js",
+    "name": "contents-list",
+    "src": "frontend/entrypoints/contents-list.js",
+    "isEntry": true
+  },
+  "frontend/entrypoints/countdown.js": {
+    "file": "countdown.js",
+    "name": "countdown",
+    "src": "frontend/entrypoints/countdown.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
+  "frontend/entrypoints/facets.js": {
+    "file": "facets.js",
+    "name": "facets",
+    "src": "frontend/entrypoints/facets.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
+  "frontend/entrypoints/header.js": {
+    "file": "header.js",
+    "name": "header",
+    "src": "frontend/entrypoints/header.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
+  "frontend/entrypoints/localization-form.js": {
+    "file": "localization-form.js",
+    "name": "localization-form",
+    "src": "frontend/entrypoints/localization-form.js",
+    "isEntry": true
+  },
+  "frontend/entrypoints/marquee.js": {
+    "file": "marquee.js",
+    "name": "marquee",
+    "src": "frontend/entrypoints/marquee.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
+  "frontend/entrypoints/overlays.js": {
+    "file": "overlays.js",
+    "name": "overlays",
+    "src": "frontend/entrypoints/overlays.js",
+    "isEntry": true
+  },
+  "frontend/entrypoints/predictive-search.js": {
+    "file": "predictive-search.js",
+    "name": "predictive-search",
+    "src": "frontend/entrypoints/predictive-search.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
+  "frontend/entrypoints/product-info.js": {
+    "file": "product-info.js",
+    "name": "product-info",
+    "src": "frontend/entrypoints/product-info.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
+  "frontend/entrypoints/product-recommendations.js": {
+    "file": "product-recommendations.js",
+    "name": "product-recommendations",
+    "src": "frontend/entrypoints/product-recommendations.js",
+    "isEntry": true
+  },
+  "frontend/entrypoints/quick-view.js": {
+    "file": "quick-view.js",
+    "name": "quick-view",
+    "src": "frontend/entrypoints/quick-view.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
+  "frontend/entrypoints/recently-viewed.js": {
+    "file": "recently-viewed.js",
+    "name": "recently-viewed",
+    "src": "frontend/entrypoints/recently-viewed.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
+  "frontend/entrypoints/scroll-rail.js": {
+    "file": "scroll-rail.js",
+    "name": "scroll-rail",
+    "src": "frontend/entrypoints/scroll-rail.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
+  "frontend/entrypoints/shoppable-image.js": {
+    "file": "shoppable-image.js",
+    "name": "shoppable-image",
+    "src": "frontend/entrypoints/shoppable-image.js",
+    "isEntry": true
+  },
+  "frontend/entrypoints/slideshow.js": {
+    "file": "slideshow.js",
+    "name": "slideshow",
+    "src": "frontend/entrypoints/slideshow.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
+  "frontend/entrypoints/sticky-cart.js": {
+    "file": "sticky-cart.js",
+    "name": "sticky-cart",
+    "src": "frontend/entrypoints/sticky-cart.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
+  "frontend/entrypoints/tabs.js": {
+    "file": "tabs.js",
+    "name": "tabs",
+    "src": "frontend/entrypoints/tabs.js",
+    "isEntry": true
+  },
+  "frontend/entrypoints/theme.js": {
+    "file": "theme.js",
+    "name": "theme",
+    "src": "frontend/entrypoints/theme.js",
+    "isEntry": true
+  },
+  "frontend/styles/components/component-cart.scss": {
+    "file": "component-cart.css",
+    "name": "component-cart",
+    "names": [
+      "component-cart.css"
+    ],
+    "src": "frontend/styles/components/component-cart.scss",
+    "isEntry": true
+  },
+  "frontend/styles/components/component-facets.scss": {
+    "file": "component-facets.css",
+    "name": "component-facets",
+    "names": [
+      "component-facets.css"
+    ],
+    "src": "frontend/styles/components/component-facets.scss",
+    "isEntry": true
+  },
+  "frontend/styles/components/component-overlays.scss": {
+    "file": "component-overlays.css",
+    "name": "component-overlays",
+    "names": [
+      "component-overlays.css"
+    ],
+    "src": "frontend/styles/components/component-overlays.scss",
+    "isEntry": true
+  },
+  "frontend/styles/components/component-product-card.scss": {
+    "file": "component-product-card.css",
+    "name": "component-product-card",
+    "names": [
+      "component-product-card.css"
+    ],
+    "src": "frontend/styles/components/component-product-card.scss",
+    "isEntry": true
+  },
+  "frontend/styles/components/component-search.scss": {
+    "file": "component-search.css",
+    "name": "component-search",
+    "names": [
+      "component-search.css"
+    ],
+    "src": "frontend/styles/components/component-search.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-announcement-bar.scss": {
+    "file": "section-announcement-bar.css",
+    "name": "section-announcement-bar",
+    "names": [
+      "section-announcement-bar.css"
+    ],
+    "src": "frontend/styles/sections/section-announcement-bar.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-before-after.scss": {
+    "file": "section-before-after.css",
+    "name": "section-before-after",
+    "names": [
+      "section-before-after.css"
+    ],
+    "src": "frontend/styles/sections/section-before-after.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-bento.scss": {
+    "file": "section-bento.css",
+    "name": "section-bento",
+    "names": [
+      "section-bento.css"
+    ],
+    "src": "frontend/styles/sections/section-bento.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-collage.scss": {
+    "file": "section-collage.css",
+    "name": "section-collage",
+    "names": [
+      "section-collage.css"
+    ],
+    "src": "frontend/styles/sections/section-collage.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-collection-tabs.scss": {
+    "file": "section-collection-tabs.css",
+    "name": "section-collection-tabs",
+    "names": [
+      "section-collection-tabs.css"
+    ],
+    "src": "frontend/styles/sections/section-collection-tabs.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-collection.scss": {
+    "file": "section-collection.css",
+    "name": "section-collection",
+    "names": [
+      "section-collection.css"
+    ],
+    "src": "frontend/styles/sections/section-collection.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-cover.scss": {
+    "file": "section-cover.css",
+    "name": "section-cover",
+    "names": [
+      "section-cover.css"
+    ],
+    "src": "frontend/styles/sections/section-cover.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-footer.scss": {
+    "file": "section-footer.css",
+    "name": "section-footer",
+    "names": [
+      "section-footer.css"
+    ],
+    "src": "frontend/styles/sections/section-footer.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-header.scss": {
+    "file": "section-header.css",
+    "name": "section-header",
+    "names": [
+      "section-header.css"
+    ],
+    "src": "frontend/styles/sections/section-header.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-image-banner.scss": {
+    "file": "section-image-banner.css",
+    "name": "section-image-banner",
+    "names": [
+      "section-image-banner.css"
+    ],
+    "src": "frontend/styles/sections/section-image-banner.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-list-collections.scss": {
+    "file": "section-list-collections.css",
+    "name": "section-list-collections",
+    "names": [
+      "section-list-collections.css"
+    ],
+    "src": "frontend/styles/sections/section-list-collections.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-marquee.scss": {
+    "file": "section-marquee.css",
+    "name": "section-marquee",
+    "names": [
+      "section-marquee.css"
+    ],
+    "src": "frontend/styles/sections/section-marquee.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-product.scss": {
+    "file": "section-product.css",
+    "name": "section-product",
+    "names": [
+      "section-product.css"
+    ],
+    "src": "frontend/styles/sections/section-product.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-scrolling-gallery.scss": {
+    "file": "section-scrolling-gallery.css",
+    "name": "section-scrolling-gallery",
+    "names": [
+      "section-scrolling-gallery.css"
+    ],
+    "src": "frontend/styles/sections/section-scrolling-gallery.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-search.scss": {
+    "file": "section-search.css",
+    "name": "section-search",
+    "names": [
+      "section-search.css"
+    ],
+    "src": "frontend/styles/sections/section-search.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-shoppable-image.scss": {
+    "file": "section-shoppable-image.css",
+    "name": "section-shoppable-image",
+    "names": [
+      "section-shoppable-image.css"
+    ],
+    "src": "frontend/styles/sections/section-shoppable-image.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-slideshow.scss": {
+    "file": "section-slideshow.css",
+    "name": "section-slideshow",
+    "names": [
+      "section-slideshow.css"
+    ],
+    "src": "frontend/styles/sections/section-slideshow.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-spread.scss": {
+    "file": "section-spread.css",
+    "name": "section-spread",
+    "names": [
+      "section-spread.css"
+    ],
+    "src": "frontend/styles/sections/section-spread.scss",
+    "isEntry": true
+  }
+}

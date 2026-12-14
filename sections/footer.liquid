@@ -1,6 +1,6 @@
-{{ 'section-footer.css' | asset_url | stylesheet_tag }}
+{% render 'vite-tag' with '@styles/sections/section-footer.scss' %}
 {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
-  <script type="module" src="{{ 'localization-form.js' | asset_url }}"></script>
+  {% render 'vite-tag' with 'localization-form.js' %}
 {%- endif -%}
 
 {%- liquid

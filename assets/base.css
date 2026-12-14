@@ -1,5 +1,5 @@
+@charset "UTF-8";
 /* Folio — global styles. Section styles live in assets/section-*.css. */
-
 /* ---------- Tokens ---------- */
 :root {
   --space-1: 0.25rem;
@@ -12,29 +12,24 @@
   --space-8: 4rem;
   --space-9: 6rem;
   --space-10: 8rem;
-
   --page-margin: clamp(1.25rem, 4vw, var(--page-margin-max));
   --gutter: clamp(1rem, 2vw, 2rem);
   --section-spacing: clamp(3rem, 8vw, var(--section-spacing-max));
-
   /* Perfect-fourth scale; display sizes are fluid. */
   --text-xs: calc(0.75rem * var(--font-body-scale));
   --text-sm: calc(0.875rem * var(--font-body-scale));
   --text-base: calc(1rem * var(--font-body-scale));
   --text-lg: calc(1.125rem * var(--font-body-scale));
   --text-xl: calc(1.333rem * var(--font-body-scale));
-
   --display-sm: calc(clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem) * var(--font-display-scale));
   --display-md: calc(clamp(2rem, 1.4rem + 2.4vw, 3.5rem) * var(--font-display-scale));
   --display-lg: calc(clamp(2.6rem, 1.6rem + 4.4vw, 5.6rem) * var(--font-display-scale));
   --display-xl: calc(clamp(3.2rem, 1.4rem + 8vw, 9.5rem) * var(--font-display-scale));
-
   --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
   --ease-in: cubic-bezier(0.5, 0, 0.9, 0.4);
   --duration-short: 160ms;
   --duration-medium: 320ms;
   --duration-long: 700ms;
-
   --header-height: 4rem;
   --z-header: 30;
   --z-drawer: 50;
@@ -141,8 +136,8 @@ a {
   text-decoration-thickness: 1px;
 }
 
-ul[role='list'],
-ol[role='list'] {
+ul[role=list],
+ol[role=list] {
   list-style: none;
   padding: 0;
 }
@@ -166,7 +161,7 @@ p {
 }
 
 /* ---------- Color scheme surface ---------- */
-[class*='color-scheme-'] {
+[class*=color-scheme-] {
   background: var(--color-background);
   color: var(--color-foreground);
 }
@@ -182,7 +177,6 @@ p {
     outline: 3px solid LinkText;
   }
 }
-
 .skip-link {
   position: absolute;
   inset-inline-start: var(--space-4);
@@ -228,9 +222,7 @@ p {
    spacing is the fallback. Small screens scale the value down. */
 .section {
   --padding-scale: 0.5;
-  padding-block:
-    calc(var(--padding-top, var(--section-spacing)) * var(--padding-scale) * var(--pad-top, 1))
-    calc(var(--padding-bottom, var(--section-spacing)) * var(--padding-scale) * var(--pad-bottom, 1));
+  padding-block: calc(var(--padding-top, var(--section-spacing)) * var(--padding-scale) * var(--pad-top, 1)) calc(var(--padding-bottom, var(--section-spacing)) * var(--padding-scale) * var(--pad-bottom, 1));
 }
 
 @media (min-width: 750px) {
@@ -238,13 +230,11 @@ p {
     --padding-scale: 0.75;
   }
 }
-
 @media (min-width: 1100px) {
   .section {
     --padding-scale: 1;
   }
 }
-
 .section--flush-top {
   --pad-top: 0;
 }
@@ -461,7 +451,6 @@ h6 {
   --button-bg: var(--color-button);
   --button-fg: var(--color-button-text);
   --button-border: var(--color-button);
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -505,23 +494,23 @@ h6 {
 }
 
 .button:disabled,
-.button[aria-disabled='true'] {
+.button[aria-disabled=true] {
   opacity: 0.45;
   cursor: not-allowed;
   pointer-events: none;
 }
 
 /* A button whose link isn't set yet is a placeholder, not a disabled control. */
-.button[role='link'][aria-disabled='true'] {
+.button[role=link][aria-disabled=true] {
   opacity: 1;
   cursor: default;
 }
 
-.button[aria-busy='true'] {
+.button[aria-busy=true] {
   cursor: progress;
 }
 
-.button[aria-busy='true'] .button__label {
+.button[aria-busy=true] .button__label {
   opacity: 0.4;
 }
 
@@ -663,7 +652,7 @@ h6 {
 }
 
 .media--ratio {
-  aspect-ratio: var(--ratio, 4 / 5);
+  aspect-ratio: var(--ratio, 4/5);
 }
 
 .media--ratio > img,
@@ -768,7 +757,6 @@ figure.figure {
     transform: scale(1.04);
   }
 }
-
 /* Media and placeholder art fill the plate; control icons inside the plate keep their size. */
 .product-card__media img,
 .product-card__media svg:not(.icon) {
@@ -792,7 +780,6 @@ figure.figure {
     opacity: 1;
   }
 }
-
 .product-card__badges {
   position: absolute;
   inset-block-start: var(--space-3);
@@ -822,7 +809,7 @@ figure.figure {
 
 /* Whole card is clickable via the title link; one tab stop. */
 .product-card__link::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
@@ -854,33 +841,27 @@ figure.figure {
     grid-template-columns: repeat(var(--cols-tablet, 3), minmax(0, 1fr));
   }
 }
-
 @media (min-width: 1100px) {
   .product-grid {
     grid-template-columns: repeat(var(--cols-desktop, 4), minmax(0, 1fr));
   }
-
   /* Rhythm grid: a feature tile spans 2x2 at the merchant's interval. */
   .product-grid--rhythm {
     grid-auto-flow: dense;
   }
-
   .product-grid--rhythm > .product-grid__item--feature {
     grid-column: span 2;
     grid-row: span 2;
   }
-
   .product-grid--rhythm > .product-grid__item--feature .product-card__media {
     aspect-ratio: auto;
     height: 100%;
     min-height: 0;
   }
-
   .product-grid--rhythm > .product-grid__item--feature .product-card {
     grid-template-rows: 1fr auto;
     height: 100%;
   }
-
   .product-grid--rhythm > .product-grid__item--feature .product-card__title {
     font-family: var(--font-display-family);
     font-size: var(--display-sm);
@@ -888,7 +869,6 @@ figure.figure {
     letter-spacing: var(--font-display-tracking);
   }
 }
-
 /* ---------- Panels ----------
    Sections with their own color scheme become rounded cards inset from the
    page edge, so the page reads as a stack of tiles. */
@@ -927,26 +907,22 @@ figure.figure {
   .bento {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
-
   .bento > :not(.shopify-block),
   .bento > .shopify-block > * {
     grid-column: span min(6, var(--tile-span-tablet, 3));
     grid-row: span var(--tile-rows, 1);
   }
 }
-
 @media (min-width: 1100px) {
   .bento {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     grid-auto-rows: minmax(var(--bento-row-desktop, 13rem), auto);
   }
-
   .bento > :not(.shopify-block),
   .bento > .shopify-block > * {
     grid-column: span var(--tile-span, 6);
   }
 }
-
 .tile {
   position: relative;
   display: flex;
@@ -984,7 +960,7 @@ figure.figure {
 .drawer {
   position: fixed;
   inset: var(--drawer-inset, 0.5rem) var(--drawer-inset, 0.5rem) var(--drawer-inset, 0.5rem) auto;
-  width: min(30rem, calc(100vw - 1rem));
+  width: min(30rem, 100vw - 1rem);
   max-width: 100vw;
   height: calc(100dvh - 1rem);
   max-height: calc(100dvh - 1rem);
@@ -1004,7 +980,7 @@ figure.figure {
 }
 
 .drawer::backdrop {
-  background: rgb(var(--ink-rgb) / 0.45);
+  background: rgb(var(--ink-rgb)/0.45);
 }
 
 .drawer[open] {
@@ -1059,31 +1035,26 @@ figure.figure {
     transform: translateX(100%);
   }
 }
-
 @keyframes drawer-in-start {
   from {
     transform: translateX(-100%);
   }
 }
-
 @keyframes drawer-out {
   to {
     transform: translateX(100%);
   }
 }
-
 @keyframes drawer-out-start {
   to {
     transform: translateX(-100%);
   }
 }
-
 @keyframes backdrop-out {
   to {
     opacity: 0;
   }
 }
-
 /* ---------- Pagination ---------- */
 .pagination {
   display: flex;
@@ -1108,7 +1079,7 @@ figure.figure {
   text-decoration: none;
 }
 
-.pagination__item[aria-current='page'] {
+.pagination__item[aria-current=page] {
   background: var(--color-foreground);
   color: var(--color-background);
 }
@@ -1128,7 +1099,6 @@ a.pagination__item:hover {
     scroll-behavior: auto !important;
   }
 }
-
 /* ---------- Placeholder for editor-only empty states ---------- */
 .editor-empty {
   padding: var(--space-6);

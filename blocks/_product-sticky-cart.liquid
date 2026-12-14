@@ -6,7 +6,7 @@
 
 {%- if product != blank -%}
   <sticky-cart class="sticky-cart" watch="{{ form_id }}" inert {{ block.shopify_attributes }}>
-    <script type="module" src="{{ 'sticky-cart.js' | asset_url }}"></script>
+    {% render 'vite-tag' with 'sticky-cart.js' %}
     <div class="sticky-cart__inner">
       {%- if block.settings.show_image -%}
         <div class="sticky-cart__media" region-id="sticky-media-{{ block.id }}">

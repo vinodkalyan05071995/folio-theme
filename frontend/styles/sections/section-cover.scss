@@ -1,0 +1,230 @@
+/* Cover: the image sits on part of the grid; the type panel overlaps its edge. */
+
+.cover {
+  --cover-media-height: auto;
+  --pad-top: 0.5;
+}
+
+.cover--height-medium {
+  --cover-media-height: min(78svh, 52rem);
+}
+
+.cover--height-screen {
+  --cover-media-height: calc(100svh - var(--header-height));
+}
+
+.cover__figure {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.cover__media {
+  aspect-ratio: 4 / 5;
+}
+
+.cover__media > img,
+.cover__media > picture,
+.cover__media > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cover__media > picture > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cover__caption {
+  justify-self: end;
+  max-width: 28ch;
+  text-align: end;
+}
+
+.cover__content {
+  --stack-gap: var(--space-5);
+}
+
+.cover__title {
+  max-width: 12ch;
+}
+
+.cover__text {
+  max-width: 32em;
+}
+
+.cover__text > * + * {
+  margin-block-start: 0.75em;
+}
+
+.cover__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  padding-block-start: var(--space-2);
+}
+
+/* Overlap: on mobile the panel climbs up into the image's lower edge. */
+.cover--overlap .cover__panel {
+  position: relative;
+  z-index: 1;
+  margin-block-start: calc(var(--display-xl) * -1.1);
+  margin-inline-end: var(--space-7);
+  padding: var(--space-5) var(--space-5) 0 0;
+  background: var(--color-background);
+}
+
+.cover--overlap .cover__caption {
+  order: -1;
+}
+
+@media (min-width: 750px) {
+  .cover--overlap .cover__media,
+  .cover--split .cover__media {
+    aspect-ratio: auto;
+    height: var(--cover-media-height);
+    min-height: 30rem;
+  }
+
+  .cover--height-auto .cover__media {
+    aspect-ratio: 4 / 5;
+    height: auto;
+    min-height: 0;
+  }
+
+  .cover--overlap .cover__caption {
+    order: 0;
+  }
+}
+
+@media (min-width: 1100px) {
+  .cover--overlap .cover__inner {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: end;
+  }
+
+  .cover--overlap .cover__figure {
+    grid-column: 5 / -1;
+    grid-row: 1;
+  }
+
+  .cover--overlap .cover__panel {
+    grid-column: 1 / 8;
+    grid-row: 1;
+    align-self: end;
+    margin: 0 0 calc(var(--space-9) * -0.5);
+    padding: var(--space-7) var(--space-7) var(--space-6) 0;
+  }
+
+  .cover--overlap.cover--media-start .cover__figure {
+    grid-column: 1 / 9;
+  }
+
+  .cover--overlap.cover--media-start .cover__panel {
+    grid-column: 6 / -1;
+    padding: var(--space-7) 0 var(--space-6) var(--space-7);
+  }
+
+  .cover--overlap.cover--media-start .cover__caption {
+    justify-self: start;
+    text-align: start;
+  }
+}
+
+/* Split: half image, half type, the panel never overlaps. */
+.cover--split .cover__panel {
+  padding-block-start: var(--space-6);
+}
+
+@media (min-width: 750px) {
+  .cover--split .cover__inner {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: center;
+  }
+
+  .cover--split.cover--media-start .cover__figure {
+    order: -1;
+  }
+
+  .cover--split.cover--media-end .cover__figure {
+    order: 1;
+  }
+
+  .cover--split .cover__panel {
+    padding: var(--space-7) 0;
+  }
+
+  .cover--split .cover__title {
+    font-size: var(--display-lg);
+  }
+}
+
+/* Full: image covers the band, type sits at its lower edge over a scrim. */
+.cover--full {
+  --pad-top: 0;
+  position: relative;
+}
+
+.cover--full .cover__inner {
+  position: relative;
+  display: grid;
+  min-height: max(32rem, var(--cover-media-height));
+}
+
+.cover--full.cover--height-auto .cover__inner {
+  min-height: 36rem;
+}
+
+.cover--full .cover__figure,
+.cover--full .cover__panel {
+  grid-area: 1 / 1;
+}
+
+.cover--full .cover__media {
+  height: 100%;
+  aspect-ratio: auto;
+}
+
+.cover--full .cover__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(var(--ink-rgb) / var(--cover-overlay)), rgb(var(--ink-rgb) / calc(var(--cover-overlay) * 0.25)) 70%);
+}
+
+.cover--full .cover__panel {
+  position: relative;
+  z-index: 1;
+  align-self: end;
+  padding-block: var(--space-9) var(--space-7);
+  color: #fff;
+}
+
+.cover--full .cover__panel .button--secondary {
+  --button-fg: #fff;
+  --button-border: #fff;
+}
+
+/* The one orchestrated moment: the title rises into place on first paint. */
+@media (prefers-reduced-motion: no-preference) {
+  .js .shopify-section--cover:first-child .cover__title {
+    animation: cover-rise var(--duration-long) var(--ease-out) both;
+  }
+
+  .js .shopify-section--cover:first-child .cover__text,
+  .js .shopify-section--cover:first-child .cover__actions {
+    animation: cover-rise var(--duration-long) var(--ease-out) 120ms both;
+  }
+}
+
+@keyframes cover-rise {
+  from {
+    transform: translateY(0.35em);
+  }
+}

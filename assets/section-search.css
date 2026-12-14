@@ -1,5 +1,4 @@
 /* Search page: query form and non-product results. */
-
 .search {
   padding-block: var(--space-6) var(--section-spacing);
 }
@@ -50,7 +49,6 @@
     column-gap: var(--gutter);
   }
 }
-
 /* Articles and pages share the grid with product cards. */
 .search-result {
   position: relative;
@@ -80,7 +78,7 @@
 }
 
 .search-result__link::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
 }

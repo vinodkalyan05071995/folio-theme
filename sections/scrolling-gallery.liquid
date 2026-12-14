@@ -1,5 +1,5 @@
-{{ 'section-scrolling-gallery.css' | asset_url | stylesheet_tag }}
-<script type="module" src="{{ 'scroll-rail.js' | asset_url }}"></script>
+{% render 'vite-tag' with '@styles/sections/section-scrolling-gallery.scss' %}
+{% render 'vite-tag' with 'scroll-rail.js' %}
 
 <div class="scrolling-gallery section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <scroll-rail class="scrolling-gallery__inner" style="--card-width: {{ section.settings.card_width }}; --card-ratio-gallery: {{ section.settings.ratio }};">

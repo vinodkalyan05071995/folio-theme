@@ -1,10 +1,10 @@
-{{ 'section-announcement-bar.css' | asset_url | stylesheet_tag }}
+{% render 'vite-tag' with '@styles/sections/section-announcement-bar.scss' %}
 
 {%- assign count = section.blocks.size -%}
 
 {%- if count > 0 -%}
   {%- if count > 1 -%}
-    <script type="module" src="{{ 'announcement-bar.js' | asset_url }}"></script>
+    {% render 'vite-tag' with 'announcement-bar.js' %}
   {%- endif -%}
 
   <announcement-bar

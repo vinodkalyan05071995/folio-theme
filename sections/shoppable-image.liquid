@@ -1,5 +1,5 @@
-{{ 'section-shoppable-image.css' | asset_url | stylesheet_tag }}
-<script type="module" src="{{ 'shoppable-image.js' | asset_url }}"></script>
+{% render 'vite-tag' with '@styles/sections/section-shoppable-image.scss' %}
+{% render 'vite-tag' with 'shoppable-image.js' %}
 
 {%- liquid
   assign eager = false

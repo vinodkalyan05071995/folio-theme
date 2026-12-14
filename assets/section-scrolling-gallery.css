@@ -1,5 +1,4 @@
 /* Scrolling gallery: a rail of rounded image cards that bleeds past the page edge. */
-
 .scrolling-gallery__inner {
   display: block;
 }
@@ -61,7 +60,7 @@
 
 .scrolling-gallery__media {
   position: relative;
-  aspect-ratio: var(--card-ratio-gallery, 4 / 5);
+  aspect-ratio: var(--card-ratio-gallery, 4/5);
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--color-surface);
@@ -82,7 +81,6 @@
     transform: scale(1.03);
   }
 }
-
 .scrolling-gallery__caption {
   display: grid;
   gap: var(--space-1);
@@ -101,7 +99,7 @@
 }
 
 .scrolling-gallery__link::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
 }

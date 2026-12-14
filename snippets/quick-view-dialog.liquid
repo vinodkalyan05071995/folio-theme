@@ -24,4 +24,4 @@
   <div class="drawer__body" quick-view-body aria-busy="false"></div>
   <p class="visually-hidden" role="status" quick-view-status></p>
 </dialog>
-<script type="module" src="{{ 'quick-view.js' | asset_url }}"></script>
+{% render 'vite-tag' with 'quick-view.js' %}

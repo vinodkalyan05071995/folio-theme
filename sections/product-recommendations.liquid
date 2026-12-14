@@ -31,8 +31,8 @@
     {%- endif -%}
   </div>
 {%- else -%}
-  {{ 'section-product.css' | asset_url | stylesheet_tag }}
-  <script type="module" src="{{ 'product-recommendations.js' | asset_url }}"></script>
+  {% render 'vite-tag' with '@styles/sections/section-product.scss' %}
+  {% render 'vite-tag' with 'product-recommendations.js' %}
 
   <div class="section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
     <product-recommendations

@@ -32,7 +32,7 @@
   background: var(--color-hairline);
 }
 
-.collection-tabs__tab[aria-selected='true'] {
+.collection-tabs__tab[aria-selected=true] {
   background: var(--color-foreground);
   color: var(--color-background);
 }

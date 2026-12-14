@@ -1,0 +1,7 @@
+{
+  "extends": ["stylelint-config-standard-scss"],
+  "rules": {
+    "selector-class-pattern": null,
+    "at-rule-disallowed-list": [["import"], { "message": "Use @use / @forward; Sass is removing @import." }]
+  }
+}

@@ -1,5 +1,5 @@
-{{ 'section-collection-tabs.css' | asset_url | stylesheet_tag }}
-<script type="module" src="{{ 'collection-tabs.js' | asset_url }}"></script>
+{% render 'vite-tag' with '@styles/sections/section-collection-tabs.scss' %}
+{% render 'vite-tag' with 'collection-tabs.js' %}
 
 {%- liquid
   assign cols = section.settings.columns_desktop

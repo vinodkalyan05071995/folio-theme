@@ -1,7 +1,7 @@
 {%- assign product = closest.product -%}
 
 {%- if product != blank -%}
-  <script type="module" src="{{ 'product-recommendations.js' | asset_url }}"></script>
+  {% render 'vite-tag' with 'product-recommendations.js' %}
   <product-recommendations
     class="complementary"
     recs-url="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&section_id=product-recommendations&limit={{ block.settings.limit }}&intent=complementary"

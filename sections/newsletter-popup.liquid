@@ -48,8 +48,8 @@
       </div>
     </dialog>
   </newsletter-popup>
-  {{ 'component-overlays.css' | asset_url | stylesheet_tag }}
-  <script type="module" src="{{ 'overlays.js' | asset_url }}"></script>
+  {% render 'vite-tag' with '@styles/components/component-overlays.scss' %}
+  {% render 'vite-tag' with 'overlays.js' %}
 {%- endif -%}
 
 {% schema %}

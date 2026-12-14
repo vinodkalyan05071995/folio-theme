@@ -1,0 +1,15 @@
+@use 'sass:map';
+
+// Folio's two layout breakpoints: tablet and desktop.
+$breakpoints: (
+  md: 750px,
+  lg: 1100px,
+);
+
+@function bp($name) {
+  @if not map.has-key($breakpoints, $name) {
+    @error "Unknown breakpoint `#{$name}`.";
+  }
+
+  @return map.get($breakpoints, $name);
+}

@@ -1,7 +1,7 @@
-{{ 'section-collection.css' | asset_url | stylesheet_tag }}
-{{ 'component-facets.css' | asset_url | stylesheet_tag }}
-{{ 'section-search.css' | asset_url | stylesheet_tag }}
-<script type="module" src="{{ 'facets.js' | asset_url }}"></script>
+{% render 'vite-tag' with '@styles/sections/section-collection.scss' %}
+{% render 'vite-tag' with '@styles/components/component-facets.scss' %}
+{% render 'vite-tag' with '@styles/sections/section-search.scss' %}
+{% render 'vite-tag' with 'facets.js' %}
 
 {%- liquid
   assign cols_desktop = section.settings.columns_desktop

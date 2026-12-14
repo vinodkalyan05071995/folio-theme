@@ -1,5 +1,5 @@
-{{ 'section-marquee.css' | asset_url | stylesheet_tag }}
-<script type="module" src="{{ 'marquee.js' | asset_url }}"></script>
+{% render 'vite-tag' with '@styles/sections/section-marquee.scss' %}
+{% render 'vite-tag' with 'marquee.js' %}
 
 <div
   class="marquee-section section color-{{ section.settings.color_scheme }}"

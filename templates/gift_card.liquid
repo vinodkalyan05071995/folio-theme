@@ -8,7 +8,7 @@
     {%- assign gift_value = gift_card.initial_value | money -%}
     <title>{{ 'gift_card.title' | t: value: gift_value, shop: shop.name }}</title>
     {% render 'css-variables' %}
-    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {% render 'vite-tag' with 'base.scss' %}
     <script src="{{ 'vendor/qrcode.js' | shopify_asset_url }}" defer></script>
     {{ content_for_header }}
   </head>

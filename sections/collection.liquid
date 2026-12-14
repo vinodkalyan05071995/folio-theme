@@ -1,6 +1,6 @@
-{{ 'section-collection.css' | asset_url | stylesheet_tag }}
-{{ 'component-facets.css' | asset_url | stylesheet_tag }}
-<script type="module" src="{{ 'facets.js' | asset_url }}"></script>
+{% render 'vite-tag' with '@styles/sections/section-collection.scss' %}
+{% render 'vite-tag' with '@styles/components/component-facets.scss' %}
+{% render 'vite-tag' with 'facets.js' %}
 
 {%- liquid
   assign sort_by = collection.sort_by | default: collection.default_sort_by

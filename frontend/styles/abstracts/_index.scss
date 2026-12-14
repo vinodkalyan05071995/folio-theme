@@ -1,0 +1,3 @@
+// Tools only: nothing here may emit CSS, so every file can `@use 'abstracts' as *;` freely.
+@forward 'breakpoints';
+@forward 'mixins';

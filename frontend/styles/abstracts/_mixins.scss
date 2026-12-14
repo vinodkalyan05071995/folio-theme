@@ -1,0 +1,37 @@
+@use 'breakpoints' as *;
+
+// Mobile-first: styles inside apply from this breakpoint up.
+@mixin from($name) {
+  @media (width >= bp($name)) {
+    @content;
+  }
+}
+
+@mixin until($name) {
+  @media (width < bp($name)) {
+    @content;
+  }
+}
+
+@mixin hover {
+  @media (hover: hover) {
+    &:hover {
+      @content;
+    }
+  }
+}
+
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
+}
+
+@mixin visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

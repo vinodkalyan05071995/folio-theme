@@ -1,5 +1,4 @@
 /* Marquee: the track scrolls by one group's width (--marquee-shift) and loops. */
-
 .marquee {
   --marquee-gap: 2.5rem;
   --marquee-font: var(--display-md);
@@ -100,7 +99,7 @@
   width: auto;
   max-width: calc(var(--marquee-image) * 2.4);
   height: var(--marquee-image);
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 3/2;
   object-fit: cover;
   border-radius: 999px;
   background: var(--color-surface);
@@ -155,20 +154,17 @@
     transform: translateX(var(--marquee-shift, -50%));
   }
 }
-
 /* Reduced motion: one static, wrapping copy. */
 @media (prefers-reduced-motion: reduce) {
   .marquee__track {
     width: auto;
     animation: none;
   }
-
   .marquee__group {
     flex-wrap: wrap;
     justify-content: center;
     row-gap: var(--space-3);
   }
-
   .marquee__group[marquee-clone],
   .marquee__toggle {
     display: none;

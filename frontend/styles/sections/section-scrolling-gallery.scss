@@ -1,0 +1,111 @@
+/* Scrolling gallery: a rail of rounded image cards that bleeds past the page edge. */
+
+.scrolling-gallery__inner {
+  display: block;
+}
+
+.scrolling-gallery__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-block-end: var(--space-6);
+}
+
+.scrolling-gallery__title {
+  max-width: 18ch;
+}
+
+.scrolling-gallery__buttons {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.scrolling-gallery__button {
+  border: 1px solid var(--color-border);
+}
+
+.scrolling-gallery__button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.scrolling-gallery__rail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: var(--card-width);
+  gap: var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--page-margin);
+  padding-inline: var(--page-margin);
+  padding-block-end: var(--space-3);
+  scrollbar-width: thin;
+}
+
+.scrolling-gallery__rail:focus-visible {
+  outline-offset: -2px;
+}
+
+.scrolling-gallery__card {
+  scroll-snap-align: start;
+}
+
+.scrolling-gallery__figure {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.scrolling-gallery__media {
+  position: relative;
+  aspect-ratio: var(--card-ratio-gallery, 4 / 5);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+}
+
+.scrolling-gallery__media img,
+.scrolling-gallery__media svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-long) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .scrolling-gallery__figure:hover .scrolling-gallery__media img {
+    transform: scale(1.03);
+  }
+}
+
+.scrolling-gallery__caption {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.scrolling-gallery__card-title {
+  font-family: var(--font-body-family);
+  font-size: var(--text-lg);
+  font-weight: var(--font-body-weight-medium);
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+
+.scrolling-gallery__link {
+  text-decoration: none;
+}
+
+.scrolling-gallery__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.scrolling-gallery__link:hover {
+  color: var(--color-accent);
+}

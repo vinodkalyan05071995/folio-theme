@@ -1,5 +1,4 @@
 /* Search dialog: drops from the top of the page; the query is set in display type. */
-
 .search-dialog {
   position: fixed;
   inset: 0.5rem 0.5rem auto;
@@ -17,7 +16,7 @@
 }
 
 .search-dialog::backdrop {
-  background: rgb(var(--ink-rgb) / 0.45);
+  background: rgb(var(--ink-rgb)/0.45);
 }
 
 .search-dialog[open] {
@@ -30,7 +29,6 @@
     opacity: 0;
   }
 }
-
 .search-dialog__panel {
   padding-block: var(--space-5) var(--space-6);
 }
@@ -91,7 +89,7 @@
 }
 
 predictive-search[loading] .search-dialog__form::after {
-  content: '';
+  content: "";
   position: absolute;
   inset-block-end: -2px;
   inset-inline-start: 0;
@@ -105,12 +103,10 @@ predictive-search[loading] .search-dialog__form::after {
   from {
     transform: translateX(-100%);
   }
-
   to {
     transform: translateX(340%);
   }
 }
-
 .search-dialog__results:empty {
   display: none;
 }
@@ -139,7 +135,7 @@ predictive-search[loading] .search-dialog__form::after {
   color: var(--color-foreground-muted);
 }
 
-.predictive-search__option[aria-selected='true'] > a {
+.predictive-search__option[aria-selected=true] > a {
   outline: 2px solid var(--color-foreground);
   outline-offset: 2px;
 }
@@ -199,7 +195,7 @@ predictive-search[loading] .search-dialog__form::after {
 }
 
 .predictive-search__row:hover,
-.predictive-search__row[aria-selected='true'] {
+.predictive-search__row[aria-selected=true] {
   background: var(--color-surface);
 }
 
@@ -232,35 +228,27 @@ predictive-search[loading] .search-dialog__form::after {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
-
 @media (min-width: 1100px) {
   .predictive-search__groups {
     grid-template-columns: 1fr 3fr;
-    grid-template-areas:
-      'queries products'
-      'more products';
+    grid-template-areas: "queries products" "more products";
     column-gap: var(--space-8);
     align-items: start;
   }
-
   .predictive-search__group--queries {
     grid-area: queries;
   }
-
   .predictive-search__group--products {
     grid-area: products;
   }
-
   .predictive-search__group--more {
     grid-area: more;
   }
-
   .predictive-search__queries {
     flex-direction: column;
     align-items: flex-start;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   predictive-search[loading] .search-dialog__form::after {
     animation: none;

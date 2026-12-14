@@ -7,9 +7,9 @@
   {% render 'search-dialog' %}
 {% enddoc %}
 
-{{ 'component-search.css' | asset_url | stylesheet_tag }}
+{% render 'vite-tag' with '@styles/components/component-search.scss' %}
 {%- if settings.predictive_search -%}
-  <script type="module" src="{{ 'predictive-search.js' | asset_url }}"></script>
+  {% render 'vite-tag' with 'predictive-search.js' %}
 {%- endif -%}
 
 <dialog

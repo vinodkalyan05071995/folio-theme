@@ -1,0 +1,71 @@
+/* A rounded strip that sits above the island header. */
+.announcement-bar {
+  display: block;
+  margin: var(--panel-inset, clamp(0.5rem, 1.2vw, 1rem));
+  margin-block-end: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.announcement-bar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.5rem;
+}
+
+.announcement-bar__track {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.announcement-bar__text {
+  padding-block: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: var(--font-body-weight-medium);
+  line-height: 1.35;
+}
+
+.announcement-bar__link {
+  text-decoration: underline;
+  text-decoration-color: var(--color-foreground-muted);
+}
+
+.announcement-bar__link:hover {
+  text-decoration-color: currentcolor;
+}
+
+.announcement-bar__controls {
+  display: flex;
+  align-items: center;
+}
+
+.announcement-bar__control {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+}
+
+.announcement-bar__control .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.announcement-bar__control:hover {
+  background: var(--color-hairline);
+}
+
+.announcement-bar__slide:not([hidden]) {
+  animation: announcement-in var(--duration-medium) var(--ease-out);
+}
+
+@keyframes announcement-in {
+  from {
+    opacity: 0;
+  }
+}

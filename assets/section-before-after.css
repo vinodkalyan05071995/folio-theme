@@ -1,5 +1,4 @@
 /* Before/after: the "before" layer is clipped at --position over the "after" layer. */
-
 .before-after__inner {
   display: grid;
   gap: var(--space-6);
@@ -13,7 +12,7 @@
 .before-after__compare {
   position: relative;
   display: block;
-  aspect-ratio: var(--compare-ratio, 4 / 3);
+  aspect-ratio: var(--compare-ratio, 4/3);
   overflow: hidden;
   border-radius: var(--radius-lg);
   background: var(--color-surface);
@@ -39,7 +38,7 @@
 .before-after__label {
   position: absolute;
   inset-block-start: var(--space-4);
-  background: rgb(255 255 255 / 0.92);
+  background: rgba(255, 255, 255, 0.92);
   color: var(--ink);
 }
 
@@ -65,7 +64,7 @@
 }
 
 .before-after__handle::before {
-  content: '';
+  content: "";
   position: absolute;
   inset-block: 0;
   inset-inline-start: 50%;
