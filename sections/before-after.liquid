@@ -14,15 +14,17 @@
       </div>
     {%- endif -%}
 
+    {%- assign eager = false -%}
+    {%- if section.index <= 2 -%}{%- assign eager = true -%}{%- endif -%}
     <image-compare class="before-after__compare" style="--position: {{ section.settings.start }}%; --compare-ratio: {{ section.settings.ratio }};">
       <div class="before-after__layer before-after__layer--after">
-        {% render 'image', image: section.settings.image_after, sizes: '(min-width: 1100px) 60vw, 100vw', placeholder: 'hero-apparel-2' %}
+        {% render 'image', image: section.settings.image_after, sizes: '(min-width: 1100px) 60vw, 100vw', eager: eager, placeholder: 'hero-apparel-2' %}
         {%- if section.settings.label_after != blank -%}
           <span class="before-after__label before-after__label--after tag" aria-hidden="true">{{ section.settings.label_after }}</span>
         {%- endif -%}
       </div>
       <div class="before-after__layer before-after__layer--before" compare-before>
-        {% render 'image', image: section.settings.image_before, sizes: '(min-width: 1100px) 60vw, 100vw', placeholder: 'hero-apparel-1' %}
+        {% render 'image', image: section.settings.image_before, sizes: '(min-width: 1100px) 60vw, 100vw', eager: eager, placeholder: 'hero-apparel-1' %}
         {%- if section.settings.label_before != blank -%}
           <span class="before-after__label before-after__label--before tag" aria-hidden="true">{{ section.settings.label_before }}</span>
         {%- endif -%}

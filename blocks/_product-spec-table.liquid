@@ -5,7 +5,7 @@
 
 <div class="product-spec" {{ block.shopify_attributes }}>
   {%- if block.settings.title != blank -%}
-    <h3 class="product-spec__title">{{ block.settings.title | escape }}</h3>
+    <h2 class="product-spec__title">{{ block.settings.title | escape }}</h2>
   {%- endif -%}
   <dl class="product-spec__rows">
     {%- for paragraph in paragraphs -%}

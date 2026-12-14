@@ -39,6 +39,7 @@
   padding-inline-start: var(--space-5);
 }
 
+/* The ring sits on .search-hero__row:focus-within above, around the whole pill. */
 .search-hero__input:focus-visible {
   outline: none;
 }
@@ -84,6 +85,7 @@
   inset: 0;
 }
 
+/* The ring is drawn on .search-result by the :has() rule below. */
 .search-result__link:focus-visible {
   outline: none;
 }

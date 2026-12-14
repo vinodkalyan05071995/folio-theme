@@ -22,8 +22,8 @@
   display: flex;
   flex-direction: column;
   min-height: var(--banner-height);
-  margin-inline: clamp(0.5rem, 1.2vw, 1rem);
-  padding: clamp(1rem, 3vw, 2.5rem);
+  margin-inline: clamp(var(--space-2), 1.2vw, var(--space-4));
+  padding: clamp(var(--space-4), 3vw, 2.5rem);
   border-radius: var(--radius-lg);
   overflow: hidden;
   isolation: isolate;
@@ -80,26 +80,26 @@
 .image-banner__frame--plain .image-banner__content {
   padding: 0;
   background: transparent;
-  color: #fff;
-  text-shadow: 0 1px 24px rgb(0 0 0 / 25%);
+  color: var(--paper);
+  text-shadow: 0 1px 24px rgb(var(--ink-rgb) / 25%);
 }
 
 .image-banner__frame--plain .image-banner__content .tag {
-  background: rgb(255 255 255 / 90%);
+  background: rgb(var(--paper-rgb) / 90%);
   color: var(--ink);
   text-shadow: none;
 }
 
 .image-banner__frame--plain .button {
-  --button-bg: #fff;
+  --button-bg: var(--paper);
   --button-fg: var(--ink);
-  --button-border: #fff;
+  --button-border: var(--paper);
 }
 
 .image-banner__frame--plain .button--secondary {
   --button-bg: transparent;
-  --button-fg: #fff;
-  --button-border: #fff;
+  --button-fg: var(--paper);
+  --button-border: var(--paper);
 }
 
 /* Nine positions: vertical from the frame, horizontal from the card. */
@@ -135,6 +135,6 @@
   position: absolute;
   inset-block-start: var(--space-4);
   inset-inline-end: var(--space-4);
-  background: rgb(255 255 255 / 90%);
+  background: rgb(var(--paper-rgb) / 90%);
   color: var(--ink);
 }

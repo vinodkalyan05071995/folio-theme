@@ -1,3 +1,9 @@
+{%- liquid
+  assign tile_heading = 'h3'
+  if section.settings.title == blank
+    assign tile_heading = 'h2'
+  endif
+-%}
 {%- assign title_class = block.settings.title_size -%}
 <div {% render 'tile-attrs', block: block, type: 'text' %}>
   <div class="tile__body tile__body--text">
@@ -6,7 +12,7 @@
         <p class="tag">{{ block.settings.tag }}</p>
       {%- endif -%}
       {%- if block.settings.title != blank -%}
-        <h3 class="tile__title {{ title_class }}">{{ block.settings.title }}</h3>
+        <{{ tile_heading }} class="tile__title {{ title_class }}">{{ block.settings.title }}</{{ tile_heading }}>
       {%- endif -%}
       {%- if block.settings.text != blank -%}
         <div class="tile__text">{{ block.settings.text }}</div>

@@ -167,6 +167,7 @@ cart-items[aria-busy=true] [cart-summary] {
   margin-block-end: var(--space-7);
 }
 
+/* Programmatic focus target after a cart update, not an interactive control. */
 .cart-page__title:focus {
   outline: none;
 }
@@ -180,7 +181,7 @@ cart-items[aria-busy=true] [cart-summary] {
   display: grid;
   gap: var(--space-5);
   align-content: start;
-  padding: clamp(1.25rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 3vw, var(--space-6));
   border-radius: var(--radius-lg);
   background: var(--color-surface);
 }
@@ -227,6 +228,7 @@ cart-items[aria-busy=true] [cart-summary] {
   min-height: 0;
 }
 
+/* Programmatic focus targets on open, not interactive controls. */
 .cart-drawer__title:focus,
 .cart-drawer [cart-heading]:focus {
   outline: none;

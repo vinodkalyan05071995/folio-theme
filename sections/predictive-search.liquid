@@ -15,8 +15,8 @@
       <ul id="PredictiveSearchListbox" class="predictive-search__groups" role="listbox" aria-label="{{ 'search.suggestions' | t }}">
         {%- if results.queries.size > 0 -%}
           <li role="presentation" class="predictive-search__group predictive-search__group--queries">
-            <p class="predictive-search__heading" id="PredictiveHeading-queries">{{ 'search.suggestions' | t }}</p>
-            <ul role="group" aria-labelledby="PredictiveHeading-queries" class="predictive-search__queries">
+            <p class="predictive-search__heading" id="PredictiveHeading-queries" aria-hidden="true">{{ 'search.suggestions' | t }}</p>
+            <ul role="group" aria-label="{{ 'search.suggestions' | t }}" class="predictive-search__queries">
               {%- for query in results.queries -%}
                 <li id="PredictiveOption-query-{{ forloop.index }}" role="option" aria-selected="false" class="predictive-search__option">
                   <a href="{{ query.url }}" class="predictive-search__query link-plain" tabindex="-1">
@@ -30,8 +30,8 @@
 
         {%- if results.products.size > 0 -%}
           <li role="presentation" class="predictive-search__group predictive-search__group--products">
-            <p class="predictive-search__heading" id="PredictiveHeading-products">{{ 'search.products' | t }}</p>
-            <ul role="group" aria-labelledby="PredictiveHeading-products" class="predictive-search__products">
+            <p class="predictive-search__heading" id="PredictiveHeading-products" aria-hidden="true">{{ 'search.products' | t }}</p>
+            <ul role="group" aria-label="{{ 'search.products' | t }}" class="predictive-search__products">
               {%- for product in results.products limit: 4 -%}
                 <li id="PredictiveOption-product-{{ forloop.index }}" role="option" aria-selected="false" class="predictive-search__option">
                   <a href="{{ product.url }}" class="predictive-search__product link-plain" tabindex="-1">
@@ -39,7 +39,7 @@
                       {%- if product.featured_media -%}
                         {% render 'image',
                           image: product.featured_media.preview_image,
-                          sizes: '(min-width: 1100px) 12vw, 40vw',
+                          sizes: '(min-width: 1100px) 12vw, (min-width: 750px) 25vw, 40vw',
                           widths: '165, 275, 375',
                           alt: ''
                         %}
@@ -59,8 +59,8 @@
 
         {%- if results.collections.size > 0 or results.pages.size > 0 or results.articles.size > 0 -%}
           <li role="presentation" class="predictive-search__group predictive-search__group--more">
-            <p class="predictive-search__heading" id="PredictiveHeading-more">{{ 'search.more' | t }}</p>
-            <ul role="group" aria-labelledby="PredictiveHeading-more" class="predictive-search__rows">
+            <p class="predictive-search__heading" id="PredictiveHeading-more" aria-hidden="true">{{ 'search.more' | t }}</p>
+            <ul role="group" aria-label="{{ 'search.more' | t }}" class="predictive-search__rows">
               {%- for collection in results.collections -%}
                 <li id="PredictiveOption-collection-{{ forloop.index }}" role="option" aria-selected="false" class="predictive-search__option">
                   <a href="{{ collection.url }}" class="predictive-search__row link-plain" tabindex="-1">

@@ -5,7 +5,7 @@
         <h2 class="section-heading__text">{{ section.settings.title }}</h2>
       </div>
     {%- endif -%}
-    <ul class="testimonials__list" role="list">
+    <ul class="testimonials__list" role="list"{% if section.settings.layout == 'rail' %} tabindex="0" aria-label="{{ section.settings.title | default: shop.name | escape }}"{% endif %}>
       {%- for block in section.blocks -%}
         {%- liquid
           assign rating = block.settings.rating
@@ -75,7 +75,7 @@
     justify-content: space-between;
     gap: var(--space-5);
     min-width: 0;
-    padding: clamp(1.25rem, 2.5vw, 2rem);
+    padding: clamp(var(--space-5), 2.5vw, var(--space-6));
     border-radius: var(--radius-lg);
     background: var(--color-surface);
     color: var(--color-foreground);
@@ -94,7 +94,7 @@
   .testimonials__stars {
     --star-fill: calc(var(--rating) / 5 * 100%);
     font-size: var(--text-lg);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.03em;
     background: linear-gradient(90deg, var(--color-foreground) var(--star-fill), var(--color-border) var(--star-fill));
     -webkit-background-clip: text;
     background-clip: text;

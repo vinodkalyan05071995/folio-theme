@@ -8,7 +8,7 @@
 }
 
 .section-style-panels .site-footer {
-  margin-block-end: var(--panel-inset, clamp(0.5rem, 1.2vw, 1rem));
+  margin-block-end: var(--panel-inset, clamp(var(--space-2), 1.2vw, var(--space-4)));
 }
 
 .site-footer__blocks {
@@ -73,6 +73,7 @@
   opacity: 1;
 }
 
+/* The ring sits on .newsletter-form__row:focus-within above, around the whole pill. */
 .newsletter-form__input:focus-visible {
   outline: none;
 }
@@ -164,7 +165,7 @@
 
 .localization-form__select {
   min-height: 2.75rem;
-  padding-block: 0.5rem;
+  padding-block: var(--space-2);
   border-radius: 999px;
   padding-inline-start: var(--space-5);
   background-color: color-mix(in srgb, var(--color-foreground) 6%, var(--color-background));

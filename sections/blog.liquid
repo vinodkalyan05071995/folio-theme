@@ -24,11 +24,15 @@
             if forloop.first and paginate.current_page == 1
               assign lead = true
             endif
+            assign eager = false
+            if forloop.index <= 3
+              assign eager = true
+            endif
             assign idx = forloop.index0 | modulo: 3 | plus: 1
             assign placeholder = 'blog-apparel-' | append: idx
           -%}
           <li class="blog__item{% if lead %} blog__item--lead{% endif %}">
-            {% render 'article-card', article: article, lead: lead, eager: lead, placeholder: placeholder, show_author: section.settings.show_author %}
+            {% render 'article-card', article: article, lead: lead, eager: eager, placeholder: placeholder, show_author: section.settings.show_author %}
           </li>
         {%- else -%}
           <li class="blog__empty"><p class="lede">{{ 'blog.empty' | t }}</p></li>

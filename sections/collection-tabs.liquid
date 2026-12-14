@@ -75,7 +75,13 @@
         >
           {%- if collection != blank and collection.products_count > 0 -%}
             {%- for product in collection.products limit: section.settings.products_to_show -%}
-              <li>{% render 'product-card', product: product, sizes: sizes, index: forloop.index0 %}</li>
+              {%- liquid
+                assign card_eager = false
+                if forloop.parentloop.first and forloop.index <= cols and section.index <= 2
+                  assign card_eager = true
+                endif
+              -%}
+              <li>{% render 'product-card', product: product, sizes: sizes, index: forloop.index0, eager: card_eager %}</li>
             {%- endfor -%}
           {%- elsif request.design_mode -%}
             {%- for i in (1..section.settings.products_to_show) -%}

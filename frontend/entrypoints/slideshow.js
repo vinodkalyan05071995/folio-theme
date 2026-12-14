@@ -53,7 +53,9 @@ class SlideShow extends HTMLElement {
     this.#index = (index + count) % count;
     const slide = this.slides[this.#index];
     const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
-    this.track.scrollTo({ left: slide.offsetLeft - this.track.offsetLeft, behavior });
+    // Measured, not offsetLeft, so RTL tracks (negative scrollLeft) land on the right slide.
+    const left = slide.getBoundingClientRect().left - this.track.getBoundingClientRect().left + this.track.scrollLeft;
+    this.track.scrollTo({ left, behavior });
     this.#sync();
     if (userInitiated) this.#restart();
   }
@@ -94,7 +96,6 @@ class SlideShow extends HTMLElement {
   #setPaused(paused) {
     this.#paused = paused;
     if (this.toggle) {
-      this.toggle.setAttribute('aria-pressed', String(paused));
       this.toggle.setAttribute('aria-label', this.toggle.getAttribute(paused ? 'label-play' : 'label-pause'));
       this.toggle.querySelector('[icon-pause]')?.toggleAttribute('hidden', paused);
       this.toggle.querySelector('[icon-play]')?.toggleAttribute('hidden', !paused);

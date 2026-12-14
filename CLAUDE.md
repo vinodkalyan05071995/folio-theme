@@ -3,7 +3,8 @@
 Shopify Theme Store theme (Online Store 2.0). Design direction: `docs/design-direction.md`.
 Binding rules live in `.claude/rules/`; house patterns in `.claude/skills/` (buttons,
 motion, carousel, drawer, accordion, product-card, folio-events, image-optimization,
-placeholder-svg-tag, theme-performance-practices).
+placeholder-svg-tag, theme-performance-practices, hallmark for the design floor and gates,
+unslop for the signs of slop and the pass order).
 
 ## Build and preview
 

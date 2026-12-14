@@ -41,23 +41,23 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding: clamp(1.25rem, 2.2vw, 2rem);
+  padding: clamp(1.25rem, 2.2vw, var(--space-6));
 }
 
 .tile__body--overlay {
   margin-block-start: auto;
-  color: #fff;
+  color: var(--paper);
 }
 
 .tile__body--overlay .tag {
-  background: rgba(255, 255, 255, 0.9);
+  background: rgb(var(--paper-rgb)/90%);
   color: var(--ink);
 }
 
 .tile__body--overlay .button {
-  --button-bg: #fff;
+  --button-bg: var(--paper);
   --button-fg: var(--ink);
-  --button-border: #fff;
+  --button-border: var(--paper);
 }
 
 .tile__body--text {
@@ -97,7 +97,6 @@
 
 .tile__text {
   max-width: 36ch;
-  opacity: 0.85;
 }
 
 .tile__text > * + * {
@@ -124,6 +123,7 @@
   outline-offset: 3px;
 }
 
+/* The ring is drawn on .tile by the :has() rule above; the inset link stays clean. */
 .tile__link:focus-visible {
   outline: none;
 }
@@ -178,7 +178,7 @@
   inset-block-start: var(--space-3);
   inset-inline-end: var(--space-3);
   z-index: 2;
-  background: rgba(255, 255, 255, 0.9);
+  background: rgb(var(--paper-rgb)/90%);
   color: var(--ink);
 }
 

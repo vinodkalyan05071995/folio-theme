@@ -2,6 +2,10 @@
   assign video = section.settings.video
   assign video_url = section.settings.video_url
   assign title = section.settings.title | default: shop.name
+  assign eager = false
+  if section.index <= 2
+    assign eager = true
+  endif
 -%}
 
 <div class="video-section section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
@@ -14,9 +18,9 @@
       <deferred-video class="video-section__media media" style="--ratio: 16 / 9;">
         <button class="video-section__poster" type="button" play-btn aria-label="{{ 'sections.video.play' | t: title: title | escape }}">
           {%- if section.settings.cover_image != blank -%}
-            {% render 'image', image: section.settings.cover_image, sizes: '(min-width: 1100px) 90vw, 100vw', alt: '' %}
+            {% render 'image', image: section.settings.cover_image, sizes: '(min-width: 1100px) 90vw, 100vw', eager: eager, alt: '' %}
           {%- elsif video != blank -%}
-            {% render 'image', image: video.preview_image, sizes: '(min-width: 1100px) 90vw, 100vw', alt: '' %}
+            {% render 'image', image: video.preview_image, sizes: '(min-width: 1100px) 90vw, 100vw', eager: eager, alt: '' %}
           {%- else -%}
             {{ 'hero-apparel-3' | placeholder_svg_tag: 'placeholder-svg' }}
           {%- endif -%}

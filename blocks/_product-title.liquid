@@ -1,9 +1,9 @@
 {%- liquid
-  assign product = closest.product
-  assign heading_tag = 'h1'
-  if block.settings.link_to_product
-    assign heading_tag = 'h2'
+  assign heading_tag = 'h2'
+  if template.name == 'product' and product.id == closest.product.id
+    assign heading_tag = 'h1'
   endif
+  assign product = closest.product
 -%}
 
 <div class="product-title" {{ block.shopify_attributes }}>

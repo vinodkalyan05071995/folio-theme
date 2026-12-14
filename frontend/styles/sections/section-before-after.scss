@@ -40,7 +40,7 @@
 .before-after__label {
   position: absolute;
   inset-block-start: var(--space-4);
-  background: rgb(255 255 255 / 92%);
+  background: rgb(var(--paper-rgb) / 92%);
   color: var(--ink);
 }
 
@@ -61,7 +61,7 @@
   align-items: center;
   justify-content: center;
   width: 3rem;
-  margin-inline-start: -1.5rem;
+  margin-inline-start: calc(-1 * var(--space-5));
   pointer-events: none;
 }
 
@@ -72,15 +72,15 @@
   inset-inline-start: 50%;
   width: 2px;
   margin-inline-start: -1px;
-  background: #fff;
+  background: var(--paper);
 }
 
 .before-after__handle .icon {
   position: relative;
   width: 1rem;
   height: 3rem;
-  padding-block: 1rem;
-  background: #fff;
+  padding-block: var(--space-4);
+  background: var(--paper);
   color: var(--ink);
 }
 
@@ -115,7 +115,7 @@
 
 @media (width >= 1100px) {
   .before-after__inner:has(.before-after__text) {
-    grid-template-columns: 4fr 8fr;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
     align-items: center;
     gap: var(--gutter);
   }

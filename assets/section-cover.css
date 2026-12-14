@@ -188,12 +188,12 @@
   z-index: 1;
   align-self: end;
   padding-block: var(--space-9) var(--space-7);
-  color: #fff;
+  color: var(--paper);
 }
 
 .cover--full .cover__panel .button--secondary {
-  --button-fg: #fff;
-  --button-border: #fff;
+  --button-fg: var(--paper);
+  --button-border: var(--paper);
 }
 
 /* The one orchestrated moment: the title rises into place on first paint. */

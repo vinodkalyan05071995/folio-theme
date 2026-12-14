@@ -9,7 +9,7 @@
       {%- endif -%}
       {%- if section.blocks.size > 1 -%}
         <div class="scrolling-gallery__buttons">
-          <button class="icon-button scrolling-gallery__button" type="button" rail-prev aria-controls="Rail-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}" disabled>
+          <button class="icon-button scrolling-gallery__button" type="button" rail-prev aria-controls="Rail-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}" aria-disabled="true">
             {%- render 'icon', name: 'arrow-left' -%}
           </button>
           <button class="icon-button scrolling-gallery__button" type="button" rail-next aria-controls="Rail-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
@@ -28,7 +28,13 @@
         <li class="scrolling-gallery__card" rail-item {{ block.shopify_attributes }}>
           <figure class="scrolling-gallery__figure">
             <div class="scrolling-gallery__media">
-              {% render 'image', image: block.settings.image, sizes: '(min-width: 1100px) 30vw, 80vw', widths: '375, 550, 750, 1100', placeholder: placeholder %}
+              {%- liquid
+                assign card_eager = false
+                if forloop.index <= 2 and section.index <= 2
+                  assign card_eager = true
+                endif
+              -%}
+              {% render 'image', image: block.settings.image, sizes: '(min-width: 1100px) 30vw, 80vw', widths: '375, 550, 750, 1100', eager: card_eager, placeholder: placeholder %}
             </div>
             {%- if block.settings.title != blank or block.settings.text != blank -%}
               <figcaption class="scrolling-gallery__caption">

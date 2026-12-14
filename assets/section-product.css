@@ -113,6 +113,8 @@
 
 .product-gallery__arrow[aria-disabled=true] {
   opacity: 0.35;
+  color: var(--color-foreground-muted);
+  cursor: not-allowed;
   pointer-events: none;
 }
 
@@ -162,7 +164,7 @@
   min-width: 0;
   overflow-x: auto;
   scrollbar-width: none;
-  padding: 4px;
+  padding: var(--space-1);
 }
 
 .product-gallery__thumbs::-webkit-scrollbar {
@@ -309,7 +311,7 @@
   inset-inline-start: 50%;
   transform: translateX(-50%);
   min-height: 2.5rem;
-  padding-block: 0.5rem;
+  padding-block: var(--space-2);
 }
 
 .product-media__xr[data-shopify-xr-hidden] {
@@ -318,8 +320,8 @@
 
 /* ---------- Zoom dialog ---------- */
 .product-zoom {
-  width: 100vw;
-  max-width: 100vw;
+  width: 100%;
+  max-width: 100%;
   height: 100dvh;
   max-height: 100dvh;
   margin: 0;
@@ -447,7 +449,7 @@
   justify-content: center;
   min-width: 3rem;
   min-height: 2.75rem;
-  padding: 0.5rem 1.15rem;
+  padding: var(--space-2) 1.15rem;
   border: 1px solid transparent;
   border-radius: 999px;
   background: var(--color-surface);
@@ -480,7 +482,7 @@
   min-width: 0;
   width: 2.75rem;
   height: 2.75rem;
-  padding: 0.25rem;
+  padding: var(--space-1);
   border-radius: 50%;
   border-color: transparent;
   background: transparent;
@@ -549,7 +551,7 @@
   align-items: center;
   justify-content: center;
   min-height: 3.5rem;
-  padding: 0.75rem 1.75rem;
+  padding: var(--space-3) 1.75rem;
   border: 1px solid var(--color-foreground);
   border-radius: var(--button-radius);
   background: transparent;
@@ -792,7 +794,7 @@
   --fill: calc(var(--rating, 0) / var(--scale, 5) * 100%);
   font-size: 1.1rem;
   line-height: 1;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.03em;
   background: linear-gradient(90deg, var(--color-accent) var(--fill), var(--color-border) var(--fill));
   /* stylelint-disable-next-line property-no-vendor-prefix -- older Safari needs the prefix for text clipping. */
   -webkit-background-clip: text;
@@ -866,6 +868,7 @@
   letter-spacing: var(--font-display-tracking);
   font-size: var(--display-sm);
   line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 
 .product-stats__label {
@@ -979,12 +982,21 @@
   inset-block-end: var(--sticky-offset, 0);
   z-index: 20;
   padding: 0 var(--page-margin) max(var(--space-2), env(safe-area-inset-bottom));
-  transform: translateY(110%);
-  visibility: hidden;
   transition: transform var(--duration-medium) var(--ease-out), visibility 0s linear var(--duration-medium);
 }
 
-.sticky-cart[visible] {
+/* Only the script can reveal it, so only a scripted page hides it; without JS it sits in flow. */
+.js .sticky-cart {
+  transform: translateY(110%);
+  visibility: hidden;
+}
+
+.no-js .sticky-cart {
+  position: static;
+  padding: 0;
+}
+
+.js .sticky-cart[visible] {
   transform: none;
   visibility: visible;
   transition-delay: 0s;
@@ -1098,7 +1110,7 @@
 .fit-guide__scale {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 4px;
+  gap: var(--space-1);
 }
 
 .fit-guide__step {

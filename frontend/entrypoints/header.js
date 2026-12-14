@@ -5,6 +5,7 @@ import { EVENTS, on, routeUrl } from '@theme';
 class StickyHeader extends HTMLElement {
   #ticking = false;
   #off = null;
+  #resize = null;
   #lastY = 0;
 
   connectedCallback() {
@@ -14,10 +15,17 @@ class StickyHeader extends HTMLElement {
       window.addEventListener('scroll', this.#requestUpdate, { passive: true });
     }
     this.#off = on(EVENTS.cartUpdated, (event) => this.#updateCount(event.detail));
+    // Rotation and viewport resizes change the height that sticky offsets depend on.
+    const header = this.querySelector('[site-header]');
+    if (header && 'ResizeObserver' in window) {
+      this.#resize = new ResizeObserver(() => this.#measure());
+      this.#resize.observe(header);
+    }
   }
 
   disconnectedCallback() {
     window.removeEventListener('scroll', this.#requestUpdate);
+    this.#resize?.disconnect();
     this.#off?.();
   }
 

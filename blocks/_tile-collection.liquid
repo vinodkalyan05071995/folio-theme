@@ -1,4 +1,8 @@
 {%- liquid
+  assign tile_heading = 'h3'
+  if section.settings.title == blank
+    assign tile_heading = 'h2'
+  endif
   assign collection = block.settings.collection
   assign image = block.settings.image | default: collection.featured_image
   assign idx = block.id | slice: -1 | plus: 0 | modulo: 4 | plus: 1
@@ -12,13 +16,13 @@
     {%- if block.settings.tag != blank -%}
       <p class="tag">{{ block.settings.tag }}</p>
     {%- endif -%}
-    <h3 class="tile__title display-sm">
+    <{{ tile_heading }} class="tile__title display-sm">
       {%- if collection != blank -%}
         <a class="tile__link" href="{{ collection.url }}">{{ collection.title }}</a>
       {%- else -%}
         {{ 'sections.contents.placeholder_title' | t }}
       {%- endif -%}
-    </h3>
+    </{{ tile_heading }}>
     {%- if collection != blank -%}
       <p class="tile__count">{{ 'sections.contents.count' | t: count: collection.products_count }}</p>
     {%- endif -%}

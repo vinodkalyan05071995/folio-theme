@@ -15,7 +15,7 @@
       assign sizes = '(min-width: 1100px) 66vw, 100vw'
   endcase
   assign title_tag = 'h2'
-  if section.index == 1
+  if section.index == 1 and template.name == 'index'
     assign title_tag = 'h1'
   endif
 -%}
@@ -181,7 +181,7 @@
       "type": "range",
       "id": "overlay_opacity",
       "label": "t:sections.cover.overlay_opacity",
-      "min": 0,
+      "min": 20,
       "max": 80,
       "step": 5,
       "unit": "%",
@@ -265,6 +265,7 @@
       "type": "range",
       "id": "padding_top",
       "label": "t:labels.padding_top",
+      "visible_if": "{{ section.settings.layout != 'full' }}",
       "min": 0,
       "max": 160,
       "step": 4,

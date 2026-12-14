@@ -110,6 +110,7 @@ class FacetsSection extends HTMLElement {
     const openState = new Map();
     for (const group of this.querySelectorAll('[facet-group]')) openState.set(group.id, group.open);
     const activeId = document.activeElement?.id;
+    const hadFocus = this.contains(document.activeElement);
 
     // The filter button stays in place so the drawer can return focus to it.
     this.#replace(next, '[facets-count]');
@@ -127,9 +128,12 @@ class FacetsSection extends HTMLElement {
       if (openState.has(group.id)) group.open = openState.get(group.id);
     }
 
-    if (activeId) {
-      const focusTarget = document.getElementById(activeId);
-      if (focusTarget && this.contains(focusTarget)) focusTarget.focus({ preventScroll: true });
+    const focusTarget = activeId ? document.getElementById(activeId) : null;
+    if (focusTarget && this.contains(focusTarget)) {
+      focusTarget.focus({ preventScroll: true });
+    } else if (hadFocus && !this.contains(document.activeElement)) {
+      // The focused pill was removed with its filter; keep focus in the results.
+      this.querySelector('[facets-count]')?.focus({ preventScroll: true });
     }
   }
 

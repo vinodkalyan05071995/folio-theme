@@ -7,6 +7,7 @@ const MAX_BOOST = 4;
  * and optionally speeds up briefly while the page scrolls.
  */
 class MarqueeStrip extends HTMLElement {
+  #userPaused = false;
   #resizeObserver;
   #visibilityObserver;
   #boost = 0;
@@ -98,12 +99,12 @@ class MarqueeStrip extends HTMLElement {
 
   #onBlockSelect = () => this.toggleAttribute('paused', true);
 
-  #onBlockDeselect = () => this.#setPaused(this.toggle?.getAttribute('aria-pressed') === 'true');
+  #onBlockDeselect = () => this.#setPaused(this.#userPaused);
 
   #setPaused(paused) {
     this.toggleAttribute('paused', paused);
+    this.#userPaused = paused;
     if (!this.toggle) return;
-    this.toggle.setAttribute('aria-pressed', String(paused));
     this.toggle.setAttribute('aria-label', this.toggle.getAttribute(paused ? 'label-play' : 'label-pause'));
     this.toggle.querySelector('[icon-pause]')?.toggleAttribute('hidden', paused);
     this.toggle.querySelector('[icon-play]')?.toggleAttribute('hidden', !paused);

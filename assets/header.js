@@ -3,15 +3,22 @@ import { EVENTS, on, routeUrl } from "theme/theme";
 var StickyHeader = class extends HTMLElement {
 	#ticking = false;
 	#off = null;
+	#resize = null;
 	#lastY = 0;
 	connectedCallback() {
 		this.#measure();
 		this.#onScroll();
 		if (this.hasAttribute("sticky")) window.addEventListener("scroll", this.#requestUpdate, { passive: true });
 		this.#off = on(EVENTS.cartUpdated, (event) => this.#updateCount(event.detail));
+		const header = this.querySelector("[site-header]");
+		if (header && "ResizeObserver" in window) {
+			this.#resize = new ResizeObserver(() => this.#measure());
+			this.#resize.observe(header);
+		}
 	}
 	disconnectedCallback() {
 		window.removeEventListener("scroll", this.#requestUpdate);
+		this.#resize?.disconnect();
 		this.#off?.();
 	}
 	#requestUpdate = () => {

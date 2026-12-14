@@ -113,6 +113,8 @@ var ProductInfo = class extends HTMLElement {
 			this.#swapRegions(doc);
 			const button = doc.querySelector("[add-button]");
 			if (button) this.#setButton(!button.disabled, button.textContent.trim());
+			const price = this.querySelector("[region-id^=\"price-\"]")?.textContent.replace(/\s+/g, " ").trim();
+			announce([price, button?.textContent.trim()].filter(Boolean).join(". "));
 			if (focusId) document.getElementById(focusId)?.focus();
 		} catch (error) {
 			if (error.name === "AbortError") return;

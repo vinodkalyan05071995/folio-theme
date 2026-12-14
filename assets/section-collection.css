@@ -46,6 +46,9 @@
   .collection-hero--image {
     grid-template-columns: repeat(12, minmax(0, 1fr));
   }
+  .collection-hero--image > .breadcrumbs {
+    grid-column: 1/-1;
+  }
   .collection-hero--image .collection-hero__text {
     grid-column: 1/7;
     min-height: 22rem;
@@ -78,7 +81,7 @@
 
 .collection-toolbar__filter {
   min-height: 2.75rem;
-  padding-block: 0.5rem;
+  padding-block: var(--space-2);
   padding-inline: 1.25rem;
 }
 
@@ -87,7 +90,8 @@
   font-size: var(--text-sm);
 }
 
-.collection-toolbar__count:focus {
+/* Script focus after a facet update should not draw a ring; keyboard focus keeps it. */
+.collection-toolbar__count:focus:not(:focus-visible) {
   outline: none;
 }
 

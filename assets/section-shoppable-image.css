@@ -38,8 +38,8 @@
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  box-shadow: 0 0 0 0.4rem rgba(255, 255, 255, 0.35);
+  background: rgb(var(--paper-rgb)/92%);
+  box-shadow: 0 0 0 0.4rem rgb(var(--paper-rgb)/35%);
   transition: transform var(--duration-short) var(--ease-out);
 }
 
@@ -58,12 +58,12 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .hotspot__dot {
-    animation: hotspot-pulse 2.4s var(--ease-out) 3;
+    animation: hotspot-pulse calc(var(--duration-long) * 3) var(--ease-out) 2;
   }
 }
 @keyframes hotspot-pulse {
   50% {
-    box-shadow: 0 0 0 0.7rem rgba(255, 255, 255, 0.15);
+    box-shadow: 0 0 0 0.7rem rgb(var(--paper-rgb)/15%);
   }
 }
 .hotspot__card {

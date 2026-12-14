@@ -30,7 +30,9 @@
           -%}
           <li class="featured-blog__item{% if lead %} featured-blog__item--lead{% endif %}">
             {%- if lead -%}
-              {% render 'article-card', article: article, lead: true, placeholder: placeholder, heading_tag: 'h3', show_author: section.settings.show_author, show_excerpt: true, sizes: '(min-width: 1100px) 50vw, 100vw' %}
+              {%- assign lead_eager = false -%}
+              {%- if section.index <= 2 -%}{%- assign lead_eager = true -%}{%- endif -%}
+              {% render 'article-card', article: article, lead: true, eager: lead_eager, placeholder: placeholder, heading_tag: 'h3', show_author: section.settings.show_author, show_excerpt: true, sizes: '(min-width: 1100px) 50vw, 100vw' %}
             {%- else -%}
               {% render 'article-card', article: article, placeholder: placeholder, heading_tag: 'h3', show_author: section.settings.show_author, show_excerpt: section.settings.show_excerpt %}
             {%- endif -%}

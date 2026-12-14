@@ -12,8 +12,9 @@
   {%- for item in cart.items -%}
     {%- liquid
       assign idx = forloop.index0 | modulo: 4 | plus: 1
-      assign qty_id = 'Quantity-' | append: section_id | append: '-' | append: forloop.index
-      assign title_id = 'LineTitle-' | append: section_id | append: '-' | append: forloop.index
+      assign line_key = item.key | replace: ':', '-'
+      assign qty_id = 'Quantity-' | append: section_id | append: '-' | append: line_key
+      assign title_id = 'LineTitle-' | append: section_id | append: '-' | append: line_key
       assign qty_step = item.variant.quantity_rule.increment | default: 1
       assign line_sizes = image_sizes | default: '(min-width: 750px) 8rem, 6rem'
     -%}

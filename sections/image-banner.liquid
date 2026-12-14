@@ -6,7 +6,7 @@
     assign eager = true
   endif
   assign title_tag = 'h2'
-  if section.index == 1
+  if section.index == 1 and template.name == 'index'
     assign title_tag = 'h1'
   endif
   assign video = section.settings.video

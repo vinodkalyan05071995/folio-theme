@@ -17,7 +17,11 @@
         </div>
       {%- endif -%}
       <div class="overlay-dialog__inner">
-        <h2 class="display-sm" id="PopupTitle-{{ section.id }}">{{ section.settings.title }}</h2>
+        {%- if section.settings.title != blank -%}
+          <h2 class="display-sm" id="PopupTitle-{{ section.id }}" tabindex="-1">{{ section.settings.title }}</h2>
+        {%- else -%}
+          <h2 class="visually-hidden" id="PopupTitle-{{ section.id }}" tabindex="-1">{{ 'general.newsletter.title' | t }}</h2>
+        {%- endif -%}
         {%- if section.settings.text != blank -%}
           <div class="text-muted">{{ section.settings.text }}</div>
         {%- endif -%}

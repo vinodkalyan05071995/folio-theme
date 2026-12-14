@@ -2,7 +2,7 @@
 
 sticky-header {
   display: block;
-  padding: var(--panel-inset, clamp(0.5rem, 1.2vw, 1rem));
+  padding: var(--panel-inset, clamp(var(--space-2), 1.2vw, var(--space-4)));
   padding-block-end: 0;
   transition: transform var(--duration-medium) var(--ease-out);
 }
@@ -263,13 +263,13 @@ sticky-header[overlay]:not([condensed]) .site-header {
 
 .mega-menu__inner {
   display: grid;
-  grid-template-columns: minmax(12rem, 3fr) 9fr;
+  grid-template-columns: minmax(12rem, 3fr) minmax(0, 9fr);
   gap: var(--space-6);
   padding: var(--space-6);
 }
 
 .mega-menu__inner--promo {
-  grid-template-columns: minmax(10rem, 3fr) 6fr minmax(14rem, 3fr);
+  grid-template-columns: minmax(10rem, 3fr) minmax(0, 6fr) minmax(14rem, 3fr);
 }
 
 .mega-menu__title {
@@ -325,7 +325,7 @@ sticky-header[overlay]:not([condensed]) .site-header {
   overflow: hidden;
   border-radius: var(--radius-md);
   isolation: isolate;
-  color: #fff;
+  color: var(--paper);
 }
 
 .mega-menu__promo-media {
@@ -363,7 +363,7 @@ sticky-header[overlay]:not([condensed]) .site-header {
 
 /* ---------- Mobile drawer: rounded inset sheet with large grotesk links ---------- */
 .menu-drawer {
-  width: min(26rem, calc(100vw - 1rem));
+  width: min(26rem, calc(100% - 1rem));
 }
 
 .menu-drawer__list {

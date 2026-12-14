@@ -138,11 +138,11 @@
   .contents__preview {
     position: absolute;
     inset: 0;
-    opacity: 0;
     transition: opacity var(--duration-medium) var(--ease-out);
   }
-  .contents__preview[active] {
-    opacity: 1;
+  /* Only hidden once the script that swaps previews on hover is running. */
+  .js .contents__preview:not([active]) {
+    opacity: 0;
   }
   .contents__preview img,
   .contents__preview svg {

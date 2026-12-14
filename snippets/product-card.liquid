@@ -15,6 +15,7 @@
 {%- liquid
   assign heading_tag = 'h3'
   assign idx = index | default: 0 | modulo: 4 | plus: 1
+  assign uid = product.id | append: '-' | append: section.id | append: '-' | append: index
   assign card_class = 'product-card product-card--' | append: settings.card_info_layout
   unless settings.card_hover_zoom
     assign card_class = card_class | append: ' product-card--no-zoom'
@@ -39,14 +40,14 @@
       if settings.card_show_sold_out_badge
         assign badge_sold_out = true
       endif
-    elsif settings.card_show_sale_badge and product.compare_at_price_max > product.price_min
+    elsif settings.card_show_sale_badge and current_variant.compare_at_price > current_variant.price
       case settings.card_sale_badge_format
         when 'percent'
-          assign saved = product.compare_at_price_max | minus: product.price_min
-          assign percent = saved | times: 100.0 | divided_by: product.compare_at_price_max | round
+          assign saved = current_variant.compare_at_price | minus: current_variant.price
+          assign percent = saved | times: 100.0 | divided_by: current_variant.compare_at_price | round
           assign badge_sale = 'products.percent_off' | t: percent: percent
         when 'amount'
-          assign saved = product.compare_at_price_max | minus: product.price_min | money
+          assign saved = current_variant.compare_at_price | minus: current_variant.price | money
           assign badge_sale = 'products.save_amount' | t: amount: saved
         else
           assign badge_sale = 'products.on_sale' | t
@@ -105,7 +106,7 @@
       endif
     endif
   -%}
-  <article class="{{ card_class }}" aria-labelledby="CardTitle-{{ product.id }}-{{ idx }}">
+  <article class="{{ card_class }}" aria-labelledby="CardTitle-{{ uid }}">
     <div class="product-card__media" {% if settings.card_image_ratio == 'adapt' and first_media %}style="aspect-ratio: {{ first_media.preview_image.aspect_ratio }};"{% endif %}>
       {%- if first_media -%}
         {% render 'image',
@@ -178,7 +179,7 @@
               class="product-card__action icon-button"
               card-options-toggle
               aria-expanded="false"
-              aria-controls="CardOptions-{{ product.id }}-{{ idx }}"
+              aria-controls="CardOptions-{{ uid }}"
               aria-label="{{ 'products.choose_options' | t }}: {{ product.title | escape }}"
               title="{{ 'products.choose_options' | t }}"
             >
@@ -194,7 +195,7 @@
       {%- comment -%} Zero-height anchor so the panel drops from the bar, not the top of the card. {%- endcomment -%}
       <div class="product-card__options-anchor">
         {%- comment -%} In-card options panel: pills or swatches per option, live price, add to cart. {%- endcomment -%}
-        <card-options class="product-card__options" id="CardOptions-{{ product.id }}-{{ idx }}" card-options hidden>
+        <card-options class="product-card__options" id="CardOptions-{{ uid }}" card-options hidden>
           <button type="button" class="product-card__options-backdrop" card-options-close aria-label="{{ 'accessibility.close' | t }}" tabindex="-1"></button>
           <form class="product-card__options-panel" card-options-form>
             <input type="hidden" name="id" value="{{ current_variant.id }}" card-options-id>
@@ -230,7 +231,7 @@
                   <div class="product-card__options-values">
                     {%- for value in option.values -%}
                       {%- liquid
-                        assign input_id = 'CardOption-' | append: product.id | append: '-' | append: idx | append: '-' | append: option.position | append: '-' | append: forloop.index0
+                        assign input_id = 'CardOption-' | append: uid | append: '-' | append: option.position | append: '-' | append: forloop.index0
                         assign swatch_style = ''
                         if option_swatch
                           capture swatch_style
@@ -242,7 +243,7 @@
                         type="radio"
                         class="visually-hidden product-card__options-input"
                         id="{{ input_id }}"
-                        name="CardOption-{{ product.id }}-{{ idx }}-{{ option.position }}"
+                        name="CardOption-{{ uid }}-{{ option.position }}"
                         value="{{ value | escape }}"
                         card-options-input
                         {% if value.selected %}checked{% endif %}
@@ -299,7 +300,7 @@
         <p class="product-card__vendor">{{ product.vendor }}</p>
       {%- endif -%}
       <div class="product-card__row">
-        <{{ heading_tag }} class="product-card__title" id="CardTitle-{{ product.id }}-{{ idx }}">
+        <{{ heading_tag }} class="product-card__title" id="CardTitle-{{ uid }}">
           <a class="product-card__link" href="{{ product.url }}">{{ product.title }}</a>
         </{{ heading_tag }}>
         {% render 'price', product: product, show_range: true %}

@@ -42,8 +42,9 @@ var SlideShow = class extends HTMLElement {
 		this.#index = (index + count) % count;
 		const slide = this.slides[this.#index];
 		const behavior = prefersReducedMotion() ? "auto" : "smooth";
+		const left = slide.getBoundingClientRect().left - this.track.getBoundingClientRect().left + this.track.scrollLeft;
 		this.track.scrollTo({
-			left: slide.offsetLeft - this.track.offsetLeft,
+			left,
 			behavior
 		});
 		this.#sync();
@@ -80,7 +81,6 @@ var SlideShow = class extends HTMLElement {
 	#setPaused(paused) {
 		this.#paused = paused;
 		if (this.toggle) {
-			this.toggle.setAttribute("aria-pressed", String(paused));
 			this.toggle.setAttribute("aria-label", this.toggle.getAttribute(paused ? "label-play" : "label-pause"));
 			this.toggle.querySelector("[icon-pause]")?.toggleAttribute("hidden", paused);
 			this.toggle.querySelector("[icon-play]")?.toggleAttribute("hidden", !paused);

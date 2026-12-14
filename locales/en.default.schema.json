@@ -162,7 +162,7 @@
     "title": "Heading",
     "text": "Text",
     "kicker": "Tagline",
-    "kicker_info": "Short italic line above the title. Leave blank to hide.",
+    "kicker_info": "Short label above the title. Leave blank to hide.",
     "button_name": "Button label",
     "button_link": "Button link",
     "image": "Image",

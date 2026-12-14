@@ -45,6 +45,15 @@
   gap: var(--space-1);
 }
 
+/* Column flex: the 8rem row basis would become height. */
+.product-card--stacked .product-card__row .product-card__title {
+  flex: 0 0 auto;
+}
+
+.product-card--stacked .product-card__row .price {
+  flex: none;
+}
+
 .product-card--stacked .product-card__row .price {
   text-align: start;
 }
@@ -63,7 +72,7 @@
 
   font-size: 0.9rem;
   line-height: 1;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.03em;
   background: linear-gradient(90deg, var(--color-accent) var(--fill), var(--color-border) var(--fill));
   background-clip: text;
   color: transparent;
@@ -125,7 +134,7 @@
 .product-card__action {
   width: 2.75rem;
   height: 2.75rem;
-  background: rgb(255 255 255 / 94%);
+  background: rgb(var(--paper-rgb) / 94%);
   color: var(--ink);
   box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 8%), 0 8px 20px -10px rgb(var(--ink-rgb) / 40%);
   transition: transform var(--duration-medium) var(--ease-out), opacity var(--duration-medium) var(--ease-out), background-color var(--duration-short), color var(--duration-short);
@@ -383,15 +392,24 @@
   transform: scale(0.94);
 }
 
+/* Every corner action needs a script, so a page without one shows none of them. */
+.no-js .product-card__actions {
+  display: none;
+}
+
 /* A sold-out quick add stays muted; on hover screens it hides with the others until hover. */
 .product-card__action:disabled {
   pointer-events: none;
+  cursor: not-allowed;
   color: var(--color-foreground-muted);
+  background: rgb(var(--paper-rgb) / 70%);
 }
 
 @media (hover: none), (width <= 749px) {
   .product-card__action:disabled {
     opacity: 0.5;
+    cursor: not-allowed;
+    color: var(--color-foreground-muted);
   }
 }
 
@@ -404,7 +422,8 @@
 }
 
 @media (hover: hover) and (width >= 750px) {
-  .product-card__action {
+  /* Hidden at rest only once scripts run; the buttons do nothing without them. */
+  .js .product-card__action {
     opacity: 0;
     transform: translateY(0.5rem) scale(0.9);
   }
@@ -423,6 +442,8 @@
 
   .product-card:hover .product-card__action:disabled {
     opacity: 0.5;
+    cursor: not-allowed;
+    color: var(--color-foreground-muted);
   }
 
   .product-card:hover .product-card__action + .product-card__action {
@@ -536,6 +557,7 @@
   padding-inline-end: var(--space-8);
 }
 
+/* Programmatic focus target on open, not an interactive control; the dialog's own ring is on its buttons. */
 .quick-view__title:focus {
   outline: none;
 }
@@ -548,7 +570,7 @@
   /* inset: 0 with height: auto would stretch a fixed dialog to the viewport. */
   .quick-view-dialog {
     inset: 0;
-    width: min(64rem, calc(100vw - 2rem));
+    width: min(64rem, calc(100% - 2rem));
     height: fit-content;
     max-height: calc(100dvh - 2rem);
     margin: auto;

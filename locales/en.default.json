@@ -35,7 +35,8 @@
     "newsletter": {
       "email": "Email address",
       "subscribe": "Subscribe",
-      "success": "Thanks for subscribing."
+      "success": "Thanks for subscribing.",
+      "title": "Subscribe to our emails"
     },
     "social": {
       "instagram": "Instagram",

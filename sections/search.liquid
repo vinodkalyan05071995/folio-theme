@@ -119,7 +119,9 @@
                   <li class="product-grid__item">
                     {%- case item.object_type -%}
                       {%- when 'product' -%}
-                        {% render 'product-card', product: item, sizes: card_sizes, index: forloop.index0 %}
+                        {%- assign card_eager = false -%}
+                        {%- if forloop.index <= 4 -%}{%- assign card_eager = true -%}{%- endif -%}
+                        {% render 'product-card', product: item, sizes: card_sizes, index: forloop.index0, eager: card_eager %}
                       {%- when 'article' -%}
                         <article class="search-result" aria-labelledby="SearchResult-{{ section.id }}-{{ forloop.index }}">
                           {%- if item.image -%}

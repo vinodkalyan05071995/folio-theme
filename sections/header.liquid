@@ -287,12 +287,12 @@
 <dialog
   id="menu-drawer"
   class="drawer drawer--start menu-drawer color-{{ section.settings.color_scheme }}"
-  aria-label="{{ 'accessibility.main_menu' | t }}"
+  aria-labelledby="MenuDrawerTitle"
   scroll-lock
   light-dismiss
 >
   <div class="drawer__header">
-    <p class="drawer__title display">{{ 'accessibility.menu' | t }}</p>
+    <h2 class="drawer__title display" id="MenuDrawerTitle" tabindex="-1">{{ 'accessibility.menu' | t }}</h2>
     <button type="button" class="icon-button" close-dialog aria-label="{{ 'accessibility.close' | t }}">
       {% render 'icon', name: 'close' %}
     </button>

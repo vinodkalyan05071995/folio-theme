@@ -12,19 +12,29 @@
       {%- for block in section.blocks -%}
         {%- liquid
           assign idx = forloop.index0 | modulo: 4 | plus: 1
+          assign eager = false
+          if forloop.first and section.index <= 2
+            assign eager = true
+          endif
           if forloop.first
-            assign sizes = '(min-width: 1100px) 50vw, 100vw'
+            assign sizes = '(min-width: 750px) 50vw, 100vw'
           else
-            assign sizes = '(min-width: 1100px) 25vw, 50vw'
+            assign sizes = '(min-width: 750px) 25vw, 50vw'
           endif
         -%}
         <li class="collage__item collage__item--{{ block.type }}" {{ block.shopify_attributes }}>
           {%- case block.type -%}
             {%- when 'image' -%}
               {%- assign placeholder = 'hero-apparel-' | append: idx | replace: 'hero-apparel-4', 'detailed-apparel-1' -%}
+              {%- if block.settings.link != blank and block.settings.caption == blank -%}
+                <a class="collage__media-link" href="{{ block.settings.link }}" aria-label="{{ block.settings.image.alt | default: shop.name | escape }}">
+              {%- endif -%}
               <div class="collage__media">
-                {% render 'image', image: block.settings.image, sizes: sizes, placeholder: placeholder %}
+                {% render 'image', image: block.settings.image, sizes: sizes, eager: eager, placeholder: placeholder %}
               </div>
+              {%- if block.settings.link != blank and block.settings.caption == blank -%}
+                </a>
+              {%- endif -%}
               {%- if block.settings.caption != blank -%}
                 <div class="collage__label">
                   {%- if block.settings.link != blank -%}
@@ -39,7 +49,7 @@
               {%- assign product = block.settings.product -%}
               <div class="collage__media">
                 {%- if product.featured_media -%}
-                  {% render 'image', image: product.featured_media.preview_image, sizes: sizes %}
+                  {% render 'image', image: product.featured_media.preview_image, sizes: sizes, eager: eager %}
                 {%- else -%}
                   {{ 'product-apparel-' | append: idx | placeholder_svg_tag: 'placeholder-svg' }}
                 {%- endif -%}
@@ -60,7 +70,7 @@
                 assign placeholder = 'collection-apparel-' | append: idx
               -%}
               <div class="collage__media">
-                {% render 'image', image: image, sizes: sizes, alt: '', placeholder: placeholder %}
+                {% render 'image', image: image, sizes: sizes, eager: eager, alt: '', placeholder: placeholder %}
               </div>
               <div class="collage__label">
                 {%- if collection != blank -%}

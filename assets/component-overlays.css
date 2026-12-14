@@ -1,6 +1,6 @@
 /* Centered rounded dialogs for the age gate and newsletter popup. */
 .overlay-dialog {
-  width: min(28rem, 100vw - 2rem);
+  width: min(28rem, 100% - 2rem);
   max-height: calc(100dvh - 2rem);
   margin: auto;
   padding: 0;
@@ -16,10 +16,11 @@
   backdrop-filter: blur(6px);
 }
 
-.overlay-dialog[open] {
-  animation: overlay-in var(--duration-medium) var(--ease-out);
+@media (prefers-reduced-motion: no-preference) {
+  .overlay-dialog[open] {
+    animation: overlay-in var(--duration-medium) var(--ease-out);
+  }
 }
-
 /* Non-modal editor preview sits above the page. */
 .overlay-dialog[open]:not(:modal) {
   position: fixed;
@@ -28,16 +29,17 @@
 }
 
 .overlay-dialog--popup {
-  width: min(44rem, 100vw - 2rem);
+  width: min(44rem, 100% - 2rem);
 }
 
 .overlay-dialog__inner {
   display: grid;
   gap: var(--space-4);
   justify-items: start;
-  padding: clamp(1.5rem, 4vw, 2.5rem);
+  padding: clamp(var(--space-5), 4vw, 2.5rem);
 }
 
+/* Programmatic focus target on open (tabindex -1), not an interactive control. */
 .overlay-dialog__inner:focus {
   outline: none;
 }
@@ -75,7 +77,7 @@
 @media (width >= 750px) {
   .overlay-dialog--popup:has(.overlay-dialog__media)[open] {
     display: grid;
-    grid-template-columns: 1fr 1.2fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
   }
   .overlay-dialog--popup .overlay-dialog__media {
     aspect-ratio: auto;

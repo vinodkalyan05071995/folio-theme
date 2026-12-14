@@ -88,6 +88,7 @@ var FacetsSection = class extends HTMLElement {
 		const openState = /* @__PURE__ */ new Map();
 		for (const group of this.querySelectorAll("[facet-group]")) openState.set(group.id, group.open);
 		const activeId = document.activeElement?.id;
+		const hadFocus = this.contains(document.activeElement);
 		this.#replace(next, "[facets-count]");
 		this.#replace(next, "form[facets-sort-form]");
 		this.#replace(next, "[facets-results]");
@@ -95,10 +96,9 @@ var FacetsSection = class extends HTMLElement {
 		const footer = next.querySelector("[facets-drawer-footer]");
 		if (footer) this.querySelector("[facets-drawer-footer]")?.replaceWith(footer);
 		for (const group of this.querySelectorAll("[facet-group]")) if (openState.has(group.id)) group.open = openState.get(group.id);
-		if (activeId) {
-			const focusTarget = document.getElementById(activeId);
-			if (focusTarget && this.contains(focusTarget)) focusTarget.focus({ preventScroll: true });
-		}
+		const focusTarget = activeId ? document.getElementById(activeId) : null;
+		if (focusTarget && this.contains(focusTarget)) focusTarget.focus({ preventScroll: true });
+		else if (hadFocus && !this.contains(document.activeElement)) this.querySelector("[facets-count]")?.focus({ preventScroll: true });
 	}
 	#replace(next, selector) {
 		const incoming = next.querySelector(selector);

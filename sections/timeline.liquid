@@ -12,7 +12,7 @@
         </div>
       </div>
     {%- endif -%}
-    <ol class="timeline__list" role="list">
+    <ol class="timeline__list" role="list" tabindex="0" aria-label="{{ section.settings.title | default: shop.name | escape }}">
       {%- for block in section.blocks -%}
         <li class="timeline__item color-{{ block.settings.color_scheme }}" {{ block.shopify_attributes }}>
           {%- if block.settings.label != blank -%}

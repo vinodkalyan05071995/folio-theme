@@ -38,7 +38,7 @@
         light-dismiss
       >
         <div class="drawer__header">
-          <h2 class="drawer__title" id="PickupTitle-{{ section.id }}-{{ block.id }}">{{ product.title }}</h2>
+          <h2 class="drawer__title" id="PickupTitle-{{ section.id }}-{{ block.id }}" tabindex="-1">{{ product.title }}</h2>
           <button type="button" class="icon-button" close-dialog aria-label="{{ 'accessibility.close' | t }}">
             {% render 'icon', name: 'close' %}
           </button>

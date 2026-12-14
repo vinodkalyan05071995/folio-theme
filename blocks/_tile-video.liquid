@@ -1,15 +1,21 @@
 {%- liquid
+  assign tile_heading = 'h3'
+  if section.settings.title == blank
+    assign tile_heading = 'h2'
+  endif
   assign video = block.settings.video
   assign label = block.settings.title | default: shop.name
+  assign idx = block.id | slice: -1 | plus: 0 | modulo: 3 | plus: 1
+  assign placeholder = 'hero-apparel-' | append: idx
 -%}
 <div {% render 'tile-attrs', block: block, type: 'video' %}>
-  <div class="tile__media">
+  <div class="tile__media{% if block.settings.title != blank %} tile__media--overlay{% endif %}" style="--tile-overlay: 0.35;">
     {%- if video != blank -%}
       {{ video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '1100x', class: 'tile__video', aria-label: label }}
     {%- elsif block.settings.image != blank -%}
       {% render 'image', image: block.settings.image, sizes: '(min-width: 1100px) 50vw, 100vw' %}
     {%- else -%}
-      {{ 'hero-apparel-3' | placeholder_svg_tag: 'placeholder-svg' }}
+      {{ placeholder | placeholder_svg_tag: 'placeholder-svg' }}
     {%- endif -%}
   </div>
   {%- if video != blank -%}
@@ -19,7 +25,7 @@
   {%- endif -%}
   {%- if block.settings.title != blank -%}
     <div class="tile__body tile__body--overlay">
-      <h3 class="tile__title display-sm">{{ block.settings.title }}</h3>
+      <{{ tile_heading }} class="tile__title display-sm">{{ block.settings.title }}</{{ tile_heading }}>
     </div>
   {%- endif -%}
 </div>
@@ -40,7 +46,10 @@
   });
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    for (const video of document.querySelectorAll('.tile--video video[autoplay]')) video.pause();
+    for (const video of document.querySelectorAll('.tile--video video[autoplay]')) {
+      video.pause();
+      video.parentElement.parentElement.querySelector('[video-toggle]')?.setAttribute('aria-pressed', 'true');
+    }
   }
 {% endjavascript %}
 
