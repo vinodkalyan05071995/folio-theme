@@ -76,18 +76,21 @@
   gap: var(--space-3);
 }
 
-/* Plain style drops the card and sets white text straight on the image. */
+/* Plain style drops the card and sets white text straight on the image,
+   so the overlay keeps a floor for contrast whatever the setting says. */
+.image-banner__frame--plain .image-banner__media::after {
+  background: rgb(var(--ink-rgb) / max(var(--banner-overlay, 0), 0.3));
+}
+
 .image-banner__frame--plain .image-banner__content {
   padding: 0;
   background: transparent;
   color: var(--paper);
-  text-shadow: 0 1px 24px rgb(var(--ink-rgb) / 25%);
 }
 
 .image-banner__frame--plain .image-banner__content .tag {
   background: rgb(var(--paper-rgb) / 90%);
   color: var(--ink);
-  text-shadow: none;
 }
 
 .image-banner__frame--plain .button {

@@ -30,6 +30,10 @@ var AgeGate = class extends HTMLElement {
 	disconnectedCallback() {
 		this.removeEventListener("click", this.#onClick);
 	}
+	#labelBy(panel) {
+		const title = panel?.querySelector("h2[id]");
+		if (title) this.dialog.setAttribute("aria-labelledby", title.id);
+	}
 	#onClick = (event) => {
 		const ask = this.querySelector("[age-ask]");
 		const declined = this.querySelector("[age-declined]");
@@ -40,9 +44,11 @@ var AgeGate = class extends HTMLElement {
 		} else if (event.target.closest("[age-decline]")) {
 			ask.hidden = true;
 			declined.hidden = false;
+			this.#labelBy(declined);
 			declined.focus();
 		} else if (event.target.closest("[age-back]")) {
 			declined.hidden = true;
+			this.#labelBy(ask);
 			ask.hidden = false;
 			this.querySelector("[age-confirm]")?.focus();
 		}

@@ -1,0 +1,29 @@
+{% doc %}
+  Echoes a sizes attribute for a bento tile from its column span, capped at the page width.
+  Mirrors the grid in base.scss: 2 columns on phones, 6 on tablets, 12 on desktop.
+
+  @param {object} block - The tile block
+
+  @example
+  {% capture sizes %}{% render 'tile-sizes', block: block %}{% endcapture %}
+{% enddoc %}
+{%- liquid
+  assign span = block.settings.span | plus: 0 | at_least: 1
+  assign span_mobile = block.settings.span_mobile | plus: 0 | at_least: 1
+  assign span_tablet = 3
+  if span == 12
+    assign span_tablet = 6
+  elsif span > 5
+    assign span_tablet = 4
+  endif
+  assign desktop_vw = span | times: 100 | divided_by: 12
+  assign tablet_vw = span_tablet | times: 100 | divided_by: 6
+  assign mobile_vw = span_mobile | times: 100 | divided_by: 2
+  assign sizes = '(min-width: 1100px) ' | append: desktop_vw | append: 'vw, (min-width: 750px) ' | append: tablet_vw | append: 'vw, ' | append: mobile_vw | append: 'vw'
+  if settings.page_width != 'none'
+    assign page_px = settings.page_width | remove: 'rem' | times: 16
+    assign tile_px = page_px | times: span | divided_by: 12
+    assign sizes = '(min-width: ' | append: page_px | append: 'px) ' | append: tile_px | append: 'px, ' | append: sizes
+  endif
+  echo sizes
+-%}

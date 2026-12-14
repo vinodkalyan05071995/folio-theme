@@ -1,4 +1,4 @@
-import { debounce, prefersReducedMotion } from '@theme';
+import { debounce, dragToScroll, prefersReducedMotion } from '@theme';
 
 const FOCUSABLE = 'a[href], button, input, select, textarea, [tabindex]';
 
@@ -28,6 +28,7 @@ class SlideShow extends HTMLElement {
     this.toggle?.addEventListener('click', () => this.#setPaused(!this.#paused));
 
     this.track.addEventListener('scroll', this.#onScroll, { passive: true });
+    dragToScroll(this.track);
     this.addEventListener('mouseenter', () => this.#hold('hovering', true));
     this.addEventListener('mouseleave', () => this.#hold('hovering', false));
     this.addEventListener('focusin', () => this.#hold('focused', true));

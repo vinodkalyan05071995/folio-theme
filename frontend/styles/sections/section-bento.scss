@@ -29,7 +29,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(var(--ink-rgb) / var(--tile-overlay, 0.35)), transparent 65%);
+  background: linear-gradient(to top, rgb(var(--ink-rgb) / max(var(--tile-overlay, 0.35), 0.2)), transparent 65%);
 }
 
 .tile__media--below {

@@ -1,11 +1,34 @@
 {%- liquid
   assign cols = section.settings.columns_desktop
-  assign card_vw = 100 | divided_by: cols
-  assign sizes = '(min-width: 1100px) ' | append: card_vw | append: 'vw, (min-width: 750px) 50vw, 85vw'
+  assign mobile_cols = section.settings.columns_mobile
+  assign slider = false
+  if section.settings.layout == 'slider' or mobile_cols == 'rail'
+    assign slider = true
+  endif
+  if mobile_cols == 'rail'
+    assign mobile_cols = '1'
+  endif
+  assign wrap_tag = 'div'
+  assign mobile_sizes = ''
+  if slider
+    assign wrap_tag = 'scroll-rail'
+    if mobile_cols == '1'
+      assign mobile_sizes = '80vw'
+    else
+      assign mobile_sizes = '44vw'
+    endif
+  endif
+  capture sizes
+    render 'grid-sizes', cols: cols, tablet_cols: 2, mobile_cols: mobile_cols, mobile_sizes: mobile_sizes
+  endcapture
 -%}
 
-<div class="multicolumn multicolumn--{{ section.settings.style }} multicolumn--mobile-{{ section.settings.columns_mobile }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
-  <div class="page-width">
+{%- if slider -%}
+  {% render 'vite-tag' with 'scroll-rail.js' %}
+{%- endif -%}
+
+<div class="multicolumn multicolumn--{{ section.settings.style }}{% if slider %} multicolumn--slider{% else %} multicolumn--grid{% endif %} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <{{ wrap_tag }} class="multicolumn__inner page-width">
     {%- if section.settings.title != blank or section.settings.text != blank -%}
       <div class="section-heading">
         <div class="section-heading__text">
@@ -19,7 +42,12 @@
       </div>
     {%- endif -%}
 
-    <ul class="multicolumn__list" role="list" style="--mc-cols: {{ cols }};">
+    <ul
+      class="multicolumn__list"
+      role="list"
+      style="--mc-cols: {{ cols }}; --mc-cols-mobile: {{ mobile_cols }};"
+      {% if slider %}rail-track tabindex="0" aria-label="{{ section.settings.title | default: shop.name | escape }}"{% endif %}
+    >
       {%- for block in section.blocks -%}
         {%- liquid
           assign idx = forloop.index0 | modulo: 4 | plus: 1
@@ -31,6 +59,7 @@
         -%}
         <li
           class="multicolumn__item{% if section.settings.style == 'tiles' %} color-{{ block.settings.color_scheme }}{% endif %}"
+          {% if slider %}rail-item{% endif %}
           {{ block.shopify_attributes }}
         >
           {%- if block.settings.image != blank or section.settings.style == 'plain' -%}
@@ -67,33 +96,46 @@
         </a>
       </p>
     {%- endif -%}
-  </div>
+  </{{ wrap_tag }}>
 </div>
 
 {% stylesheet %}
+  .multicolumn__inner {
+    display: block;
+  }
+
   .multicolumn__list {
     display: grid;
     gap: var(--space-4) var(--gutter);
   }
 
-  .multicolumn--mobile-2 .multicolumn__list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .multicolumn--grid .multicolumn__list {
+    grid-template-columns: repeat(var(--mc-cols-mobile, 1), minmax(0, 1fr));
   }
 
-  /* Rail: a swipeable row on small screens. */
-  .multicolumn--mobile-rail .multicolumn__list {
+  /* Slider: a snap rail that bleeds to the page edge so the next column peeks in.
+     Column width matches the grid column so both layouts line up with the heading.
+     Two classes so the ul[role="list"] reset does not strip the padding. */
+  .multicolumn--slider .multicolumn__list {
+    --rail-cols: calc(var(--mc-cols-mobile, 1) + 0.25);
+
     grid-auto-flow: column;
-    grid-auto-columns: minmax(16rem, 80%);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--page-margin);
-    margin-inline: calc(var(--page-margin) * -1);
+    grid-auto-columns: calc((100% - (var(--rail-cols) - 1) * var(--gutter)) / var(--rail-cols));
+    margin-inline: calc(-1 * var(--page-margin));
     padding-inline: var(--page-margin);
     padding-block-end: var(--space-2);
-    scrollbar-width: thin;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-margin);
+    scrollbar-width: none;
   }
 
-  .multicolumn--mobile-rail .multicolumn__item {
+  .multicolumn--slider .multicolumn__list:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .multicolumn--slider .multicolumn__item {
     scroll-snap-align: start;
   }
 
@@ -140,18 +182,22 @@
   }
 
   @media (min-width: 750px) {
-    .multicolumn .multicolumn__list {
-      grid-auto-flow: row;
+    .multicolumn--grid .multicolumn__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      overflow: visible;
-      margin-inline: 0;
-      padding-inline: 0;
+    }
+
+    .multicolumn--slider .multicolumn__list {
+      --rail-cols: 2.25;
     }
   }
 
   @media (min-width: 1100px) {
-    .multicolumn .multicolumn__list {
+    .multicolumn--grid .multicolumn__list {
       grid-template-columns: repeat(var(--mc-cols, 3), minmax(0, 1fr));
+    }
+
+    .multicolumn--slider .multicolumn__list {
+      --rail-cols: var(--mc-cols, 3);
     }
   }
 {% endstylesheet %}
@@ -178,6 +224,22 @@
       "label": "t:labels.text"
     },
     {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.featured_collection.layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:sections.featured_collection.layout_grid"
+        },
+        {
+          "value": "slider",
+          "label": "t:sections.featured_collection.layout_slider"
+        }
+      ],
+      "default": "slider"
+    },
+    {
       "type": "range",
       "id": "columns_desktop",
       "label": "t:labels.columns_desktop",
@@ -198,13 +260,9 @@
         {
           "value": "2",
           "label": "2"
-        },
-        {
-          "value": "rail",
-          "label": "t:sections.multicolumn.rail"
         }
       ],
-      "default": "rail"
+      "default": "1"
     },
     {
       "type": "select",

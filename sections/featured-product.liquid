@@ -55,6 +55,13 @@
   </product-info>
 </div>
 
+{% stylesheet %}
+  /* A split hero: the buy panel sits at the optical centre of the media, not at its top. */
+  .product--featured {
+    align-items: center;
+  }
+{% endstylesheet %}
+
 {% schema %}
 {
   "name": "t:sections.featured_product.name",

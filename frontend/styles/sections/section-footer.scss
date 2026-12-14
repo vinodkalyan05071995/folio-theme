@@ -205,12 +205,13 @@
   color: inherit;
 }
 
-/* Wordmark sized to fill the panel width from the name's character count. */
+/* Wordmark sized to fill the panel width from the name's character count.
+   Low floor so a 17-char name still fits one line on a 390px phone. */
 .site-footer__wordmark {
   margin-block: var(--space-6) -0.12em;
   font-family: var(--font-display-family);
   font-weight: var(--font-display-weight);
-  font-size: clamp(3rem, calc(100cqi / (var(--chars) * 0.56)), 18rem);
+  font-size: clamp(1.75rem, calc(100cqi / (var(--chars) * 0.56)), 18rem);
   letter-spacing: calc(var(--font-display-tracking) * 1.4);
   line-height: 0.85;
   white-space: nowrap;

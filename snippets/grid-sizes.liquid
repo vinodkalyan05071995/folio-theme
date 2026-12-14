@@ -1,0 +1,37 @@
+{% doc %}
+  Echoes a sizes attribute for one cell of a column grid, capped at the page width.
+
+  @param {number} cols - Desktop columns
+  @param {number} [tablet_cols] - Tablet columns; defaults to cols, at most 3
+  @param {number} [mobile_cols] - Phone columns; defaults to 2
+  @param {number} [span] - Columns the cell spans on tablet and desktop; defaults to 1
+  @param {string} [mobile_sizes] - Phone share to use verbatim, e.g. '80vw' for a rail
+
+  @example
+  {% capture sizes %}{% render 'grid-sizes', cols: 4, mobile_cols: 2 %}{% endcapture %}
+{% enddoc %}
+{%- liquid
+  assign cols = cols | plus: 0 | at_least: 1
+  if tablet_cols == blank
+    assign tablet_cols = cols | at_most: 3
+  endif
+  assign tablet_cols = tablet_cols | plus: 0 | at_least: 1
+  if mobile_cols == blank
+    assign mobile_cols = 2
+  endif
+  assign mobile_cols = mobile_cols | plus: 0 | at_least: 1
+  assign span = span | default: 1 | plus: 0 | at_least: 1
+  assign desktop_vw = 100 | times: span | divided_by: cols | at_most: 100
+  assign tablet_vw = 100 | times: span | divided_by: tablet_cols | at_most: 100
+  assign mobile_vw = 100 | divided_by: mobile_cols | append: 'vw'
+  if mobile_sizes != blank
+    assign mobile_vw = mobile_sizes
+  endif
+  assign sizes = '(min-width: 1100px) ' | append: desktop_vw | append: 'vw, (min-width: 750px) ' | append: tablet_vw | append: 'vw, ' | append: mobile_vw
+  if settings.page_width != 'none'
+    assign page_px = settings.page_width | remove: 'rem' | times: 16
+    assign cell_px = page_px | times: span | divided_by: cols | at_most: page_px
+    assign sizes = '(min-width: ' | append: page_px | append: 'px) ' | append: cell_px | append: 'px, ' | append: sizes
+  endif
+  echo sizes
+-%}

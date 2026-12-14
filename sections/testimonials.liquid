@@ -1,11 +1,28 @@
+{%- liquid
+  assign rail = false
+  assign wrap_tag = 'div'
+  if section.settings.layout == 'rail'
+    assign rail = true
+    assign wrap_tag = 'scroll-rail'
+  endif
+-%}
+
+{%- if rail -%}
+  {% render 'vite-tag' with 'scroll-rail.js' %}
+{%- endif -%}
+
 <div class="testimonials testimonials--{{ section.settings.layout }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
-  <div class="page-width">
+  <{{ wrap_tag }} class="testimonials__inner page-width">
     {%- if section.settings.title != blank -%}
       <div class="section-heading">
         <h2 class="section-heading__text">{{ section.settings.title }}</h2>
       </div>
     {%- endif -%}
-    <ul class="testimonials__list" role="list"{% if section.settings.layout == 'rail' %} tabindex="0" aria-label="{{ section.settings.title | default: shop.name | escape }}"{% endif %}>
+    <ul
+      class="testimonials__list"
+      role="list"
+      {% if rail %}rail-track tabindex="0" aria-label="{{ section.settings.title | default: shop.name | escape }}"{% endif %}
+    >
       {%- for block in section.blocks -%}
         {%- liquid
           assign rating = block.settings.rating
@@ -13,6 +30,7 @@
         -%}
         <li
           class="testimonials__card{% if section.settings.card_scheme == 'blocks' %} testimonials__card--scheme color-{{ block.settings.color_scheme }}{% endif %}"
+          {% if rail %}rail-item{% endif %}
           {{ block.shopify_attributes }}
         >
           <figure class="testimonials__figure">
@@ -48,25 +66,43 @@
         </li>
       {%- endfor -%}
     </ul>
-  </div>
+  </{{ wrap_tag }}>
 </div>
 
 {% stylesheet %}
+  .testimonials__inner {
+    display: block;
+  }
+
   .testimonials__list {
     display: grid;
     gap: var(--gutter);
   }
 
+  /* Rail: a snap rail that bleeds to the page edge so the next card peeks in as the
+     cue to swipe or drag. Card width matches the grid column so both line up with
+     the heading. Two classes so the ul[role="list"] reset does not strip the padding. */
   .testimonials--rail .testimonials__list {
+    --rail-cols: 1.25;
+
     grid-auto-flow: column;
-    grid-auto-columns: minmax(17rem, 85%);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--page-margin);
-    margin-inline: calc(var(--page-margin) * -1);
+    grid-auto-columns: calc((100% - (var(--rail-cols) - 1) * var(--gutter)) / var(--rail-cols));
+    margin-inline: calc(-1 * var(--page-margin));
     padding-inline: var(--page-margin);
     padding-block-end: var(--space-2);
-    scrollbar-width: thin;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-margin);
+    scrollbar-width: none;
+  }
+
+  .testimonials--rail .testimonials__list:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .testimonials--rail .testimonials__card {
+    scroll-snap-align: start;
   }
 
   .testimonials__card {
@@ -79,7 +115,6 @@
     border-radius: var(--radius-lg);
     background: var(--color-surface);
     color: var(--color-foreground);
-    scroll-snap-align: start;
   }
 
   .testimonials__card--scheme {
@@ -136,21 +171,17 @@
     color: var(--color-foreground-muted);
   }
 
+  /* A hairline row, not a second card inside the card. */
   .testimonials__product {
     display: flex;
     align-items: center;
     gap: var(--space-3);
     min-height: 2.75rem;
-    padding: var(--space-2);
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
+    padding-block-start: var(--space-4);
+    border-block-start: 1px solid var(--color-hairline);
     font-size: var(--text-sm);
     font-weight: var(--font-body-weight-medium);
     text-decoration: none;
-  }
-
-  .testimonials__card--scheme .testimonials__product {
-    background: var(--color-surface);
   }
 
   .testimonials__product img {
@@ -170,7 +201,7 @@
     }
 
     .testimonials--rail .testimonials__list {
-      grid-auto-columns: minmax(20rem, 45%);
+      --rail-cols: 2.25;
     }
   }
 
@@ -180,9 +211,7 @@
     }
 
     .testimonials--rail .testimonials__list {
-      grid-auto-columns: minmax(22rem, calc((100% - var(--gutter) * 2) / 3));
-      margin-inline: 0;
-      padding-inline: 0;
+      --rail-cols: 3;
     }
   }
 {% endstylesheet %}
@@ -316,7 +345,8 @@
           "type": "color_scheme",
           "id": "color_scheme",
           "label": "t:sections.multicolumn.tile_color",
-          "default": "scheme-2"
+          "default": "scheme-2",
+          "visible_if": "{{ section.settings.card_scheme == 'blocks' }}"
         }
       ]
     }

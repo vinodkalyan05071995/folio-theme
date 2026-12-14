@@ -216,6 +216,7 @@
           {%- if settings.logo != blank -%}
             {%- assign logo_height_2x = settings.logo_height | times: 2 -%}
             {%- assign logo_width = settings.logo.aspect_ratio | times: logo_height_2x | ceil -%}
+            {%- assign logo_sizes = settings.logo.aspect_ratio | times: settings.logo_height | ceil | append: 'px' -%}
             {{
               settings.logo
               | image_url: width: logo_width
@@ -223,6 +224,7 @@
                 class: 'site-header__logo-image',
                 alt: shop.name,
                 loading: 'eager',
+                sizes: logo_sizes,
                 widths: '200, 300, 400, 600, 800'
             }}
           {%- else -%}
@@ -480,7 +482,7 @@
     {
       "type": "url",
       "id": "promo_link",
-      "label": "t:labels.button_link"
+      "label": "t:sections.header.promo_link"
     },
     {
       "type": "color_scheme",

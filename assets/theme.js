@@ -32,6 +32,47 @@ function debounce(fn, wait = 250) {
 function prefersReducedMotion() {
 	return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
+/** Lets mouse users drag a scroll-snap track. Touch and trackpads already swipe natively. */
+function dragToScroll(track) {
+	let startX = 0;
+	let startLeft = 0;
+	let dragging = false;
+	const squelchClick = (event) => {
+		event.preventDefault();
+		event.stopPropagation();
+	};
+	const onMove = (event) => {
+		const delta = event.clientX - startX;
+		if (!dragging && Math.abs(delta) > 4) {
+			dragging = true;
+			track.setPointerCapture(event.pointerId);
+			track.setAttribute("dragging", "");
+		}
+		if (dragging) track.scrollLeft = startLeft - delta;
+	};
+	const onUp = () => {
+		track.removeEventListener("pointermove", onMove);
+		track.removeEventListener("pointerup", onUp);
+		track.removeEventListener("pointercancel", onUp);
+		if (!dragging) return;
+		dragging = false;
+		track.removeAttribute("dragging");
+		track.addEventListener("click", squelchClick, {
+			capture: true,
+			once: true
+		});
+		setTimeout(() => track.removeEventListener("click", squelchClick, { capture: true }), 0);
+	};
+	track.addEventListener("dragstart", (event) => event.preventDefault());
+	track.addEventListener("pointerdown", (event) => {
+		if (event.pointerType !== "mouse" || event.button !== 0) return;
+		startX = event.clientX;
+		startLeft = track.scrollLeft;
+		track.addEventListener("pointermove", onMove);
+		track.addEventListener("pointerup", onUp);
+		track.addEventListener("pointercancel", onUp);
+	});
+}
 /** Fetches sections via the Section Rendering API and returns a map of id → Document. */
 async function fetchSections(url, sectionIds, signal) {
 	const target = new URL(url, window.location.origin);
@@ -246,4 +287,4 @@ function measureHeader() {
 measureHeader();
 window.addEventListener("resize", debounce(measureHeader, 150));
 document.addEventListener("shopify:section:load", measureHeader);
-export { EVENTS, announce, cart, closeDialog, debounce, emit, fetchSections, on, openDialog, prefersReducedMotion, registerCartSection, routeUrl, strings };
+export { EVENTS, announce, cart, closeDialog, debounce, dragToScroll, emit, fetchSections, on, openDialog, prefersReducedMotion, registerCartSection, routeUrl, strings };

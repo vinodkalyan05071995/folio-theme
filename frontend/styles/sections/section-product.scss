@@ -96,7 +96,7 @@
   min-width: 0;
 }
 
-/* Arrows float over the media edges; swipe does the job on touch screens. */
+/* Arrows float over the media edges from tablet up; on phones swipe does the job. */
 .product-gallery__viewport {
   position: relative;
 }
@@ -104,7 +104,7 @@
 .product-gallery__nav {
   position: absolute;
   inset: 0;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: space-between;
   padding: var(--space-3);
@@ -125,9 +125,9 @@
   pointer-events: none;
 }
 
-@media (hover: none) {
+@media (width >= 750px) {
   .product-gallery__nav {
-    display: none;
+    display: flex;
   }
 }
 
@@ -1027,7 +1027,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
-  width: fit-content;
+  width: 100%;
   max-width: 100%;
   margin-inline: auto;
   padding: 0.3rem 0.3rem 0.3rem var(--space-3);
@@ -1055,6 +1055,7 @@
 
 .sticky-cart__text {
   display: flex;
+  flex: 1;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0 var(--space-3);
@@ -1086,27 +1087,40 @@
   min-height: 2.25rem;
 }
 
+/* Phones keep only title, price and the button; the pill shrinks to fit from tablet up. */
+.sticky-cart__quantity,
+.sticky-cart__variant,
+.sticky-cart__change {
+  display: none;
+}
+
+@media (width >= 750px) {
+  .sticky-cart__inner {
+    width: fit-content;
+  }
+
+  .sticky-cart__text {
+    flex: initial;
+  }
+
+  .sticky-cart__quantity {
+    display: inline-grid;
+  }
+
+  .sticky-cart__variant {
+    display: inline;
+  }
+
+  .sticky-cart__change {
+    display: inline-block;
+  }
+}
+
 .sticky-cart__button {
   flex: none;
   min-height: 2.25rem;
   padding: 0.4rem var(--space-4);
   font-size: var(--text-sm);
-}
-
-@media (width <= 749px) {
-  .sticky-cart__inner {
-    width: 100%;
-  }
-
-  .sticky-cart__text {
-    flex: 1;
-  }
-
-  .sticky-cart__quantity,
-  .sticky-cart__variant,
-  .sticky-cart__change {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

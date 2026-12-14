@@ -1,4 +1,4 @@
-import { debounce, prefersReducedMotion } from "theme/theme";
+import { debounce, dragToScroll, prefersReducedMotion } from "theme/theme";
 // frontend/entrypoints/slideshow.js
 var FOCUSABLE = "a[href], button, input, select, textarea, [tabindex]";
 /** Accessible scroll-snap slideshow with optional autoplay. */
@@ -21,6 +21,7 @@ var SlideShow = class extends HTMLElement {
 		for (const dot of this.dots) dot.addEventListener("click", () => this.goTo(Number(dot.getAttribute("slide-dot")), true));
 		this.toggle?.addEventListener("click", () => this.#setPaused(!this.#paused));
 		this.track.addEventListener("scroll", this.#onScroll, { passive: true });
+		dragToScroll(this.track);
 		this.addEventListener("mouseenter", () => this.#hold("hovering", true));
 		this.addEventListener("mouseleave", () => this.#hold("hovering", false));
 		this.addEventListener("focusin", () => this.#hold("focused", true));

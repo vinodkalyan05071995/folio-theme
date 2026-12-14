@@ -4,6 +4,7 @@
   {% render 'vite-tag' with 'product-recommendations.js' %}
   <product-recommendations
     class="complementary"
+    hidden
     recs-url="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&section_id=product-recommendations&limit={{ block.settings.limit }}&intent=complementary"
     {{ block.shopify_attributes }}
   >

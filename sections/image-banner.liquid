@@ -105,6 +105,17 @@
     }
     button.setAttribute('aria-pressed', String(!paused));
   });
+
+  // Reduced motion: the background video starts paused and the control shows it.
+  const pauseBannerVideos = (scope) => {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (const button of scope.querySelectorAll('[banner-video-toggle]')) {
+      button.parentElement.querySelector('video')?.pause();
+      button.setAttribute('aria-pressed', 'true');
+    }
+  };
+  pauseBannerVideos(document);
+  document.addEventListener('shopify:section:load', (event) => pauseBannerVideos(event.target));
 {% endjavascript %}
 
 {% schema %}
@@ -242,7 +253,7 @@
       "type": "text",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Image banner"
+      "default": "Set the scene with one image"
     },
     {
       "type": "select",

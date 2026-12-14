@@ -38,6 +38,51 @@ export function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 }
 
+/** Lets mouse users drag a scroll-snap track. Touch and trackpads already swipe natively. */
+export function dragToScroll(track) {
+  let startX = 0;
+  let startLeft = 0;
+  let dragging = false;
+
+  const squelchClick = (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+  };
+
+  const onMove = (event) => {
+    const delta = event.clientX - startX;
+    if (!dragging && Math.abs(delta) > 4) {
+      dragging = true;
+      track.setPointerCapture(event.pointerId);
+      // Snapping is off while the pointer is down so the track follows the hand.
+      track.setAttribute('dragging', '');
+    }
+    if (dragging) track.scrollLeft = startLeft - delta;
+  };
+
+  const onUp = () => {
+    track.removeEventListener('pointermove', onMove);
+    track.removeEventListener('pointerup', onUp);
+    track.removeEventListener('pointercancel', onUp);
+    if (!dragging) return;
+    dragging = false;
+    track.removeAttribute('dragging');
+    // The release lands on a card; swallow that one click so it does not follow the link.
+    track.addEventListener('click', squelchClick, { capture: true, once: true });
+    setTimeout(() => track.removeEventListener('click', squelchClick, { capture: true }), 0);
+  };
+
+  track.addEventListener('dragstart', (event) => event.preventDefault());
+  track.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    startX = event.clientX;
+    startLeft = track.scrollLeft;
+    track.addEventListener('pointermove', onMove);
+    track.addEventListener('pointerup', onUp);
+    track.addEventListener('pointercancel', onUp);
+  });
+}
+
 /** Fetches sections via the Section Rendering API and returns a map of id → Document. */
 export async function fetchSections(url, sectionIds, signal) {
   const target = new URL(url, window.location.origin);

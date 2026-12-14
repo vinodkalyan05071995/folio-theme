@@ -109,11 +109,19 @@ product-info,
 product-recommendations,
 recently-viewed,
 scroll-rail,
+snap-carousel,
 shoppable-image,
 slide-show,
 sticky-header,
 tab-group {
   display: block;
+}
+
+/* Scroll tracks being dragged with a mouse: snapping resumes on release. */
+[dragging] {
+  scroll-snap-type: none !important;
+  user-select: none;
+  cursor: grabbing;
 }
 
 ::selection {

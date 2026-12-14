@@ -1,5 +1,7 @@
+{% render 'vite-tag' with 'scroll-rail.js' %}
+
 <div class="timeline section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
-  <div class="page-width">
+  <scroll-rail class="timeline__inner page-width">
     {%- if section.settings.title != blank or section.settings.text != blank -%}
       <div class="section-heading">
         <div class="section-heading__text">
@@ -12,15 +14,15 @@
         </div>
       </div>
     {%- endif -%}
-    <ol class="timeline__list" role="list" tabindex="0" aria-label="{{ section.settings.title | default: shop.name | escape }}">
+    <ol class="timeline__list" role="list" rail-track tabindex="0" aria-label="{{ section.settings.title | default: shop.name | escape }}">
       {%- for block in section.blocks -%}
-        <li class="timeline__item color-{{ block.settings.color_scheme }}" {{ block.shopify_attributes }}>
+        <li class="timeline__item color-{{ block.settings.color_scheme }}" rail-item {{ block.shopify_attributes }}>
           {%- if block.settings.label != blank -%}
             <p class="timeline__label">{{ block.settings.label }}</p>
           {%- endif -%}
           {%- if block.settings.image != blank -%}
             <div class="timeline__media media media--ratio" style="--ratio: 4 / 3;">
-              {% render 'image', image: block.settings.image, sizes: '(min-width: 1100px) 30vw, 85vw', widths: '375, 550, 750, 1100' %}
+              {% render 'image', image: block.settings.image, sizes: '(min-width: 1100px) 30vw, (min-width: 750px) 44vw, 80vw', widths: '375, 550, 750, 1100' %}
             </div>
           {%- endif -%}
           <div class="timeline__text">
@@ -34,18 +36,38 @@
         </li>
       {%- endfor -%}
     </ol>
-  </div>
+  </scroll-rail>
 </div>
 
 {% stylesheet %}
-  .timeline__list {
-    position: relative;
+  .timeline__inner {
+    display: block;
+  }
+
+  /* A snap rail read in order: it bleeds to the page edge so the next step peeks in.
+     Two classes so the ol[role="list"] reset does not strip the padding. */
+  .timeline .timeline__list {
+    --rail-cols: 1.25;
+
     display: grid;
-    gap: var(--space-4);
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--rail-cols) - 1) * var(--gutter)) / var(--rail-cols));
+    gap: var(--gutter);
+    margin-inline: calc(-1 * var(--page-margin));
+    padding-inline: var(--page-margin);
+    padding-block-end: var(--space-2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-margin);
+    scrollbar-width: none;
+  }
+
+  .timeline .timeline__list:focus-visible {
+    outline-offset: -2px;
   }
 
   .timeline__item {
-    position: relative;
     display: grid;
     gap: var(--space-4);
     align-content: start;
@@ -54,6 +76,7 @@
     border-radius: var(--radius-lg);
     background: var(--color-background);
     color: var(--color-foreground);
+    scroll-snap-align: start;
   }
 
   .timeline__label {
@@ -83,25 +106,15 @@
     color: var(--color-foreground-muted);
   }
 
-  /* Desktop: a horizontal track the visitor scrolls through in order. */
   @media (min-width: 750px) {
-    .timeline__list {
-      grid-auto-flow: column;
-      grid-auto-columns: minmax(18rem, 40%);
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      padding-block-end: var(--space-3);
-      scrollbar-width: thin;
-    }
-
-    .timeline__item {
-      scroll-snap-align: start;
+    .timeline .timeline__list {
+      --rail-cols: 2.25;
     }
   }
 
   @media (min-width: 1100px) {
-    .timeline__list {
-      grid-auto-columns: minmax(20rem, calc((100% - var(--space-4) * 2) / 3));
+    .timeline .timeline__list {
+      --rail-cols: 3;
     }
   }
 {% endstylesheet %}

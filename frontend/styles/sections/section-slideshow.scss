@@ -152,7 +152,8 @@
   }
 }
 
-/* Controls: progress bars centred along the bottom edge, round buttons at the corner. */
+/* Controls: progress bars centred along the bottom edge, round buttons at the corner.
+   Arrows are hidden on phones, where swipe does the job. */
 .slideshow__controls {
   position: absolute;
   inset-inline: clamp(var(--space-3), 2vw, var(--space-5));
@@ -166,31 +167,55 @@
 
 .slideshow__dots {
   position: absolute;
-  inset-inline: 0;
+  inset-inline: 0 auto;
   width: fit-content;
   height: 2.75rem;
   margin-inline: auto;
-  padding-inline: var(--space-3);
   display: flex;
   align-items: center;
   gap: var(--space-1);
-  border-radius: 999px;
-  background: rgb(var(--paper-rgb) / 92%);
-  box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 8%);
   pointer-events: auto;
 }
 
-/* The active bar is wider and solid ink, so the state reads on any image.
+/* Bars sit straight on the image: paper at half strength, the active one wider and solid.
    The width snaps; only the bar's transform animates, never its width. */
 .slideshow__dot {
   display: grid;
   place-items: center;
-  width: 1.5rem;
+  width: 1.25rem;
   height: 2.75rem;
 }
 
 .slideshow__dot[aria-current='true'] {
-  width: 2.75rem;
+  width: 2rem;
+}
+
+.slideshow__arrow {
+  display: none;
+}
+
+/* From tablet up the bars centre and grow; on phones they sit left, clear of the buttons.
+   In the split layout they centre over the image half, where paper bars stay readable. */
+@media (width >= 750px) {
+  .slideshow__arrow {
+    display: inline-grid;
+  }
+
+  .slideshow__dots {
+    inset-inline: 0;
+  }
+
+  .slideshow--split .slideshow__dots {
+    inset-inline: 0 50%;
+  }
+
+  .slideshow__dot {
+    width: 1.5rem;
+  }
+
+  .slideshow__dot[aria-current='true'] {
+    width: 2.75rem;
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -211,13 +236,13 @@
   width: 100%;
   height: 4px;
   border-radius: 999px;
-  background: rgb(var(--ink-rgb) / 20%);
+  background: rgb(var(--paper-rgb) / 50%);
   overflow: hidden;
   transition: background-color var(--duration-short);
 }
 
 .slideshow__dot:hover .slideshow__dot-bar {
-  background: rgb(var(--ink-rgb) / 40%);
+  background: rgb(var(--paper-rgb) / 75%);
 }
 
 .slideshow__dot[aria-current='true'] .slideshow__dot-bar::after {
@@ -225,7 +250,7 @@
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--ink);
+  background: var(--paper);
 }
 
 /* Progress fill shows the time to the next slide while autoplay runs. */
@@ -269,18 +294,3 @@
   transform: scale(0.96);
 }
 
-/* Small screens: bars sit left so they never run under the buttons. */
-@media (width <= 749px) {
-  .slideshow__dots {
-    inset-inline-end: auto;
-    justify-content: flex-start;
-  }
-
-  .slideshow__dot {
-    width: 1.25rem;
-  }
-
-  .slideshow__dot[aria-current='true'] {
-    width: 2rem;
-  }
-}

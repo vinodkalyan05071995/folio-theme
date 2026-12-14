@@ -1,12 +1,13 @@
-import { debounce, prefersReducedMotion } from "theme/theme";
+import { debounce, dragToScroll, prefersReducedMotion } from "theme/theme";
 // frontend/entrypoints/scroll-rail.js
-/** Horizontal scroll rail with prev/next buttons that disable at the ends. */
+/** Horizontal scroll rail: swipe or drag moves it; prev/next buttons disable at the ends. */
 var ScrollRail = class extends HTMLElement {
 	connectedCallback() {
 		this.track = this.querySelector("[rail-track]");
 		this.prev = this.querySelector("[rail-prev]");
 		this.next = this.querySelector("[rail-next]");
 		if (!this.track) return;
+		dragToScroll(this.track);
 		this.prev?.addEventListener("click", () => this.prev.getAttribute("aria-disabled") !== "true" && this.#step(-1));
 		this.next?.addEventListener("click", () => this.next.getAttribute("aria-disabled") !== "true" && this.#step(1));
 		this.track.addEventListener("scroll", this.#update, { passive: true });

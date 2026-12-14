@@ -1,4 +1,4 @@
-import { EVENTS, announce, cart, emit, prefersReducedMotion, routeUrl, strings } from "theme/theme";
+import { EVENTS, announce, cart, dragToScroll, emit, prefersReducedMotion, routeUrl, strings } from "theme/theme";
 // frontend/entrypoints/product-info.js
 function formatMoney(cents, format) {
 	const value = Number(cents) / 100;
@@ -204,6 +204,7 @@ var ProductGallery = class extends HTMLElement {
 		this.next = this.querySelector("[gallery-next]");
 		this.dots = [...this.querySelectorAll("[gallery-dot]")];
 		this.current = 0;
+		if (this.track) dragToScroll(this.track);
 		this.prev?.addEventListener("click", () => this.#step(-1));
 		this.next?.addEventListener("click", () => this.#step(1));
 		for (const dot of this.dots) dot.addEventListener("click", () => this.#scrollTo(this.items[Number(dot.getAttribute("gallery-dot"))]));
@@ -217,17 +218,33 @@ var ProductGallery = class extends HTMLElement {
 			});
 			for (const item of this.items) this.observer.observe(item);
 		}
+		if (this.track && "ResizeObserver" in window) {
+			this.resizeObserver = new ResizeObserver(() => this.#syncTrackRole());
+			this.resizeObserver.observe(this.track);
+		}
+		this.#syncTrackRole();
 		this.#syncControls();
 		this.#initModels();
 	}
 	disconnectedCallback() {
 		this.observer?.disconnect();
+		this.resizeObserver?.disconnect();
 		this.removeEventListener("click", this.#onZoom);
 		this.track?.removeEventListener("keydown", this.#onKey);
 		this.track?.removeEventListener("scroll", this.#onScroll);
 	}
 	get isCarousel() {
 		return this.track.scrollWidth > this.track.clientWidth + 1;
+	}
+	#syncTrackRole() {
+		if (!this.track) return;
+		if (this.isCarousel) {
+			this.track.setAttribute("aria-roledescription", "carousel");
+			this.track.setAttribute("tabindex", "0");
+		} else {
+			this.track.removeAttribute("aria-roledescription");
+			this.track.removeAttribute("tabindex");
+		}
 	}
 	#onIntersect = (entries) => {
 		if (this.isCarousel) return;

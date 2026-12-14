@@ -26,14 +26,11 @@
 </div>
 
 {% stylesheet %}
+  /* A real section heading, not a muted label over the logos. */
   .logo-list__title {
+    max-width: 20ch;
     margin-block-end: var(--space-6);
-    font-family: var(--font-body-family);
-    font-size: var(--text-lg);
-    font-weight: var(--font-body-weight-medium);
-    letter-spacing: 0;
-    color: var(--color-foreground-muted);
-    text-align: center;
+    font-size: var(--display-sm);
   }
 
   .logo-list__list {

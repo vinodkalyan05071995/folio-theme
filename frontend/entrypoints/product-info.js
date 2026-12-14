@@ -1,4 +1,4 @@
-import { announce, cart, EVENTS, emit, prefersReducedMotion, routeUrl, strings } from '@theme';
+import { announce, cart, dragToScroll, EVENTS, emit, prefersReducedMotion, routeUrl, strings } from '@theme';
 
 /* Minimal money formatter for the client-side fallback (featured product). */
 function formatMoney(cents, format) {
@@ -240,6 +240,7 @@ class ProductGallery extends HTMLElement {
     this.next = this.querySelector('[gallery-next]');
     this.dots = [...this.querySelectorAll('[gallery-dot]')];
     this.current = 0;
+    if (this.track) dragToScroll(this.track);
     this.prev?.addEventListener('click', () => this.#step(-1));
     this.next?.addEventListener('click', () => this.#step(1));
     for (const dot of this.dots)
@@ -252,12 +253,18 @@ class ProductGallery extends HTMLElement {
       this.observer = new IntersectionObserver(this.#onIntersect, { root: this.track, threshold: 0.6 });
       for (const item of this.items) this.observer.observe(item);
     }
+    if (this.track && 'ResizeObserver' in window) {
+      this.resizeObserver = new ResizeObserver(() => this.#syncTrackRole());
+      this.resizeObserver.observe(this.track);
+    }
+    this.#syncTrackRole();
     this.#syncControls();
     this.#initModels();
   }
 
   disconnectedCallback() {
     this.observer?.disconnect();
+    this.resizeObserver?.disconnect();
     this.removeEventListener('click', this.#onZoom);
     this.track?.removeEventListener('keydown', this.#onKey);
     this.track?.removeEventListener('scroll', this.#onScroll);
@@ -265,6 +272,18 @@ class ProductGallery extends HTMLElement {
 
   get isCarousel() {
     return this.track.scrollWidth > this.track.clientWidth + 1;
+  }
+
+  /* A stacked gallery is plain page content: no carousel role, nothing to focus. */
+  #syncTrackRole() {
+    if (!this.track) return;
+    if (this.isCarousel) {
+      this.track.setAttribute('aria-roledescription', 'carousel');
+      this.track.setAttribute('tabindex', '0');
+    } else {
+      this.track.removeAttribute('aria-roledescription');
+      this.track.removeAttribute('tabindex');
+    }
   }
 
   /* Stacked layouts scroll the page, so the observer tracks which media is in view. */

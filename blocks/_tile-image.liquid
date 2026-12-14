@@ -10,10 +10,13 @@
   if section.index == 1
     assign eager = true
   endif
+  capture sizes
+    render 'tile-sizes', block: block
+  endcapture
 -%}
 <div {% render 'tile-attrs', block: block, type: 'image' %}>
   <div class="tile__media tile__media--{{ block.settings.text_position }}" style="--tile-overlay: {{ block.settings.overlay | divided_by: 100.0 }};">
-    {% render 'image', image: block.settings.image, sizes: '(min-width: 1100px) 66vw, 100vw', eager: eager, placeholder: placeholder %}
+    {% render 'image', image: block.settings.image, sizes: sizes, eager: eager, placeholder: placeholder %}
   </div>
   {%- if block.settings.text_position != 'none' -%}
     <div class="tile__body tile__body--{{ block.settings.text_position }}">

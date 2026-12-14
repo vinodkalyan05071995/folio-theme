@@ -56,10 +56,10 @@
                 <span icon-play hidden>{% render 'icon', name: 'play' %}</span>
               </button>
             {%- endif -%}
-            <button class="slideshow__button icon-button" type="button" slide-prev aria-controls="Slides-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}">
+            <button class="slideshow__button slideshow__arrow icon-button" type="button" slide-prev aria-controls="Slides-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}">
               {%- render 'icon', name: 'arrow-left' -%}
             </button>
-            <button class="slideshow__button icon-button" type="button" slide-next aria-controls="Slides-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
+            <button class="slideshow__button slideshow__arrow icon-button" type="button" slide-next aria-controls="Slides-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
               {%- render 'icon', name: 'arrow-right' -%}
             </button>
           </div>
@@ -180,7 +180,6 @@
         "slide_1": {
           "type": "_slide",
           "settings": {
-            "tag": "New season",
             "title": "Lead with your strongest image",
             "text": "<p>Use each slide for a collection, a launch or a story.</p>",
             "button_label": "Shop now",
@@ -190,9 +189,9 @@
         "slide_2": {
           "type": "_slide",
           "settings": {
-            "title": "Add a second slide",
+            "title": "Give the next collection its own slide",
             "text": "<p>Show a different collection or a seasonal offer.</p>",
-            "button_label": "Explore",
+            "button_label": "See the collection",
             "text_position": "bottom-end",
             "color_scheme": "scheme-5"
           }

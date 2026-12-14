@@ -1,62 +1,88 @@
 {% render 'vite-tag' with '@styles/sections/section-scrolling-gallery.scss' %}
-{% render 'vite-tag' with 'scroll-rail.js' %}
+{% render 'vite-tag' with 'snap-carousel.js' %}
+
+{%- liquid
+  assign label = section.settings.title | default: shop.name
+  assign count = section.blocks.size
+-%}
 
 <div class="scrolling-gallery section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
-  <scroll-rail class="scrolling-gallery__inner" style="--card-width: {{ section.settings.card_width }}; --card-ratio-gallery: {{ section.settings.ratio }};">
-    <div class="page-width scrolling-gallery__head">
+  <snap-carousel class="scrolling-gallery__inner page-width" style="--card-width: {{ section.settings.card_width }}; --card-ratio-gallery: {{ section.settings.ratio }};">
+    <div class="scrolling-gallery__head">
       {%- if section.settings.title != blank -%}
         <h2 class="scrolling-gallery__title">{{ section.settings.title }}</h2>
       {%- endif -%}
-      {%- if section.blocks.size > 1 -%}
+      {%- if count > 1 -%}
         <div class="scrolling-gallery__buttons">
-          <button class="icon-button scrolling-gallery__button" type="button" rail-prev aria-controls="Rail-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}" aria-disabled="true">
+          <button class="icon-button scrolling-gallery__button" type="button" carousel-prev aria-controls="Carousel-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}" aria-disabled="true">
             {%- render 'icon', name: 'arrow-left' -%}
           </button>
-          <button class="icon-button scrolling-gallery__button" type="button" rail-next aria-controls="Rail-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
+          <button class="icon-button scrolling-gallery__button" type="button" carousel-next aria-controls="Carousel-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
             {%- render 'icon', name: 'arrow-right' -%}
           </button>
         </div>
       {%- endif -%}
     </div>
 
-    <ul class="scrolling-gallery__rail" id="Rail-{{ section.id }}" rail-track role="list" tabindex="0" aria-label="{{ section.settings.title | default: shop.name | escape }}">
-      {%- for block in section.blocks -%}
-        {%- liquid
-          assign idx = forloop.index0 | modulo: 3 | plus: 1
-          assign placeholder = 'hero-apparel-' | append: idx
-        -%}
-        <li class="scrolling-gallery__card" rail-item {{ block.shopify_attributes }}>
-          <figure class="scrolling-gallery__figure">
-            <div class="scrolling-gallery__media">
-              {%- liquid
-                assign card_eager = false
-                if forloop.index <= 2 and section.index <= 2
-                  assign card_eager = true
-                endif
-              -%}
-              {% render 'image', image: block.settings.image, sizes: '(min-width: 1100px) 30vw, 80vw', widths: '375, 550, 750, 1100', eager: card_eager, placeholder: placeholder %}
-            </div>
-            {%- if block.settings.title != blank or block.settings.text != blank -%}
-              <figcaption class="scrolling-gallery__caption">
-                {%- if block.settings.title != blank -%}
-                  <h3 class="scrolling-gallery__card-title">
-                    {%- if block.settings.link != blank -%}
-                      <a class="scrolling-gallery__link" href="{{ block.settings.link }}">{{ block.settings.title }}</a>
-                    {%- else -%}
-                      {{ block.settings.title }}
-                    {%- endif -%}
-                  </h3>
-                {%- endif -%}
-                {%- if block.settings.text != blank -%}
-                  <p class="text-muted">{{ block.settings.text }}</p>
-                {%- endif -%}
-              </figcaption>
-            {%- endif -%}
-          </figure>
-        </li>
-      {%- endfor -%}
-    </ul>
-  </scroll-rail>
+    <div class="scrolling-gallery__region" role="region" aria-roledescription="{{ 'sections.scrolling_gallery.carousel' | t }}" aria-label="{{ label | escape }}">
+      <ul class="scrolling-gallery__track" id="Carousel-{{ section.id }}" carousel-track role="list" tabindex="0" aria-label="{{ label | escape }}">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign idx = forloop.index0 | modulo: 3 | plus: 1
+            assign placeholder = 'hero-apparel-' | append: idx
+          -%}
+          <li class="scrolling-gallery__card" carousel-item aria-roledescription="{{ 'sections.scrolling_gallery.slide' | t }}" aria-label="{{ 'sections.scrolling_gallery.slide_n' | t: index: forloop.index, count: count }}" {{ block.shopify_attributes }}>
+            <figure class="scrolling-gallery__figure">
+              <div class="scrolling-gallery__media">
+                {%- liquid
+                  assign card_eager = false
+                  if forloop.index <= 2 and section.index <= 2
+                    assign card_eager = true
+                  endif
+                -%}
+                {% render 'image', image: block.settings.image, sizes: '(min-width: 1100px) 30vw, 80vw', widths: '375, 550, 750, 1100', eager: card_eager, placeholder: placeholder %}
+              </div>
+              {%- if block.settings.title != blank or block.settings.text != blank -%}
+                <figcaption class="scrolling-gallery__caption">
+                  {%- if block.settings.title != blank -%}
+                    <h3 class="scrolling-gallery__card-title">
+                      {%- if block.settings.link != blank -%}
+                        <a class="scrolling-gallery__link" href="{{ block.settings.link }}">{{ block.settings.title }}</a>
+                      {%- else -%}
+                        {{ block.settings.title }}
+                      {%- endif -%}
+                    </h3>
+                  {%- endif -%}
+                  {%- if block.settings.text != blank -%}
+                    <p class="text-muted">{{ block.settings.text }}</p>
+                  {%- endif -%}
+                </figcaption>
+              {%- endif -%}
+            </figure>
+          </li>
+        {%- endfor -%}
+      </ul>
+
+      {%- if count > 1 -%}
+        <div class="scrolling-gallery__dots" role="group" aria-label="{{ 'sections.scrolling_gallery.choose' | t }}">
+          {%- for block in section.blocks -%}
+            <button
+              class="scrolling-gallery__dot"
+              type="button"
+              carousel-dot="{{ forloop.index0 }}"
+              aria-controls="Carousel-{{ section.id }}"
+              aria-label="{{ 'sections.scrolling_gallery.go_to' | t: index: forloop.index, count: count }}"
+              {% if forloop.first %}
+                aria-current="true"
+              {% endif %}
+            >
+              <span class="scrolling-gallery__dot-bar"></span>
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </snap-carousel>
 </div>
 
 {% schema %}

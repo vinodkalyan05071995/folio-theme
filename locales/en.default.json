@@ -99,12 +99,12 @@
       "gallery_label": "Product media",
       "zoom": "Open image {{ index }} in full screen",
       "zoom_label": "Full screen images",
-      "previous": "Previous media",
-      "next": "Next media",
       "of": "of",
       "view_in_space": "View in your space",
       "choose": "Choose media",
-      "go_to": "Go to media {{ index }}"
+      "go_to": "Go to media {{ index }}",
+      "previous": "Previous media",
+      "next": "Next media"
     },
     "rating": {
       "label": "Rated {{ rating }} out of {{ max }} stars",
@@ -235,6 +235,13 @@
       "go_to": "Go to slide {{ index }} of {{ count }}",
       "pause": "Pause slideshow",
       "play": "Play slideshow"
+    },
+    "scrolling_gallery": {
+      "carousel": "Gallery",
+      "slide": "Slide",
+      "slide_n": "Slide {{ index }} of {{ count }}",
+      "choose": "Choose a slide",
+      "go_to": "Go to slide {{ index }} of {{ count }}"
     },
     "testimonials": {
       "rating_label": "Rated {{ rating }} out of {{ max }} stars"

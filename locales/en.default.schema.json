@@ -200,6 +200,7 @@
       "header_overlay": "Overlay",
       "header_promo": "Mega menu promo",
       "promo_info": "Shows an image tile beside the links in the mega menu.",
+      "promo_link": "Link",
       "hide_on_scroll": "Hide header while scrolling down",
       "hide_on_scroll_info": "The header returns as soon as visitors scroll up.",
       "overlay_home": "Overlay the header on the homepage",
@@ -277,6 +278,9 @@
       "name": "Featured collection",
       "show_view_all": "Show link to collection",
       "header_layout": "Layout",
+      "layout": "Layout",
+      "layout_grid": "Grid",
+      "layout_slider": "Slider",
       "feature_every": "Feature a product every",
       "feature_every_info": "Shows a larger product on desktop at this interval. Set to 0 to show all products at the same size."
     },

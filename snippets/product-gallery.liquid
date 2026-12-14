@@ -1,6 +1,6 @@
 {% doc %}
   Product media gallery. Desktop: bento (value 'spread'), stacked or carousel layout.
-  Mobile: always a scroll-snap carousel with counter and buttons.
+  Mobile: always a scroll-snap carousel with counter and bar pagination; arrows join from tablet up.
   The selected variant's media renders first. Images open a zoom dialog.
 
   @param {product} [product] - The product; renders placeholders when blank
@@ -67,6 +67,7 @@
       {%- endif -%}
     </ul>
   </div>
+
 
   {%- if media_count > 1 -%}
     <div class="product-gallery__nav" gallery-nav>

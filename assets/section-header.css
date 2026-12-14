@@ -33,9 +33,10 @@ sticky-header[overlay]:not([condensed]) .site-header {
   background: transparent;
 }
 
+/* Phones: ends size to their chips so the cart never overflows; logo takes the rest. */
 .site-header__inner {
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: var(--space-3);
   min-height: 4rem;
@@ -76,6 +77,8 @@ sticky-header[overlay]:not([condensed]) .site-header {
 
 .site-header__logo-link {
   display: block;
+  min-width: 0;
+  max-width: 100%;
   padding-inline: var(--space-2);
   color: inherit;
 }
@@ -87,7 +90,6 @@ sticky-header[overlay]:not([condensed]) .site-header {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 60vw;
 }
 
 .site-header__logo-image {
@@ -446,10 +448,14 @@ details[open] > summary > .menu-drawer__toggle {
     display: block;
   }
   .site-header__inner {
+    grid-template-columns: 1fr auto 1fr;
     padding-inline: var(--space-4);
   }
   .site-header__logo-image {
     height: var(--logo-height);
+  }
+  .site-header__wordmark {
+    max-width: 60vw;
   }
   /* Logo left: logo, then nav, then actions. */
   .site-header--logo-left .site-header__inner {

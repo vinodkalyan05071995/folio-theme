@@ -20,7 +20,7 @@
         </div>
       </div>
       <div class="overlay-dialog__inner" age-declined hidden tabindex="-1">
-        <h2 class="display-sm">{{ section.settings.declined_title }}</h2>
+        <h2 class="display-sm" id="AgeGateDeclinedTitle-{{ section.id }}">{{ section.settings.declined_title }}</h2>
         {%- if section.settings.declined_text != blank -%}
           <div class="text-muted">{{ section.settings.declined_text }}</div>
         {%- endif -%}

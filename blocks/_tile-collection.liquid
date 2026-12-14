@@ -7,10 +7,17 @@
   assign image = block.settings.image | default: collection.featured_image
   assign idx = block.id | slice: -1 | plus: 0 | modulo: 4 | plus: 1
   assign placeholder = 'collection-apparel-' | append: idx
+  assign eager = false
+  if section.index == 1
+    assign eager = true
+  endif
+  capture sizes
+    render 'tile-sizes', block: block
+  endcapture
 -%}
 <div {% render 'tile-attrs', block: block, type: 'collection' %}>
   <div class="tile__media tile__media--overlay" style="--tile-overlay: 0.3;">
-    {% render 'image', image: image, sizes: '(min-width: 1100px) 50vw, 100vw', alt: '', placeholder: placeholder %}
+    {% render 'image', image: image, sizes: sizes, eager: eager, alt: '', placeholder: placeholder %}
   </div>
   <div class="tile__body tile__body--overlay tile__body--split">
     {%- if block.settings.tag != blank -%}

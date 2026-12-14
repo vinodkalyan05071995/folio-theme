@@ -2,18 +2,32 @@
   assign collection = section.settings.collection
   assign limit = section.settings.products_to_show
   assign feature_every = section.settings.feature_every
+  assign slider = false
+  assign wrap_tag = 'div'
+  if section.settings.layout == 'slider'
+    assign slider = true
+    assign wrap_tag = 'scroll-rail'
+    assign feature_every = 0
+  endif
   assign cols = section.settings.columns_desktop
   assign tablet_cols = cols | at_most: 3
-  assign card_vw = 100 | divided_by: cols
-  assign mobile_vw = '50vw'
-  if section.settings.columns_mobile == '1'
-    assign mobile_vw = '100vw'
-  endif
-  assign sizes = '(min-width: 1100px) ' | append: card_vw | append: 'vw, (min-width: 750px) 33vw, ' | append: mobile_vw
+  capture sizes
+    render 'grid-sizes', cols: cols, tablet_cols: tablet_cols, mobile_cols: section.settings.columns_mobile
+  endcapture
+  comment
+    A feature card spans two columns and two rows; on phones it fills the row.
+  endcomment
+  capture feature_sizes
+    render 'grid-sizes', cols: cols, tablet_cols: tablet_cols, mobile_cols: 1, span: 2
+  endcapture
 -%}
 
+{%- if slider -%}
+  {% render 'vite-tag' with 'scroll-rail.js' %}
+{%- endif -%}
+
 <div class="featured-collection section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
-  <div class="page-width">
+  <{{ wrap_tag }} class="page-width featured-collection__inner">
     {%- if section.settings.title != blank or section.settings.text != blank -%}
       <div class="section-heading">
         <div class="section-heading__text">
@@ -24,18 +38,33 @@
             <div class="lede text-muted">{{ section.settings.text }}</div>
           {%- endif -%}
         </div>
-        {%- if section.settings.show_view_all and collection != blank and collection.products_count > limit -%}
-          <a class="link" href="{{ collection.url }}">
-            {{- 'sections.featured_collection.view_all' | t: title: collection.title -}}
-          </a>
+        {%- if slider or section.settings.show_view_all -%}
+          <div class="featured-collection__tools">
+            {%- if section.settings.show_view_all and collection != blank and collection.products_count > limit -%}
+              <a class="link" href="{{ collection.url }}">
+                {{- 'sections.featured_collection.view_all' | t: title: collection.title -}}
+              </a>
+            {%- endif -%}
+            {%- if slider -%}
+              <div class="featured-collection__buttons">
+                <button class="icon-button featured-collection__button" type="button" rail-prev aria-controls="Rail-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}" aria-disabled="true">
+                  {% render 'icon', name: 'arrow-left' %}
+                </button>
+                <button class="icon-button featured-collection__button" type="button" rail-next aria-controls="Rail-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
+                  {% render 'icon', name: 'arrow-right' %}
+                </button>
+              </div>
+            {%- endif -%}
+          </div>
         {%- endif -%}
       </div>
     {%- endif -%}
 
     <ul
-      class="product-grid{% if feature_every > 0 %} product-grid--rhythm{% endif %}"
+      class="product-grid{% if feature_every > 0 %} product-grid--rhythm{% endif %}{% if slider %} product-grid--rail{% endif %}"
       role="list"
       style="--cols-desktop: {{ cols }}; --cols-tablet: {{ tablet_cols }}; --cols-mobile: {{ section.settings.columns_mobile }};"
+      {% if slider %}id="Rail-{{ section.id }}" rail-track tabindex="0" aria-label="{{ section.settings.title | default: collection.title | default: shop.name | escape }}"{% endif %}
     >
       {%- if collection != blank and collection.products_count > 0 -%}
         {%- for product in collection.products limit: limit -%}
@@ -52,9 +81,9 @@
               assign eager = true
             endif
           -%}
-          <li class="product-grid__item{% if is_feature %} product-grid__item--feature{% endif %}">
+          <li class="product-grid__item{% if is_feature %} product-grid__item--feature{% endif %}"{% if slider %} rail-item{% endif %}>
             {%- if is_feature -%}
-              {% render 'product-card', product: product, sizes: '(min-width: 1100px) 50vw, 50vw', eager: eager, index: forloop.index0 %}
+              {% render 'product-card', product: product, sizes: feature_sizes, eager: eager, index: forloop.index0 %}
             {%- else -%}
               {% render 'product-card', product: product, sizes: sizes, eager: eager, index: forloop.index0 %}
             {%- endif -%}
@@ -71,14 +100,88 @@
               endif
             endif
           -%}
-          <li class="product-grid__item{% if is_feature %} product-grid__item--feature{% endif %}">
+          <li class="product-grid__item{% if is_feature %} product-grid__item--feature{% endif %}"{% if slider %} rail-item{% endif %}>
             {% render 'product-card', product: blank, sizes: sizes, index: forloop.index0 %}
           </li>
         {%- endfor -%}
       {%- endif -%}
     </ul>
-  </div>
+  </{{ wrap_tag }}>
 </div>
+
+{% stylesheet %}
+  /* Slider layout: the product grid becomes a snap rail that bleeds to the page
+     edge so the next card peeks in as the scroll cue. */
+  .featured-collection__inner {
+    display: block;
+  }
+
+  .featured-collection__tools {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+  }
+
+  /* Arrows are hidden on phones, where swipe does the job. */
+  .featured-collection__buttons {
+    display: none;
+    gap: var(--space-2);
+  }
+
+  .featured-collection__button {
+    border: 1px solid var(--color-border);
+  }
+
+  .featured-collection__button[aria-disabled='true'] {
+    opacity: 0.55;
+    border-color: transparent;
+    color: var(--color-foreground-muted);
+    cursor: not-allowed;
+  }
+
+  /* Card width equals the grid column width, so grid and slider line up with the heading.
+     Two classes so the ul[role="list"] reset does not strip the padding. */
+  .product-grid.product-grid--rail {
+    /* A quarter of the next card peeks in as the cue to swipe where the arrows are hidden. */
+    --rail-cols: calc(var(--cols-mobile, 2) + 0.25);
+
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    grid-auto-columns: calc((100% - (var(--rail-cols) - 1) * var(--gutter)) / var(--rail-cols));
+    margin-inline: calc(-1 * var(--page-margin));
+    padding-inline: var(--page-margin);
+    padding-block-end: var(--space-2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-margin);
+    scrollbar-width: none;
+  }
+
+  .product-grid.product-grid--rail:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .product-grid.product-grid--rail > .product-grid__item {
+    scroll-snap-align: start;
+  }
+
+  @media (width >= 750px) {
+    .featured-collection__buttons {
+      display: flex;
+    }
+
+    .product-grid.product-grid--rail {
+      --rail-cols: calc(var(--cols-tablet, 3) + 0.25);
+    }
+  }
+
+  @media (width >= 1100px) {
+    .product-grid.product-grid--rail {
+      --rail-cols: var(--cols-desktop, 4);
+    }
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
@@ -125,6 +228,22 @@
       "content": "t:sections.featured_collection.header_layout"
     },
     {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.featured_collection.layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:sections.featured_collection.layout_grid"
+        },
+        {
+          "value": "slider",
+          "label": "t:sections.featured_collection.layout_slider"
+        }
+      ],
+      "default": "grid"
+    },
+    {
       "type": "range",
       "id": "columns_desktop",
       "label": "t:labels.columns_desktop",
@@ -154,6 +273,7 @@
       "id": "feature_every",
       "label": "t:sections.featured_collection.feature_every",
       "info": "t:sections.featured_collection.feature_every_info",
+      "visible_if": "{{ section.settings.layout == 'grid' }}",
       "min": 0,
       "max": 9,
       "step": 1,

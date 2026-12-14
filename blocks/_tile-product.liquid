@@ -1,6 +1,13 @@
 {%- liquid
   assign product = block.settings.product
   assign idx = block.id | slice: -1 | plus: 0 | modulo: 4 | plus: 1
+  assign eager = false
+  if section.index == 1
+    assign eager = true
+  endif
+  capture sizes
+    render 'tile-sizes', block: block
+  endcapture
 -%}
 <div {% render 'tile-attrs', block: block, type: 'product' %}>
   <div class="tile__body tile__body--product">
@@ -9,7 +16,7 @@
     {%- endif -%}
     <div class="tile__product-media">
       {%- if product.featured_media -%}
-        {% render 'image', image: product.featured_media.preview_image, sizes: '(min-width: 1100px) 25vw, 50vw', widths: '275, 375, 550, 750, 1100' %}
+        {% render 'image', image: product.featured_media.preview_image, sizes: sizes, eager: eager, widths: '275, 375, 550, 750, 1100' %}
       {%- else -%}
         {{ 'product-apparel-' | append: idx | placeholder_svg_tag: 'placeholder-svg' }}
       {%- endif -%}

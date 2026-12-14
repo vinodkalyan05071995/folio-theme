@@ -28,8 +28,11 @@
   grid-row: span 2;
 }
 
+/* Even counts leave one orphan cell after the lead; the last item fills the row. */
 .collage__grid--count-3 .collage__item:last-child,
-.collage__grid--count-5 .collage__item:last-child {
+.collage__grid--count-4 .collage__item:last-child,
+.collage__grid--count-5 .collage__item:last-child,
+.collage__grid--count-6 .collage__item:last-child {
   grid-column: 1/-1;
 }
 
@@ -119,6 +122,10 @@
   .collage__grid--count-5 .collage__item:last-child {
     grid-column: span 4;
   }
+  .collage__grid--left-large.collage__grid--count-4 .collage__item:last-child,
+  .collage__grid--right-large.collage__grid--count-4 .collage__item:last-child {
+    grid-column: span 2;
+  }
   .collage__grid--count-6 .collage__item:nth-child(n+6) {
     grid-column: span 2;
   }
@@ -134,6 +141,7 @@
     grid-row: span 2;
   }
   .collage__grid--mosaic.collage__grid--count-3 .collage__item:not(:first-child),
+  .collage__grid--mosaic.collage__grid--count-4 .collage__item:last-child,
   .collage__grid--mosaic.collage__grid--count-5 .collage__item:last-child {
     grid-column: span 1;
   }

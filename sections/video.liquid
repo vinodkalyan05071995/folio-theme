@@ -1,3 +1,5 @@
+{% render 'vite-tag' with 'deferred-video.js' %}
+
 {%- liquid
   assign video = section.settings.video
   assign video_url = section.settings.video_url
@@ -44,26 +46,6 @@
     </figure>
   </div>
 </div>
-
-{% javascript %}
-  if (!customElements.get('deferred-video')) {
-    customElements.define(
-      'deferred-video',
-      class extends HTMLElement {
-        connectedCallback() {
-          this.querySelector('[play-btn]')?.addEventListener('click', () => this.load(), { once: true });
-        }
-        load() {
-          const template = this.querySelector('[video-template]');
-          if (!template || !template.content.firstElementChild) return;
-          const player = template.content.firstElementChild.cloneNode(true);
-          this.querySelector('[play-btn]').replaceWith(player);
-          player.focus?.();
-        }
-      }
-    );
-  }
-{% endjavascript %}
 
 {% stylesheet %}
   .video-section__title {

@@ -7,13 +7,20 @@
   assign label = block.settings.title | default: shop.name
   assign idx = block.id | slice: -1 | plus: 0 | modulo: 3 | plus: 1
   assign placeholder = 'hero-apparel-' | append: idx
+  assign eager = false
+  if section.index == 1
+    assign eager = true
+  endif
+  capture sizes
+    render 'tile-sizes', block: block
+  endcapture
 -%}
 <div {% render 'tile-attrs', block: block, type: 'video' %}>
   <div class="tile__media{% if block.settings.title != blank %} tile__media--overlay{% endif %}" style="--tile-overlay: 0.35;">
     {%- if video != blank -%}
       {{ video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '1100x', class: 'tile__video', aria-label: label }}
     {%- elsif block.settings.image != blank -%}
-      {% render 'image', image: block.settings.image, sizes: '(min-width: 1100px) 50vw, 100vw' %}
+      {% render 'image', image: block.settings.image, sizes: sizes, eager: eager %}
     {%- else -%}
       {{ placeholder | placeholder_svg_tag: 'placeholder-svg' }}
     {%- endif -%}
