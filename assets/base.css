@@ -437,10 +437,14 @@ h6 {
 .rte a {
   color: var(--color-foreground);
   text-decoration-color: var(--color-accent);
+  transition: color var(--duration-short), text-decoration-thickness var(--duration-short) var(--ease-out), text-underline-offset var(--duration-short) var(--ease-out);
 }
 
-.rte a:hover {
+.rte a:hover,
+.rte a:focus-visible {
   color: var(--color-accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
 }
 
 .drop-cap > p:first-child::first-letter {
@@ -455,19 +459,50 @@ h6 {
 }
 
 /* ---------- Links ---------- */
+/* Hover: the underline darkens, thickens and dips a touch below the text. */
 .link {
   text-decoration: underline;
   text-decoration-color: var(--color-border);
-  transition: text-decoration-color var(--duration-short), color var(--duration-short);
+  text-decoration-thickness: 1px; /* the shorthand above resets it to auto */
+  transition: color var(--duration-short), text-decoration-color var(--duration-short), text-decoration-thickness var(--duration-short) var(--ease-out), text-underline-offset var(--duration-short) var(--ease-out);
 }
 
-.link:hover {
+.link:hover,
+.link:focus-visible {
   color: var(--color-accent);
   text-decoration-color: currentcolor;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
 }
 
 .link-plain {
   text-decoration: none;
+}
+
+/* Menu-style links: a hairline draws in from the start on hover and
+   leaves toward the end, so the exit reads as a wipe rather than a snap. */
+.link-draw {
+  position: relative;
+  text-decoration: none;
+}
+
+.link-draw::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0.15em;
+  height: 1px;
+  background: currentcolor;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+
+.link-draw:hover::after,
+.link-draw:focus-visible::after,
+.link-draw[aria-current=page]::after {
+  transform: scaleX(1);
+  transform-origin: 0 50%;
 }
 
 /* ---------- Buttons ---------- */

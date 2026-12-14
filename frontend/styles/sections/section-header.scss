@@ -309,10 +309,12 @@ sticky-header[overlay]:not([condensed]) .site-header {
   display: inline-block;
   padding-block: 0.3rem;
   color: var(--color-foreground-muted);
+  transition: color var(--duration-short);
 }
 
 .mega-menu__heading:hover,
 .mega-menu__link:hover,
+.mega-menu__link:focus-visible,
 .mega-menu__link[aria-current='page'] {
   color: var(--color-accent);
 }

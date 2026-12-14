@@ -112,6 +112,7 @@
 }
 
 .site-footer__link:hover,
+.site-footer__link:focus-visible,
 .site-footer__link[aria-current=page] {
   color: var(--color-accent);
 }
