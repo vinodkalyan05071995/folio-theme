@@ -1,12 +1,12 @@
-import { resolve } from 'node:path'
-import browserslist from 'browserslist'
-import browserslistToEsbuild from 'browserslist-to-esbuild'
-import { defineConfig } from 'vite'
-import shopify from 'vite-plugin-shopify'
-import importMaps from 'vite-plugin-shopify-import-maps'
+import { resolve } from 'node:path';
+import browserslist from 'browserslist';
+import browserslistToEsbuild from 'browserslist-to-esbuild';
+import { defineConfig } from 'vite';
+import shopify from 'vite-plugin-shopify';
+import importMaps from 'vite-plugin-shopify-import-maps';
 
 // Production builds only; emptying assets/ during watch makes `theme dev` serve a bare folder.
-const isWatch = process.argv.includes('--watch')
+const isWatch = process.argv.includes('--watch');
 
 export default defineConfig({
   // assets/ is build output; hand-written static files live in public/ and are copied as-is.
@@ -60,4 +60,4 @@ export default defineConfig({
     }),
     importMaps({ bareModules: { defaultGroup: 'theme' } }),
   ],
-})
+});

@@ -25,12 +25,12 @@
   color: var(--color-foreground);
 }
 
-@media (min-width: 750px) {
+@media (width >= 750px) {
   .product {
     padding-block-start: var(--space-6);
   }
 }
-@media (min-width: 1100px) {
+@media (width >= 1100px) {
   .product {
     grid-template-columns: minmax(0, var(--gallery-width)) minmax(0, 1fr);
     gap: clamp(var(--space-7), 5vw, var(--space-9));
@@ -208,7 +208,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-@media (min-width: 1100px) {
+@media (width >= 1100px) {
   .product-gallery--spread .product-gallery__track,
   .product-gallery--stacked .product-gallery__track {
     overflow: visible;
@@ -337,8 +337,7 @@
 .product-zoom__close {
   position: sticky;
   inset-block-start: var(--space-4);
-  margin-inline-start: auto;
-  margin-inline-end: var(--space-4);
+  margin-inline: auto var(--space-4);
   display: grid;
   background: var(--color-background);
   z-index: 1;
@@ -782,6 +781,7 @@
   line-height: 1;
   letter-spacing: 0.08em;
   background: linear-gradient(90deg, var(--color-accent) var(--fill), var(--color-border) var(--fill));
+  /* stylelint-disable-next-line property-no-vendor-prefix -- older Safari needs the prefix for text clipping. */
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -963,7 +963,7 @@
 .sticky-cart {
   position: fixed;
   inset-inline: 0;
-  inset-block-end: var(--sticky-offset, 0px);
+  inset-block-end: var(--sticky-offset, 0);
   z-index: 20;
   padding: 0 var(--page-margin) max(var(--space-2), env(safe-area-inset-bottom));
   transform: translateY(110%);
@@ -988,7 +988,7 @@
   border-radius: 999px;
   background: var(--color-background);
   color: var(--color-foreground);
-  box-shadow: 0 0 0 1px var(--color-hairline), 0 14px 32px -16px rgb(var(--ink-rgb)/0.35);
+  box-shadow: 0 0 0 1px var(--color-hairline), 0 14px 32px -16px rgb(var(--ink-rgb)/35%);
   font-size: var(--text-sm);
 }
 
@@ -1047,7 +1047,7 @@
   font-size: var(--text-sm);
 }
 
-@media (max-width: 749px) {
+@media (width <= 749px) {
   .sticky-cart__inner {
     width: 100%;
   }

@@ -165,7 +165,7 @@
 }
 
 /* In drawer layout the toolbar's sort control handles sorting from tablet up. */
-@media (min-width: 750px) {
+@media (width >= 750px) {
   .facets-drawer .facets__sort {
     display: none;
   }

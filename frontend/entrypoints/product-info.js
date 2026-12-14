@@ -1,4 +1,4 @@
-import { cart, EVENTS, emit, routeUrl, strings, announce, prefersReducedMotion } from '@theme';
+import { announce, cart, EVENTS, emit, prefersReducedMotion, routeUrl, strings } from '@theme';
 
 /* Minimal money formatter for the client-side fallback (featured product). */
 function formatMoney(cents, format) {
@@ -28,6 +28,7 @@ class ProductInfo extends HTMLElement {
   connectedCallback() {
     this.sectionId = this.getAttribute('section-id');
     this.variants = this.#readJson('[variant-json]') || [];
+    // biome-ignore lint/suspicious/noTemplateCurlyInString: Shopify money format placeholder, not a template.
     this.moneyFormat = this.#readJson('[money-format]') || '${{amount}}';
     this.addEventListener('change', this.#onChange);
     this.addEventListener('submit', this.#onSubmit);
@@ -234,7 +235,8 @@ class ProductGallery extends HTMLElement {
     this.current = 0;
     this.prev?.addEventListener('click', () => this.#step(-1));
     this.next?.addEventListener('click', () => this.#step(1));
-    for (const dot of this.dots) dot.addEventListener('click', () => this.#scrollTo(this.items[Number(dot.getAttribute('gallery-dot'))]));
+    for (const dot of this.dots)
+      dot.addEventListener('click', () => this.#scrollTo(this.items[Number(dot.getAttribute('gallery-dot'))]));
     this.track?.addEventListener('keydown', this.#onKey);
     this.track?.addEventListener('scroll', this.#onScroll, { passive: true });
     this.addEventListener('click', this.#onZoom);
@@ -307,7 +309,12 @@ class ProductGallery extends HTMLElement {
       const active = Number(dot.getAttribute('gallery-dot')) === this.current;
       if (active) dot.setAttribute('aria-current', 'true');
       else dot.removeAttribute('aria-current');
-      if (active && dot.matches('.product-gallery__thumb')) dot.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+      if (active && dot.matches('.product-gallery__thumb'))
+        dot.scrollIntoView({
+          block: 'nearest',
+          inline: 'nearest',
+          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        });
     }
   }
 
@@ -322,7 +329,11 @@ class ProductGallery extends HTMLElement {
     if (this.isCarousel) {
       this.track.scrollTo({ left: item.offsetLeft - this.track.offsetLeft, behavior });
     } else {
-      const top = item.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 0) - 16;
+      const top =
+        item.getBoundingClientRect().top +
+        window.scrollY -
+        (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 0) -
+        16;
       // Only scroll the page when the media is out of view.
       const rect = item.getBoundingClientRect();
       if (rect.top < 0 || rect.top > window.innerHeight * 0.6) window.scrollTo({ top, behavior });

@@ -1,5 +1,5 @@
 /* Opens product quick view: fetches the quick-view section for the product URL. */
-import { on, EVENTS, openDialog, closeDialog, strings, cart } from '@theme';
+import { cart, closeDialog, EVENTS, on, openDialog, strings } from '@theme';
 
 const dialog = document.getElementById('quick-view');
 const body = dialog?.querySelector('[quick-view-body]');

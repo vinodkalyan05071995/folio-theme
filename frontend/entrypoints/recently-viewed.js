@@ -45,7 +45,9 @@ class RecentlyViewed extends HTMLElement {
   async #render() {
     const limit = Number(this.getAttribute('limit')) || 4;
     const exclude = this.getAttribute('exclude');
-    const handles = read().filter((h) => h !== exclude).slice(0, limit);
+    const handles = read()
+      .filter((h) => h !== exclude)
+      .slice(0, limit);
     if (!handles.length) return;
 
     this.#abort = new AbortController();
@@ -62,7 +64,7 @@ class RecentlyViewed extends HTMLElement {
         } catch {
           return null;
         }
-      })
+      }),
     );
 
     const cards = results.filter(Boolean);
@@ -79,11 +81,12 @@ class RecentlyViewed extends HTMLElement {
         const item = document.createElement('li');
         item.append(document.adoptNode(card));
         return item;
-      })
+      }),
     );
     this.hidden = false;
   }
 }
 
-if (!customElements.get('recently-viewed-record')) customElements.define('recently-viewed-record', RecentlyViewedRecord);
+if (!customElements.get('recently-viewed-record'))
+  customElements.define('recently-viewed-record', RecentlyViewedRecord);
 if (!customElements.get('recently-viewed')) customElements.define('recently-viewed', RecentlyViewed);

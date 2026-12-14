@@ -77,9 +77,6 @@ var HeaderMenu = class extends HTMLElement {
 		document.removeEventListener("click", this.#onDocumentClick);
 		this.removeEventListener("focusout", this.#onFocusOut);
 	}
-	#topLevel() {
-		return [...this.querySelectorAll(":scope > ul > li > [menu-details]")];
-	}
 	#onToggle = (event) => {
 		const details = event.target;
 		if (!(details instanceof HTMLDetailsElement) || !details.open) return;

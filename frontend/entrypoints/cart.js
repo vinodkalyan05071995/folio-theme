@@ -1,4 +1,4 @@
-import { cart, EVENTS, on, registerCartSection, openDialog, announce, strings, fetchSections, routeUrl } from '@theme';
+import { announce, cart, EVENTS, fetchSections, on, openDialog, registerCartSection, routeUrl, strings } from '@theme';
 
 /**
  * Cart page and cart drawer. Quantity, remove and note changes go through the
@@ -111,7 +111,8 @@ class CartItems extends HTMLElement {
     // The cart page swaps only lines and totals so accelerated checkout buttons keep working.
     const parts = ['[cart-lines]', '[cart-summary]'];
     const canPartial =
-      this.hasAttribute('partial-swap') && parts.every((s) => nextRoot.querySelector(s) && currentRoot.querySelector(s));
+      this.hasAttribute('partial-swap') &&
+      parts.every((s) => nextRoot.querySelector(s) && currentRoot.querySelector(s));
 
     if (canPartial) {
       for (const selector of parts) currentRoot.querySelector(selector).replaceWith(nextRoot.querySelector(selector));

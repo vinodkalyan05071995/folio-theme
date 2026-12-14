@@ -70,7 +70,9 @@ class MarqueeStrip extends HTMLElement {
       clone.setAttribute('marquee-clone', '');
       clone.setAttribute('aria-hidden', 'true');
       clone.inert = true;
-      clone.querySelectorAll('[data-shopify-editor-block]').forEach((el) => el.removeAttribute('data-shopify-editor-block'));
+      for (const el of clone.querySelectorAll('[data-shopify-editor-block]')) {
+        el.removeAttribute('data-shopify-editor-block');
+      }
       this.track.append(clone);
     }
 

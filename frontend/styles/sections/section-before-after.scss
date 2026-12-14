@@ -7,6 +7,7 @@
 
 .before-after__text {
   --stack-gap: var(--space-4);
+
   max-width: 36rem;
 }
 
@@ -39,7 +40,7 @@
 .before-after__label {
   position: absolute;
   inset-block-start: var(--space-4);
-  background: rgb(255 255 255 / 0.92);
+  background: rgb(255 255 255 / 92%);
   color: var(--ink);
 }
 
@@ -112,7 +113,7 @@
   outline-offset: 2px;
 }
 
-@media (min-width: 1100px) {
+@media (width >= 1100px) {
   .before-after__inner:has(.before-after__text) {
     grid-template-columns: 4fr 8fr;
     align-items: center;

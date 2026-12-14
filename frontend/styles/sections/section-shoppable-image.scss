@@ -16,7 +16,7 @@
   inset: 0;
 }
 
-@media (min-width: 750px) {
+@media (width >= 750px) {
   .shoppable__media {
     aspect-ratio: 16 / 9;
   }
@@ -40,8 +40,8 @@
   width: 2.25rem;
   height: 2.25rem;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.92);
-  box-shadow: 0 0 0 0.4rem rgb(255 255 255 / 0.35);
+  background: rgb(255 255 255 / 92%);
+  box-shadow: 0 0 0 0.4rem rgb(255 255 255 / 35%);
   transition: transform var(--duration-short) var(--ease-out);
 }
 
@@ -66,7 +66,7 @@
 
 @keyframes hotspot-pulse {
   50% {
-    box-shadow: 0 0 0 0.7rem rgb(255 255 255 / 0.15);
+    box-shadow: 0 0 0 0.7rem rgb(255 255 255 / 15%);
   }
 }
 
@@ -84,7 +84,7 @@
   inset-block: auto calc(100% + var(--space-3));
 }
 
-@media (min-width: 750px) {
+@media (width >= 750px) {
   .hotspot--end .hotspot__card {
     inset-inline-start: 0;
     transform: none;
@@ -146,7 +146,7 @@
   margin-block-start: var(--space-6);
 }
 
-@media (min-width: 750px) {
+@media (width >= 750px) {
   .shoppable__list {
     grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
     gap: var(--space-5) var(--gutter);

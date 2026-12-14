@@ -26,8 +26,7 @@
 }
 
 .product-card__badges--end {
-  inset-inline-start: auto;
-  inset-inline-end: var(--space-3);
+  inset-inline: auto var(--space-3);
   flex-direction: column;
   align-items: flex-end;
 }
@@ -63,7 +62,6 @@
   line-height: 1;
   letter-spacing: 0.06em;
   background: linear-gradient(90deg, var(--color-accent) var(--fill), var(--color-border) var(--fill));
-  -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
@@ -123,7 +121,7 @@
   height: 2.75rem;
   background: rgba(255, 255, 255, 0.94);
   color: var(--ink);
-  box-shadow: 0 0 0 1px rgb(var(--ink-rgb)/0.08), 0 8px 20px -10px rgb(var(--ink-rgb)/0.4);
+  box-shadow: 0 0 0 1px rgb(var(--ink-rgb)/8%), 0 8px 20px -10px rgb(var(--ink-rgb)/40%);
   transition: transform var(--duration-medium) var(--ease-out), opacity var(--duration-medium) var(--ease-out), background-color var(--duration-short), color var(--duration-short);
 }
 
@@ -162,7 +160,7 @@
   border-radius: var(--radius-md);
   background: var(--color-background);
   color: var(--color-foreground);
-  box-shadow: 0 0 0 1px var(--color-hairline), 0 18px 40px -18px rgb(var(--ink-rgb)/0.4);
+  box-shadow: 0 0 0 1px var(--color-hairline), 0 18px 40px -18px rgb(var(--ink-rgb)/40%);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -297,7 +295,7 @@
   transform: rotate(45deg);
 }
 
-@media (max-width: 749px) {
+@media (width <= 749px) {
   .product-card__options {
     position: fixed;
     inset: 0;
@@ -307,7 +305,7 @@
     display: block;
     position: absolute;
     inset: 0;
-    background: rgb(var(--ink-rgb)/0.45);
+    background: rgb(var(--ink-rgb)/45%);
   }
   .product-card__options-panel {
     position: absolute;
@@ -319,12 +317,12 @@
     box-shadow: none;
   }
 }
-@media (max-width: 749px) and (prefers-reduced-motion: no-preference) {
+@media (width <= 749px) and (prefers-reduced-motion: no-preference) {
   .product-card__options:not([hidden]) .product-card__options-panel {
     animation: card-sheet-in var(--duration-medium) var(--ease-out);
   }
 }
-@media (max-width: 749px) {
+@media (width <= 749px) {
   .product-card__options-body {
     max-height: 50dvh;
   }
@@ -354,7 +352,7 @@
   box-shadow: 0 0 0 1px var(--color-hairline);
 }
 
-@media (hover: none), (max-width: 749px) {
+@media (hover: none), (width <= 749px) {
   .product-card__actions--desktop-only {
     display: none;
   }
@@ -374,7 +372,7 @@
   color: var(--color-foreground-muted);
 }
 
-@media (hover: none), (max-width: 749px) {
+@media (hover: none), (width <= 749px) {
   .product-card__action:disabled {
     opacity: 0.5;
   }
@@ -387,7 +385,7 @@
   opacity: 0.4;
 }
 
-@media (hover: hover) and (min-width: 750px) {
+@media (hover: hover) and (width >= 750px) {
   .product-card__action {
     opacity: 0;
     transform: translateY(0.5rem) scale(0.9);
@@ -412,7 +410,7 @@
 /* ---------- Quick view dialog ----------
    A bottom sheet on small screens, a centred modal from tablet up. */
 .quick-view-dialog {
-  inset: auto 0 0 0;
+  inset: auto 0 0;
   width: 100%;
   max-width: 100%;
   height: auto;
@@ -518,7 +516,7 @@
   font-size: var(--text-sm);
 }
 
-@media (min-width: 750px) {
+@media (width >= 750px) {
   /* inset: 0 with height: auto would stretch a fixed dialog to the viewport. */
   .quick-view-dialog {
     inset: 0;

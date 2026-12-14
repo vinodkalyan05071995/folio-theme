@@ -59,7 +59,8 @@ class PredictiveSearch extends HTMLElement {
       const response = await fetch(url, { signal: this.#controller.signal });
       if (!response.ok) throw new Error(String(response.status));
       const text = await response.text();
-      const html = new DOMParser().parseFromString(text, 'text/html').querySelector('[predictive-results]')?.outerHTML || '';
+      const html =
+        new DOMParser().parseFromString(text, 'text/html').querySelector('[predictive-results]')?.outerHTML || '';
       this.#cache.set(key, html);
       this.#render(html);
     } catch (error) {

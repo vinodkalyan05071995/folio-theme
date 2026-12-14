@@ -66,8 +66,7 @@
 }
 
 .tile__body--split {
-  flex-direction: row;
-  flex-wrap: wrap;
+  flex-flow: row wrap;
   align-items: end;
   justify-content: space-between;
 }

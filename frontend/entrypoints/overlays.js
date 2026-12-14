@@ -17,7 +17,10 @@ function setStored(key, value) {
 }
 
 function getCookie(name) {
-  return document.cookie.split('; ').find((row) => row.startsWith(`${name}=`))?.split('=')[1];
+  return document.cookie
+    .split('; ')
+    .find((row) => row.startsWith(`${name}=`))
+    ?.split('=')[1];
 }
 
 function inEditorPreview(el) {
@@ -47,6 +50,7 @@ class AgeGate extends HTMLElement {
     if (event.target.closest('[age-confirm]')) {
       const days = Number(this.getAttribute('days')) || 30;
       if (!window.Shopify?.designMode) {
+        // biome-ignore lint/suspicious/noDocumentCookie: Cookie Store API is missing in Safari and Firefox.
         document.cookie = `folio_age_ok=1; max-age=${days * 86400}; path=/; SameSite=Lax`;
       }
       this.dialog.close();

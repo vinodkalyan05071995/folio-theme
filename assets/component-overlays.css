@@ -12,7 +12,7 @@
 }
 
 .overlay-dialog::backdrop {
-  background: rgb(var(--ink-rgb)/0.55);
+  background: rgb(var(--ink-rgb)/55%);
   backdrop-filter: blur(6px);
 }
 
@@ -72,7 +72,7 @@
   inset: 0;
 }
 
-@media (min-width: 750px) {
+@media (width >= 750px) {
   .overlay-dialog--popup:has(.overlay-dialog__media)[open] {
     display: grid;
     grid-template-columns: 1fr 1.2fr;

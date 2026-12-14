@@ -187,7 +187,7 @@ document.addEventListener(
     event.preventDefault();
     closeDialog(event.target);
   },
-  true
+  true,
 );
 
 /* ---------- Animated <details> ----------
