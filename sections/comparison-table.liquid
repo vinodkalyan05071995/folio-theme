@@ -66,9 +66,35 @@
 
 {% stylesheet %}
   .comparison__card {
+    position: relative;
     border-radius: var(--radius-lg);
     background: var(--color-surface);
     overflow: hidden;
+    timeline-scope: --comparison-x;
+  }
+
+  /* Scroll hint: a fade on the trailing edge while more columns are hidden. */
+  .comparison__card::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: var(--space-8);
+    background: linear-gradient(to right, transparent, var(--color-surface));
+    opacity: 0;
+    pointer-events: none;
+    animation: comparison-fade linear both;
+    animation-timeline: --comparison-x;
+  }
+
+  @keyframes comparison-fade {
+    0%,
+    85% {
+      opacity: 1;
+    }
+
+    100% {
+      opacity: 0;
+    }
   }
 
   .comparison__title {
@@ -84,6 +110,7 @@
     overflow-x: auto;
     scrollbar-width: thin;
     overscroll-behavior-x: contain;
+    scroll-timeline: --comparison-x inline;
   }
 
   .comparison__table {
@@ -122,10 +149,11 @@
   }
 
   .comparison__row-label {
+    min-width: 6rem;
     border-inline-end: 1px solid var(--color-hairline);
     font-weight: var(--font-body-weight-medium);
     color: var(--color-foreground-muted);
-    white-space: nowrap;
+    overflow-wrap: break-word;
   }
 
   .comparison__product {
@@ -279,7 +307,7 @@
           "type": "column",
           "settings": {
             "label": "Typical alternative",
-            "values": "Cotton blend\n160 gsm\nHand wash\n—"
+            "values": "Cotton blend\n160 gsm\nHand wash"
           }
         }
       ]

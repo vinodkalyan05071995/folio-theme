@@ -1,5 +1,12 @@
 {% render 'vite-tag' with 'scroll-rail.js' %}
 
+{%- liquid
+  assign item_tag = 'h3'
+  if section.settings.title == blank
+    assign item_tag = 'h2'
+  endif
+-%}
+
 <div class="timeline section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <scroll-rail class="timeline__inner page-width">
     {%- if section.settings.title != blank or section.settings.text != blank -%}
@@ -27,7 +34,7 @@
           {%- endif -%}
           <div class="timeline__text">
             {%- if block.settings.title != blank -%}
-              <h3 class="timeline__title">{{ block.settings.title }}</h3>
+              <{{ item_tag }} class="timeline__title">{{ block.settings.title }}</{{ item_tag }}>
             {%- endif -%}
             {%- if block.settings.text != blank -%}
               <div class="timeline__body">{{ block.settings.text }}</div>

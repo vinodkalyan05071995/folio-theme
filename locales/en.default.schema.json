@@ -289,7 +289,7 @@
       "show_count": "Show product count",
       "image_info": "Uses the collection image when empty",
       "note": "Note",
-      "note_info": "Short italic text shown next to the collection"
+      "note_info": "Short text shown next to the collection title"
     },
     "pull_quote": {
       "name": "Pull quote",
@@ -320,6 +320,10 @@
     "custom_liquid": {
       "info": "Add app snippets or other code to create advanced customizations.",
       "full_width": "Use full page width"
+    },
+    "apps": {
+      "name": "Apps",
+      "info": "Add blocks from installed apps. The section stays hidden until it has a block."
     },
     "not_found": {
       "name": "Page not found"

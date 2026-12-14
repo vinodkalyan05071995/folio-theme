@@ -177,7 +177,13 @@
                 </div>
               {%- endif -%}
               <button type="submit" class="button button--secondary localization-form__submit" localization-submit>
-                {{- 'footer.update_region' | t -}}
+                {%- if localization.available_countries.size > 1 and localization.available_languages.size > 1 -%}
+                  {{- 'footer.update_region' | t -}}
+                {%- elsif localization.available_countries.size > 1 -%}
+                  {{- 'footer.update_country' | t -}}
+                {%- else -%}
+                  {{- 'footer.update_language' | t -}}
+                {%- endif -%}
               </button>
             {%- endform -%}
           </localization-form>

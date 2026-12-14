@@ -1,4 +1,4 @@
-<div class="product-custom-liquid" {{ block.shopify_attributes }}>
+<div class="product-custom-liquid" {% if block.settings.liquid == blank %}hidden{% endif %} {{ block.shopify_attributes }}>
   {{ block.settings.liquid }}
 </div>
 

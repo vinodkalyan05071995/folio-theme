@@ -95,7 +95,8 @@
                 >
               </div>
             </div>
-            <p class="facet__hint text-sm text-muted">{{ 'facets.max_price_html' | t: price: filter.range_max | money }}</p>
+            {%- assign range_max_money = filter.range_max | money -%}
+            <p class="facet__hint text-sm text-muted">{{ 'facets.max_price_html' | t: price: range_max_money }}</p>
           </fieldset>
 
         {%- else -%}

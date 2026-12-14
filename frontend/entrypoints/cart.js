@@ -107,21 +107,36 @@ class CartItems extends HTMLElement {
     const active = document.activeElement;
     const hadFocus = Boolean(active && this.contains(active));
     const activeId = hadFocus ? active.id : '';
+    // Quantity buttons have no id; find the same one again by line key and direction.
+    const qtyLine = hadFocus
+      ? active.closest('quantity-input')?.querySelector('[cart-qty]')?.getAttribute('line-key')
+      : null;
+    const qtyStep = hadFocus ? active.getAttribute('qty-step') : null;
 
-    // The cart page swaps only lines and totals so accelerated checkout buttons keep working.
+    // Lines, totals and any [cart-swap] part are replaced in place so accelerated
+    // checkout buttons keep working; an empty/filled change swaps the whole root.
     const parts = ['[cart-lines]', '[cart-summary]'];
     const canPartial =
       this.hasAttribute('partial-swap') &&
       parts.every((s) => nextRoot.querySelector(s) && currentRoot.querySelector(s));
 
     if (canPartial) {
-      for (const selector of parts) currentRoot.querySelector(selector).replaceWith(nextRoot.querySelector(selector));
+      for (const selector of [...parts, '[cart-swap]']) {
+        const next = nextRoot.querySelector(selector);
+        const current = currentRoot.querySelector(selector);
+        if (next && current) current.replaceWith(next);
+      }
     } else {
       currentRoot.replaceWith(nextRoot);
     }
 
     if (!hadFocus || (active.isConnected && this.contains(active))) return;
-    const restored = activeId ? document.getElementById(activeId) : null;
+    let restored = activeId ? document.getElementById(activeId) : null;
+    if (!restored && qtyLine && qtyStep) {
+      restored = this.querySelector(`[cart-qty][line-key="${CSS.escape(qtyLine)}"]`)
+        ?.closest('quantity-input')
+        ?.querySelector(`[qty-step="${qtyStep}"]`);
+    }
     if (restored && this.contains(restored)) {
       restored.focus({ preventScroll: true });
     } else {

@@ -37,7 +37,16 @@
           <a class="link-plain" href="{{ item.url }}">{{ item.product.title | escape }}</a>
         </h3>
 
-        {%- unless item.product.has_only_default_variant -%}
+        {%- liquid
+          # A single-variant product whose one option is "Title" has no real choice to show.
+          assign show_options = true
+          if item.product.has_only_default_variant
+            assign show_options = false
+          elsif item.product.variants.size == 1 and item.product.options.size == 1 and item.product.options.first == 'Title'
+            assign show_options = false
+          endif
+        -%}
+        {%- if show_options -%}
           <dl class="cart-line__meta">
             {%- for option in item.options_with_values -%}
               <div>
@@ -46,7 +55,7 @@
               </div>
             {%- endfor -%}
           </dl>
-        {%- endunless -%}
+        {%- endif -%}
 
         {%- if item.properties.size > 0 -%}
           <dl class="cart-line__meta">

@@ -3,8 +3,7 @@
   assign current_variant = product.selected_or_first_available_variant
 -%}
 
-<div class="product-details-block" {{ block.shopify_attributes }}>
-  <dl class="product-details" region-id="details-{{ block.id }}">
+{%- capture pairs -%}
     {%- if block.settings.show_vendor and product.vendor != blank -%}
       <div class="product-details__pair">
         <dt class="product-details__label">{{ 'products.details.vendor' | t }}</dt>
@@ -39,7 +38,10 @@
         </dd>
       </div>
     {%- endif -%}
-  </dl>
+{%- endcapture -%}
+
+<div class="product-details-block" region-id="details-{{ block.id }}" {% if pairs == blank %}hidden{% endif %} {{ block.shopify_attributes }}>
+  <dl class="product-details">{{ pairs }}</dl>
 </div>
 
 {% schema %}

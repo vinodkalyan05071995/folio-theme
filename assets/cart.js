@@ -89,11 +89,18 @@ var CartItems = class extends HTMLElement {
 		const active = document.activeElement;
 		const hadFocus = Boolean(active && this.contains(active));
 		const activeId = hadFocus ? active.id : "";
+		const qtyLine = hadFocus ? active.closest("quantity-input")?.querySelector("[cart-qty]")?.getAttribute("line-key") : null;
+		const qtyStep = hadFocus ? active.getAttribute("qty-step") : null;
 		const parts = ["[cart-lines]", "[cart-summary]"];
-		if (this.hasAttribute("partial-swap") && parts.every((s) => nextRoot.querySelector(s) && currentRoot.querySelector(s))) for (const selector of parts) currentRoot.querySelector(selector).replaceWith(nextRoot.querySelector(selector));
+		if (this.hasAttribute("partial-swap") && parts.every((s) => nextRoot.querySelector(s) && currentRoot.querySelector(s))) for (const selector of [...parts, "[cart-swap]"]) {
+			const next = nextRoot.querySelector(selector);
+			const current = currentRoot.querySelector(selector);
+			if (next && current) current.replaceWith(next);
+		}
 		else currentRoot.replaceWith(nextRoot);
 		if (!hadFocus || active.isConnected && this.contains(active)) return;
-		const restored = activeId ? document.getElementById(activeId) : null;
+		let restored = activeId ? document.getElementById(activeId) : null;
+		if (!restored && qtyLine && qtyStep) restored = this.querySelector(`[cart-qty][line-key="${CSS.escape(qtyLine)}"]`)?.closest("quantity-input")?.querySelector(`[qty-step="${qtyStep}"]`);
 		if (restored && this.contains(restored)) restored.focus({ preventScroll: true });
 		else this.querySelector("[cart-heading]")?.focus({ preventScroll: true });
 	}

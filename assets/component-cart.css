@@ -64,7 +64,7 @@ cart-items[aria-busy=true] [cart-summary] {
 
 .cart-line__meta {
   display: grid;
-  gap: 0.1rem;
+  gap: var(--space-1);
   font-size: var(--text-sm);
   color: var(--color-foreground-muted);
 }
@@ -107,7 +107,7 @@ cart-items[aria-busy=true] [cart-summary] {
 .cart-line__total {
   display: grid;
   justify-items: end;
-  gap: 0.1rem;
+  gap: var(--space-1);
   padding-inline-end: var(--space-2);
   font-variant-numeric: tabular-nums;
   text-align: end;
@@ -145,14 +145,20 @@ cart-items[aria-busy=true] [cart-summary] {
   font-variant-numeric: tabular-nums;
 }
 
+/* Phones: text-xl keeps "Estimated total" and the currency on one line each. */
 .cart-summary__total {
   font-family: var(--font-display-family);
   font-weight: var(--font-display-weight);
-  font-size: var(--display-sm);
+  font-size: var(--text-xl);
   letter-spacing: var(--font-display-tracking);
   line-height: 1.15;
 }
 
+@media (width >= 750px) {
+  .cart-page .cart-summary__total {
+    font-size: var(--display-sm);
+  }
+}
 .cart-summary__note a {
   color: inherit;
 }
@@ -294,8 +300,12 @@ cart-items[aria-busy=true] [cart-summary] {
   gap: var(--space-3);
 }
 
-.cart-drawer .cart-summary__total {
-  font-size: var(--text-xl);
+.cart-drawer__dynamic {
+  width: 100%;
+}
+
+.cart-drawer__dynamic:empty {
+  display: none;
 }
 
 .cart-empty--drawer {

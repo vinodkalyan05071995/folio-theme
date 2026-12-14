@@ -79,7 +79,9 @@
   width: min(18rem, 70vw);
   padding: var(--space-3);
   border-radius: var(--radius-md);
-  transform: translateX(-50%);
+
+  /* Shifting by the dot's own percentage keeps the card inside the image at any position. */
+  transform: translateX(calc(-1 * var(--hotspot-x, 50%)));
 }
 
 .hotspot--above .hotspot__card {

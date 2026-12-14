@@ -52,12 +52,16 @@
     button.setAttribute('aria-pressed', String(!paused));
   });
 
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    for (const video of document.querySelectorAll('.tile--video video[autoplay]')) {
-      video.pause();
-      video.parentElement.parentElement.querySelector('[video-toggle]')?.setAttribute('aria-pressed', 'true');
+  // Reduced motion: tile videos start paused and the control shows it.
+  const pauseTileVideos = (scope) => {
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    for (const button of scope.querySelectorAll('[video-toggle]')) {
+      button.parentElement.querySelector('video')?.pause();
+      button.setAttribute('aria-pressed', 'true');
     }
-  }
+  };
+  pauseTileVideos(document);
+  document.addEventListener('shopify:section:load', (event) => pauseTileVideos(event.target));
 {% endjavascript %}
 
 {% schema %}

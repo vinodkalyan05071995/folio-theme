@@ -170,12 +170,14 @@
     "country": "Country/region",
     "language": "Language",
     "update_region": "Update country and language",
+    "update_country": "Update country/region",
+    "update_language": "Update language",
     "payment_methods": "Payment methods"
   },
   "search": {
     "dialog_title": "Search",
     "label": "Search the store",
-    "placeholder": "What are you looking for?",
+    "placeholder": "Search",
     "submit": "Search",
     "suggestions": "Suggestions",
     "products": "Products",
@@ -212,6 +214,9 @@
     },
     "before_after": {
       "slider_label": "Compare {{ before }} and {{ after }}"
+    },
+    "logo_list": {
+      "logo": "Logo"
     },
     "comparison": {
       "column_fallback": "Column",

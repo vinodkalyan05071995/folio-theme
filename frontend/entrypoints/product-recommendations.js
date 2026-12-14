@@ -16,8 +16,10 @@ class ProductRecommendations extends HTMLElement {
       },
       { rootMargin: '0px 0px 400px 0px' },
     );
-    // A hidden element has no box to observe; watch its parent instead.
-    this.#observer.observe(this.hidden ? this.parentElement : this);
+    // A hidden element (or its collapsed block wrapper) has no box; watch the nearest ancestor that does.
+    let target = this;
+    while (target.parentElement && target.getClientRects().length === 0) target = target.parentElement;
+    this.#observer.observe(target);
   }
 
   disconnectedCallback() {

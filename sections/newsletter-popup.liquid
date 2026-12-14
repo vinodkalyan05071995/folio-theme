@@ -7,7 +7,7 @@
       preview="{{ section.settings.preview_in_editor }}"
     {% endif %}
   >
-    <dialog class="overlay-dialog overlay-dialog--popup color-{{ section.settings.color_scheme }}" aria-labelledby="PopupTitle-{{ section.id }}" popup-dialog light-dismiss>
+    <dialog class="overlay-dialog overlay-dialog--popup color-{{ section.settings.color_scheme }}" aria-labelledby="PopupTitle-{{ section.id }}" popup-dialog light-dismiss scroll-lock>
       <button type="button" class="icon-button overlay-dialog__close" close-dialog aria-label="{{ 'accessibility.close' | t }}">
         {%- render 'icon', name: 'close' -%}
       </button>
@@ -18,9 +18,9 @@
       {%- endif -%}
       <div class="overlay-dialog__inner">
         {%- if section.settings.title != blank -%}
-          <h2 class="display-sm" id="PopupTitle-{{ section.id }}" tabindex="-1">{{ section.settings.title }}</h2>
+          <h2 class="display-sm" id="PopupTitle-{{ section.id }}" tabindex="-1" autofocus>{{ section.settings.title }}</h2>
         {%- else -%}
-          <h2 class="visually-hidden" id="PopupTitle-{{ section.id }}" tabindex="-1">{{ 'general.newsletter.title' | t }}</h2>
+          <h2 class="visually-hidden" id="PopupTitle-{{ section.id }}" tabindex="-1" autofocus>{{ 'general.newsletter.title' | t }}</h2>
         {%- endif -%}
         {%- if section.settings.text != blank -%}
           <div class="text-muted">{{ section.settings.text }}</div>

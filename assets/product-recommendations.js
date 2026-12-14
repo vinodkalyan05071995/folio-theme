@@ -12,7 +12,9 @@ var ProductRecommendations = class extends HTMLElement {
 			this.#observer.disconnect();
 			this.#load();
 		}, { rootMargin: "0px 0px 400px 0px" });
-		this.#observer.observe(this.hidden ? this.parentElement : this);
+		let target = this;
+		while (target.parentElement && target.getClientRects().length === 0) target = target.parentElement;
+		this.#observer.observe(target);
 	}
 	disconnectedCallback() {
 		this.#observer?.disconnect();

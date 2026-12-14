@@ -60,16 +60,14 @@
   font-size: var(--display-sm);
   letter-spacing: var(--font-display-tracking);
   line-height: 1.05;
-  overflow-wrap: anywhere;
+  min-width: 0;
+  overflow-wrap: break-word;
   transition: color var(--duration-short), transform var(--duration-medium) var(--ease-out);
 }
 
 .contents__count {
   grid-area: count;
   font-size: var(--text-sm);
-}
-
-.contents__count {
   opacity: 0.75;
 }
 

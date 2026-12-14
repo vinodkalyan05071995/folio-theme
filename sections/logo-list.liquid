@@ -10,7 +10,7 @@
           assign alt = block.settings.name | default: logo.alt | escape
         -%}
         <li class="logo-list__item" {{ block.shopify_attributes }}>
-          {%- if block.settings.link != blank -%}<a class="logo-list__link" href="{{ block.settings.link }}"{% if alt == blank %} aria-label="{{ shop.name | escape }}"{% endif %}>{%- endif -%}
+          {%- if block.settings.link != blank -%}<a class="logo-list__link" href="{{ block.settings.link }}"{% if alt == blank %} aria-label="{{ 'sections.logo_list.logo' | t }}"{% endif %}>{%- endif -%}
           {%- if logo != blank -%}
             {%- assign logo_w = section.settings.logo_height | times: logo.aspect_ratio | round -%}
             {{ logo | image_url: width: 400 | image_tag: alt: alt, loading: 'lazy', width: logo_w, height: section.settings.logo_height, class: 'logo-list__image' }}

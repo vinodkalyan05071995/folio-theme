@@ -28,10 +28,15 @@
 }
 
 .marquee__viewport {
+  --marquee-fade: var(--space-6);
+
   flex: 1;
   min-width: 0;
   overflow: hidden;
   padding-block: var(--space-1);
+
+  /* Items fade at both ends instead of being cut off hard beside the control. */
+  mask-image: linear-gradient(to right, transparent, currentcolor var(--marquee-fade), currentcolor calc(100% - var(--marquee-fade)), transparent);
 }
 
 .marquee__track {
@@ -159,6 +164,10 @@
 
 /* Reduced motion: one static, wrapping copy. */
 @media (prefers-reduced-motion: reduce) {
+  .marquee__viewport {
+    mask-image: none;
+  }
+
   .marquee__track {
     width: auto;
     animation: none;

@@ -1,4 +1,4 @@
-<div class="product-text product-text--{{ block.settings.style }} rte" {{ block.shopify_attributes }}>
+<div class="product-text product-text--{{ block.settings.style }} rte" {% if block.settings.text == blank %}hidden{% endif %} {{ block.shopify_attributes }}>
   {{ block.settings.text }}
 </div>
 

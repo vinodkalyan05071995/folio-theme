@@ -1,6 +1,6 @@
 {%- assign product = closest.product -%}
 
-<div class="product-description rte{% if block.settings.drop_cap %} drop-cap{% endif %}" {{ block.shopify_attributes }}>
+<div class="product-description rte{% if block.settings.drop_cap %} drop-cap{% endif %}" {% if product != blank and product.description == blank %}hidden{% endif %} {{ block.shopify_attributes }}>
   {%- if product != blank -%}
     {{ product.description }}
   {%- else -%}

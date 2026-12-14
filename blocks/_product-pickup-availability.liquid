@@ -4,8 +4,8 @@
   assign pickup_locations = current_variant.store_availabilities | where: 'pick_up_enabled', true
 -%}
 
-<div class="pickup" {{ block.shopify_attributes }}>
-  <div region-id="pickup-{{ block.id }}">
+<div class="pickup" region-id="pickup-{{ block.id }}" {% if pickup_locations.size == 0 %}hidden{% endif %} {{ block.shopify_attributes }}>
+  <div>
     {%- if pickup_locations.size > 0 -%}
       {%- assign first_location = pickup_locations.first -%}
       <div class="pickup__summary">

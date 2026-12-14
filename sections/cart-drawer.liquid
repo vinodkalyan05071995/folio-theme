@@ -8,9 +8,9 @@
   light-dismiss
   scroll-lock
 >
-  <cart-items class="cart-drawer__inner" section-id="{{ section.id }}" drawer>
+  <cart-items class="cart-drawer__inner" section-id="{{ section.id }}" drawer partial-swap>
     <div class="cart-drawer__root" cart-root>
-      <div class="drawer__header">
+      <div class="drawer__header" cart-swap>
         <h2 class="drawer__title" id="CartDrawerTitle" tabindex="-1" cart-heading>
           {{- 'cart.title' | t -}}
           {%- if cart.item_count > 0 %}
@@ -54,6 +54,11 @@
             <button type="submit" name="checkout" form="CartDrawerForm" class="button button--full">
               {{- 'cart.checkout' | t -}}
             </button>
+            {%- if section.settings.show_additional_checkout_buttons and additional_checkout_buttons -%}
+              <div class="cart-drawer__dynamic" cart-dynamic>
+                {{ content_for_additional_checkout_buttons }}
+              </div>
+            {%- endif -%}
           </div>
         </div>
       {%- else -%}
@@ -70,6 +75,14 @@
 {% schema %}
 {
   "name": "t:sections.cart_drawer.name",
-  "settings": []
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_additional_checkout_buttons",
+      "label": "t:sections.cart.show_additional_checkout_buttons",
+      "info": "t:sections.cart.show_additional_checkout_buttons_info",
+      "default": true
+    }
+  ]
 }
 {% endschema %}

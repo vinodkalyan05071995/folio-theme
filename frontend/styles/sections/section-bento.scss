@@ -86,12 +86,15 @@
   height: 100%;
 }
 
-.tile__body--text .tile__content {
-  justify-content: space-between;
-}
+/* Phones stack the text; from tablet up the title and the rest pin to the tile's ends. */
+@media (width >= 750px) {
+  .tile__body--text .tile__content {
+    justify-content: space-between;
+  }
 
-.tile__body--text .tile__title {
-  margin-block-end: auto;
+  .tile__body--text .tile__title {
+    margin-block-end: auto;
+  }
 }
 
 .tile__title {
@@ -174,6 +177,14 @@
   font-weight: var(--font-body-weight-medium);
   letter-spacing: 0;
   line-height: 1.3;
+}
+
+/* App blocks have no tile markup of their own; give them the tile frame so the grid holds. */
+.bento > .shopify-block > :not(.tile) {
+  overflow: hidden;
+  padding: clamp(1.25rem, 2.2vw, var(--space-6));
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
 }
 
 .tile__pause {

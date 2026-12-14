@@ -21,6 +21,10 @@
   capture sizes
     render 'grid-sizes', cols: cols, tablet_cols: 2, mobile_cols: mobile_cols, mobile_sizes: mobile_sizes
   endcapture
+  assign item_tag = 'h3'
+  if section.settings.title == blank
+    assign item_tag = 'h2'
+  endif
 -%}
 
 {%- if slider -%}
@@ -69,7 +73,7 @@
           {%- endif -%}
           <div class="multicolumn__text">
             {%- if block.settings.title != blank -%}
-              <h3 class="multicolumn__title">{{ block.settings.title }}</h3>
+              <{{ item_tag }} class="multicolumn__title">{{ block.settings.title }}</{{ item_tag }}>
             {%- endif -%}
             {%- if block.settings.text != blank -%}
               <div class="multicolumn__body">{{ block.settings.text }}</div>

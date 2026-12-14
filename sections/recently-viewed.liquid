@@ -10,7 +10,9 @@
   <div class="page-width">
     {%- if section.settings.title != blank -%}
       <div class="section-heading">
-        <h2 class="section-heading__text">{{ section.settings.title }}</h2>
+        <div class="section-heading__text">
+          <h2>{{ section.settings.title }}</h2>
+        </div>
       </div>
     {%- endif -%}
     <ul

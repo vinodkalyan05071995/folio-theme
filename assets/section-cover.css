@@ -72,6 +72,7 @@
   margin-block-start: calc(var(--display-xl) * -1.1);
   margin-inline-end: var(--space-7);
   padding: var(--space-5) var(--space-5) 0 0;
+  border-start-end-radius: var(--radius-lg);
   background: var(--color-background);
 }
 
@@ -119,6 +120,8 @@
   .cover--overlap.cover--media-start .cover__panel {
     grid-column: 6/-1;
     padding: var(--space-7) 0 var(--space-6) var(--space-7);
+    border-start-start-radius: var(--radius-lg);
+    border-start-end-radius: 0;
   }
   .cover--overlap.cover--media-start .cover__caption {
     justify-self: start;

@@ -3,7 +3,7 @@
   assign paragraphs = block.settings.stats | replace: '</p>', '<br />' | newline_to_br | split: '<br />'
 -%}
 
-<ul class="product-stats" role="list" {{ block.shopify_attributes }}>
+{%- capture items -%}
   {%- assign shown = 0 -%}
   {%- for paragraph in paragraphs -%}
     {%- liquid
@@ -27,7 +27,9 @@
       <span class="product-stats__label">{{ label | escape }}</span>
     </li>
   {%- endfor -%}
-</ul>
+{%- endcapture -%}
+
+<ul class="product-stats" role="list" {% if items == blank %}hidden{% endif %} {{ block.shopify_attributes }}>{{ items }}</ul>
 
 {% schema %}
 {

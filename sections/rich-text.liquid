@@ -23,6 +23,8 @@
               {{- block.settings.label | escape -}}
             </a>
           </p>
+        {%- when 'custom_liquid' -%}
+          <div class="custom-liquid-block" {{ block.shopify_attributes }}>{{ block.settings.custom_liquid }}</div>
         {%- when '@app' -%}
           {% render block %}
       {%- endcase -%}
@@ -203,6 +205,18 @@
             }
           ],
           "default": "secondary"
+        }
+      ]
+    },
+    {
+      "type": "custom_liquid",
+      "name": "t:labels.custom_liquid",
+      "settings": [
+        {
+          "type": "liquid",
+          "id": "custom_liquid",
+          "label": "t:labels.liquid",
+          "info": "t:sections.custom_liquid.info"
         }
       ]
     },

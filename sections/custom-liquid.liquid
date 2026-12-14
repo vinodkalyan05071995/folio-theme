@@ -1,6 +1,8 @@
-<div class="custom-liquid section color-{{ section.settings.color_scheme }}{% if section.settings.full_width == false %} page-width{% endif %}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
-  {{ section.settings.custom_liquid }}
-</div>
+{%- if section.settings.custom_liquid != blank or request.design_mode -%}
+  <div class="custom-liquid section color-{{ section.settings.color_scheme }}{% if section.settings.full_width == false %} page-width{% endif %}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+    {{ section.settings.custom_liquid }}
+  </div>
+{%- endif -%}
 
 {% schema %}
 {

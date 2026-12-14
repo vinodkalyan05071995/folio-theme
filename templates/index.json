@@ -1,270 +1,596 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "slideshow_ibDt9W": {
+    "lab-cover": {
+      "type": "cover",
+      "settings": {}
+    },
+    "lab-slideshow": {
       "type": "slideshow",
+      "settings": {},
       "blocks": {
-        "slide_t3MQCz": {
+        "slide_1": {
           "type": "_slide",
           "settings": {
             "tag": "New season",
             "title": "Lead with your strongest image",
             "text": "<p>Use each slide for a collection, a launch or a story.</p>",
             "button_label": "Shop now",
-            "button_link": "",
-            "text_position": "bottom-start",
             "color_scheme": "scheme-2"
-          },
-          "blocks": {}
+          }
         },
-        "slide_TejgnH": {
+        "slide_2": {
           "type": "_slide",
           "settings": {
-            "tag": "",
             "title": "Add a second slide",
             "text": "<p>Show a different collection or a seasonal offer.</p>",
             "button_label": "Explore",
-            "button_link": "",
             "text_position": "bottom-end",
             "color_scheme": "scheme-5"
-          },
-          "blocks": {}
-        },
-        "slide_iQFUKy": {
-          "type": "_slide",
-          "settings": {
-            "tag": "",
-            "title": "Add a second slide",
-            "text": "<p>Show a different collection or a seasonal offer.</p>",
-            "button_label": "Explore",
-            "button_link": "",
-            "text_position": "bottom-end",
-            "color_scheme": "scheme-5"
-          },
-          "blocks": {}
-        },
-        "slide_WeAcit": {
-          "type": "_slide",
-          "settings": {
-            "tag": "",
-            "title": "Add a second slide",
-            "text": "<p>Show a different collection or a seasonal offer.</p>",
-            "button_label": "Explore",
-            "button_link": "",
-            "text_position": "bottom-end",
-            "color_scheme": "scheme-5"
-          },
-          "blocks": {}
+          }
         }
       },
       "block_order": [
-        "slide_t3MQCz",
-        "slide_TejgnH",
-        "slide_iQFUKy",
-        "slide_WeAcit"
-      ],
-      "name": "t:sections.slideshow.name",
-      "settings": {
-        "layout": "panel",
-        "height": "large",
-        "autoplay": false,
-        "speed": 6,
-        "label": ""
-      }
+        "slide_1",
+        "slide_2"
+      ]
     },
-    "bento_hero": {
+    "lab-bento": {
       "type": "bento",
+      "settings": {},
       "blocks": {
         "hero": {
           "type": "_tile-image",
           "settings": {
-            "text_position": "overlay",
-            "overlay": 35,
-            "tag": "",
-            "title": "Make a bold first impression",
-            "text": "<p>Pair your best image with a short line about the collection.</p>",
-            "button_label": "Shop now",
-            "button_link": "",
             "span": "8",
             "rows": "3",
             "span_mobile": "2",
             "rows_mobile": "3",
+            "title": "Make a bold first impression",
+            "text": "<p>Pair your best image with a short line about the collection.</p>",
+            "button_label": "Shop now",
             "color_scheme": "scheme-3"
-          },
-          "blocks": {}
+          }
         },
         "intro": {
           "type": "_tile-text",
           "settings": {
-            "tag": "New season",
-            "title": "Introduce what's new",
-            "text": "<p>Use this tile for a short announcement or the idea behind a drop.</p>",
-            "button_label": "",
-            "button_link": "",
-            "title_size": "display-md",
             "span": "4",
             "rows": "2",
             "span_mobile": "2",
             "rows_mobile": "2",
+            "title": "Introduce what's new",
+            "text": "<p>Use this tile for a short announcement or the idea behind a drop.</p>",
+            "button_label": "See the drop",
             "color_scheme": "scheme-4"
-          },
-          "blocks": {}
+          }
         },
         "collection": {
           "type": "_tile-collection",
           "settings": {
-            "collection": "",
-            "tag": "",
             "span": "4",
             "rows": "1",
-            "span_mobile": "2",
+            "span_mobile": "1",
             "rows_mobile": "2",
             "color_scheme": "scheme-5"
-          },
-          "blocks": {}
+          }
         }
       },
       "block_order": [
         "hero",
         "intro",
         "collection"
-      ],
-      "settings": {
-        "title": "",
-        "row_height": 220,
-        "gap": 12,
-        "color_scheme": "scheme-1"
-      }
+      ]
     },
-    "featured_collection": {
+    "lab-image-banner": {
+      "type": "image-banner",
+      "settings": {}
+    },
+    "lab-featured-collection": {
       "type": "featured-collection",
       "settings": {
-        "title": "New arrivals",
-        "text": "",
+        "collection": "all"
+      }
+    },
+    "lab-featured-collection-slider": {
+      "type": "featured-collection",
+      "settings": {
         "collection": "all",
-        "products_to_show": 8,
-        "show_view_all": true,
-        "columns_desktop": 4,
-        "columns_mobile": "2",
-        "feature_every": 0,
-        "color_scheme": "scheme-1"
+        "layout": "slider",
+        "title": "Featured products, slider"
       }
     },
-    "before_after_qBRYW3": {
-      "type": "before-after",
-      "name": "t:sections.before_after.name",
-      "settings": {
-        "title": "Before and after",
-        "text": "<p>Drag the slider to compare two images, such as a product before and after use.</p>",
-        "label_before": "Before",
-        "label_after": "After",
-        "start": 50,
-        "ratio": "4 / 3",
-        "color_scheme": ""
-      }
-    },
-    "countdown_89eRh7": {
-      "type": "countdown",
-      "name": "t:sections.countdown.name",
-      "settings": {
-        "end_date": "2027-01-01",
-        "after_end": "hide",
-        "ended_message": "",
-        "tag": "",
-        "title": "Seasonal sale ends soon",
-        "text": "",
-        "button_label": "Shop the sale",
-        "button_link": "",
-        "color_scheme": ""
-      }
-    },
-    "spread": {
-      "type": "spread",
-      "settings": {
-        "media_side": "start",
-        "primary_ratio": "4 / 5",
-        "caption": "",
-        "show_secondary": true,
-        "caption_2": "",
-        "kicker": "",
-        "title": "Share the idea behind the collection",
-        "text": "<p>Pair a detail shot with a wider image and tell the story behind it: the material, the maker or the place it came from.</p>",
-        "drop_cap": true,
-        "button_label": "Read more",
-        "button_link": "",
-        "color_scheme": "scheme-1"
-      }
-    },
-    "pull_quote": {
-      "type": "pull-quote",
-      "settings": {
-        "quote": "Use a pull quote to highlight a review, a press mention or a line from your founder.",
-        "attribution": "Name, publication or role",
-        "alignment": "left",
-        "color_scheme": "scheme-2"
-      }
-    },
-    "contents": {
-      "type": "contents",
+    "lab-collection-tabs": {
+      "type": "collection-tabs",
+      "settings": {},
       "blocks": {
-        "c1": {
+        "collection-1": {
           "type": "collection",
           "settings": {
-            "collection": "",
-            "note": ""
+            "label": "New in",
+            "collection": "all"
           }
         },
-        "c2": {
+        "collection-2": {
           "type": "collection",
           "settings": {
-            "collection": "",
-            "note": ""
-          }
-        },
-        "c3": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "note": ""
-          }
-        },
-        "c4": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "note": ""
+            "label": "Best sellers",
+            "collection": "all"
           }
         }
       },
       "block_order": [
-        "c1",
-        "c2",
-        "c3",
-        "c4"
-      ],
+        "collection-1",
+        "collection-2"
+      ]
+    },
+    "lab-contents": {
+      "type": "contents",
+      "settings": {},
+      "blocks": {
+        "collection-1": {
+          "type": "collection",
+          "settings": {
+            "collection": "all"
+          }
+        },
+        "collection-2": {
+          "type": "collection",
+          "settings": {
+            "collection": "all"
+          }
+        },
+        "collection-3": {
+          "type": "collection",
+          "settings": {
+            "collection": "all"
+          }
+        },
+        "collection-4": {
+          "type": "collection",
+          "settings": {
+            "collection": "all"
+          }
+        }
+      },
+      "block_order": [
+        "collection-1",
+        "collection-2",
+        "collection-3",
+        "collection-4"
+      ]
+    },
+    "lab-collage": {
+      "type": "collage",
+      "settings": {},
+      "blocks": {
+        "image-1": {
+          "type": "image",
+          "settings": {}
+        },
+        "product-2": {
+          "type": "product",
+          "settings": {
+            "product": "the-collection-snowboard-liquid"
+          }
+        },
+        "collection-3": {
+          "type": "collection",
+          "settings": {
+            "collection": "all"
+          }
+        },
+        "image-4": {
+          "type": "image",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "image-1",
+        "product-2",
+        "collection-3",
+        "image-4"
+      ]
+    },
+    "lab-spread": {
+      "type": "spread",
+      "settings": {}
+    },
+    "lab-image-with-products": {
+      "type": "image-with-products",
+      "settings": {}
+    },
+    "lab-shoppable-image": {
+      "type": "shoppable-image",
+      "settings": {},
+      "blocks": {
+        "hotspot-1": {
+          "type": "hotspot",
+          "settings": {
+            "horizontal": 35,
+            "vertical": 40,
+            "product": "the-collection-snowboard-liquid"
+          }
+        },
+        "hotspot-2": {
+          "type": "hotspot",
+          "settings": {
+            "horizontal": 65,
+            "vertical": 65,
+            "product": "the-collection-snowboard-liquid"
+          }
+        }
+      },
+      "block_order": [
+        "hotspot-1",
+        "hotspot-2"
+      ]
+    },
+    "lab-scrolling-gallery": {
+      "type": "scrolling-gallery",
+      "settings": {},
+      "blocks": {
+        "card-1": {
+          "type": "card",
+          "settings": {}
+        },
+        "card-2": {
+          "type": "card",
+          "settings": {}
+        },
+        "card-3": {
+          "type": "card",
+          "settings": {}
+        },
+        "card-4": {
+          "type": "card",
+          "settings": {}
+        },
+        "card-5": {
+          "type": "card",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "card-1",
+        "card-2",
+        "card-3",
+        "card-4",
+        "card-5"
+      ]
+    },
+    "lab-featured-product": {
+      "type": "featured-product",
       "settings": {
-        "title": "In this issue",
-        "show_count": true,
-        "color_scheme": "scheme-1"
-      }
+        "product": "the-collection-snowboard-liquid"
+      },
+      "blocks": {
+        "title": {
+          "type": "_product-title",
+          "settings": {
+            "link_to_product": true
+          }
+        },
+        "price": {
+          "type": "_product-price",
+          "settings": {
+            "show_tax_note": false
+          }
+        },
+        "picker": {
+          "type": "_product-variant-picker",
+          "settings": {}
+        },
+        "buy": {
+          "type": "_product-buy-buttons",
+          "settings": {}
+        },
+        "description": {
+          "type": "_product-description",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "picker",
+        "buy",
+        "description"
+      ]
+    },
+    "lab-multicolumn": {
+      "type": "multicolumn",
+      "settings": {},
+      "blocks": {
+        "column-1": {
+          "type": "column",
+          "settings": {
+            "color_scheme": "scheme-4"
+          }
+        },
+        "column-2": {
+          "type": "column",
+          "settings": {
+            "color_scheme": "scheme-5"
+          }
+        },
+        "column-3": {
+          "type": "column",
+          "settings": {
+            "color_scheme": "scheme-6"
+          }
+        }
+      },
+      "block_order": [
+        "column-1",
+        "column-2",
+        "column-3"
+      ]
+    },
+    "lab-icon-with-text": {
+      "type": "icon-with-text",
+      "settings": {},
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Free shipping"
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "Easy returns",
+            "text": "<p>Explain your return window and how returns work.</p>"
+          }
+        },
+        "item-3": {
+          "type": "item",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "<p>Reassure customers about payment and privacy.</p>"
+          }
+        },
+        "item-4": {
+          "type": "item",
+          "settings": {
+            "icon": "chat",
+            "title": "Real support",
+            "text": "<p>Say how and when customers can reach you.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2",
+        "item-3",
+        "item-4"
+      ]
+    },
+    "lab-rich-text": {
+      "type": "rich-text",
+      "settings": {},
+      "blocks": {
+        "title-1": {
+          "type": "title",
+          "settings": {}
+        },
+        "text-2": {
+          "type": "text",
+          "settings": {}
+        },
+        "button-3": {
+          "type": "button",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title-1",
+        "text-2",
+        "button-3"
+      ]
+    },
+    "lab-pull-quote": {
+      "type": "pull-quote",
+      "settings": {}
+    },
+    "lab-testimonials": {
+      "type": "testimonials",
+      "settings": {},
+      "blocks": {
+        "testimonial-1": {
+          "type": "testimonial",
+          "settings": {
+            "color_scheme": "scheme-4",
+            "product": "the-collection-snowboard-liquid"
+          }
+        },
+        "testimonial-2": {
+          "type": "testimonial",
+          "settings": {
+            "color_scheme": "scheme-5",
+            "product": "the-collection-snowboard-liquid"
+          }
+        },
+        "testimonial-3": {
+          "type": "testimonial",
+          "settings": {
+            "color_scheme": "scheme-6",
+            "product": "the-collection-snowboard-liquid"
+          }
+        }
+      },
+      "block_order": [
+        "testimonial-1",
+        "testimonial-2",
+        "testimonial-3"
+      ]
+    },
+    "lab-faq": {
+      "type": "faq",
+      "settings": {},
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "heading": "How long does shipping take?",
+            "page": "contact"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "heading": "What is your return policy?",
+            "page": "contact"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "heading": "How do I choose my size?",
+            "page": "contact"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "heading": "How do I care for my order?",
+            "page": "contact"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ]
+    },
+    "lab-comparison-table": {
+      "type": "comparison-table",
+      "settings": {},
+      "blocks": {
+        "column-1": {
+          "type": "column",
+          "settings": {
+            "label": "Our product",
+            "product": "the-collection-snowboard-liquid"
+          }
+        },
+        "column-2": {
+          "type": "column",
+          "settings": {
+            "label": "Typical alternative",
+            "values": "Cotton blend\n160 gsm\nHand wash\n\u2014",
+            "product": "the-collection-snowboard-liquid"
+          }
+        }
+      },
+      "block_order": [
+        "column-1",
+        "column-2"
+      ]
+    },
+    "lab-tab-content": {
+      "type": "tab-content",
+      "settings": {},
+      "blocks": {
+        "tab-1": {
+          "type": "tab",
+          "settings": {
+            "title": "Materials"
+          }
+        },
+        "tab-2": {
+          "type": "tab",
+          "settings": {
+            "title": "Care"
+          }
+        },
+        "tab-3": {
+          "type": "tab",
+          "settings": {
+            "title": "Sizing"
+          }
+        }
+      },
+      "block_order": [
+        "tab-1",
+        "tab-2",
+        "tab-3"
+      ]
+    },
+    "lab-timeline": {
+      "type": "timeline",
+      "settings": {},
+      "blocks": {
+        "milestone-1": {
+          "type": "milestone",
+          "settings": {
+            "label": "2019",
+            "title": "The first idea",
+            "color_scheme": "scheme-4"
+          }
+        },
+        "milestone-2": {
+          "type": "milestone",
+          "settings": {
+            "label": "2021",
+            "title": "Our first collection",
+            "color_scheme": "scheme-5"
+          }
+        },
+        "milestone-3": {
+          "type": "milestone",
+          "settings": {
+            "label": "2024",
+            "title": "A home of our own",
+            "color_scheme": "scheme-6"
+          }
+        }
+      },
+      "block_order": [
+        "milestone-1",
+        "milestone-2",
+        "milestone-3"
+      ]
+    },
+    "lab-countdown": {
+      "type": "countdown",
+      "settings": {}
+    },
+    "lab-before-after": {
+      "type": "before-after",
+      "settings": {}
     }
   },
   "order": [
-    "slideshow_ibDt9W",
-    "bento_hero",
-    "featured_collection",
-    "before_after_qBRYW3",
-    "countdown_89eRh7",
-    "spread",
-    "pull_quote",
-    "contents"
+    "lab-cover",
+    "lab-slideshow",
+    "lab-bento",
+    "lab-image-banner",
+    "lab-featured-collection",
+    "lab-featured-collection-slider",
+    "lab-collection-tabs",
+    "lab-contents",
+    "lab-collage",
+    "lab-spread",
+    "lab-image-with-products",
+    "lab-shoppable-image",
+    "lab-scrolling-gallery",
+    "lab-featured-product",
+    "lab-multicolumn",
+    "lab-icon-with-text",
+    "lab-rich-text",
+    "lab-pull-quote",
+    "lab-testimonials",
+    "lab-faq",
+    "lab-comparison-table",
+    "lab-tab-content",
+    "lab-timeline",
+    "lab-countdown",
+    "lab-before-after"
   ]
 }

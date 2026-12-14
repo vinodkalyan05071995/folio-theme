@@ -1,3 +1,10 @@
+{%- liquid
+  assign question_tag = 'h3'
+  if section.settings.title == blank
+    assign question_tag = 'h2'
+  endif
+-%}
+
 <div class="faq faq--{{ section.settings.layout }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="faq__inner page-width">
     {%- if section.settings.title != blank or section.settings.text != blank or section.settings.image != blank -%}
@@ -38,7 +45,7 @@
                 assign question = 'sections.faq.question_placeholder' | t
               endif
             -%}
-            <h3 class="faq__question">{{ question }}</h3>
+            <{{ question_tag }} class="faq__question">{{ question }}</{{ question_tag }}>
             <span class="faq__toggle" aria-hidden="true">{% render 'icon', name: 'plus' %}</span>
           </summary>
           <div class="faq__answer rte">

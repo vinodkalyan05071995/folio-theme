@@ -3,13 +3,13 @@
   the hovered or focused line shows its image in a pane beside the list.
 {%- endcomment -%}
 
-<div class="contents section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
-  <div class="contents__inner page-width">
+<div class="collection-list section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="collection-list__inner page-width">
     {%- if section.settings.title != blank -%}
-      <h2 class="contents__heading">{{ section.settings.title }}</h2>
+      <h2 class="collection-list__heading">{{ section.settings.title }}</h2>
     {%- endif -%}
 
-    <ul class="contents__list" role="list">
+    <ul class="collection-list__list" role="list">
       {%- for block in section.blocks -%}
         {%- liquid
           assign collection = block.settings.collection
@@ -17,16 +17,16 @@
           assign image = block.settings.image | default: collection.featured_image
           assign placeholder = 'collection-apparel-' | append: idx
         -%}
-        <li class="contents__item" {{ block.shopify_attributes }}>
+        <li class="collection-list__item" {{ block.shopify_attributes }}>
           <a
-            class="contents__link"
+            class="collection-list__link"
             {% if collection != blank %}
               href="{{ collection.url }}"
             {% else %}
               role="link" aria-disabled="true"
             {% endif %}
           >
-            <span class="contents__thumb media">
+            <span class="collection-list__thumb media">
               {% render 'image',
                 image: image,
                 sizes: '(min-width: 1100px) 34vw, 4.5rem',
@@ -35,7 +35,7 @@
                 placeholder: placeholder
               %}
             </span>
-            <span class="contents__title display">
+            <span class="collection-list__title display">
               {%- if collection != blank -%}
                 {{ collection.title }}
               {%- else -%}
@@ -43,12 +43,12 @@
               {%- endif -%}
             </span>
             {%- if section.settings.show_count and collection != blank -%}
-              <span class="contents__count text-muted">
+              <span class="collection-list__count text-muted">
                 {{- 'sections.contents.count' | t: count: collection.products_count -}}
               </span>
             {%- endif -%}
             {%- if block.settings.note != blank -%}
-              <span class="contents__note caption">{{ block.settings.note }}</span>
+              <span class="collection-list__note caption">{{ block.settings.note }}</span>
             {%- endif -%}
           </a>
         </li>
@@ -58,21 +58,21 @@
 </div>
 
 {% stylesheet %}
-  .contents__inner {
+  .collection-list__inner {
     position: relative;
   }
 
-  .contents__heading {
+  .collection-list__heading {
     margin-block-end: var(--space-6);
   }
 
-  .contents__list {
+  .collection-list__list {
     display: grid;
     gap: var(--space-2);
   }
 
   /* Each line is a rounded row; hover/focus fills it and shows the image. */
-  .contents__link {
+  .collection-list__link {
     display: grid;
     grid-template-columns: 4.5rem minmax(0, 1fr);
     grid-template-areas: 'thumb title' 'thumb meta';
@@ -85,20 +85,20 @@
     transition: background-color var(--duration-short), color var(--duration-short);
   }
 
-  .contents__link:hover,
-  .contents__link:focus-visible {
+  .collection-list__link:hover,
+  .collection-list__link:focus-visible {
     background: var(--color-foreground);
     color: var(--color-background);
   }
 
-  .contents__thumb {
+  .collection-list__thumb {
     grid-area: thumb;
     aspect-ratio: 1 / 1;
     border-radius: var(--radius-md);
   }
 
-  .contents__thumb img,
-  .contents__thumb svg {
+  .collection-list__thumb img,
+  .collection-list__thumb svg {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -106,29 +106,30 @@
     object-fit: cover;
   }
 
-  .contents__title {
+  .collection-list__title {
     grid-area: title;
+    min-width: 0;
     font-size: var(--display-sm);
     line-height: 1;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 
-  .contents__count,
-  .contents__note {
+  .collection-list__count,
+  .collection-list__note {
     grid-area: meta;
     font-size: var(--text-sm);
     color: inherit;
     opacity: 0.75;
   }
 
-  .contents__note + .contents__count,
-  .contents__count + .contents__note {
+  .collection-list__note + .collection-list__count,
+  .collection-list__count + .collection-list__note {
     grid-area: auto;
     grid-column: 2;
   }
 
-  @media (min-width: 1100px) {
-    .contents__inner {
+  @media (width >= 1100px) {
+    .collection-list__inner {
       display: grid;
       grid-template-columns: repeat(12, minmax(0, 1fr));
       column-gap: var(--gutter);
@@ -136,15 +137,15 @@
       align-content: start;
     }
 
-    .contents__heading {
+    .collection-list__heading {
       grid-column: 1 / -1;
     }
 
-    .contents__list {
+    .collection-list__list {
       grid-column: 1 / 8;
     }
 
-    .contents__link {
+    .collection-list__link {
       grid-template-columns: minmax(0, 1fr) auto;
       grid-template-areas: 'title meta';
       align-items: center;
@@ -152,23 +153,23 @@
       padding: var(--space-4) var(--space-6);
     }
 
-    .contents__title {
+    .collection-list__title {
       font-size: var(--display-md);
     }
 
-    .contents__count,
-    .contents__note {
+    .collection-list__count,
+    .collection-list__note {
       grid-area: meta;
       text-align: end;
     }
 
-    .contents__note + .contents__count,
-    .contents__count + .contents__note {
+    .collection-list__note + .collection-list__count,
+    .collection-list__count + .collection-list__note {
       grid-area: meta;
     }
 
     /* The thumbnail becomes a large rounded pane beside the list. */
-    .contents__link .contents__thumb {
+    .collection-list__link .collection-list__thumb {
       position: absolute;
       inset-block: 0;
       inset-inline-end: var(--page-margin);
@@ -181,20 +182,20 @@
       transition: opacity var(--duration-medium) var(--ease-out), transform var(--duration-medium) var(--ease-out);
     }
 
-    .contents__heading ~ .contents__list .contents__link .contents__thumb {
+    .collection-list__heading ~ .collection-list__list .collection-list__link .collection-list__thumb {
       inset-block-start: calc(var(--display-md) + var(--space-6));
     }
 
-    .contents__item:first-child .contents__thumb {
+    .collection-list__item:first-child .collection-list__thumb {
       opacity: 1;
       transform: none;
     }
 
-    .contents__list:has(.contents__link:is(:hover, :focus-visible)) .contents__thumb {
+    .collection-list__list:has(.collection-list__link:is(:hover, :focus-visible)) .collection-list__thumb {
       opacity: 0;
     }
 
-    .contents__list .contents__link:is(:hover, :focus-visible) .contents__thumb {
+    .collection-list__list .collection-list__link:is(:hover, :focus-visible) .collection-list__thumb {
       opacity: 1;
       transform: none;
     }

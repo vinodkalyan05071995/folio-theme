@@ -548,7 +548,11 @@ h6 {
   color: var(--button-fg);
   background: var(--button-bg);
   cursor: pointer;
-  transition: background-color var(--duration-short), color var(--duration-short), border-color var(--duration-short);
+  transition:
+    background-color var(--duration-short),
+    color var(--duration-short),
+    border-color var(--duration-short),
+    transform var(--duration-short) var(--ease-out);
 }
 
 .button:hover {
@@ -574,15 +578,15 @@ h6 {
 }
 
 .button:disabled,
-.button[aria-disabled='true'] {
+.button[aria-disabled='true']:not([role='link']) {
   opacity: 0.45;
   cursor: not-allowed;
   pointer-events: none;
 }
 
-/* A button whose link isn't set yet is a placeholder, not a disabled control. */
+/* A button whose link isn't set yet is a placeholder, not a disabled control:
+   full contrast and it still answers hover, it just goes nowhere. */
 .button[role='link'][aria-disabled='true'] {
-  opacity: 1;
   cursor: default;
 }
 
@@ -615,6 +619,18 @@ h6 {
 @keyframes button-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+/* Hover lifts a hair and the icon button swells; press squashes. Pointer only,
+   so touch screens never leave a button stuck mid-lift. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .button:not(:disabled, [aria-busy='true']):hover {
+    transform: translateY(-1px);
+  }
+
+  .icon-button:not(:disabled, [aria-disabled='true']):hover {
+    transform: scale(1.06);
   }
 }
 
@@ -1068,12 +1084,14 @@ figure.figure {
 /* ---------- Panels ----------
    Sections with their own color scheme become rounded cards inset from the
    page edge, so the page reads as a stack of tiles. */
-.section-style-panels .section:not(.color-scheme-1, .cover--full) {
+
+/* Slideshow and image banner draw their own rounded frame, so they never become a panel. */
+.section-style-panels .section:not(.color-scheme-1, .cover--full, .slideshow, .image-banner) {
   margin-inline: var(--panel-inset, clamp(var(--space-2), 1.2vw, var(--space-4)));
   border-radius: var(--radius-lg);
 }
 
-.section-style-panels .shopify-section + .shopify-section > .section:not(.color-scheme-1) {
+.section-style-panels .shopify-section + .shopify-section > .section:not(.color-scheme-1, .slideshow, .image-banner) {
   margin-block-start: var(--panel-inset, clamp(var(--space-2), 1.2vw, var(--space-4)));
 }
 

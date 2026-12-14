@@ -1,4 +1,8 @@
 {%- liquid
+  assign tile_heading = 'h3'
+  if section.settings.title == blank
+    assign tile_heading = 'h2'
+  endif
   assign product = block.settings.product
   assign idx = block.id | slice: -1 | plus: 0 | modulo: 4 | plus: 1
   assign eager = false
@@ -22,13 +26,13 @@
       {%- endif -%}
     </div>
     <div class="tile__product-info">
-      <h3 class="tile__product-title">
+      <{{ tile_heading }} class="tile__product-title">
         {%- if product != blank -%}
           <a class="tile__link" href="{{ product.url }}">{{ product.title }}</a>
         {%- else -%}
           {{ 'products.placeholder_title' | t }}
         {%- endif -%}
-      </h3>
+      </{{ tile_heading }}>
       {%- if product != blank -%}
         {% render 'price', product: product, show_range: true %}
       {%- endif -%}

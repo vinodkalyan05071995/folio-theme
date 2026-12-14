@@ -3,11 +3,7 @@
   assign paragraphs = block.settings.rows | replace: '</p>', '<br />' | newline_to_br | split: '<br />'
 -%}
 
-<div class="product-spec" {{ block.shopify_attributes }}>
-  {%- if block.settings.title != blank -%}
-    <h2 class="product-spec__title">{{ block.settings.title | escape }}</h2>
-  {%- endif -%}
-  <dl class="product-spec__rows">
+{%- capture rows -%}
     {%- for paragraph in paragraphs -%}
       {%- liquid
         assign row = paragraph | remove_first: '<p>' | strip
@@ -26,7 +22,13 @@
         <dd class="product-spec__value">{{ value }}</dd>
       </div>
     {%- endfor -%}
-  </dl>
+{%- endcapture -%}
+
+<div class="product-spec" {% if rows == blank %}hidden{% endif %} {{ block.shopify_attributes }}>
+  {%- if block.settings.title != blank -%}
+    <h2 class="product-spec__title">{{ block.settings.title | escape }}</h2>
+  {%- endif -%}
+  <dl class="product-spec__rows">{{ rows }}</dl>
 </div>
 
 {% schema %}

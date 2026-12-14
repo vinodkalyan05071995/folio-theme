@@ -321,13 +321,13 @@
     </div>
   </article>
 {%- else -%}
-  <article class="{{ card_class }}" aria-labelledby="CardTitle-placeholder-{{ idx }}">
+  <article class="{{ card_class }}" aria-labelledby="CardTitle-placeholder-{{ uid }}">
     <div class="product-card__media">
       {{ 'product-apparel-' | append: idx | placeholder_svg_tag: 'placeholder-svg' }}
     </div>
     <div class="product-card__info">
       <div class="product-card__row">
-        <{{ heading_tag }} class="product-card__title" id="CardTitle-placeholder-{{ idx }}">{{ 'products.placeholder_title' | t }}</{{ heading_tag }}>
+        <{{ heading_tag }} class="product-card__title" id="CardTitle-placeholder-{{ uid }}">{{ 'products.placeholder_title' | t }}</{{ heading_tag }}>
         <div class="price"><span class="price__current">{{ 4900 | money }}</span></div>
       </div>
     </div>

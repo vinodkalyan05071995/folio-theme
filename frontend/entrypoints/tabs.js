@@ -25,6 +25,7 @@ class TabGroup extends HTMLElement {
       const panel = document.getElementById(item.getAttribute('aria-controls'));
       if (panel) panel.hidden = !selected;
     }
+    tab.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
     if (focus) tab.focus();
   }
 

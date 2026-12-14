@@ -114,11 +114,11 @@ sticky-header[overlay]:not([condensed]) .site-header {
   height: 1.25rem;
   padding-inline: 0.3rem;
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: var(--font-body-weight-bold);
   line-height: 1;
   background: var(--color-accent);
-  color: var(--color-background);
+  color: var(--paper);
 }
 
 .site-header__account {

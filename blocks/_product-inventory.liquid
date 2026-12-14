@@ -9,12 +9,10 @@
   endif
 -%}
 
-<div class="product-inventory" {{ block.shopify_attributes }}>
-  <p region-id="inventory-{{ block.id }}" class="product-inventory__note text-sm" {% unless show %}hidden{% endunless %}>
-    {%- if show -%}
-      {{ 'products.inventory_low' | t: count: current_variant.inventory_quantity }}
-    {%- endif -%}
-  </p>
+<div class="product-inventory" region-id="inventory-{{ block.id }}" {% unless show %}hidden{% endunless %} {{ block.shopify_attributes }}>
+  {%- if show -%}
+    <p class="product-inventory__note text-sm">{{ 'products.inventory_low' | t: count: current_variant.inventory_quantity }}</p>
+  {%- endif -%}
 </div>
 
 {% schema %}

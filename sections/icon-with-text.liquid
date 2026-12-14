@@ -1,3 +1,10 @@
+{%- liquid
+  assign item_tag = 'h3'
+  if section.settings.title == blank
+    assign item_tag = 'h2'
+  endif
+-%}
+
 <div class="icon-text icon-text--{{ section.settings.layout }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
     {%- if section.settings.title != blank -%}
@@ -15,7 +22,7 @@
           </span>
           <div class="icon-text__text">
             {%- if block.settings.title != blank -%}
-              <h3 class="icon-text__heading">{{ block.settings.title }}</h3>
+              <{{ item_tag }} class="icon-text__heading">{{ block.settings.title }}</{{ item_tag }}>
             {%- endif -%}
             {%- if block.settings.text != blank -%}
               <div class="icon-text__body text-muted">{{ block.settings.text }}</div>

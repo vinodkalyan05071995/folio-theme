@@ -17,6 +17,18 @@
   align-content: start;
 }
 
+/* Blocks with nothing to show take no grid gap: no element output (a default-variant
+   picker, an app block that only writes a style tag) or a root the block marked hidden. */
+.product__info-inner > .shopify-block:not(:has(:not(style, script))),
+.product__info-inner > .shopify-block:has(> [hidden]) {
+  display: none;
+}
+
+/* The sticky bar is fixed, so its wrapper must not hold a grid row. */
+.product__info-inner > .shopify-block:has(> .sticky-cart) {
+  display: contents;
+}
+
 /* Info column as a rounded panel in its own color scheme. */
 .product__panel {
   padding: clamp(1.25rem, 3vw, 2.25rem);
@@ -514,8 +526,13 @@
 
 .buy-buttons__row {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-3);
   align-items: stretch;
+}
+
+.buy-buttons__quantity {
+  flex: none;
 }
 
 .buy-buttons__quantity .quantity {
@@ -525,13 +542,11 @@
   background: var(--color-surface);
 }
 
+/* The button drops under the quantity field instead of wrapping its label in narrow panels. */
 .buy-buttons__add {
+  flex: 1 1 10rem;
   min-height: 3.5rem;
   font-size: var(--text-lg);
-}
-
-.buy-buttons__add {
-  flex: 1;
 }
 
 .buy-buttons__installments:empty {
