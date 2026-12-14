@@ -4,11 +4,15 @@
 
 <div class="comparison section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
-    <div class="comparison__scroller" role="region" aria-labelledby="ComparisonCaption-{{ section.id }}" tabindex="0">
-      <table class="comparison__table{% if section.settings.highlight_first %} comparison__table--highlight{% endif %}">
-        <caption class="comparison__caption{% if section.settings.title == blank %} visually-hidden{% endif %}" id="ComparisonCaption-{{ section.id }}">
-          {{- section.settings.title | default: shop.name -}}
-        </caption>
+    <div class="comparison__card">
+      {%- if section.settings.title != blank -%}
+        <h2 class="comparison__title">{{ section.settings.title }}</h2>
+      {%- endif -%}
+      <div class="comparison__scroller" role="region" aria-labelledby="ComparisonCaption-{{ section.id }}" tabindex="0">
+        <table class="comparison__table{% if section.settings.highlight_first %} comparison__table--highlight{% endif %}">
+          <caption class="visually-hidden" id="ComparisonCaption-{{ section.id }}">
+            {{- section.settings.title | default: shop.name -}}
+          </caption>
         <thead>
           <tr>
             <td class="comparison__corner"></td>
@@ -54,49 +58,71 @@
             {%- endif -%}
           {%- endfor -%}
         </tbody>
-      </table>
+        </table>
+      </div>
     </div>
   </div>
 </div>
 
 {% stylesheet %}
-  .comparison__scroller {
-    overflow-x: auto;
+  .comparison__card {
     border-radius: var(--radius-lg);
     background: var(--color-surface);
-    scrollbar-width: thin;
+    overflow: hidden;
   }
 
-  .comparison__table {
-    width: 100%;
-    min-width: 34rem;
-    border-collapse: separate;
-    border-spacing: 0;
-  }
-
-  .comparison__caption {
-    padding: var(--space-6) var(--space-5) var(--space-4);
+  .comparison__title {
+    margin: 0;
+    padding: var(--space-5) var(--space-4) var(--space-4);
     font-family: var(--font-display-family);
     font-weight: var(--font-display-weight);
     font-size: var(--display-sm);
     letter-spacing: var(--font-display-tracking);
-    text-align: start;
+  }
+
+  .comparison__scroller {
+    overflow-x: auto;
+    scrollbar-width: thin;
+    overscroll-behavior-x: contain;
+  }
+
+  .comparison__table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
   }
 
   .comparison__table th,
   .comparison__table td {
-    padding: var(--space-4) var(--space-5);
+    padding: var(--space-3) var(--space-4);
     text-align: start;
     vertical-align: top;
     border-block-start: 1px solid var(--color-hairline);
   }
 
+  .comparison__table thead th,
+  .comparison__table thead td {
+    border-block-start: 0;
+  }
+
   .comparison__head {
+    min-width: 10rem;
     font-weight: var(--font-body-weight-bold);
     vertical-align: bottom;
   }
 
+  /* Row labels stay put while the columns scroll on narrow screens. */
+  .comparison__corner,
   .comparison__row-label {
+    position: sticky;
+    inset-inline-start: 0;
+    z-index: 1;
+    width: 1%;
+    background: var(--color-surface);
+  }
+
+  .comparison__row-label {
+    border-inline-end: 1px solid var(--color-hairline);
     font-weight: var(--font-body-weight-medium);
     color: var(--color-foreground-muted);
     white-space: nowrap;
@@ -131,6 +157,21 @@
   .comparison__table--highlight thead th:nth-child(2) {
     border-start-start-radius: var(--radius-md);
     border-start-end-radius: var(--radius-md);
+  }
+
+  @media (min-width: 750px) {
+    .comparison__title {
+      padding: var(--space-6) var(--space-5) var(--space-4);
+    }
+
+    .comparison__table th,
+    .comparison__table td {
+      padding: var(--space-4) var(--space-5);
+    }
+
+    .comparison__row-label {
+      border-inline-end: 0;
+    }
   }
 {% endstylesheet %}
 
