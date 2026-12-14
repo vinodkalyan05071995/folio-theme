@@ -5,7 +5,7 @@ description: Collapsible content in Folio. Covers the native <details details-an
 
 # Accordion — Folio
 
-Folio uses the native `<details>` element. A delegated handler in `assets/theme.js`
+Folio uses the native `<details>` element. A delegated handler in `frontend/entrypoints/theme.js`
 ("Animated <details>") tweens the element height open and closed when the element
 carries the `details-animate` attribute, and skips the tween under
 `prefers-reduced-motion`. No component to register, no JS to write.

@@ -19,10 +19,14 @@
   background: rgb(var(--ink-rgb)/45%);
 }
 
-.search-dialog[open] {
-  animation: search-drop var(--duration-medium) var(--ease-out);
+@media (prefers-reduced-motion: no-preference) {
+  .search-dialog[open] {
+    animation: search-drop var(--duration-medium) var(--ease-out);
+  }
+  .search-dialog[closing] {
+    animation: search-drop var(--duration-short) var(--ease-in) reverse;
+  }
 }
-
 @keyframes search-drop {
   from {
     transform: translateY(-1.5rem);

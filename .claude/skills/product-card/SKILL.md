@@ -12,8 +12,8 @@ Every grid, rail and recommendation renders the same snippet:
 ```
 
 `product` may be blank in the editor; the card then shows placeholder art
-(`product-apparel-1..4`, cycled by `index`). Styles live in `assets/base.css`
-(structure) and `assets/component-product-card.css` (surface, buttons, panel),
+(`product-apparel-1..4`, cycled by `index`). Styles live in `frontend/entrypoints/base.scss`
+(structure) and `frontend/styles/components/component-product-card.scss` (surface, buttons, panel),
 both loaded on every page by `layout/theme.liquid`.
 
 ## What the theme settings control (config/settings_schema.json, "Product cards")
@@ -35,7 +35,7 @@ Rendered inside `.product-card__options-anchor` right after the image so it drop
 from the image on desktop and becomes a bottom sheet under 750px. Option pills or
 swatches (`[card-options-input]` radios), selected label, live price and compare
 price, full-width add button. Variants are resolved client-side from the JSON in
-`[card-options-variants]`; the handlers live in `assets/quick-view.js`
+`[card-options-variants]`; the handlers live in `frontend/entrypoints/quick-view.js`
 ("Card options panel"). Swatch colours come from `snippets/swatch-style.liquid`:
 admin swatch, then the theme's swatch map, then CSS colour names.
 

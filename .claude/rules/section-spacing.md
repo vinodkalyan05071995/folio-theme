@@ -3,7 +3,7 @@
 Every section that renders a `.section` wrapper exposes its own top and bottom
 padding, as the last two settings under a "Spacing" header. Never write
 `padding-block` on a section root in CSS; the shared `.section` rule in
-`assets/base.css` reads the variables.
+`frontend/entrypoints/base.scss` reads the variables.
 
 ## Root element (exact pattern)
 

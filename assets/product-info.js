@@ -153,6 +153,10 @@ var ProductInfo = class extends HTMLElement {
 		button.disabled = !enabled;
 		const labelNode = button.querySelector("[add-label]");
 		if (labelNode && label) labelNode.textContent = label;
+		for (const sticky of this.querySelectorAll("[region-id^=\"sticky-button-\"] button")) {
+			sticky.disabled = !enabled;
+			if (label) sticky.textContent = label;
+		}
 	}
 	#onSubmit = async (event) => {
 		const form = event.target;

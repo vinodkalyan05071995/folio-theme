@@ -73,6 +73,7 @@ class NewsletterPopup extends HTMLElement {
     this.dialog = this.querySelector('[popup-dialog]');
     if (!this.dialog) return;
     this.key = 'folio:newsletter-popup';
+    this.dialog.addEventListener('close', () => setStored(this.key, String(Date.now())));
 
     // After a submit the page reloads; show the result right away.
     if (this.querySelector('[popup-success], [popup-error]')) {
@@ -93,7 +94,6 @@ class NewsletterPopup extends HTMLElement {
     const delay = (Number(this.getAttribute('delay')) || 0) * 1000;
     this.#timer = setTimeout(() => this.#show(), delay);
     if (this.getAttribute('on-exit') === 'true') document.addEventListener('mouseout', this.#onExit);
-    this.dialog.addEventListener('close', () => setStored(this.key, String(Date.now())));
   }
 
   disconnectedCallback() {

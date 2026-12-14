@@ -24,3 +24,6 @@ assets/*.map
 
 # Design reference screenshots pulled by the build agents
 .design-refs/
+
+# Local secrets (storefront password for theme dev)
+.env

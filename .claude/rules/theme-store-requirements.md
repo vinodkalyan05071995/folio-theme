@@ -12,18 +12,18 @@ skill. When unsure what a requirement means, search the docs with
 
 > No Sass, no minified `.css` or `.js` (except ES6 and third-party libraries).
 
-- This theme has no build step: hand-written, unminified CSS and ES-module JS in `assets/`. Never add `.scss` or minified files.
-- Shared runtime is `assets/theme.js`, exposed through the import map entry `theme`.
+- Source lives in `frontend/` (SCSS and ES modules); `npm run build` (Vite) writes unminified CSS and JS to `assets/`, which is what ships. Never edit `assets/` by hand, never commit a minified file, and `frontend/` is never uploaded (Shopify CLI only pushes theme directories).
+- Shared runtime is `frontend/entrypoints/theme.js`, imported as `@theme` in source and resolved through the generated import map (`snippets/importmap.liquid`) at runtime.
 
 ## 8. Consistency and functionality
 
 > Rich-text output (h1–h6, blockquotes, ul, ol) must be consistent across templates, matching blog, product and collection descriptions.
 
-- Rich text shares one set of styles (`.rte` in `assets/base.css`). Never restyle RTE output per section.
+- Rich text shares one set of styles (`.rte` in `frontend/entrypoints/base.scss`). Never restyle RTE output per section.
 
 > Scripts must be hosted on Shopify's servers, except approved third-party libraries.
 
-- JS is served from `assets/` via `asset_url`. No CDN URLs other than Shopify's own, no external fonts.
+- JS is served from `assets/` via `asset_url` through the generated `snippets/vite-tag.liquid`. No CDN URLs other than Shopify's own, no external fonts.
 
 > No JavaScript that interferes with or augments native Shopify features in the theme editor or admin.
 

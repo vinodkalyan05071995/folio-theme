@@ -15,7 +15,9 @@
     <ol class="timeline__list" role="list">
       {%- for block in section.blocks -%}
         <li class="timeline__item color-{{ block.settings.color_scheme }}" {{ block.shopify_attributes }}>
-          <p class="timeline__label">{{ block.settings.label }}</p>
+          {%- if block.settings.label != blank -%}
+            <p class="timeline__label">{{ block.settings.label }}</p>
+          {%- endif -%}
           {%- if block.settings.image != blank -%}
             <div class="timeline__media media media--ratio" style="--ratio: 4 / 3;">
               {% render 'image', image: block.settings.image, sizes: '(min-width: 1100px) 30vw, 85vw', widths: '375, 550, 750, 1100' %}

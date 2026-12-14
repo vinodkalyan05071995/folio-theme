@@ -32,7 +32,7 @@ return come from the browser; theme.js adds openers, animated close and scroll l
 | `light-dismiss` on the dialog | a click on the backdrop closes it |
 | `scroll-lock` on the dialog | `html` stops scrolling while it is open |
 
-From a script: `import { openDialog, closeDialog } from 'theme'`. Always close
+From a script: `import { openDialog, closeDialog } from '@theme'`. Always close
 through `closeDialog(dialog)`; it sets `[closing]`, waits for the animation, then
 calls `close()`. Escape is routed through it too.
 
@@ -40,7 +40,7 @@ calls `close()`. Escape is routed through it too.
 
 - `.drawer` slides in from the end edge; `.drawer--start` from the start edge
   (menu). Width `min(30rem, 100vw - 1rem)`, inset `0.5rem`, radius `--radius-lg`.
-- Quick view (`.quick-view-dialog` in `assets/component-product-card.css`) is a
+- Quick view (`.quick-view-dialog` in `frontend/styles/components/component-product-card.scss`) is a
   bottom sheet on phones and a centred modal from 750px: `inset: 0; margin: auto;
   height: fit-content` (a fixed dialog with `inset: 0` and `height: auto` would
   stretch to the viewport).

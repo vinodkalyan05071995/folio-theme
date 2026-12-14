@@ -183,7 +183,8 @@ document.addEventListener('click', (event) => {
 document.addEventListener(
   'cancel',
   (event) => {
-    if (!(event.target instanceof HTMLDialogElement) || prefersReducedMotion()) return;
+    if (!(event.target instanceof HTMLDialogElement) || event.target.hasAttribute('no-dismiss')) return;
+    if (prefersReducedMotion()) return;
     event.preventDefault();
     closeDialog(event.target);
   },

@@ -1,5 +1,10 @@
 @charset "UTF-8";
-/* Folio — global styles. Section styles live in assets/section-*.css. */
+/* Hallmark · checked: 2026-12-15 · genre: editorial (inferred) · redesign: polish
+ * built: the project · system: docs/design-direction.md (locked) · v2.0.0 */
+/* Hallmark · waive 11 · hover scales .tile__media, .product-card__media and gallery images · media scale on hover is a Folio identity rule in docs/design-direction.md */
+/* Hallmark · waive 54 · .kicker and .tag are optional merchant settings, blank by default · a Theme Store theme offers a label slot; the component is body face, sentence case, untracked */
+/* Hallmark · waive 2b · star ratings fill from --color-foreground to --color-border by --rating percent · the gradient is a partial fill of glyphs, not gradient text */
+/* Folio global styles. Section styles live in assets/section-*.css. */
 /* ---------- Tokens ---------- */
 :root {
   --space-1: 0.25rem;
@@ -25,6 +30,10 @@
   --display-md: calc(clamp(2rem, 1.4rem + 2.4vw, 3.5rem) * var(--font-display-scale));
   --display-lg: calc(clamp(2.6rem, 1.6rem + 4.4vw, 5.6rem) * var(--font-display-scale));
   --display-xl: calc(clamp(3.2rem, 1.4rem + 8vw, 9.5rem) * var(--font-display-scale));
+  /* Three control heights, shared by buttons and fields so rows line up. */
+  --control-sm: 2.5rem;
+  --control-md: 2.75rem;
+  --control-lg: 3rem;
   --ease-out: cubic-bezier(0.2, 0.7, 0.1, 1);
   --ease-in: cubic-bezier(0.5, 0, 0.9, 0.4);
   --duration-short: 160ms;
@@ -51,6 +60,12 @@ html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   scroll-padding-top: calc(var(--header-height) + var(--space-4));
+}
+
+/* clip, not hidden: it stops sideways scroll without breaking position: sticky. */
+html,
+body {
+  overflow-x: clip;
 }
 
 html:has(dialog[scroll-lock][open]) {
@@ -456,7 +471,7 @@ h6 {
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 3rem;
+  min-height: var(--control-lg);
   padding: 0.75rem 1.75rem;
   border: 1px solid var(--button-border);
   border-radius: var(--button-radius);
@@ -511,18 +526,48 @@ h6 {
   cursor: progress;
 }
 
-.button[aria-busy=true] .button__label {
-  opacity: 0.4;
+/* Loading: the label goes transparent so the button keeps its size, a spinner sits over it. */
+.button[aria-busy=true] {
+  position: relative;
 }
 
+.button[aria-busy=true] .button__label {
+  color: transparent;
+}
+
+.button[aria-busy=true]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  border: 2px solid currentcolor;
+  border-inline-end-color: transparent;
+  animation: button-spin 0.7s linear infinite;
+}
+
+@keyframes button-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+/* Press feedback: a small squash, never a colour-only change. */
+@media (prefers-reduced-motion: no-preference) {
+  .button:not(:disabled, [aria-disabled=true]):active,
+  .icon-button:active {
+    transform: scale(0.97);
+  }
+}
 .icon-button {
   display: inline-grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: var(--control-md);
+  height: var(--control-md);
   border-radius: 50%;
   color: inherit;
-  transition: background-color var(--duration-short);
+  transition: background-color var(--duration-short), transform var(--duration-short) var(--ease-out);
 }
 
 .icon-button:hover {
@@ -550,18 +595,44 @@ h6 {
 .select,
 .textarea {
   width: 100%;
-  min-height: 3rem;
+  min-height: var(--control-lg);
   padding: 0.7rem 1rem;
   border: 1px solid var(--color-border);
   border-radius: var(--input-radius);
   background: var(--color-background);
   color: var(--color-foreground);
+  font-size: max(16px, var(--text-base));
+  transition: border-color var(--duration-short), box-shadow var(--duration-short);
 }
 
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: var(--color-foreground-muted);
+}
+
+/* Fields show focus as a border plus inset ring instead of the outer outline. */
 .input:focus-visible,
 .select:focus-visible,
 .textarea:focus-visible {
-  outline-offset: 0;
+  outline: none;
+  border-color: var(--color-foreground);
+  box-shadow: inset 0 0 0 1px var(--color-foreground);
+}
+
+.input[aria-invalid=true],
+.select[aria-invalid=true],
+.textarea[aria-invalid=true] {
+  border-color: var(--color-error);
+  box-shadow: inset 0 0 0 1px var(--color-error);
+}
+
+.input:disabled,
+.select:disabled,
+.textarea:disabled {
+  color: var(--color-foreground-muted);
+  background: var(--color-surface);
+  cursor: not-allowed;
 }
 
 .select {
@@ -578,15 +649,55 @@ h6 {
   resize: vertical;
 }
 
+/* Status messages: tinted surface, coloured text and a mark, so colour is never the only cue. */
+.field__error,
+.form-message--error,
+.form-message--success {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-sm);
+}
+
 .field__error,
 .form-message--error {
   color: var(--color-error);
-  font-size: var(--text-sm);
+  background: color-mix(in srgb, var(--color-error) 10%, transparent);
 }
 
 .form-message--success {
   color: var(--color-success);
-  font-size: var(--text-sm);
+  background: color-mix(in srgb, var(--color-success) 10%, transparent);
+}
+
+.field__error::before,
+.form-message--error::before {
+  content: "!";
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: currentcolor;
+  color: var(--color-background);
+  font-size: var(--text-xs);
+  font-weight: var(--font-body-weight-bold);
+  line-height: 1.1rem;
+  text-align: center;
+}
+
+.form-message--success::before {
+  content: "✓";
+  flex: none;
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: currentcolor;
+  color: var(--color-background);
+  font-size: var(--text-xs);
+  line-height: 1.1rem;
+  text-align: center;
 }
 
 .checkbox {
@@ -606,11 +717,20 @@ h6 {
 /* ---------- Quantity ---------- */
 .quantity {
   display: inline-grid;
-  grid-template-columns: 2.75rem 3rem 2.75rem;
+  grid-template-columns: var(--control-md) 3rem var(--control-md);
   align-items: center;
   border: 1px solid var(--color-border);
   border-radius: var(--button-radius);
-  min-height: 2.75rem;
+  min-height: var(--control-md);
+  transition: border-color var(--duration-short);
+}
+
+.quantity:hover {
+  border-color: var(--color-foreground-muted);
+}
+
+.quantity:focus-within {
+  border-color: var(--color-foreground);
 }
 
 .quantity__button {

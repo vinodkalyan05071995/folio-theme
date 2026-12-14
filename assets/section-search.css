@@ -1,6 +1,7 @@
 /* Search page: query form and non-product results. */
+/* Sits under the header, so the top padding setting is halved. */
 .search {
-  padding-block: var(--space-6) var(--section-spacing);
+  --pad-top: 0.5;
 }
 
 .search-hero {

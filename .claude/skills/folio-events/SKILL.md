@@ -1,12 +1,12 @@
 ---
 name: folio-events
-description: Folio's client-side event bus and cart helpers in assets/theme.js: EVENTS (folio:cart-updated, folio:cart-error, folio:variant-changed), emit and on, cart.addForm / change / update with section re-rendering, registerCartSection, fetchSections and swapFrom. Load whenever a change touches add-to-cart, cart mutations, the cart drawer, variant selection, quick view or any component that must react to another.
+description: Folio's client-side event bus and cart helpers in frontend/entrypoints/theme.js: EVENTS (folio:cart-updated, folio:cart-error, folio:variant-changed), emit and on, cart.addForm / change / update with section re-rendering, registerCartSection, fetchSections and swapFrom. Load whenever a change touches add-to-cart, cart mutations, the cart drawer, variant selection, quick view or any component that must react to another.
 ---
 
 # Events and cart helpers — Folio
 
 ```js
-import { EVENTS, emit, on, cart, registerCartSection, fetchSections, swapFrom } from 'theme';
+import { EVENTS, emit, on, cart, registerCartSection, fetchSections, swapFrom } from '@theme';
 ```
 
 ## Events
@@ -28,7 +28,7 @@ import { EVENTS, emit, on, cart, registerCartSection, fetchSections, swapFrom } 
 - `registerCartSection(id)`: a component that renders cart state registers its
   section id once; every cart request then asks Shopify for that section's HTML
   and the event carries parsed documents in `detail.sections`.
-- `<cart-items>` (assets/cart.js) listens for `cartUpdated`, swaps its markup and
+- `<cart-items>` (frontend/entrypoints/cart.js) listens for `cartUpdated`, swaps its markup and
   opens the drawer after an add. Quick view and the card options panel close
   themselves on that event.
 

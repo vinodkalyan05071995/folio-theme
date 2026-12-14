@@ -5,7 +5,7 @@
       preview="{{ section.settings.preview_in_editor }}"
     {% endif %}
   >
-    <dialog class="overlay-dialog color-{{ section.settings.color_scheme }}" aria-labelledby="AgeGateTitle-{{ section.id }}" age-dialog scroll-lock>
+    <dialog class="overlay-dialog color-{{ section.settings.color_scheme }}" aria-labelledby="AgeGateTitle-{{ section.id }}" age-dialog no-dismiss scroll-lock>
       <div class="overlay-dialog__inner" age-ask>
         {%- if settings.logo -%}
           {{ settings.logo | image_url: width: 400 | image_tag: alt: shop.name, class: 'overlay-dialog__logo', style: 'height: var(--logo-height); width: auto;' }}

@@ -18,7 +18,7 @@
     "last 2 Samsung versions"
   ],
   "scripts": {
-    "shopify:dev": "shopify theme dev --environment development",
+    "shopify:dev": "sh -c 'set -a; [ -f .env ] && . ./.env; set +a; exec shopify theme dev --environment development \"$@\"' --",
     "vite:watch": "vite build --watch",
     "dev": "run-p -sr \"shopify:dev -- {@}\" vite:watch --",
     "build": "vite build",

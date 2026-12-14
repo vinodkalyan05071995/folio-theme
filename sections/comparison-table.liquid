@@ -6,7 +6,7 @@
   <div class="page-width">
     <div class="comparison__scroller" role="region" aria-labelledby="ComparisonCaption-{{ section.id }}" tabindex="0">
       <table class="comparison__table{% if section.settings.highlight_first %} comparison__table--highlight{% endif %}">
-        <caption class="comparison__caption" id="ComparisonCaption-{{ section.id }}">
+        <caption class="comparison__caption{% if section.settings.title == blank %} visually-hidden{% endif %}" id="ComparisonCaption-{{ section.id }}">
           {{- section.settings.title | default: shop.name -}}
         </caption>
         <thead>

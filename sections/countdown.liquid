@@ -66,7 +66,9 @@
                 </div>
               {%- endfor -%}
             </div>
-            <p class="visually-hidden" role="timer" aria-live="off" timer-announce></p>
+            <p class="visually-hidden" role="timer" aria-live="polite" timer-announce>
+              {{- 'shopping.countdown.remaining' | t | replace: '[days]', t_days | replace: '[hours]', t_hours | replace: '[minutes]', t_minutes -}}
+            </p>
             <p class="countdown__ended" timer-ended {% unless ended %}hidden{% endunless %}>
               {%- if section.settings.ended_message != blank -%}
                 {{- section.settings.ended_message -}}
@@ -152,7 +154,7 @@
 
   @media (min-width: 1100px) {
     .countdown__inner {
-      grid-template-columns: 5fr 6fr auto;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
       gap: var(--gutter);
     }
   }

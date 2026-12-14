@@ -1,5 +1,7 @@
 {% render 'vite-tag' with '@styles/sections/section-product.scss' %}
 {% render 'vite-tag' with 'product-info.js' %}
+{% render 'vite-tag' with 'recently-viewed.js' %}
+<recently-viewed-record handle="{{ product.handle }}"></recently-viewed-record>
 
 {%- liquid
   assign current_variant = product.selected_or_first_available_variant

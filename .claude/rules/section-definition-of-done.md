@@ -48,14 +48,19 @@ cannot be met, it is reported as a residual gap, not silently dropped.
 ## Code
 
 - Liquid in `sections/<name>.liquid` (or `blocks/` for theme blocks).
-- CSS in `assets/section-<name>.css`, hand-written and unminified, loaded with
-  `{{ 'section-<name>.css' | asset_url | stylesheet_tag }}`. Tokens come from
-  `var(--…)` in `assets/base.css` / `snippets/css-variables.liquid`, not literals.
-  No Sass, no build step.
-- JS, if any, in `assets/<name>.js` as an ES module custom element loaded with
-  `<script type="module" src="{{ '<name>.js' | asset_url }}">`, importing shared
-  helpers from `theme`. The tag is added to the `display: block` list in
-  `assets/base.css`.
+- CSS in `frontend/styles/sections/section-<name>.scss` (plain CSS syntax, no
+  nesting tricks), built by Vite into `assets/section-<name>.css` unminified and
+  loaded at the top of the section with
+  `{% render 'vite-tag' with '@styles/sections/section-<name>.scss' %}`. A few
+  small section-only rules may live in a `{% stylesheet %}` block instead. Tokens
+  come from `var(--…)` in `frontend/entrypoints/base.scss` /
+  `snippets/css-variables.liquid`, not literals. Never edit `assets/` by hand.
+- JS, if any, in `frontend/entrypoints/<name>.js` as an ES module custom element
+  loaded with `{% render 'vite-tag' with '<name>.js' %}`, importing shared helpers
+  from `@theme`. The tag is added to the `display: block` list in
+  `frontend/entrypoints/base.scss`. New entrypoints need `npm run build` (or the
+  running `npm run dev` watcher) to regenerate `snippets/vite-tag.liquid` and
+  `snippets/importmap.liquid`.
 - JS targets elements by plain attribute (`.claude/rules/js-query-selectors.md`).
 - Every user-facing string goes through `| t` with a key in `locales/`.
 - Images follow the `image-optimization` skill: rendered through

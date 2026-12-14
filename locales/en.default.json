@@ -237,6 +237,9 @@
     },
     "testimonials": {
       "rating_label": "Rated {{ rating }} out of {{ max }} stars"
+    },
+    "faq": {
+      "question_placeholder": "Add a question"
     }
   },
   "contact": {
@@ -319,7 +322,7 @@
     "products_heading": "Products",
     "no_matches": "No products match these filters",
     "no_matches_text": "Remove a filter or clear them all to see more.",
-    "empty": "This collection is empty",
+    "empty": "This collection has no products yet.",
     "empty_text": "New pieces are added often. Browse everything in the shop for now.",
     "title": "Collections"
   },
@@ -339,7 +342,8 @@
       "days": "Days",
       "hours": "Hours",
       "minutes": "Minutes",
-      "seconds": "Seconds"
+      "seconds": "Seconds",
+      "remaining": "[days] days, [hours] hours and [minutes] minutes left"
     },
     "hotspot": {
       "view": "View {{ title }}"

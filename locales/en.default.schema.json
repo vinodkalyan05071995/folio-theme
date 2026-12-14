@@ -100,7 +100,7 @@
       "predictive": "Show search suggestions"
     },
     "social": {
-      "name": "Social",
+      "name": "Social media",
       "instagram": "Instagram",
       "instagram_info": "https://instagram.com/shopify",
       "tiktok": "TikTok",
@@ -159,11 +159,11 @@
     "color_scheme": "Color scheme",
     "padding_top": "Top padding",
     "padding_bottom": "Bottom padding",
-    "title": "Title",
+    "title": "Heading",
     "text": "Text",
-    "kicker": "Kicker",
+    "kicker": "Tagline",
     "kicker_info": "Short italic line above the title. Leave blank to hide.",
-    "button_name": "Button name",
+    "button_name": "Button label",
     "button_link": "Button link",
     "image": "Image",
     "mobile_image": "Mobile image",
@@ -184,7 +184,8 @@
   "sections": {
     "groups": {
       "header": "Header",
-      "footer": "Footer"
+      "footer": "Footer",
+      "overlay": "Overlays"
     },
     "header": {
       "name": "Header",
@@ -220,7 +221,7 @@
       "show_follow_on_shop_info": "Shop Pay must be turned on for customers to follow your store in the Shop app.",
       "show_payment_icons": "Show payment icons",
       "newsletter": {
-        "name": "Email sign-up",
+        "name": "Email signup",
         "info": "Subscribers are added to your customer list with the tag \"newsletter\"."
       },
       "menu": {
@@ -253,9 +254,9 @@
       "header_content": "Content",
       "title_size": "Title size",
       "title_size_xl": "Extra large",
-      "button_name_1": "First button name",
+      "button_name_1": "First button label",
       "button_link_1": "First button link",
-      "button_name_2": "Second button name",
+      "button_name_2": "Second button label",
       "button_link_2": "Second button link"
     },
     "spread": {
@@ -302,7 +303,7 @@
       "button_secondary": "Outline"
     },
     "newsletter": {
-      "name": "Email sign-up",
+      "name": "Email signup",
       "info": "Subscribers are added to your customer list with the tag \"newsletter\"."
     },
     "video": {
@@ -420,8 +421,8 @@
       "enabled": "Show age verification",
       "preview": "Show while editing",
       "remember_days": "Remember visitors for",
-      "confirm_label": "Confirm button name",
-      "decline_label": "Decline button name",
+      "confirm_label": "Confirm button label",
+      "decline_label": "Decline button label",
       "header_declined": "Declined message"
     },
     "before_after": {
@@ -442,7 +443,7 @@
     },
     "collection_tabs": {
       "name": "Collection tabs",
-      "tab_label": "Tab name",
+      "tab_label": "Tab label",
       "tab_label_info": "Uses the collection title when empty."
     },
     "comparison": {
@@ -451,7 +452,7 @@
       "rows_info": "One row per line.",
       "highlight_first": "Highlight the first column",
       "column": "Column",
-      "label": "Column name",
+      "label": "Column label",
       "label_info": "Uses the product title when empty.",
       "values": "Values",
       "values_info": "One value per line, in the same order as the rows."
@@ -705,7 +706,7 @@
     },
     "product_share": {
       "name": "Share",
-      "label": "Button name"
+      "label": "Button label"
     },
     "product_inventory": {
       "name": "Low stock note",

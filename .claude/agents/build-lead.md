@@ -77,12 +77,18 @@ changes; every string with its locale key.
    everything JS touches, `{{ block.shopify_attributes }}` on block wrappers,
    the `.section` root and padding settings from `section-spacing.md`, schema in
    inventory order with `header` groups, presets with real-sounding defaults.
-2. `assets/section-<name>.css` — unminified, tokens via `var(--…)`, settings
-   via variables set on the root `style=""` or modifier classes, phone styles
-   first then `min-width: 750px` / `1100px`, reduced-motion fallback.
-3. `assets/<name>.js` — only if needed. ES module custom element importing from
-   `theme`; clean up in `disconnectedCallback`; add the tag to the
-   `display: block` list in `assets/base.css`.
+2. `frontend/styles/sections/section-<name>.scss` — plain CSS syntax, tokens
+   via `var(--…)`, settings via variables set on the root `style=""` or modifier
+   classes, phone styles first then `min-width: 750px` / `1100px`,
+   reduced-motion fallback. Loaded with
+   `{% render 'vite-tag' with '@styles/sections/section-<name>.scss' %}`.
+3. `frontend/entrypoints/<name>.js` — only if needed. ES module custom element
+   importing from `@theme`; clean up in `disconnectedCallback`; add the tag to
+   the `display: block` list in `frontend/entrypoints/base.scss`; load it with
+   `{% render 'vite-tag' with '<name>.js' %}`.
+   Run `npm run build` (or keep `npm run dev` running) so `assets/`,
+   `snippets/vite-tag.liquid` and `snippets/importmap.liquid` are regenerated;
+   never edit `assets/` by hand.
 4. `locales/en.default.json` / `en.default.schema.json` — new keys only.
 
 Then run `shopify theme check` and `validate_theme`; fix every offense before
@@ -128,8 +134,8 @@ the user has not approved. Leave everything in the working tree.
 
 Files
   sections/<name>.liquid
-  assets/section-<name>.css
-  assets/<name>.js                       (if any)
+  frontend/styles/sections/section-<name>.scss
+  frontend/entrypoints/<name>.js         (if any)
   locales/en.default.json, en.default.schema.json (<n> keys)
 
 Settings (design order) — <n> total, all wired

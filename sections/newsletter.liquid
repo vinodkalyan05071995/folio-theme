@@ -9,7 +9,8 @@
       {%- endif -%}
     </div>
 
-    {%- form 'customer', id: 'Newsletter-{{ section.id }}', class: 'newsletter__form' -%}
+    {%- assign form_id = 'Newsletter-' | append: section.id -%}
+    {%- form 'customer', id: form_id, class: 'newsletter__form' -%}
       <input type="hidden" name="contact[tags]" value="newsletter">
       {%- if form.posted_successfully? -%}
         <p class="form-message--success" role="status" tabindex="-1" autofocus>{{ 'general.newsletter.success' | t }}</p>

@@ -10,7 +10,7 @@ moment per page: the first bento or cover staggers its tiles in. Everything else
 moves only in response to the user: hover lift on media, drawers sliding, details
 tweening, slides changing.
 
-## Tokens (assets/base.css)
+## Tokens (frontend/entrypoints/base.scss)
 
 | Token | Value | Use |
 |---|---|---|

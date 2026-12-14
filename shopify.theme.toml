@@ -1,6 +1,12 @@
-# Shopify CLI environments: `npm run dev` runs `shopify theme dev --environment development`.
-# Override the port with `npm run dev -- --port 9393` when 9292 is busy.
+# Shopify CLI environments. `npm run dev` runs `shopify theme dev --environment development`
+# plus `vite build --watch`. Override the port with `npm run dev -- --port 9393` when 9292 is busy.
+#
+# The store is password-protected. Put the storefront password in a gitignored `.env`
+# (copy `.env.example`); the dev script exports it as SHOPIFY_FLAG_STORE_PASSWORD before the
+# CLI starts. No `theme` is set on purpose: the CLI creates a throwaway Development theme and
+# never touches the shared Folio (dev) or live themes.
 
 [environments.development]
 store = "theme-development-fxerjza8.myshopify.com"
 port = 9292
+live-reload = "hot-reload"

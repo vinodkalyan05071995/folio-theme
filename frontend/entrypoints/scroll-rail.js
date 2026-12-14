@@ -7,8 +7,8 @@ class ScrollRail extends HTMLElement {
     this.prev = this.querySelector('[rail-prev]');
     this.next = this.querySelector('[rail-next]');
     if (!this.track) return;
-    this.prev?.addEventListener('click', () => this.#step(-1));
-    this.next?.addEventListener('click', () => this.#step(1));
+    this.prev?.addEventListener('click', () => this.prev.getAttribute('aria-disabled') !== 'true' && this.#step(-1));
+    this.next?.addEventListener('click', () => this.next.getAttribute('aria-disabled') !== 'true' && this.#step(1));
     this.track.addEventListener('scroll', this.#update, { passive: true });
     document.addEventListener('shopify:block:select', this.#onBlockSelect);
     this.#update();
@@ -29,8 +29,8 @@ class ScrollRail extends HTMLElement {
   #update = debounce(() => {
     const max = this.track.scrollWidth - this.track.clientWidth - 2;
     const position = Math.abs(this.track.scrollLeft);
-    if (this.prev) this.prev.disabled = position <= 2;
-    if (this.next) this.next.disabled = position >= max;
+    this.prev?.setAttribute('aria-disabled', String(position <= 2));
+    this.next?.setAttribute('aria-disabled', String(position >= max));
   }, 50);
 
   #onBlockSelect = (event) => {

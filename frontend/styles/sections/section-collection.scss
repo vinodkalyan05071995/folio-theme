@@ -1,7 +1,8 @@
 /* Collection: editorial header, toolbar and results layout. */
 
+/* Sits under the header, so the top padding setting is halved. */
 .collection {
-  padding-block: var(--space-6) var(--section-spacing);
+  --pad-top: 0.5;
 }
 
 /* ---------- Header: a mini bento of a title tile and an image tile ---------- */

@@ -22,7 +22,7 @@ a heavy, characterful grotesk, with generous radius and quiet, responsive motion
 4. **Floating UI**: drawers and dialogs are inset rounded sheets; the header is a
    rounded bar that floats over content on scroll.
 
-## Tokens (all in `snippets/css-variables.liquid` and `assets/base.css`)
+## Tokens (all in `snippets/css-variables.liquid` and `frontend/entrypoints/base.scss`)
 
 - Display: **Bricolage Grotesque** 700, tight tracking (-0.045em), line-height ~0.95.
   No italics (the family has none).

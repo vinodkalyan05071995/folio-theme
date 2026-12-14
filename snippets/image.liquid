@@ -24,7 +24,7 @@
     assign loading = 'lazy'
     assign priority = 'auto'
   endif
-  if alt == blank
+  if alt == nil
     assign alt = image.alt | escape
   endif
   assign width_list = widths | split: ', '

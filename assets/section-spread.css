@@ -100,6 +100,6 @@
 /* Keep the translated secondary image from colliding with the next section. */
 @media (width >= 750px) {
   .spread:has(.spread__figure--secondary) {
-    padding-block-end: calc(var(--section-spacing) + var(--space-9));
+    --pad-bottom: 2;
   }
 }

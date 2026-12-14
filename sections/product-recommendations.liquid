@@ -18,7 +18,8 @@
               {%- if item.featured_media -%}
                 {% render 'image', image: item.featured_media.preview_image, sizes: '96px', widths: '96, 192', alt: '' %}
               {%- else -%}
-                {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- assign idx = forloop.index0 | modulo: 4 | plus: 1 -%}
+                {{ 'product-apparel-' | append: idx | placeholder_svg_tag: 'placeholder-svg' }}
               {%- endif -%}
             </a>
             <div class="complementary__info">

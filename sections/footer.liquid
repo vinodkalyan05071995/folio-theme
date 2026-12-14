@@ -73,7 +73,7 @@
                 {{ block.shopify_attributes }}
               >
                 {%- if block.settings.title != blank -%}
-                  <h2 class="site-footer__heading">{{ block.settings.title }}</h2>
+                  <h2 class="site-footer__heading">{{ block.settings.title | escape }}</h2>
                 {%- endif -%}
                 {%- if block.settings.menu.links.size > 0 -%}
                   <ul class="site-footer__links" role="list">
@@ -97,7 +97,7 @@
             {%- when 'text' -%}
               <div class="site-footer__block site-footer__block--text" {{ block.shopify_attributes }}>
                 {%- if block.settings.title != blank -%}
-                  <h2 class="site-footer__heading">{{ block.settings.title }}</h2>
+                  <h2 class="site-footer__heading">{{ block.settings.title | escape }}</h2>
                 {%- endif -%}
                 <div class="rte site-footer__text">{{ block.settings.text }}</div>
               </div>

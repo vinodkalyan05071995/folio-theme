@@ -1,7 +1,7 @@
 /* Image banner: rounded full-width media with a content card in one of nine positions. */
 .image-banner {
   --banner-height: min(64svh, 40rem);
-  padding-block: var(--space-2) var(--section-spacing);
+  --pad-top: 0.25;
 }
 
 .image-banner--height-small {

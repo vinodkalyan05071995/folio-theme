@@ -10,14 +10,14 @@ custom element in `assets/`. Pick the pattern first.
 
 | Need | Element | Script | Example |
 |---|---|---|---|
-| A row of cards that scrolls sideways with prev/next | `<scroll-rail>` | `assets/scroll-rail.js` | `sections/scrolling-gallery.liquid`, multicolumn rail |
-| Full-width slides with autoplay and pagination | `<slide-show>` | `assets/slideshow.js` | `sections/slideshow.liquid` + `blocks/_slide.liquid` |
-| Product media with arrows, bars or thumbnails | `<product-gallery>` | `assets/product-info.js` | `snippets/product-gallery.liquid` |
+| A row of cards that scrolls sideways with prev/next | `<scroll-rail>` | `frontend/entrypoints/scroll-rail.js` | `sections/scrolling-gallery.liquid`, multicolumn rail |
+| Full-width slides with autoplay and pagination | `<slide-show>` | `frontend/entrypoints/slideshow.js` | `sections/slideshow.liquid` + `blocks/_slide.liquid` |
+| Product media with arrows, bars or thumbnails | `<product-gallery>` | `frontend/entrypoints/product-info.js` | `snippets/product-gallery.liquid` |
 
 ## Scroll rail
 
 ```liquid
-<script type="module" src="{{ 'scroll-rail.js' | asset_url }}"></script>
+{% render 'vite-tag' with 'scroll-rail.js' %}
 <scroll-rail class="rail">
   <div class="rail__track" rail-track role="list">
     {%- for product in collection.products -%}

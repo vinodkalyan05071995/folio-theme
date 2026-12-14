@@ -177,6 +177,11 @@ class ProductInfo extends HTMLElement {
     button.disabled = !enabled;
     const labelNode = button.querySelector('[add-label]');
     if (labelNode && label) labelNode.textContent = label;
+    // The sticky bar submits the same form, so it mirrors the main button.
+    for (const sticky of this.querySelectorAll('[region-id^="sticky-button-"] button')) {
+      sticky.disabled = !enabled;
+      if (label) sticky.textContent = label;
+    }
   }
 
   /* ---------- Add to cart ---------- */

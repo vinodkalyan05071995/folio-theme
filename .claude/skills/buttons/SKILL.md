@@ -5,7 +5,7 @@ description: Button and control authoring for Folio. Covers .button, .button--se
 
 # Buttons — Folio
 
-All buttons share one component in `assets/base.css`. Pills by default; the
+All buttons share one component in `frontend/entrypoints/base.scss`. Pills by default; the
 "Button shape" theme setting switches radius through `--button-radius`.
 
 | Class | Use |

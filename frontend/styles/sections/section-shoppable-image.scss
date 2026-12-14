@@ -72,6 +72,8 @@
 
 .hotspot__card {
   position: absolute;
+  background: var(--color-background);
+  color: var(--color-foreground);
   inset-block-start: calc(100% + var(--space-3));
   inset-inline-start: 50%;
   width: min(18rem, 70vw);

@@ -347,6 +347,22 @@
   overflow-y: auto;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .product-zoom[open] {
+    animation: zoom-fade var(--duration-medium) var(--ease-out);
+  }
+
+  .product-zoom[closing] {
+    animation: zoom-fade var(--duration-short) var(--ease-in) reverse;
+  }
+}
+
+@keyframes zoom-fade {
+  from {
+    opacity: 0;
+  }
+}
+
 .product-zoom::backdrop {
   background: var(--color-background);
 }

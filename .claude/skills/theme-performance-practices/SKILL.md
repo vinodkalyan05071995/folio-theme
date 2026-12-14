@@ -1,14 +1,14 @@
 ---
 name: theme-performance-practices
-description: Shopify's theme performance checklist mapped to how Folio implements it: per-section CSS via stylesheet_tag, ES-module JS loaded by the sections that need it, the image snippet with eager and fetchpriority rules, no build step, no third-party scripts, one load-in animation. Load before any change to layout/theme.liquid <head>, CSS or JS loading, images, or when a Lighthouse score must reach the Theme Store bar (60 performance, 90 accessibility).
+description: Shopify's theme performance checklist mapped to how Folio implements it: per-section CSS and ES-module JS built by Vite from frontend/ and loaded only by the sections that need them, the image snippet with eager and fetchpriority rules, no third-party scripts, one load-in animation. Load before any change to layout/theme.liquid <head>, CSS or JS loading, images, or when a Lighthouse score must reach the Theme Store bar (60 performance, 90 accessibility).
 ---
 
 # Performance practices — Folio
 
 | Shopify guidance | Folio implementation |
 |---|---|
-| Minimise render-blocking CSS | `layout/theme.liquid` loads only `base.css` and `component-product-card.css`; every section loads its own `section-*.css` or `component-*.css` with `asset_url | stylesheet_tag` at the top of the section file |
-| Defer JS | All scripts are `<script type="module" src>` (deferred by default). `theme.js` is the only global, exposed through the import map as `theme`; section scripts import from it |
+| Minimise render-blocking CSS | `layout/theme.liquid` loads only `base.css` and `component-product-card.css`; every section loads its own `section-*.css` or `component-*.css` with `{% render 'vite-tag' with '@styles/sections/section-<name>.scss' %}` at the top of the section file (the generated snippet emits `stylesheet_tag`) |
+| Defer JS | All scripts are `<script type="module" src>` (deferred by default), emitted by `{% render 'vite-tag' with '<name>.js' %}`. `theme.js` is the only global, exposed through the generated import map; section scripts import from `@theme` |
 | No render-blocking third parties | None bundled. Fonts are Shopify-hosted through `font_picker` and `font_face` in `snippets/css-variables.liquid` |
 | Optimise images | `snippets/image.liquid`: `image_url` plus `widths` and an accurate `sizes`; `eager: true` only for the first section's media (sets `loading="eager"` and `fetchpriority="high"`), everything else lazy; placeholder art when blank |
 | Reserve space | Cards use `aspect-ratio` from the image shape setting; media wrappers set `--media-ratio`; no layout shift from late images |
@@ -18,8 +18,9 @@ description: Shopify's theme performance checklist mapped to how Folio implement
 
 ## Checklist before shipping a section
 
-1. Its CSS is a separate `assets/section-<name>.css` loaded by the section, not
-   added to base.css, unless it is used on every page.
+1. Its CSS is a separate `frontend/styles/sections/section-<name>.scss` (built to
+   `assets/section-<name>.css`) loaded by the section, not added to base.scss,
+   unless it is used on every page.
 2. Its JS is a module loaded only by that section and registers one custom element.
 3. First-section media is eager; everything else is lazy with real `sizes`.
 4. No inline `<style>` blocks that repeat per instance; use `{% stylesheet %}` for

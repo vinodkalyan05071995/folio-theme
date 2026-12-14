@@ -32,7 +32,13 @@
       {%- for block in section.blocks -%}
         <details class="faq__row" details-animate {{ block.shopify_attributes }}{% if forloop.first and section.settings.open_first %} open{% endif %}>
           <summary class="faq__summary">
-            <h3 class="faq__question">{{ block.settings.heading | default: block.settings.page.title }}</h3>
+            {%- liquid
+              assign question = block.settings.heading | default: block.settings.page.title
+              if question == blank
+                assign question = 'sections.faq.question_placeholder' | t
+              endif
+            -%}
+            <h3 class="faq__question">{{ question }}</h3>
             <span class="faq__toggle" aria-hidden="true">{% render 'icon', name: 'plus' %}</span>
           </summary>
           <div class="faq__answer rte">
@@ -119,20 +125,9 @@
     color: var(--color-foreground-muted);
   }
 
-  /* Smooth open where supported; older browsers just toggle. */
-  .faq__row::details-content {
-    block-size: 0;
-    overflow: clip;
-    transition: block-size var(--duration-medium) var(--ease-out), content-visibility var(--duration-medium) allow-discrete;
-  }
-
-  .faq__row[open]::details-content {
-    block-size: auto;
-  }
-
   @media (min-width: 1100px) {
     .faq--side .faq__inner {
-      grid-template-columns: 5fr 7fr;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
       gap: var(--gutter);
     }
 
