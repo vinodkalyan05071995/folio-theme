@@ -1,0 +1,195 @@
+{%- assign title_class = block.settings.title_size -%}
+<div {% render 'tile-attrs', block: block, type: 'text' %}>
+  <div class="tile__body tile__body--text">
+  <div class="tile__content stack">
+      {%- if block.settings.tag != blank -%}
+        <p class="tag">{{ block.settings.tag }}</p>
+      {%- endif -%}
+      {%- if block.settings.title != blank -%}
+        <h3 class="tile__title {{ title_class }}">{{ block.settings.title }}</h3>
+      {%- endif -%}
+      {%- if block.settings.text != blank -%}
+        <div class="tile__text">{{ block.settings.text }}</div>
+      {%- endif -%}
+      {%- if block.settings.button_label != blank -%}
+        <a
+          class="button tile__button"
+          {% if block.settings.button_link != blank %}
+            href="{{ block.settings.button_link }}"
+          {% else %}
+            role="link" aria-disabled="true"
+          {% endif %}
+        >
+          {{- block.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.tile.text",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:blocks.tile.header_content"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "t:blocks.tile.tag",
+      "info": "t:blocks.tile.tag_info"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Text tile"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "<p>Share a detail, a promise or an announcement.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_name"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:blocks.tile.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        }
+      ],
+      "default": "display-md"
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.tile.header_size"
+    },
+    {
+      "type": "select",
+      "id": "span",
+      "label": "t:blocks.tile.span",
+      "options": [
+        {
+          "value": "3",
+          "label": "t:blocks.tile.span_3"
+        },
+        {
+          "value": "4",
+          "label": "t:blocks.tile.span_4"
+        },
+        {
+          "value": "5",
+          "label": "t:blocks.tile.span_5"
+        },
+        {
+          "value": "6",
+          "label": "t:blocks.tile.span_6"
+        },
+        {
+          "value": "7",
+          "label": "t:blocks.tile.span_7"
+        },
+        {
+          "value": "8",
+          "label": "t:blocks.tile.span_8"
+        },
+        {
+          "value": "12",
+          "label": "t:blocks.tile.span_12"
+        }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "select",
+      "id": "rows",
+      "label": "t:blocks.tile.rows",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:options.small"
+        },
+        {
+          "value": "2",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "3",
+          "label": "t:options.large"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "span_mobile",
+      "label": "t:blocks.tile.span_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:blocks.tile.half"
+        },
+        {
+          "value": "2",
+          "label": "t:options.full_width"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "rows_mobile",
+      "label": "t:blocks.tile.rows_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:options.small"
+        },
+        {
+          "value": "2",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "3",
+          "label": "t:options.large"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.tile.text"
+    }
+  ]
+}
+{% endschema %}

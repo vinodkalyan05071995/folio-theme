@@ -1,0 +1,205 @@
+{%- liquid
+  assign video = section.settings.video
+  assign video_url = section.settings.video_url
+  assign title = section.settings.title | default: shop.name
+-%}
+
+<div class="video-section section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <h2 class="video-section__title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+
+    <figure class="video-section__figure">
+      <deferred-video class="video-section__media media" style="--ratio: 16 / 9;">
+        <button class="video-section__poster" type="button" play-btn aria-label="{{ 'sections.video.play' | t: title: title | escape }}">
+          {%- if section.settings.cover_image != blank -%}
+            {% render 'image', image: section.settings.cover_image, sizes: '(min-width: 1100px) 90vw, 100vw', alt: '' %}
+          {%- elsif video != blank -%}
+            {% render 'image', image: video.preview_image, sizes: '(min-width: 1100px) 90vw, 100vw', alt: '' %}
+          {%- else -%}
+            {{ 'hero-apparel-3' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+          <span class="video-section__play">{% render 'icon', name: 'play' %}</span>
+        </button>
+        <template video-template>
+          {%- if video != blank -%}
+            {{ video | video_tag: controls: true, autoplay: true, playsinline: true, image_size: '1500x', class: 'video-section__player' }}
+          {%- elsif video_url != blank -%}
+            {%- if video_url.type == 'youtube' -%}
+              <iframe class="video-section__player" src="https://www.youtube-nocookie.com/embed/{{ video_url.id }}?autoplay=1&playsinline=1&rel=0" title="{{ title | escape }}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            {%- else -%}
+              <iframe class="video-section__player" src="https://player.vimeo.com/video/{{ video_url.id }}?autoplay=1" title="{{ title | escape }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+            {%- endif -%}
+          {%- endif -%}
+        </template>
+      </deferred-video>
+      {%- if section.settings.caption != blank -%}
+        <figcaption class="caption video-section__caption">{{ section.settings.caption }}</figcaption>
+      {%- endif -%}
+    </figure>
+  </div>
+</div>
+
+{% javascript %}
+  if (!customElements.get('deferred-video')) {
+    customElements.define(
+      'deferred-video',
+      class extends HTMLElement {
+        connectedCallback() {
+          this.querySelector('[play-btn]')?.addEventListener('click', () => this.load(), { once: true });
+        }
+        load() {
+          const template = this.querySelector('[video-template]');
+          if (!template || !template.content.firstElementChild) return;
+          const player = template.content.firstElementChild.cloneNode(true);
+          this.querySelector('[play-btn]').replaceWith(player);
+          player.focus?.();
+        }
+      }
+    );
+  }
+{% endjavascript %}
+
+{% stylesheet %}
+  .video-section__title {
+    margin-block-end: var(--space-6);
+  }
+
+  .video-section__figure {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .video-section__media {
+    display: block;
+    aspect-ratio: 16 / 9;
+  }
+
+  .video-section__poster,
+  .video-section__player {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .video-section__poster img,
+  .video-section__poster svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .video-section__play {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    display: grid;
+    place-items: center;
+    width: 5rem;
+    height: 5rem;
+    border-radius: 50%;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    transform: translate(-50%, -50%);
+    transition: transform var(--duration-medium) var(--ease-out);
+  }
+
+  .video-section__poster:hover .video-section__play {
+    transform: translate(-50%, -50%) scale(1.08);
+  }
+
+  .video-section__caption {
+    justify-self: end;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.video.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:sections.video.video"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "accept": [
+        "youtube",
+        "vimeo"
+      ],
+      "label": "t:sections.video.video_url",
+      "info": "t:sections.video.video_url_info",
+      "default": "https://www.youtube.com/watch?v=_9VUPq3SxOc"
+    },
+    {
+      "type": "image_picker",
+      "id": "cover_image",
+      "label": "t:sections.video.cover_image"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "t:labels.caption"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.video.name"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

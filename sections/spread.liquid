@@ -1,0 +1,236 @@
+{{ 'section-spread.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign eager = false
+  if section.index == 1
+    assign eager = true
+  endif
+-%}
+
+<div class="spread spread--media-{{ section.settings.media_side }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="spread__inner page-width">
+    <figure class="spread__figure spread__figure--primary">
+      <div class="media media--ratio" style="--ratio: {{ section.settings.primary_ratio }};">
+        {% render 'image',
+          image: section.settings.image,
+          sizes: '(min-width: 1100px) 42vw, (min-width: 750px) 58vw, 90vw',
+          eager: eager,
+          placeholder: 'hero-apparel-2'
+        %}
+      </div>
+      {%- if section.settings.caption != blank -%}
+        <figcaption class="caption">{{ section.settings.caption }}</figcaption>
+      {%- endif -%}
+    </figure>
+
+    {%- if section.settings.show_secondary -%}
+      <figure class="spread__figure spread__figure--secondary">
+        <div class="media media--ratio" style="--ratio: 3 / 4;">
+          {% render 'image',
+            image: section.settings.image_2,
+            sizes: '(min-width: 1100px) 20vw, (min-width: 750px) 30vw, 50vw',
+            placeholder: 'detailed-apparel-1'
+          %}
+        </div>
+        {%- if section.settings.caption_2 != blank -%}
+          <figcaption class="caption">{{ section.settings.caption_2 }}</figcaption>
+        {%- endif -%}
+      </figure>
+    {%- endif -%}
+
+    <div class="spread__text stack">
+      {%- if section.settings.kicker != blank -%}
+        <p class="kicker">{{ section.settings.kicker }}</p>
+      {%- endif -%}
+      {%- if section.settings.title != blank -%}
+        <h2 class="spread__title">{{ section.settings.title }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="rte{% if section.settings.drop_cap %} drop-cap{% endif %}">{{ section.settings.text }}</div>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        <p>
+          <a
+            class="button button--secondary"
+            {% if section.settings.button_link != blank %}
+              href="{{ section.settings.button_link }}"
+            {% else %}
+              role="link" aria-disabled="true"
+            {% endif %}
+          >
+            {{- section.settings.button_label | escape -}}
+          </a>
+        </p>
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.spread.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "select",
+      "id": "media_side",
+      "label": "t:sections.spread.media_side",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:options.left"
+        },
+        {
+          "value": "end",
+          "label": "t:options.right"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.spread.header_images"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.spread.image_primary"
+    },
+    {
+      "type": "select",
+      "id": "primary_ratio",
+      "label": "t:sections.spread.primary_ratio",
+      "options": [
+        {
+          "value": "4 / 5",
+          "label": "t:options.portrait"
+        },
+        {
+          "value": "2 / 3",
+          "label": "t:options.tall"
+        },
+        {
+          "value": "1 / 1",
+          "label": "t:options.square"
+        },
+        {
+          "value": "5 / 4",
+          "label": "t:sections.spread.landscape"
+        }
+      ],
+      "default": "4 / 5"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "t:labels.caption"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_secondary",
+      "label": "t:sections.spread.show_secondary",
+      "default": true
+    },
+    {
+      "type": "image_picker",
+      "id": "image_2",
+      "label": "t:sections.spread.image_secondary",
+      "visible_if": "{{ section.settings.show_secondary }}"
+    },
+    {
+      "type": "text",
+      "id": "caption_2",
+      "label": "t:sections.spread.caption_secondary",
+      "visible_if": "{{ section.settings.show_secondary }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.spread.header_text"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:labels.kicker",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Share the idea behind the collection"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "<p>Pair a detail shot with a wider image and tell the story behind it: the material, the maker or the place it came from.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "drop_cap",
+      "label": "t:sections.spread.drop_cap",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_name",
+      "default": "Read more"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.spread.preset"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

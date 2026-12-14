@@ -1,0 +1,176 @@
+{%- liquid
+  assign video = block.settings.video
+  assign label = block.settings.title | default: shop.name
+-%}
+<div {% render 'tile-attrs', block: block, type: 'video' %}>
+  <div class="tile__media">
+    {%- if video != blank -%}
+      {{ video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '1100x', class: 'tile__video', aria-label: label }}
+    {%- elsif block.settings.image != blank -%}
+      {% render 'image', image: block.settings.image, sizes: '(min-width: 1100px) 50vw, 100vw' %}
+    {%- else -%}
+      {{ 'hero-apparel-3' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+  {%- if video != blank -%}
+    <button class="tile__pause icon-button" type="button" video-toggle aria-pressed="false" aria-label="{{ 'sections.video.pause' | t }}">
+      {%- render 'icon', name: 'pause' -%}
+    </button>
+  {%- endif -%}
+  {%- if block.settings.title != blank -%}
+    <div class="tile__body tile__body--overlay">
+      <h3 class="tile__title display-sm">{{ block.settings.title }}</h3>
+    </div>
+  {%- endif -%}
+</div>
+
+{% javascript %}
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[video-toggle]');
+    if (!button) return;
+    const video = button.parentElement.querySelector('video');
+    if (!video) return;
+    const paused = button.getAttribute('aria-pressed') === 'true';
+    if (paused) {
+      video.play();
+    } else {
+      video.pause();
+    }
+    button.setAttribute('aria-pressed', String(!paused));
+  });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const video of document.querySelectorAll('.tile--video video[autoplay]')) video.pause();
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:blocks.tile.video",
+  "settings": [
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:sections.video.video",
+      "info": "t:blocks.tile.video_info"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.video.cover_image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title"
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.tile.header_size"
+    },
+    {
+      "type": "select",
+      "id": "span",
+      "label": "t:blocks.tile.span",
+      "options": [
+        {
+          "value": "3",
+          "label": "t:blocks.tile.span_3"
+        },
+        {
+          "value": "4",
+          "label": "t:blocks.tile.span_4"
+        },
+        {
+          "value": "5",
+          "label": "t:blocks.tile.span_5"
+        },
+        {
+          "value": "6",
+          "label": "t:blocks.tile.span_6"
+        },
+        {
+          "value": "7",
+          "label": "t:blocks.tile.span_7"
+        },
+        {
+          "value": "8",
+          "label": "t:blocks.tile.span_8"
+        },
+        {
+          "value": "12",
+          "label": "t:blocks.tile.span_12"
+        }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "select",
+      "id": "rows",
+      "label": "t:blocks.tile.rows",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:options.small"
+        },
+        {
+          "value": "2",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "3",
+          "label": "t:options.large"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "span_mobile",
+      "label": "t:blocks.tile.span_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:blocks.tile.half"
+        },
+        {
+          "value": "2",
+          "label": "t:options.full_width"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "rows_mobile",
+      "label": "t:blocks.tile.rows_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:options.small"
+        },
+        {
+          "value": "2",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "3",
+          "label": "t:options.large"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.tile.video"
+    }
+  ]
+}
+{% endschema %}

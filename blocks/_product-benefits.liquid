@@ -1,0 +1,64 @@
+{%- liquid
+  assign items = ''
+  for i in (1..3)
+    assign text_key = 'text_' | append: i
+    if block.settings[text_key] != blank
+      assign items = items | append: i | append: ','
+    endif
+  endfor
+  assign items = items | split: ','
+-%}
+
+{%- if items.size > 0 -%}
+  <ul class="product-benefits product-benefits--{{ block.settings.layout }}" role="list" {{ block.shopify_attributes }}>
+    {%- for i in items -%}
+      {%- liquid
+        assign icon_key = 'icon_' | append: i
+        assign text_key = 'text_' | append: i
+        assign link_key = 'link_' | append: i
+        assign icon = block.settings[icon_key]
+        assign text = block.settings[text_key]
+        assign link = block.settings[link_key]
+      -%}
+      <li class="product-benefits__item">
+        <span class="product-benefits__icon">{% render 'icon-benefit', name: icon %}</span>
+        {%- if link != blank -%}
+          <a class="link-plain" href="{{ link }}">{{ text | escape }}</a>
+        {%- else -%}
+          <span>{{ text | escape }}</span>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.product_benefits.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:blocks.product_benefits.layout",
+      "options": [
+        { "value": "list", "label": "t:blocks.product_benefits.layout_list" },
+        { "value": "pills", "label": "t:blocks.product_benefits.layout_pills" }
+      ],
+      "default": "list"
+    },
+    { "type": "header", "content": "t:blocks.product_benefits.item_first" },
+    { "type": "select", "id": "icon_1", "label": "t:sections.icon_with_text.icon", "options": [{ "value": "truck", "label": "t:sections.icon_with_text.icon_truck" },{ "value": "return", "label": "t:sections.icon_with_text.icon_return" },{ "value": "shield", "label": "t:sections.icon_with_text.icon_shield" },{ "value": "lock", "label": "t:sections.icon_with_text.icon_lock" },{ "value": "gift", "label": "t:sections.icon_with_text.icon_gift" },{ "value": "star", "label": "t:sections.icon_with_text.icon_star" },{ "value": "heart", "label": "t:sections.icon_with_text.icon_heart" },{ "value": "leaf", "label": "t:sections.icon_with_text.icon_leaf" },{ "value": "sparkle", "label": "t:sections.icon_with_text.icon_sparkle" },{ "value": "clock", "label": "t:sections.icon_with_text.icon_clock" },{ "value": "chat", "label": "t:sections.icon_with_text.icon_chat" },{ "value": "recycle", "label": "t:sections.icon_with_text.icon_recycle" }], "default": "truck" },
+    { "type": "text", "id": "text_1", "label": "t:labels.text", "default": "Free shipping" },
+    { "type": "url", "id": "link_1", "label": "t:blocks.product_benefits.link" },
+    { "type": "header", "content": "t:blocks.product_benefits.item_second" },
+    { "type": "select", "id": "icon_2", "label": "t:sections.icon_with_text.icon", "options": [{ "value": "truck", "label": "t:sections.icon_with_text.icon_truck" },{ "value": "return", "label": "t:sections.icon_with_text.icon_return" },{ "value": "shield", "label": "t:sections.icon_with_text.icon_shield" },{ "value": "lock", "label": "t:sections.icon_with_text.icon_lock" },{ "value": "gift", "label": "t:sections.icon_with_text.icon_gift" },{ "value": "star", "label": "t:sections.icon_with_text.icon_star" },{ "value": "heart", "label": "t:sections.icon_with_text.icon_heart" },{ "value": "leaf", "label": "t:sections.icon_with_text.icon_leaf" },{ "value": "sparkle", "label": "t:sections.icon_with_text.icon_sparkle" },{ "value": "clock", "label": "t:sections.icon_with_text.icon_clock" },{ "value": "chat", "label": "t:sections.icon_with_text.icon_chat" },{ "value": "recycle", "label": "t:sections.icon_with_text.icon_recycle" }], "default": "return" },
+    { "type": "text", "id": "text_2", "label": "t:labels.text", "default": "Easy returns" },
+    { "type": "url", "id": "link_2", "label": "t:blocks.product_benefits.link" },
+    { "type": "header", "content": "t:blocks.product_benefits.item_third" },
+    { "type": "select", "id": "icon_3", "label": "t:sections.icon_with_text.icon", "options": [{ "value": "truck", "label": "t:sections.icon_with_text.icon_truck" },{ "value": "return", "label": "t:sections.icon_with_text.icon_return" },{ "value": "shield", "label": "t:sections.icon_with_text.icon_shield" },{ "value": "lock", "label": "t:sections.icon_with_text.icon_lock" },{ "value": "gift", "label": "t:sections.icon_with_text.icon_gift" },{ "value": "star", "label": "t:sections.icon_with_text.icon_star" },{ "value": "heart", "label": "t:sections.icon_with_text.icon_heart" },{ "value": "leaf", "label": "t:sections.icon_with_text.icon_leaf" },{ "value": "sparkle", "label": "t:sections.icon_with_text.icon_sparkle" },{ "value": "clock", "label": "t:sections.icon_with_text.icon_clock" },{ "value": "chat", "label": "t:sections.icon_with_text.icon_chat" },{ "value": "recycle", "label": "t:sections.icon_with_text.icon_recycle" }], "default": "lock" },
+    { "type": "text", "id": "text_3", "label": "t:labels.text", "default": "Secure checkout" },
+    { "type": "url", "id": "link_3", "label": "t:blocks.product_benefits.link" }
+  ],
+  "presets": [{ "name": "t:blocks.product_benefits.name" }]
+}
+{% endschema %}

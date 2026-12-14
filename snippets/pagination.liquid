@@ -1,0 +1,41 @@
+{% doc %}
+  Renders numbered pagination for a paginate object.
+
+  @param {object} paginate - The paginate object
+  @param {string} [link_attr] - Attribute added to each link, e.g. 'facets-link' for AJAX
+
+  @example
+  {% render 'pagination', paginate: paginate %}
+{% enddoc %}
+
+{%- if paginate.pages > 1 -%}
+  <nav class="pagination" aria-label="{{ 'accessibility.pagination' | t }}">
+    <ul class="pagination__list" role="list">
+      {%- if paginate.previous -%}
+        <li>
+          <a class="pagination__item" href="{{ paginate.previous.url }}" {{ link_attr }} aria-label="{{ 'general.pagination.previous' | t }}">
+            {%- render 'icon', name: 'chevron-left' -%}
+          </a>
+        </li>
+      {%- endif -%}
+      {%- for part in paginate.parts -%}
+        <li>
+          {%- if part.is_link -%}
+            <a class="pagination__item" href="{{ part.url }}" {{ link_attr }} aria-label="{{ 'accessibility.page' | t: page: part.title }}">{{ part.title }}</a>
+          {%- elsif part.title == paginate.current_page -%}
+            <span class="pagination__item" aria-current="page" aria-label="{{ 'accessibility.page' | t: page: part.title }}">{{ part.title }}</span>
+          {%- else -%}
+            <span class="pagination__item" aria-hidden="true">{{ part.title }}</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+      {%- if paginate.next -%}
+        <li>
+          <a class="pagination__item" href="{{ paginate.next.url }}" {{ link_attr }} aria-label="{{ 'general.pagination.next' | t }}">
+            {%- render 'icon', name: 'chevron-right' -%}
+          </a>
+        </li>
+      {%- endif -%}
+    </ul>
+  </nav>
+{%- endif -%}

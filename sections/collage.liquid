@@ -1,0 +1,258 @@
+{{ 'section-collage.css' | asset_url | stylesheet_tag }}
+
+<div class="collage section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <div class="section-heading">
+        <h2 class="section-heading__text">{{ section.settings.title }}</h2>
+      </div>
+    {%- endif -%}
+
+    <ul class="collage__grid collage__grid--{{ section.settings.layout }} collage__grid--count-{{ section.blocks.size | at_most: 6 }}" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign idx = forloop.index0 | modulo: 4 | plus: 1
+          if forloop.first
+            assign sizes = '(min-width: 1100px) 50vw, 100vw'
+          else
+            assign sizes = '(min-width: 1100px) 25vw, 50vw'
+          endif
+        -%}
+        <li class="collage__item collage__item--{{ block.type }}" {{ block.shopify_attributes }}>
+          {%- case block.type -%}
+            {%- when 'image' -%}
+              {%- assign placeholder = 'hero-apparel-' | append: idx | replace: 'hero-apparel-4', 'detailed-apparel-1' -%}
+              <div class="collage__media">
+                {% render 'image', image: block.settings.image, sizes: sizes, placeholder: placeholder %}
+              </div>
+              {%- if block.settings.caption != blank -%}
+                <div class="collage__label">
+                  {%- if block.settings.link != blank -%}
+                    <a class="collage__link" href="{{ block.settings.link }}">{{ block.settings.caption }}</a>
+                  {%- else -%}
+                    <span>{{ block.settings.caption }}</span>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+
+            {%- when 'product' -%}
+              {%- assign product = block.settings.product -%}
+              <div class="collage__media">
+                {%- if product.featured_media -%}
+                  {% render 'image', image: product.featured_media.preview_image, sizes: sizes %}
+                {%- else -%}
+                  {{ 'product-apparel-' | append: idx | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </div>
+              <div class="collage__label collage__label--product">
+                {%- if product != blank -%}
+                  <a class="collage__link" href="{{ product.url }}">{{ product.title }}</a>
+                  {% render 'price', product: product, show_range: true %}
+                {%- else -%}
+                  <span>{{ 'products.placeholder_title' | t }}</span>
+                {%- endif -%}
+              </div>
+
+            {%- when 'collection' -%}
+              {%- liquid
+                assign collection = block.settings.collection
+                assign image = block.settings.image | default: collection.featured_image
+                assign placeholder = 'collection-apparel-' | append: idx
+              -%}
+              <div class="collage__media">
+                {% render 'image', image: image, sizes: sizes, alt: '', placeholder: placeholder %}
+              </div>
+              <div class="collage__label">
+                {%- if collection != blank -%}
+                  <a class="collage__link" href="{{ collection.url }}">{{ collection.title }}</a>
+                {%- else -%}
+                  <span>{{ 'sections.contents.placeholder_title' | t }}</span>
+                {%- endif -%}
+              </div>
+
+            {%- when 'video' -%}
+              <div class="collage__media collage__media--video">
+                {%- if block.settings.video != blank -%}
+                  {%- liquid
+                    assign poster_image = block.settings.image | default: block.settings.video.preview_image
+                    assign poster_url = poster_image | image_url: width: 1100
+                  -%}
+                  {{ block.settings.video | video_tag: controls: true, preload: 'none', playsinline: true, poster: poster_url }}
+                {%- elsif block.settings.image != blank -%}
+                  {% render 'image', image: block.settings.image, sizes: sizes %}
+                {%- else -%}
+                  {{ 'hero-apparel-3' | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </div>
+          {%- endcase -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.collage.name",
+  "tag": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Collage"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.cover.layout",
+      "options": [
+        {
+          "value": "left-large",
+          "label": "t:sections.collage.left_large"
+        },
+        {
+          "value": "right-large",
+          "label": "t:sections.collage.right_large"
+        },
+        {
+          "value": "mosaic",
+          "label": "t:sections.collage.mosaic"
+        }
+      ],
+      "default": "left-large"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "t:labels.image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:labels.image"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "t:labels.caption"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.collage.link"
+        }
+      ]
+    },
+    {
+      "type": "product",
+      "name": "t:labels.product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:labels.product"
+        }
+      ]
+    },
+    {
+      "type": "collection",
+      "name": "t:labels.collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:labels.collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:labels.image",
+          "info": "t:sections.contents.image_info"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "name": "t:sections.video.name",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "t:sections.video.video"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.video.cover_image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.collage.name",
+      "blocks": [
+        {
+          "type": "image"
+        },
+        {
+          "type": "product"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

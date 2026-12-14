@@ -1,0 +1,168 @@
+{%- comment -%}
+  Not added in the editor. Fetched with ?section_id=quick-view on a product URL
+  and inserted into the quick view dialog.
+{%- endcomment -%}
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign id_prefix = 'qv-' | append: product.id
+  assign form_id = 'QuickViewForm-' | append: product.id
+-%}
+
+<div quick-view-content>
+  {{ 'section-product.css' | asset_url | stylesheet_tag }}
+  <product-info
+    class="quick-view"
+    section-id="quick-view"
+    product-url="{{ product.url }}"
+    variant-id="{{ current_variant.id }}"
+  >
+    <div class="quick-view__media">
+      {% render 'product-gallery',
+        product: product,
+        section_id: id_prefix,
+        layout: 'carousel',
+        thumbs: true,
+        hide_counter: true,
+        eager: true,
+        sizes_full: '(min-width: 750px) 40rem, 92vw',
+        sizes_half: '(min-width: 750px) 40rem, 92vw'
+      %}
+    </div>
+
+    <div class="quick-view__info">
+      <h2 class="quick-view__title display-sm" id="QuickViewTitle" tabindex="-1">{{ product.title }}</h2>
+
+      <div region-id="price-qv">
+        {% render 'price', product: product, variant: current_variant %}
+      </div>
+
+      {%- unless product.has_only_default_variant -%}
+        <div class="variant-picker__options">
+          {%- for option in product.options_with_values -%}
+            {%- liquid
+              assign is_swatch = false
+              assign swatch_names = settings.swatch_option_names | downcase | replace: ', ', ',' | split: ','
+              assign option_name = option.name | downcase | strip
+              if option.values.first.swatch or swatch_names contains option_name
+                for swatch_value in option.values
+                  capture probe
+                    render 'swatch-style', value: swatch_value
+                  endcapture
+                  if probe != blank
+                    assign is_swatch = true
+                    break
+                  endif
+                endfor
+              endif
+            -%}
+            <fieldset
+              class="variant-picker__fieldset{% if is_swatch %} variant-picker__fieldset--swatch{% endif %}"
+              option-group
+              option-position="{{ option.position }}"
+            >
+              <legend class="variant-picker__legend">
+                {{ option.name | escape }}<span class="variant-picker__selected" selected-label>{{ option.selected_value | escape }}</span>
+              </legend>
+              <div class="variant-picker__values">
+                {%- for value in option.values -%}
+                  {%- liquid
+                    assign input_id = 'Option-' | append: id_prefix | append: '-' | append: option.position | append: '-' | append: forloop.index0
+                    assign swatch_style = ''
+                    if is_swatch
+                      capture swatch_style
+                        render 'swatch-style', value: value
+                      endcapture
+                    endif
+                  -%}
+                  <input
+                    type="radio"
+                    class="variant-picker__input visually-hidden"
+                    id="{{ input_id }}"
+                    name="Option-{{ id_prefix }}-{{ option.position }}"
+                    value="{{ value | escape }}"
+                    option-input
+                    {% if value.selected %}checked{% endif %}
+                  >
+                  <label
+                    for="{{ input_id }}"
+                    class="variant-picker__value{% if is_swatch %} variant-picker__value--swatch{% endif %}{% unless value.available %} variant-picker__value--unavailable{% endunless %}"
+                    {% if is_swatch %}title="{{ value | escape }}"{% endif %}
+                  >
+                    {%- if is_swatch -%}
+                      <span class="swatch" style="{{ swatch_style }}" aria-hidden="true"></span>
+                      <span class="visually-hidden">{{ value | escape }}</span>
+                    {%- else -%}
+                      {{ value | escape }}
+                    {%- endif -%}
+                    {%- unless value.available -%}
+                      <span class="visually-hidden">{{ 'products.unavailable' | t }}</span>
+                    {%- endunless -%}
+                  </label>
+                {%- endfor -%}
+              </div>
+            </fieldset>
+          {%- endfor -%}
+        </div>
+      {%- endunless -%}
+
+      {%- form 'product', product, id: form_id, class: 'buy-buttons__form', novalidate: 'novalidate' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}" variant-input>
+        {%- if product.requires_selling_plan and product.selling_plan_groups.size > 0 -%}
+          <input type="hidden" name="selling_plan" value="{{ product.selling_plan_groups.first.selling_plans.first.id }}">
+        {%- endif -%}
+        <div class="buy-buttons__row">
+          <div class="buy-buttons__quantity">
+            <label class="visually-hidden" for="Quantity-{{ id_prefix }}">{{ 'accessibility.quantity_for' | t: title: product.title }}</label>
+            <quantity-input class="quantity">
+              <button type="button" class="quantity__button" qty-step="down" aria-label="{{ 'accessibility.decrease_quantity' | t: title: product.title | escape }}">
+                {% render 'icon', name: 'minus' %}
+              </button>
+              <input class="quantity__input" type="number" id="Quantity-{{ id_prefix }}" name="quantity" value="1" min="1" step="1" inputmode="numeric">
+              <button type="button" class="quantity__button" qty-step="up" aria-label="{{ 'accessibility.increase_quantity' | t: title: product.title | escape }}">
+                {% render 'icon', name: 'plus' %}
+              </button>
+            </quantity-input>
+          </div>
+          <button
+            type="submit"
+            name="add"
+            class="button button--full buy-buttons__add"
+            add-button
+            {% unless current_variant.available %}disabled{% endunless %}
+          >
+            {% render 'icon', name: 'bag-plus' %}
+            <span class="button__label" add-label>
+              {%- if current_variant.available -%}
+                {{ 'products.add_to_cart' | t }}
+              {%- else -%}
+                {{ 'products.sold_out' | t }}
+              {%- endif -%}
+            </span>
+          </button>
+        </div>
+        <p class="form-message--error" role="alert" hidden form-error></p>
+        {{ form | payment_terms }}
+      {%- endform -%}
+
+      {%- if product.description != blank -%}
+        <p class="quick-view__excerpt text-muted">{{ product.description | strip_html | truncatewords: 32 }}</p>
+      {%- endif -%}
+
+      <a class="link quick-view__details" href="{{ product.url }}">{{ 'shopping.quick_view.details' | t }}</a>
+    </div>
+
+    <script type="application/json" variant-json>
+      {{ product.variants | json }}
+    </script>
+    <script type="application/json" money-format>
+      {{ shop.money_format | json }}
+    </script>
+  </product-info>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.quick_view.name",
+  "settings": []
+}
+{% endschema %}

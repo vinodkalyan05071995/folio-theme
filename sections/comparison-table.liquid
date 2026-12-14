@@ -1,0 +1,254 @@
+{%- liquid
+  assign row_labels = section.settings.rows | newline_to_br | split: '<br />'
+-%}
+
+<div class="comparison section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    <div class="comparison__scroller" role="region" aria-labelledby="ComparisonCaption-{{ section.id }}" tabindex="0">
+      <table class="comparison__table{% if section.settings.highlight_first %} comparison__table--highlight{% endif %}">
+        <caption class="comparison__caption" id="ComparisonCaption-{{ section.id }}">
+          {{- section.settings.title | default: shop.name -}}
+        </caption>
+        <thead>
+          <tr>
+            <td class="comparison__corner"></td>
+            {%- for block in section.blocks -%}
+              {%- assign product = block.settings.product -%}
+              <th scope="col" class="comparison__head" {{ block.shopify_attributes }}>
+                {%- if product != blank -%}
+                  <a class="comparison__product" href="{{ product.url }}">
+                    {%- if product.featured_image -%}
+                      {{ product.featured_image | image_url: width: 240, height: 240, crop: 'center' | image_tag: width: 96, height: 96, alt: '', loading: 'lazy', class: 'comparison__thumb' }}
+                    {%- endif -%}
+                    <span>{{ block.settings.label | default: product.title }}</span>
+                  </a>
+                  {% render 'price', product: product, show_range: true, class: 'comparison__price' %}
+                {%- elsif block.settings.label != blank -%}
+                  {{ block.settings.label }}
+                {%- else -%}
+                  {{ 'sections.comparison.column_fallback' | t }}
+                {%- endif -%}
+              </th>
+            {%- endfor -%}
+          </tr>
+        </thead>
+        <tbody>
+          {%- for row_label in row_labels -%}
+            {%- assign row_index = forloop.index0 -%}
+            {%- assign label = row_label | strip -%}
+            {%- if label != blank -%}
+              <tr>
+                <th scope="row" class="comparison__row-label">{{ label }}</th>
+                {%- for block in section.blocks -%}
+                  {%- assign values = block.settings.values | newline_to_br | split: '<br />' -%}
+                  {%- assign cell = values[row_index] | strip -%}
+                  <td>
+                    {%- if cell != blank -%}
+                      {{ cell }}
+                    {%- else -%}
+                      <span aria-hidden="true">–</span><span class="visually-hidden">{{ 'sections.comparison.no_value' | t }}</span>
+                    {%- endif -%}
+                  </td>
+                {%- endfor -%}
+              </tr>
+            {%- endif -%}
+          {%- endfor -%}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .comparison__scroller {
+    overflow-x: auto;
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    scrollbar-width: thin;
+  }
+
+  .comparison__table {
+    width: 100%;
+    min-width: 34rem;
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .comparison__caption {
+    padding: var(--space-6) var(--space-5) var(--space-4);
+    font-family: var(--font-display-family);
+    font-weight: var(--font-display-weight);
+    font-size: var(--display-sm);
+    letter-spacing: var(--font-display-tracking);
+    text-align: start;
+  }
+
+  .comparison__table th,
+  .comparison__table td {
+    padding: var(--space-4) var(--space-5);
+    text-align: start;
+    vertical-align: top;
+    border-block-start: 1px solid var(--color-hairline);
+  }
+
+  .comparison__head {
+    font-weight: var(--font-body-weight-bold);
+    vertical-align: bottom;
+  }
+
+  .comparison__row-label {
+    font-weight: var(--font-body-weight-medium);
+    color: var(--color-foreground-muted);
+    white-space: nowrap;
+  }
+
+  .comparison__product {
+    display: grid;
+    gap: var(--space-2);
+    text-decoration: none;
+  }
+
+  .comparison__product:hover span {
+    text-decoration: underline;
+  }
+
+  .comparison__thumb {
+    width: 4rem;
+    height: 4rem;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+  }
+
+  .comparison__price {
+    margin-block-start: var(--space-1);
+    font-weight: var(--font-body-weight);
+  }
+
+  .comparison__table--highlight :is(th, td):nth-child(2) {
+    background: var(--color-background);
+  }
+
+  .comparison__table--highlight thead th:nth-child(2) {
+    border-start-start-radius: var(--radius-md);
+    border-start-end-radius: var(--radius-md);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.comparison.name",
+  "tag": "section",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Compare"
+    },
+    {
+      "type": "textarea",
+      "id": "rows",
+      "label": "t:sections.comparison.rows",
+      "info": "t:sections.comparison.rows_info",
+      "default": "Material\nWeight\nCare\nWarranty"
+    },
+    {
+      "type": "checkbox",
+      "id": "highlight_first",
+      "label": "t:sections.comparison.highlight_first",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "t:sections.comparison.column",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:labels.product"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.comparison.label",
+          "info": "t:sections.comparison.label_info"
+        },
+        {
+          "type": "textarea",
+          "id": "values",
+          "label": "t:sections.comparison.values",
+          "info": "t:sections.comparison.values_info",
+          "default": "Organic cotton\n240 gsm\nMachine wash cold\n2 years"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.comparison.name",
+      "blocks": [
+        {
+          "type": "column",
+          "settings": {
+            "label": "Our product"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "label": "Typical alternative",
+            "values": "Cotton blend\n160 gsm\nHand wash\n—"
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

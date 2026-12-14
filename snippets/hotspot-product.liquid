@@ -1,0 +1,35 @@
+{% doc %}
+  Compact product row used by hotspots and the list under shoppable images.
+
+  @param {product} [product] - The product; renders a placeholder when blank
+  @param {number} [index] - Position, used to vary placeholder art
+
+  @example
+  {% render 'hotspot-product', product: block.settings.product, index: forloop.index0 %}
+{% enddoc %}
+
+{%- assign idx = index | default: 0 | modulo: 4 | plus: 1 -%}
+
+<div class="mini-product">
+  <div class="mini-product__media media">
+    {%- if product.featured_media -%}
+      {% render 'image', image: product.featured_media.preview_image, sizes: '5rem', widths: '100, 200, 300', alt: '' %}
+    {%- else -%}
+      {{ 'product-apparel-' | append: idx | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+  <div class="mini-product__info">
+    <p class="mini-product__title">
+      {%- if product != blank -%}
+        <a class="mini-product__link" href="{{ product.url }}">{{ product.title }}</a>
+      {%- else -%}
+        {{ 'products.placeholder_title' | t }}
+      {%- endif -%}
+    </p>
+    {%- if product != blank -%}
+      {% render 'price', product: product, show_range: true %}
+    {%- else -%}
+      <div class="price"><span class="price__current">{{ 4900 | money }}</span></div>
+    {%- endif -%}
+  </div>
+</div>

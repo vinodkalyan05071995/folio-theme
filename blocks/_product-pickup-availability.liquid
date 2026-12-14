@@ -1,0 +1,85 @@
+{%- liquid
+  assign product = closest.product
+  assign current_variant = product.selected_or_first_available_variant
+  assign pickup_locations = current_variant.store_availabilities | where: 'pick_up_enabled', true
+-%}
+
+<div class="pickup" {{ block.shopify_attributes }}>
+  <div region-id="pickup-{{ block.id }}">
+    {%- if pickup_locations.size > 0 -%}
+      {%- assign first_location = pickup_locations.first -%}
+      <div class="pickup__summary">
+        {%- if first_location.available -%}
+          {% render 'icon', name: 'check', class: 'pickup__icon' %}
+          <div>
+            <p>{{ 'products.pickup.available_html' | t: location: first_location.location.name }}</p>
+            <p class="text-muted text-sm">{{ first_location.pick_up_time }}</p>
+          </div>
+        {%- else -%}
+          {% render 'icon', name: 'close', class: 'pickup__icon' %}
+          <div>
+            <p>{{ 'products.pickup.unavailable_html' | t: location: first_location.location.name }}</p>
+          </div>
+        {%- endif -%}
+      </div>
+      <button type="button" class="link text-sm pickup__open" open-dialog="Pickup-{{ section.id }}-{{ block.id }}" aria-haspopup="dialog">
+        {%- if pickup_locations.size > 1 -%}
+          {{ 'products.pickup.view_all' | t }}
+        {%- else -%}
+          {{ 'products.pickup.view_details' | t }}
+        {%- endif -%}
+      </button>
+
+      <dialog
+        class="drawer pickup__drawer"
+        id="Pickup-{{ section.id }}-{{ block.id }}"
+        aria-labelledby="PickupTitle-{{ section.id }}-{{ block.id }}"
+        scroll-lock
+        light-dismiss
+      >
+        <div class="drawer__header">
+          <h2 class="drawer__title" id="PickupTitle-{{ section.id }}-{{ block.id }}">{{ product.title }}</h2>
+          <button type="button" class="icon-button" close-dialog aria-label="{{ 'accessibility.close' | t }}">
+            {% render 'icon', name: 'close' %}
+          </button>
+        </div>
+        <div class="drawer__body">
+          {%- unless product.has_only_default_variant -%}
+            <p class="text-muted pickup__variant">{{ current_variant.title | escape }}</p>
+          {%- endunless -%}
+          <ul class="pickup__list" role="list">
+            {%- for availability in pickup_locations -%}
+              <li class="pickup__location">
+                <h3 class="pickup__name">{{ availability.location.name }}</h3>
+                <p class="text-sm">
+                  {%- if availability.available -%}
+                    {{ 'products.pickup.ready_in' | t: time: availability.pick_up_time }}
+                  {%- else -%}
+                    {{ 'products.pickup.not_available' | t }}
+                  {%- endif -%}
+                </p>
+                <address class="text-sm text-muted">{{ availability.location.address | format_address }}</address>
+                {%- if availability.location.address.phone.size > 0 -%}
+                  <p class="text-sm text-muted">{{ availability.location.address.phone }}</p>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+      </dialog>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.product_pickup.name",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:blocks.product_pickup.info"
+    }
+  ],
+  "presets": [{ "name": "t:blocks.product_pickup.name" }]
+}
+{% endschema %}

@@ -1,0 +1,212 @@
+{{ 'section-collection-tabs.css' | asset_url | stylesheet_tag }}
+<script type="module" src="{{ 'collection-tabs.js' | asset_url }}"></script>
+
+{%- liquid
+  assign cols = section.settings.columns_desktop
+  assign card_vw = 100 | divided_by: cols
+  assign sizes = '(min-width: 1100px) ' | append: card_vw | append: 'vw, (min-width: 750px) 33vw, 50vw'
+-%}
+
+<div class="collection-tabs section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    <div class="collection-tabs__head">
+      {%- if section.settings.title != blank -%}
+        <h2 class="collection-tabs__title" id="TabsTitle-{{ section.id }}">{{ section.settings.title }}</h2>
+      {%- endif -%}
+
+      {%- if section.blocks.size > 0 -%}
+        <collection-tabs>
+          <div
+            class="collection-tabs__list"
+            role="tablist"
+            {% if section.settings.title != blank %}
+              aria-labelledby="TabsTitle-{{ section.id }}"
+            {% else %}
+              aria-label="{{ 'shopping.tabs.label' | t }}"
+            {% endif %}
+          >
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign collection = block.settings.collection
+                assign label = block.settings.label
+                if label == blank
+                  assign label = collection.title
+                endif
+                if label == blank
+                  assign label = 'sections.contents.placeholder_title' | t
+                endif
+              -%}
+              <button
+                type="button"
+                class="collection-tabs__tab"
+                role="tab"
+                id="Tab-{{ section.id }}-{{ forloop.index }}"
+                aria-controls="Panel-{{ section.id }}-{{ forloop.index }}"
+                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+                tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+                tab
+                {{ block.shopify_attributes }}
+              >
+                {{- label | escape -}}
+              </button>
+            {%- endfor -%}
+          </div>
+        </collection-tabs>
+      {%- endif -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      {%- assign collection = block.settings.collection -%}
+      <div
+        class="collection-tabs__panel"
+        role="tabpanel"
+        id="Panel-{{ section.id }}-{{ forloop.index }}"
+        aria-labelledby="Tab-{{ section.id }}-{{ forloop.index }}"
+        tabindex="0"
+        tab-panel
+        {% unless forloop.first %}
+          hidden
+        {% endunless %}
+      >
+        <ul
+          class="product-grid"
+          role="list"
+          style="--cols-desktop: {{ cols }}; --cols-tablet: 3; --cols-mobile: 2;"
+        >
+          {%- if collection != blank and collection.products_count > 0 -%}
+            {%- for product in collection.products limit: section.settings.products_to_show -%}
+              <li>{% render 'product-card', product: product, sizes: sizes, index: forloop.index0 %}</li>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for i in (1..section.settings.products_to_show) -%}
+              <li>{% render 'product-card', product: blank, sizes: sizes, index: forloop.index0 %}</li>
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+        {%- if collection != blank and collection.products_count > section.settings.products_to_show -%}
+          <p class="collection-tabs__more">
+            <a class="button button--secondary" href="{{ collection.url }}">
+              {{- 'sections.featured_collection.view_all' | t: title: collection.title -}}
+            </a>
+          </p>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.collection_tabs.name",
+  "tag": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Shop by collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "t:labels.products_to_show",
+      "min": 2,
+      "max": 12,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "t:labels.columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "t:labels.collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:labels.collection"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.collection_tabs.tab_label",
+          "info": "t:sections.collection_tabs.tab_label_info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.collection_tabs.name",
+      "blocks": [
+        {
+          "type": "collection",
+          "settings": {
+            "label": "New in"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "label": "Best sellers"
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

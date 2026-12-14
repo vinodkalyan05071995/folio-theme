@@ -1,0 +1,45 @@
+{% doc %}
+  Outputs the inline style for a color swatch, in this order: the swatch set on the
+  option value in admin, the theme's "Swatch colors" map, then a CSS color name.
+  Outputs nothing when none applies, so the caller can fall back to a text pill.
+
+  @param {object} value - The option value (product_option_value)
+  @param {number} [width] - Swatch image width in px (default 72); the options panel passes 40
+
+  @example
+  {% capture swatch_style %}{% render 'swatch-style', value: value %}{% endcapture %}
+{% enddoc %}
+
+{%- liquid
+  assign out = ''
+  assign img_width = width | default: 72
+  if value.swatch.image
+    assign img = value.swatch.image | image_url: width: img_width
+    assign out = '--swatch-image: url(' | append: img | append: ');'
+  elsif value.swatch.color
+    assign out = '--swatch-color: ' | append: value.swatch.color | append: ';'
+  else
+    assign key = value | handleize
+    assign lines = settings.swatch_map | newline_to_br | split: '<br />'
+    for line in lines
+      assign parts = line | strip | split: ':'
+      if parts.size < 2
+        continue
+      endif
+      assign name = parts[0] | handleize
+      if name == key
+        assign color = parts | slice: 1, parts.size | join: ':' | strip
+        assign out = '--swatch-color: ' | append: color | append: ';'
+        break
+      endif
+    endfor
+    if out == ''
+      assign css_names = 'black,white,red,blue,green,navy,teal,olive,maroon,purple,orange,yellow,pink,brown,grey,gray,beige,ivory,khaki,tan,gold,silver,coral,salmon,crimson,indigo,violet,turquoise,lavender,aqua,lime,magenta,cyan,chocolate,sienna,tomato,orchid,plum,peru,wheat,linen,snow,azure,mintcream,honeydew,seashell,bisque,moccasin,burlywood,rosybrown,firebrick,darkred,darkblue,darkgreen,darkgrey,darkgray,lightblue,lightgreen,lightgrey,lightgray,lightpink,lightyellow,skyblue,steelblue,royalblue,slateblue,slategrey,slategray,forestgreen,seagreen,springgreen,yellowgreen,olivedrab,goldenrod,orangered,hotpink,deeppink,palevioletred,mediumpurple,rebeccapurple,midnightblue,dodgerblue,deepskyblue,cadetblue,powderblue,aquamarine,chartreuse,lemonchiffon,papayawhip,peachpuff,sandybrown,saddlebrown,dimgrey,dimgray,gainsboro,whitesmoke,lavenderblush,mistyrose,oldlace,cornsilk,thistle,palegreen,darkorange,darkviolet,darkcyan,darkkhaki,darkolivegreen,darkslateblue,darkslategrey,darkslategray,darkturquoise,darkmagenta,mediumblue,mediumseagreen,mediumturquoise,mediumvioletred,lightcoral,lightsalmon,lightseagreen,lightskyblue,lightslategrey,lightslategray,lightsteelblue,lightcyan,paleturquoise,palegoldenrod,greenyellow,mediumspringgreen,mediumaquamarine,mediumslateblue,mediumorchid,blueviolet,fuchsia' | split: ','
+      assign compact = value | downcase | remove: ' ' | remove: '-'
+      if css_names contains compact
+        assign out = '--swatch-color: ' | append: compact | append: ';'
+      endif
+    endif
+  endif
+  echo out
+-%}

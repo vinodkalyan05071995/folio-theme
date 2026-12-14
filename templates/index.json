@@ -1,0 +1,270 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "slideshow_ibDt9W": {
+      "type": "slideshow",
+      "blocks": {
+        "slide_t3MQCz": {
+          "type": "_slide",
+          "settings": {
+            "tag": "New season",
+            "title": "Lead with your strongest image",
+            "text": "<p>Use each slide for a collection, a launch or a story.</p>",
+            "button_label": "Shop now",
+            "button_link": "",
+            "text_position": "bottom-start",
+            "color_scheme": "scheme-2"
+          },
+          "blocks": {}
+        },
+        "slide_TejgnH": {
+          "type": "_slide",
+          "settings": {
+            "tag": "",
+            "title": "Add a second slide",
+            "text": "<p>Show a different collection or a seasonal offer.</p>",
+            "button_label": "Explore",
+            "button_link": "",
+            "text_position": "bottom-end",
+            "color_scheme": "scheme-5"
+          },
+          "blocks": {}
+        },
+        "slide_iQFUKy": {
+          "type": "_slide",
+          "settings": {
+            "tag": "",
+            "title": "Add a second slide",
+            "text": "<p>Show a different collection or a seasonal offer.</p>",
+            "button_label": "Explore",
+            "button_link": "",
+            "text_position": "bottom-end",
+            "color_scheme": "scheme-5"
+          },
+          "blocks": {}
+        },
+        "slide_WeAcit": {
+          "type": "_slide",
+          "settings": {
+            "tag": "",
+            "title": "Add a second slide",
+            "text": "<p>Show a different collection or a seasonal offer.</p>",
+            "button_label": "Explore",
+            "button_link": "",
+            "text_position": "bottom-end",
+            "color_scheme": "scheme-5"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "slide_t3MQCz",
+        "slide_TejgnH",
+        "slide_iQFUKy",
+        "slide_WeAcit"
+      ],
+      "name": "t:sections.slideshow.name",
+      "settings": {
+        "layout": "panel",
+        "height": "large",
+        "autoplay": false,
+        "speed": 6,
+        "label": ""
+      }
+    },
+    "bento_hero": {
+      "type": "bento",
+      "blocks": {
+        "hero": {
+          "type": "_tile-image",
+          "settings": {
+            "text_position": "overlay",
+            "overlay": 35,
+            "tag": "",
+            "title": "Make a bold first impression",
+            "text": "<p>Pair your best image with a short line about the collection.</p>",
+            "button_label": "Shop now",
+            "button_link": "",
+            "span": "8",
+            "rows": "3",
+            "span_mobile": "2",
+            "rows_mobile": "3",
+            "color_scheme": "scheme-3"
+          },
+          "blocks": {}
+        },
+        "intro": {
+          "type": "_tile-text",
+          "settings": {
+            "tag": "New season",
+            "title": "Introduce what's new",
+            "text": "<p>Use this tile for a short announcement or the idea behind a drop.</p>",
+            "button_label": "",
+            "button_link": "",
+            "title_size": "display-md",
+            "span": "4",
+            "rows": "2",
+            "span_mobile": "2",
+            "rows_mobile": "2",
+            "color_scheme": "scheme-4"
+          },
+          "blocks": {}
+        },
+        "collection": {
+          "type": "_tile-collection",
+          "settings": {
+            "collection": "",
+            "tag": "",
+            "span": "4",
+            "rows": "1",
+            "span_mobile": "2",
+            "rows_mobile": "2",
+            "color_scheme": "scheme-5"
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "hero",
+        "intro",
+        "collection"
+      ],
+      "settings": {
+        "title": "",
+        "row_height": 220,
+        "gap": 12,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "title": "New arrivals",
+        "text": "",
+        "collection": "all",
+        "products_to_show": 8,
+        "show_view_all": true,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "feature_every": 0,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "before_after_qBRYW3": {
+      "type": "before-after",
+      "name": "t:sections.before_after.name",
+      "settings": {
+        "title": "Before and after",
+        "text": "<p>Drag the slider to compare two images, such as a product before and after use.</p>",
+        "label_before": "Before",
+        "label_after": "After",
+        "start": 50,
+        "ratio": "4 / 3",
+        "color_scheme": ""
+      }
+    },
+    "countdown_89eRh7": {
+      "type": "countdown",
+      "name": "t:sections.countdown.name",
+      "settings": {
+        "end_date": "2027-01-01",
+        "after_end": "hide",
+        "ended_message": "",
+        "tag": "",
+        "title": "Seasonal sale ends soon",
+        "text": "",
+        "button_label": "Shop the sale",
+        "button_link": "",
+        "color_scheme": ""
+      }
+    },
+    "spread": {
+      "type": "spread",
+      "settings": {
+        "media_side": "start",
+        "primary_ratio": "4 / 5",
+        "caption": "",
+        "show_secondary": true,
+        "caption_2": "",
+        "kicker": "",
+        "title": "Share the idea behind the collection",
+        "text": "<p>Pair a detail shot with a wider image and tell the story behind it: the material, the maker or the place it came from.</p>",
+        "drop_cap": true,
+        "button_label": "Read more",
+        "button_link": "",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "pull_quote": {
+      "type": "pull-quote",
+      "settings": {
+        "quote": "Use a pull quote to highlight a review, a press mention or a line from your founder.",
+        "attribution": "Name, publication or role",
+        "alignment": "left",
+        "color_scheme": "scheme-2"
+      }
+    },
+    "contents": {
+      "type": "contents",
+      "blocks": {
+        "c1": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "note": ""
+          }
+        },
+        "c2": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "note": ""
+          }
+        },
+        "c3": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "note": ""
+          }
+        },
+        "c4": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "note": ""
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "settings": {
+        "title": "In this issue",
+        "show_count": true,
+        "color_scheme": "scheme-1"
+      }
+    }
+  },
+  "order": [
+    "slideshow_ibDt9W",
+    "bento_hero",
+    "featured_collection",
+    "before_after_qBRYW3",
+    "countdown_89eRh7",
+    "spread",
+    "pull_quote",
+    "contents"
+  ]
+}

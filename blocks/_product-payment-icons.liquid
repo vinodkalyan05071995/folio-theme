@@ -1,0 +1,23 @@
+{%- if shop.enabled_payment_types.size > 0 -%}
+  <div class="product-payment" {{ block.shopify_attributes }}>
+    {%- if block.settings.label != blank -%}
+      <p class="product-payment__label">{{ block.settings.label | escape }}</p>
+    {%- endif -%}
+    <ul class="product-payment__list" role="list">
+      {%- for type in shop.enabled_payment_types -%}
+        <li>{{ type | payment_type_svg_tag: class: 'product-payment__icon' }}</li>
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.product_payment_icons.name",
+  "settings": [
+    { "type": "paragraph", "content": "t:blocks.product_payment_icons.info" },
+    { "type": "text", "id": "label", "label": "t:blocks.product_payment_icons.label", "default": "Secure checkout" }
+  ],
+  "presets": [{ "name": "t:blocks.product_payment_icons.name" }]
+}
+{% endschema %}

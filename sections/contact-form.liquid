@@ -1,0 +1,139 @@
+<div class="contact section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width contact__inner">
+    {%- if section.settings.title != blank -%}
+      <h2 class="contact__title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+
+    {%- form 'contact', id: 'ContactForm', class: 'contact__form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="form-message--success" role="status" tabindex="-1" autofocus>{{ 'contact.success' | t }}</p>
+      {%- elsif form.errors -%}
+        <div class="form-message--error" role="alert" id="ContactFormErrors">
+          <p>{{ 'contact.error' | t }}</p>
+          {{ form.errors | default_errors }}
+        </div>
+      {%- endif -%}
+
+      <div class="contact__row">
+        <div class="field">
+          <label class="field__label" for="ContactName">{{ 'contact.name' | t }}</label>
+          <input class="input" id="ContactName" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}">
+        </div>
+        <div class="field">
+          <label class="field__label" for="ContactEmail">{{ 'contact.email' | t }} <span aria-hidden="true">*</span></label>
+          <input
+            class="input"
+            id="ContactEmail"
+            type="email"
+            name="contact[email]"
+            autocomplete="email"
+            required
+            aria-required="true"
+            value="{{ form.email }}"
+            {% if form.errors contains 'email' %}
+              aria-invalid="true" aria-describedby="ContactFormErrors"
+            {% endif %}
+          >
+        </div>
+      </div>
+      <div class="field">
+        <label class="field__label" for="ContactPhone">{{ 'contact.phone' | t }}</label>
+        <input class="input" id="ContactPhone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}">
+      </div>
+      <div class="field">
+        <label class="field__label" for="ContactBody">{{ 'contact.message' | t }}</label>
+        <textarea class="textarea" id="ContactBody" name="contact[body]" rows="6">{{ form.body }}</textarea>
+      </div>
+      <p><button class="button" type="submit">{{ 'contact.send' | t }}</button></p>
+    {%- endform -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .contact__inner {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .contact__form {
+    display: grid;
+    gap: var(--space-5);
+    max-width: 44rem;
+  }
+
+  .contact__row {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 750px) {
+    .contact__row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .contact__inner {
+      grid-template-columns: 5fr 7fr;
+      gap: var(--gutter);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.contact_form.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Contact form"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.contact_form.name"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,82 @@
+{% doc %}
+  Outputs font faces, global design tokens and one class per color scheme.
+
+  @example
+  {% render 'css-variables' %}
+{% enddoc %}
+
+{%- liquid
+  assign display = settings.type_display_font
+  assign body = settings.type_body_font
+  assign body_bold = body | font_modify: 'weight', 'bold'
+  assign body_medium = body | font_modify: 'weight', '+100'
+  assign body_italic = body | font_modify: 'style', 'italic'
+  assign body_bold_italic = body_bold | font_modify: 'style', 'italic'
+-%}
+
+{% style %}
+  {{ display | font_face: font_display: 'swap' }}
+  {{ body | font_face: font_display: 'swap' }}
+  {{ body_medium | font_face: font_display: 'swap' }}
+  {{ body_bold | font_face: font_display: 'swap' }}
+  {{ body_italic | font_face: font_display: 'swap' }}
+  {{ body_bold_italic | font_face: font_display: 'swap' }}
+
+  :root {
+    --font-display-family: {{ display.family }}, {{ display.fallback_families }};
+    --font-display-style: {{ display.style }};
+    --font-display-weight: {{ display.weight }};
+    --font-display-tracking: {{ settings.display_tracking }};
+    --font-display-scale: {{ settings.display_scale | divided_by: 100.0 }};
+    --font-body-family: {{ body.family }}, {{ body.fallback_families }};
+    --font-body-style: {{ body.style }};
+    --font-body-weight: {{ body.weight }};
+    --font-body-weight-medium: {{ body_medium.weight | default: 500 }};
+    --font-body-weight-bold: {{ body_bold.weight | default: 700 }};
+    --font-body-scale: {{ settings.body_scale | divided_by: 100.0 }};
+
+    --page-width: {{ settings.page_width }};
+    --page-margin-max: {{ settings.page_margin }}px;
+    --section-spacing-max: {{ settings.section_spacing }}px;
+
+    --corner: {{ settings.corner_style }};
+    --radius-sm: calc(8px * var(--corner));
+    --radius-md: calc(16px * var(--corner));
+    --radius-lg: calc(28px * var(--corner));
+    {%- if settings.button_shape == 'match' %}
+      --button-radius: calc(12px * var(--corner));
+    {%- else %}
+      --button-radius: 999px;
+    {%- endif %}
+    --input-radius: calc(12px * var(--corner));
+    --logo-height: {{ settings.logo_height }}px;
+    {%- if settings.card_image_ratio == 'adapt' %}
+      --card-ratio: auto;
+    {%- else %}
+      --card-ratio: {{ settings.card_image_ratio }};
+    {%- endif %}
+
+    --ink: #16181d;
+    --ink-rgb: 22 24 29;
+    --paper: #ffffff;
+    --color-sale: {{ settings.color_sale }};
+    --color-error: {{ settings.color_error }};
+    --color-success: {{ settings.color_success }};
+  }
+
+  {% for scheme in settings.color_schemes %}
+    .color-{{ scheme.id }}
+    {%- if forloop.first %}, :root{% endif %} {
+      --color-background: {{ scheme.settings.background }};
+      --color-foreground: {{ scheme.settings.foreground }};
+      --color-foreground-muted: {{ scheme.settings.foreground_muted }};
+      --color-accent: {{ scheme.settings.accent }};
+      --color-surface: {{ scheme.settings.surface }};
+      --color-button: {{ scheme.settings.button_background }};
+      --color-button-text: {{ scheme.settings.button_foreground }};
+      --color-border: {{ scheme.settings.border }};
+      --color-overlay: {{ scheme.settings.foreground | color_modify: 'alpha', 0.45 }};
+      --color-hairline: {{ scheme.settings.foreground | color_modify: 'alpha', 0.14 }};
+    }
+  {% endfor %}
+{% endstyle %}

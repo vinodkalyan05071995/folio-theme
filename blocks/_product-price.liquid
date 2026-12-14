@@ -1,0 +1,55 @@
+{%- liquid
+  assign product = closest.product
+  assign current_variant = product.selected_or_first_available_variant
+-%}
+
+<div class="product-price" {{ block.shopify_attributes }}>
+  <div region-id="price-{{ block.id }}">
+    {%- if product != blank -%}
+      {% render 'price', product: product, variant: current_variant, class: 'product-price__price' %}
+      {%- if block.settings.show_sku and current_variant.sku != blank -%}
+        <p class="product-price__sku text-muted text-sm">
+          {{- 'products.sku' | t: sku: current_variant.sku -}}
+        </p>
+      {%- endif -%}
+    {%- else -%}
+      <div class="price product-price__price"><span class="price__current">{{ 4900 | money }}</span></div>
+    {%- endif -%}
+  </div>
+
+  {%- if block.settings.show_tax_note -%}
+    <p class="product-price__note text-muted text-sm">
+      {%- if cart.taxes_included -%}
+        {{ 'products.taxes_included' | t }}
+      {%- else -%}
+        {{ 'products.taxes_excluded' | t }}
+      {%- endif -%}
+      {%- if shop.shipping_policy.body != blank -%}
+        {{ 'products.shipping_policy_html' | t: link: shop.shipping_policy.url }}
+      {%- else -%}
+        {{ 'products.shipping_at_checkout' | t }}
+      {%- endif -%}
+    </p>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.product_price.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_tax_note",
+      "label": "t:blocks.product_price.show_tax_note",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_sku",
+      "label": "t:blocks.product_price.show_sku",
+      "default": false
+    }
+  ],
+  "presets": [{ "name": "t:blocks.product_price.name" }]
+}
+{% endschema %}

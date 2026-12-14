@@ -1,0 +1,47 @@
+{%- liquid
+  # Each rich text paragraph (or plain line) is one row, written as Label: Value. The value keeps its formatting.
+  assign paragraphs = block.settings.rows | replace: '</p>', '<br />' | newline_to_br | split: '<br />'
+-%}
+
+<div class="product-spec" {{ block.shopify_attributes }}>
+  {%- if block.settings.title != blank -%}
+    <h3 class="product-spec__title">{{ block.settings.title | escape }}</h3>
+  {%- endif -%}
+  <dl class="product-spec__rows">
+    {%- for paragraph in paragraphs -%}
+      {%- liquid
+        assign row = paragraph | remove_first: '<p>' | strip
+        assign parts = row | split: ':'
+        if parts.size < 2
+          continue
+        endif
+        assign label = parts[0] | strip_html | strip
+        assign value = parts | slice: 1, parts.size | join: ':' | strip
+        if label == blank or value == blank
+          continue
+        endif
+      -%}
+      <div class="product-spec__row">
+        <dt class="product-spec__label">{{ label | escape }}</dt>
+        <dd class="product-spec__value">{{ value }}</dd>
+      </div>
+    {%- endfor -%}
+  </dl>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.product_spec_table.name",
+  "settings": [
+    { "type": "text", "id": "title", "label": "t:labels.title", "default": "Specifications" },
+    {
+      "type": "richtext",
+      "id": "rows",
+      "label": "t:blocks.product_spec_table.rows",
+      "info": "t:blocks.product_spec_table.rows_info",
+      "default": "<p>Material: Organic cotton</p><p>Weight: 240 gsm</p><p>Care: Machine wash cold</p><p>Made in: Portugal</p>"
+    }
+  ],
+  "presets": [{ "name": "t:blocks.product_spec_table.name" }]
+}
+{% endschema %}

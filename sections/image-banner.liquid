@@ -1,0 +1,342 @@
+{{ 'section-image-banner.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign eager = false
+  if section.index <= 2
+    assign eager = true
+  endif
+  assign title_tag = 'h2'
+  if section.index == 1
+    assign title_tag = 'h1'
+  endif
+  assign video = section.settings.video
+  assign has_content = false
+  if section.settings.title != blank or section.settings.text != blank or section.settings.button_label != blank or section.settings.tag != blank
+    assign has_content = true
+  endif
+-%}
+
+<div class="image-banner image-banner--height-{{ section.settings.height }} section" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div
+    class="image-banner__frame image-banner__frame--{{ section.settings.position }} image-banner__frame--{{ section.settings.content_style }}"
+    style="--banner-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"
+  >
+    <div class="image-banner__media">
+      {%- if video != blank -%}
+        {{ video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '1500x', class: 'image-banner__video', aria-label: section.settings.title }}
+      {%- else -%}
+        {% render 'image',
+          image: section.settings.image,
+          mobile_image: section.settings.mobile_image,
+          sizes: '100vw',
+          eager: eager,
+          placeholder: 'hero-apparel-2'
+        %}
+      {%- endif -%}
+    </div>
+
+    {%- if video != blank -%}
+      <button
+        class="image-banner__pause icon-button"
+        type="button"
+        banner-video-toggle
+        aria-pressed="false"
+        aria-label="{{ 'sections.image_banner.pause_video' | t }}"
+      >
+        {%- render 'icon', name: 'pause' -%}
+      </button>
+    {%- endif -%}
+
+    {%- if has_content -%}
+      <div class="image-banner__content color-{{ section.settings.color_scheme }}">
+        {%- if section.settings.tag != blank -%}
+          <p class="tag">{{ section.settings.tag }}</p>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <{{ title_tag }} class="image-banner__title {{ section.settings.title_size }}">{{ section.settings.title }}</{{ title_tag }}>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="image-banner__text">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank or section.settings.button_label_2 != blank -%}
+          <div class="image-banner__actions">
+            {%- if section.settings.button_label != blank -%}
+              <a
+                class="button"
+                {% if section.settings.button_link != blank %}
+                  href="{{ section.settings.button_link }}"
+                {% else %}
+                  role="link" aria-disabled="true"
+                {% endif %}
+              >
+                {{- section.settings.button_label | escape -}}
+              </a>
+            {%- endif -%}
+            {%- if section.settings.button_label_2 != blank -%}
+              <a
+                class="button button--secondary"
+                {% if section.settings.button_link_2 != blank %}
+                  href="{{ section.settings.button_link_2 }}"
+                {% else %}
+                  role="link" aria-disabled="true"
+                {% endif %}
+              >
+                {{- section.settings.button_label_2 | escape -}}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% javascript %}
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('[banner-video-toggle]');
+    if (!button) return;
+    const video = button.parentElement.querySelector('video');
+    if (!video) return;
+    const paused = button.getAttribute('aria-pressed') === 'true';
+    if (paused) {
+      video.play();
+    } else {
+      video.pause();
+    }
+    button.setAttribute('aria-pressed', String(!paused));
+  });
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "t:sections.image_banner.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image",
+      "info": "t:sections.image_banner.image_info"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "t:labels.mobile_image",
+      "info": "t:sections.cover.mobile_image_info"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "t:sections.image_banner.video",
+      "info": "t:sections.image_banner.video_info"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "t:sections.cover.height",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:options.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:options.large"
+        },
+        {
+          "value": "screen",
+          "label": "t:sections.cover.height_screen"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "t:sections.cover.overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "t:sections.cover.header_content"
+    },
+    {
+      "type": "select",
+      "id": "position",
+      "label": "t:sections.image_banner.position",
+      "options": [
+        {
+          "value": "top-start",
+          "label": "t:sections.image_banner.top_left"
+        },
+        {
+          "value": "top-center",
+          "label": "t:sections.image_banner.top_center"
+        },
+        {
+          "value": "top-end",
+          "label": "t:sections.image_banner.top_right"
+        },
+        {
+          "value": "center-start",
+          "label": "t:sections.image_banner.middle_left"
+        },
+        {
+          "value": "center-center",
+          "label": "t:sections.image_banner.middle_center"
+        },
+        {
+          "value": "center-end",
+          "label": "t:sections.image_banner.middle_right"
+        },
+        {
+          "value": "bottom-start",
+          "label": "t:sections.image_banner.bottom_left"
+        },
+        {
+          "value": "bottom-center",
+          "label": "t:sections.image_banner.bottom_center"
+        },
+        {
+          "value": "bottom-end",
+          "label": "t:sections.image_banner.bottom_right"
+        }
+      ],
+      "default": "bottom-start"
+    },
+    {
+      "type": "select",
+      "id": "content_style",
+      "label": "t:sections.image_banner.content_style",
+      "options": [
+        {
+          "value": "card",
+          "label": "t:sections.image_banner.style_card"
+        },
+        {
+          "value": "plain",
+          "label": "t:sections.image_banner.style_plain"
+        }
+      ],
+      "default": "card"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "t:blocks.tile.tag",
+      "info": "t:blocks.tile.tag_info"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Image banner"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:sections.cover.title_size",
+      "options": [
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:sections.cover.title_size_xl"
+        }
+      ],
+      "default": "display-lg"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "<p>Give customers details about the banner image or the content on the page.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.cover.button_name_1",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.cover.button_link_1"
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "label": "t:sections.cover.button_name_2"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "t:sections.cover.button_link_2"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.image_banner.card_color_scheme",
+      "info": "t:sections.image_banner.card_color_scheme_info",
+      "default": "scheme-2"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.image_banner.name"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

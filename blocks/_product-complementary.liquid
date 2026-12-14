@@ -1,0 +1,41 @@
+{%- assign product = closest.product -%}
+
+{%- if product != blank -%}
+  <script type="module" src="{{ 'product-recommendations.js' | asset_url }}"></script>
+  <product-recommendations
+    class="complementary"
+    recs-url="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&section_id=product-recommendations&limit={{ block.settings.limit }}&intent=complementary"
+    {{ block.shopify_attributes }}
+  >
+    <h2 class="complementary__title">{{ block.settings.title | escape }}</h2>
+    <div recs-content></div>
+  </product-recommendations>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.product_complementary.name",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:blocks.product_complementary.info"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Pairs well with"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "t:labels.products_to_show",
+      "min": 1,
+      "max": 6,
+      "step": 1,
+      "default": 3
+    }
+  ],
+  "presets": [{ "name": "t:blocks.product_complementary.name" }]
+}
+{% endschema %}

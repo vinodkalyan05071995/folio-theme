@@ -1,0 +1,7 @@
+{
+  "sections": {
+    "main": { "type": "page", "settings": {} },
+    "form": { "type": "contact-form", "settings": { "title": "" } }
+  },
+  "order": ["main", "form"]
+}

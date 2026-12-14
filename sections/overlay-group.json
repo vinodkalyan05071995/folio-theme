@@ -1,0 +1,13 @@
+{
+  "type": "custom.overlay",
+  "name": "t:sections.groups.overlay",
+  "sections": {
+    "newsletter_popup": {
+      "type": "newsletter-popup",
+      "settings": {
+        "enabled": false
+      }
+    }
+  },
+  "order": ["newsletter_popup"]
+}

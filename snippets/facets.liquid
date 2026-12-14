@@ -1,0 +1,158 @@
+{% doc %}
+  Renders the filter and sort form shared by collection and search results.
+  Works as a plain GET form without JavaScript; facets.js enhances it.
+
+  @param {filter[]} filters - collection.filters or search.filters
+  @param {string} action - Form action URL (collection.url or routes.search_url)
+  @param {string} id_prefix - Unique prefix for element ids, e.g. 'Drawer'
+  @param {string} section_id - The section id
+  @param {object[]} [sort_options] - Sort options; renders a sort control when given
+  @param {string} [sort_by] - The current sort value
+  @param {string} [terms] - Search terms, kept as a hidden field on search
+
+  @example
+  {% render 'facets', filters: collection.filters, action: collection.url, id_prefix: 'Drawer', section_id: section.id, sort_options: collection.sort_options, sort_by: sort_by %}
+{% enddoc %}
+
+{%- assign form_id = 'FacetsForm-' | append: id_prefix | append: '-' | append: section_id -%}
+
+<form class="facets" id="{{ form_id }}" action="{{ action }}" method="get" facets-form>
+  {%- if terms != blank -%}
+    <input type="hidden" name="q" value="{{ terms | escape }}">
+    <input type="hidden" name="options[prefix]" value="last">
+  {%- endif -%}
+
+  {%- if sort_options != blank -%}
+    <div class="facets__sort field">
+      <label class="field__label" for="{{ form_id }}-sort">{{ 'facets.sort_by' | t }}</label>
+      <select class="select" id="{{ form_id }}-sort" name="sort_by">
+        {%- for option in sort_options -%}
+          <option value="{{ option.value | escape }}" {% if option.value == sort_by %}selected{% endif %}>{{ option.name | escape }}</option>
+        {%- endfor -%}
+      </select>
+    </div>
+  {%- endif -%}
+
+  {%- for filter in filters -%}
+    {%- liquid
+      assign filter_id = form_id | append: '-' | append: filter.param_name | handleize
+      assign is_open = false
+      if filter.active_values.size > 0 or forloop.index <= 3
+        assign is_open = true
+      endif
+      if filter.type == 'price_range'
+        if filter.min_value.value != null or filter.max_value.value != null
+          assign is_open = true
+        endif
+      endif
+    -%}
+    <details class="facet" id="{{ filter_id }}" {% if is_open %}open{% endif %} facet-group>
+      <summary class="facet__summary">
+        <span>{{ filter.label | escape }}</span>
+        {%- if filter.active_values.size > 0 -%}
+          <span class="facet__active-count">({{ filter.active_values.size }})</span>
+        {%- endif -%}
+        {%- render 'icon', name: 'chevron-down', class: 'facet__chevron' -%}
+      </summary>
+
+      {%- case filter.type -%}
+        {%- when 'price_range' -%}
+          <fieldset class="facet__body facet__price">
+            <legend class="visually-hidden">{{ filter.label | escape }}</legend>
+            <div class="field">
+              <label class="field__label" for="{{ filter_id }}-min">{{ 'facets.from' | t }}</label>
+              <div class="facet__price-input">
+                <span aria-hidden="true">{{ cart.currency.symbol }}</span>
+                <input
+                  class="input"
+                  type="number"
+                  inputmode="decimal"
+                  id="{{ filter_id }}-min"
+                  name="{{ filter.min_value.param_name }}"
+                  {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                  placeholder="0"
+                  min="0"
+                  max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                  price-input
+                >
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="{{ filter_id }}-max">{{ 'facets.to' | t }}</label>
+              <div class="facet__price-input">
+                <span aria-hidden="true">{{ cart.currency.symbol }}</span>
+                <input
+                  class="input"
+                  type="number"
+                  inputmode="decimal"
+                  id="{{ filter_id }}-max"
+                  name="{{ filter.max_value.param_name }}"
+                  {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                  placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                  min="0"
+                  max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                  price-input
+                >
+              </div>
+            </div>
+            <p class="facet__hint text-sm text-muted">{{ 'facets.max_price_html' | t: price: filter.range_max | money }}</p>
+          </fieldset>
+
+        {%- else -%}
+          {%- liquid
+            assign has_swatches = false
+            if filter.presentation == 'swatch'
+              assign has_swatches = true
+            endif
+          -%}
+          <fieldset class="facet__body">
+            <legend class="visually-hidden">{{ filter.label | escape }}</legend>
+            <ul class="facet__list{% if has_swatches %} facet__list--swatches{% endif %}" role="list">
+              {%- for value in filter.values -%}
+                {%- liquid
+                  assign input_id = filter_id | append: '-' | append: forloop.index
+                  assign is_disabled = false
+                  if value.count == 0 and value.active == false
+                    assign is_disabled = true
+                  endif
+                  assign swatch_style = ''
+                  if value.swatch.image
+                    assign swatch_img = value.swatch.image | image_url: width: 48
+                    assign swatch_style = '--swatch-image: url(' | append: swatch_img | append: ');'
+                  elsif value.swatch.color
+                    assign swatch_style = '--swatch-color: ' | append: value.swatch.color | append: ';'
+                  endif
+                -%}
+                <li>
+                  <label class="facet__option{% if is_disabled %} facet__option--disabled{% endif %}" for="{{ input_id }}">
+                    <input
+                      type="checkbox"
+                      id="{{ input_id }}"
+                      name="{{ value.param_name }}"
+                      value="{{ value.value | escape }}"
+                      {% if value.active %}checked{% endif %}
+                      {% if is_disabled %}disabled{% endif %}
+                    >
+                    {%- if has_swatches -%}
+                      <span class="swatch facet__swatch" style="{{ swatch_style }}" aria-hidden="true"></span>
+                    {%- endif -%}
+                    <span class="facet__label">{{ value.label | escape }}</span>
+                    {%- if filter.type != 'boolean' -%}
+                      <span class="facet__count text-muted">
+                        <span aria-hidden="true">{{ value.count }}</span>
+                        <span class="visually-hidden">{{ 'facets.product_count' | t: count: value.count }}</span>
+                      </span>
+                    {%- endif -%}
+                  </label>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </fieldset>
+      {%- endcase -%}
+    </details>
+  {%- endfor -%}
+
+  <noscript>
+    <button type="submit" class="button button--full">{{ 'facets.apply' | t }}</button>
+  </noscript>
+</form>

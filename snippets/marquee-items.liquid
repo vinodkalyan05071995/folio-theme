@@ -1,0 +1,59 @@
+{% doc %}
+  Renders one copy of the marquee loop.
+
+  @param {object} section - The marquee section
+  @param {boolean} [editor_attrs] - Output block.shopify_attributes (first copy only)
+
+  @example
+  {% render 'marquee-items', section: section, editor_attrs: true %}
+{% enddoc %}
+{%- for block in section.blocks -%}
+  {%- case block.type -%}
+    {%- when 'text' -%}
+      <span
+        class="marquee__item marquee__item--text{% if block.settings.outline %} marquee__item--outline{% endif %}"
+        {% if editor_attrs %}
+          {{ block.shopify_attributes }}
+        {% endif %}
+      >
+        {%- if block.settings.link != blank -%}
+          <a class="marquee__link" href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>
+        {%- else -%}
+          {{ block.settings.text | escape }}
+        {%- endif -%}
+      </span>
+    {%- when 'image' -%}
+      <span
+        class="marquee__item marquee__item--image"
+        {% if editor_attrs %}
+          {{ block.shopify_attributes }}
+        {% endif %}
+      >
+        {%- capture media -%}
+          {%- if block.settings.image != blank -%}
+            {{
+              block.settings.image
+              | image_url: width: 480
+              | image_tag:
+                widths: '160, 240, 320, 480',
+                sizes: '(min-width: 750px) 12rem, 8rem',
+                loading: 'lazy',
+                alt: block.settings.image.alt,
+                class: 'marquee__image'
+            }}
+          {%- else -%}
+            {%- assign idx = forloop.index0 | modulo: 4 | plus: 1 -%}
+            {{ 'product-apparel-' | append: idx | placeholder_svg_tag: 'marquee__image placeholder-svg' }}
+          {%- endif -%}
+        {%- endcapture -%}
+        {%- if block.settings.link != blank -%}
+          <a class="marquee__link" href="{{ block.settings.link }}">{{ media }}</a>
+        {%- else -%}
+          {{ media }}
+        {%- endif -%}
+      </span>
+  {%- endcase -%}
+  {%- if section.settings.separator != 'none' -%}
+    <span class="marquee__separator marquee__separator--{{ section.settings.separator }}" aria-hidden="true"></span>
+  {%- endif -%}
+{%- endfor -%}

@@ -1,0 +1,215 @@
+{{ 'section-slideshow.css' | asset_url | stylesheet_tag }}
+<script type="module" src="{{ 'slideshow.js' | asset_url }}"></script>
+
+{%- liquid
+  assign autoplay = section.settings.autoplay
+  assign speed = section.settings.speed | times: 1000
+  assign label = section.settings.label | default: shop.name
+-%}
+
+<div class="slideshow slideshow--{{ section.settings.layout }} slideshow--height-{{ section.settings.height }} section" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <slide-show
+    class="slideshow__frame"
+    {% if autoplay %}
+      autoplay="{{ speed }}"
+    {% endif %}
+  >
+    <div
+      class="slideshow__region"
+      role="region"
+      aria-roledescription="{{ 'sections.slideshow.carousel' | t }}"
+      aria-label="{{ label | escape }}"
+    >
+      <div class="slideshow__track" slides-track id="Slides-{{ section.id }}" aria-live="{% if autoplay %}off{% else %}polite{% endif %}">
+        {% content_for 'blocks' %}
+      </div>
+
+      {%- if section.blocks.size > 1 -%}
+        <div class="slideshow__controls">
+          <div class="slideshow__dots" role="group" aria-label="{{ 'sections.slideshow.choose' | t }}">
+            {%- for block in section.blocks -%}
+              <button
+                class="slideshow__dot"
+                type="button"
+                slide-dot="{{ forloop.index0 }}"
+                aria-controls="Slides-{{ section.id }}"
+                aria-label="{{ 'sections.slideshow.go_to' | t: index: forloop.index, count: forloop.length }}"
+                {% if forloop.first %}
+                  aria-current="true"
+                {% endif %}
+              >
+                <span class="slideshow__dot-bar"></span>
+              </button>
+            {%- endfor -%}
+          </div>
+          <div class="slideshow__nav">
+            {%- if autoplay -%}
+              <button
+                class="slideshow__button icon-button"
+                type="button"
+                play-toggle
+                aria-pressed="false"
+                aria-label="{{ 'sections.slideshow.pause' | t }}"
+                label-pause="{{ 'sections.slideshow.pause' | t }}"
+                label-play="{{ 'sections.slideshow.play' | t }}"
+              >
+                <span icon-pause>{% render 'icon', name: 'pause' %}</span>
+                <span icon-play hidden>{% render 'icon', name: 'play' %}</span>
+              </button>
+            {%- endif -%}
+            <button class="slideshow__button icon-button" type="button" slide-prev aria-controls="Slides-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}">
+              {%- render 'icon', name: 'arrow-left' -%}
+            </button>
+            <button class="slideshow__button icon-button" type="button" slide-next aria-controls="Slides-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
+              {%- render 'icon', name: 'arrow-right' -%}
+            </button>
+          </div>
+        </div>
+      {%- endif -%}
+    </div>
+  </slide-show>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.slideshow.name",
+  "tag": "section",
+  "class": "shopify-section--slideshow",
+  "max_blocks": 8,
+  "blocks": [
+    {
+      "type": "_slide"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.cover.layout",
+      "options": [
+        {
+          "value": "panel",
+          "label": "t:sections.slideshow.layout_panel"
+        },
+        {
+          "value": "split",
+          "label": "t:sections.cover.layout_split"
+        }
+      ],
+      "default": "panel"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "t:sections.cover.height",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:options.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:options.large"
+        },
+        {
+          "value": "screen",
+          "label": "t:sections.cover.height_screen"
+        }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "checkbox",
+      "id": "autoplay",
+      "label": "t:sections.slideshow.autoplay",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "t:sections.slideshow.speed",
+      "min": 5,
+      "max": 10,
+      "step": 1,
+      "unit": "s",
+      "default": 6,
+      "visible_if": "{{ section.settings.autoplay }}"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:sections.slideshow.label",
+      "info": "t:sections.slideshow.label_info"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.slideshow.name",
+      "blocks": {
+        "slide_1": {
+          "type": "_slide",
+          "settings": {
+            "tag": "New season",
+            "title": "Lead with your strongest image",
+            "text": "<p>Use each slide for a collection, a launch or a story.</p>",
+            "button_label": "Shop now",
+            "color_scheme": "scheme-2"
+          }
+        },
+        "slide_2": {
+          "type": "_slide",
+          "settings": {
+            "title": "Add a second slide",
+            "text": "<p>Show a different collection or a seasonal offer.</p>",
+            "button_label": "Explore",
+            "text_position": "bottom-end",
+            "color_scheme": "scheme-5"
+          }
+        }
+      },
+      "block_order": [
+        "slide_1",
+        "slide_2"
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

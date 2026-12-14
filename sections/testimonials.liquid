@@ -1,0 +1,356 @@
+<div class="testimonials testimonials--{{ section.settings.layout }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <div class="section-heading">
+        <h2 class="section-heading__text">{{ section.settings.title }}</h2>
+      </div>
+    {%- endif -%}
+    <ul class="testimonials__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign rating = block.settings.rating
+          assign product = block.settings.product
+        -%}
+        <li
+          class="testimonials__card{% if section.settings.card_scheme == 'blocks' %} testimonials__card--scheme color-{{ block.settings.color_scheme }}{% endif %}"
+          {{ block.shopify_attributes }}
+        >
+          <figure class="testimonials__figure">
+            {%- if rating > 0 -%}
+              <p class="testimonials__rating">
+                <span class="visually-hidden">{{ 'sections.testimonials.rating_label' | t: rating: rating, max: 5 }}</span>
+                <span class="testimonials__stars" aria-hidden="true" style="--rating: {{ rating }};">★★★★★</span>
+              </p>
+            {%- endif -%}
+            <blockquote class="testimonials__quote">
+              <p>{{ block.settings.quote | escape | newline_to_br }}</p>
+            </blockquote>
+            <figcaption class="testimonials__author">
+              {%- if block.settings.avatar != blank -%}
+                {{ block.settings.avatar | image_url: width: 120, height: 120, crop: 'center' | image_tag: width: 48, height: 48, alt: '', loading: 'lazy', class: 'testimonials__avatar' }}
+              {%- endif -%}
+              <span class="testimonials__who">
+                <span class="testimonials__name">{{ block.settings.author }}</span>
+                {%- if block.settings.role != blank -%}
+                  <span class="testimonials__role">{{ block.settings.role }}</span>
+                {%- endif -%}
+              </span>
+            </figcaption>
+          </figure>
+          {%- if product != blank -%}
+            <a class="testimonials__product" href="{{ product.url }}">
+              {%- if product.featured_image -%}
+                {{ product.featured_image | image_url: width: 120, height: 120, crop: 'center' | image_tag: width: 40, height: 40, alt: '', loading: 'lazy' }}
+              {%- endif -%}
+              <span>{{ product.title }}</span>
+            </a>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% stylesheet %}
+  .testimonials__list {
+    display: grid;
+    gap: var(--gutter);
+  }
+
+  .testimonials--rail .testimonials__list {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(17rem, 85%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-margin);
+    margin-inline: calc(var(--page-margin) * -1);
+    padding-inline: var(--page-margin);
+    padding-block-end: var(--space-2);
+    scrollbar-width: thin;
+  }
+
+  .testimonials__card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-5);
+    min-width: 0;
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    color: var(--color-foreground);
+    scroll-snap-align: start;
+  }
+
+  .testimonials__card--scheme {
+    background: var(--color-background);
+  }
+
+  .testimonials__figure {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .testimonials__stars {
+    --star-fill: calc(var(--rating) / 5 * 100%);
+    font-size: var(--text-lg);
+    letter-spacing: 0.1em;
+    background: linear-gradient(90deg, var(--color-foreground) var(--star-fill), var(--color-border) var(--star-fill));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .testimonials__quote {
+    font-family: var(--font-display-family);
+    font-weight: var(--font-display-weight);
+    font-size: var(--text-xl);
+    letter-spacing: var(--font-display-tracking);
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+  }
+
+  .testimonials__author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .testimonials__avatar {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  .testimonials__who {
+    display: grid;
+    font-size: var(--text-sm);
+  }
+
+  .testimonials__name {
+    font-weight: var(--font-body-weight-bold);
+  }
+
+  .testimonials__role {
+    color: var(--color-foreground-muted);
+  }
+
+  .testimonials__product {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 2.75rem;
+    padding: var(--space-2);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    font-size: var(--text-sm);
+    font-weight: var(--font-body-weight-medium);
+    text-decoration: none;
+  }
+
+  .testimonials__card--scheme .testimonials__product {
+    background: var(--color-surface);
+  }
+
+  .testimonials__product img {
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+  }
+
+  .testimonials__product:hover span {
+    text-decoration: underline;
+  }
+
+  @media (min-width: 750px) {
+    .testimonials--grid .testimonials__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .testimonials--rail .testimonials__list {
+      grid-auto-columns: minmax(20rem, 45%);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .testimonials--grid .testimonials__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .testimonials--rail .testimonials__list {
+      grid-auto-columns: minmax(22rem, calc((100% - var(--gutter) * 2) / 3));
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.testimonials.name",
+  "tag": "section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "What customers say"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.testimonials.layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:sections.testimonials.layout_grid"
+        },
+        {
+          "value": "rail",
+          "label": "t:sections.testimonials.layout_rail"
+        }
+      ],
+      "default": "rail"
+    },
+    {
+      "type": "select",
+      "id": "card_scheme",
+      "label": "t:sections.testimonials.card_scheme",
+      "options": [
+        {
+          "value": "surface",
+          "label": "t:sections.testimonials.card_surface"
+        },
+        {
+          "value": "blocks",
+          "label": "t:sections.testimonials.card_blocks"
+        }
+      ],
+      "default": "blocks"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "t:sections.testimonials.testimonial",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "quote",
+          "label": "t:sections.testimonials.quote",
+          "default": "Share a review from a customer. Keep it short and specific so it's easy to read at a glance."
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "t:sections.testimonials.rating",
+          "info": "t:sections.testimonials.rating_info",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 5
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "t:sections.testimonials.author",
+          "default": "Customer name"
+        },
+        {
+          "type": "text",
+          "id": "role",
+          "label": "t:sections.testimonials.role"
+        },
+        {
+          "type": "image_picker",
+          "id": "avatar",
+          "label": "t:sections.testimonials.avatar"
+        },
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:sections.testimonials.product"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "t:sections.multicolumn.tile_color",
+          "default": "scheme-2"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.testimonials.name",
+      "blocks": [
+        {
+          "type": "testimonial",
+          "settings": {
+            "color_scheme": "scheme-4"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "color_scheme": "scheme-5"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "color_scheme": "scheme-6"
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

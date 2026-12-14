@@ -1,0 +1,72 @@
+{% doc %}
+  Full-width search dialog opened by the header search button
+  (open-dialog="search-dialog"). Uses predictive search when enabled in theme
+  settings; otherwise a plain search form.
+
+  @example
+  {% render 'search-dialog' %}
+{% enddoc %}
+
+{{ 'component-search.css' | asset_url | stylesheet_tag }}
+{%- if settings.predictive_search -%}
+  <script type="module" src="{{ 'predictive-search.js' | asset_url }}"></script>
+{%- endif -%}
+
+<dialog
+  id="search-dialog"
+  class="search-dialog"
+  aria-labelledby="SearchDialogTitle"
+  scroll-lock
+  light-dismiss
+>
+  <div class="search-dialog__panel page-width">
+    <div class="search-dialog__top">
+      <h2 id="SearchDialogTitle" class="search-dialog__title display">{{ 'search.dialog_title' | t }}</h2>
+      <button type="button" class="icon-button" close-dialog aria-label="{{ 'accessibility.close' | t }}">
+        {% render 'icon', name: 'close' %}
+      </button>
+    </div>
+
+    <predictive-search
+      {% if settings.predictive_search %}
+        enabled
+      {% endif %}
+      section-id="predictive-search"
+    >
+      <search>
+        <form action="{{ routes.search_url }}" method="get" role="search" class="search-dialog__form" search-form>
+          <label for="SearchDialogInput" class="visually-hidden">{{ 'search.label' | t }}</label>
+          <input
+            id="SearchDialogInput"
+            class="search-dialog__input"
+            type="search"
+            name="q"
+            value="{{ search.terms | escape }}"
+            placeholder="{{ 'search.placeholder' | t }}"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            search-input
+            {% if settings.predictive_search %}
+              role="combobox"
+              aria-expanded="false"
+              aria-controls="PredictiveSearchResults"
+              aria-autocomplete="list"
+              aria-haspopup="listbox"
+            {% endif %}
+          >
+          <input type="hidden" name="options[prefix]" value="last">
+          <button type="submit" class="icon-button search-dialog__submit" aria-label="{{ 'search.submit' | t }}">
+            {% render 'icon', name: 'search' %}
+          </button>
+        </form>
+      </search>
+
+      {%- if settings.predictive_search -%}
+        <div id="PredictiveSearchResults" class="search-dialog__results" search-results></div>
+        <p class="visually-hidden" search-status aria-live="polite" aria-atomic="true"></p>
+        <span hidden search-count-template>{{ 'search.results_count' | t }}</span>
+      {%- endif -%}
+    </predictive-search>
+  </div>
+</dialog>

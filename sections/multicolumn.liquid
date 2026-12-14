@@ -1,0 +1,368 @@
+{%- liquid
+  assign cols = section.settings.columns_desktop
+  assign card_vw = 100 | divided_by: cols
+  assign sizes = '(min-width: 1100px) ' | append: card_vw | append: 'vw, (min-width: 750px) 50vw, 85vw'
+-%}
+
+<div class="multicolumn multicolumn--{{ section.settings.style }} multicolumn--mobile-{{ section.settings.columns_mobile }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    {%- if section.settings.title != blank or section.settings.text != blank -%}
+      <div class="section-heading">
+        <div class="section-heading__text">
+          {%- if section.settings.title != blank -%}
+            <h2>{{ section.settings.title }}</h2>
+          {%- endif -%}
+          {%- if section.settings.text != blank -%}
+            <div class="lede text-muted">{{ section.settings.text }}</div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <ul class="multicolumn__list" role="list" style="--mc-cols: {{ cols }};">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign idx = forloop.index0 | modulo: 4 | plus: 1
+          assign placeholder = 'collection-apparel-' | append: idx
+          assign ratio = section.settings.image_ratio
+          if ratio == 'adapt'
+            assign ratio = block.settings.image.aspect_ratio | default: 1.333
+          endif
+        -%}
+        <li
+          class="multicolumn__item{% if section.settings.style == 'tiles' %} color-{{ block.settings.color_scheme }}{% endif %}"
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.image != blank or section.settings.style == 'plain' -%}
+            <div class="multicolumn__media media media--ratio" style="--ratio: {{ ratio }};">
+              {% render 'image', image: block.settings.image, sizes: sizes, widths: '375, 550, 750, 1100', placeholder: placeholder %}
+            </div>
+          {%- endif -%}
+          <div class="multicolumn__text">
+            {%- if block.settings.title != blank -%}
+              <h3 class="multicolumn__title">{{ block.settings.title }}</h3>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <div class="multicolumn__body">{{ block.settings.text }}</div>
+            {%- endif -%}
+            {%- if block.settings.link_label != blank and block.settings.link != blank -%}
+              <a class="link multicolumn__link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }}</a>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+
+    {%- if section.settings.button_label != blank -%}
+      <p class="multicolumn__actions">
+        <a
+          class="button button--secondary"
+          {% if section.settings.button_link != blank %}
+            href="{{ section.settings.button_link }}"
+          {% else %}
+            role="link" aria-disabled="true"
+          {% endif %}
+        >
+          {{- section.settings.button_label | escape -}}
+        </a>
+      </p>
+    {%- endif -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .multicolumn__list {
+    display: grid;
+    gap: var(--space-4) var(--gutter);
+  }
+
+  .multicolumn--mobile-2 .multicolumn__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  /* Rail: a swipeable row on small screens. */
+  .multicolumn--mobile-rail .multicolumn__list {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(16rem, 80%);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-margin);
+    margin-inline: calc(var(--page-margin) * -1);
+    padding-inline: var(--page-margin);
+    padding-block-end: var(--space-2);
+    scrollbar-width: thin;
+  }
+
+  .multicolumn--mobile-rail .multicolumn__item {
+    scroll-snap-align: start;
+  }
+
+  .multicolumn__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .multicolumn--tiles .multicolumn__item {
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    background: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .multicolumn--tiles .multicolumn__text {
+    padding: var(--space-3) var(--space-3) var(--space-4);
+  }
+
+  .multicolumn__text {
+    display: grid;
+    gap: var(--space-3);
+    align-content: start;
+  }
+
+  .multicolumn__title {
+    font-size: var(--display-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .multicolumn__body > * + * {
+    margin-block-start: 0.5em;
+  }
+
+  .multicolumn__link {
+    width: fit-content;
+    font-weight: var(--font-body-weight-medium);
+  }
+
+  .multicolumn__actions {
+    margin-block-start: var(--space-7);
+  }
+
+  @media (min-width: 750px) {
+    .multicolumn .multicolumn__list {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      overflow: visible;
+      margin-inline: 0;
+      padding-inline: 0;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .multicolumn .multicolumn__list {
+      grid-template-columns: repeat(var(--mc-cols, 3), minmax(0, 1fr));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.multicolumn.name",
+  "tag": "section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Multicolumn"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "t:labels.columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:labels.columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        },
+        {
+          "value": "rail",
+          "label": "t:sections.multicolumn.rail"
+        }
+      ],
+      "default": "rail"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:sections.multicolumn.style",
+      "options": [
+        {
+          "value": "plain",
+          "label": "t:sections.multicolumn.style_plain"
+        },
+        {
+          "value": "tiles",
+          "label": "t:sections.multicolumn.style_tiles"
+        }
+      ],
+      "default": "tiles"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:sections.multicolumn.image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:options.adapt"
+        },
+        {
+          "value": "4 / 5",
+          "label": "t:options.portrait"
+        },
+        {
+          "value": "1 / 1",
+          "label": "t:options.square"
+        },
+        {
+          "value": "4 / 3",
+          "label": "t:sections.spread.landscape"
+        }
+      ],
+      "default": "4 / 3"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_name"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "t:sections.multicolumn.column",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:labels.image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:labels.title",
+          "default": "Column"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:labels.text",
+          "default": "<p>Pair text with an image to focus on a product, a collection or a story.</p>"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:sections.multicolumn.link_label"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.multicolumn.link"
+        },
+        {
+          "type": "color_scheme",
+          "id": "color_scheme",
+          "label": "t:sections.multicolumn.tile_color",
+          "info": "t:sections.multicolumn.tile_color_info",
+          "default": "scheme-2"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.multicolumn.name",
+      "blocks": [
+        {
+          "type": "column",
+          "settings": {
+            "color_scheme": "scheme-4"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "color_scheme": "scheme-5"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "color_scheme": "scheme-6"
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

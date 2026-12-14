@@ -1,0 +1,156 @@
+{%- liquid
+  assign product = block.settings.product
+  assign idx = block.id | slice: -1 | plus: 0 | modulo: 4 | plus: 1
+-%}
+<div {% render 'tile-attrs', block: block, type: 'product' %}>
+  <div class="tile__body tile__body--product">
+    {%- if block.settings.tag != blank -%}
+      <p class="tag">{{ block.settings.tag }}</p>
+    {%- endif -%}
+    <div class="tile__product-media">
+      {%- if product.featured_media -%}
+        {% render 'image', image: product.featured_media.preview_image, sizes: '(min-width: 1100px) 25vw, 50vw', widths: '275, 375, 550, 750, 1100' %}
+      {%- else -%}
+        {{ 'product-apparel-' | append: idx | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+    </div>
+    <div class="tile__product-info">
+      <h3 class="tile__product-title">
+        {%- if product != blank -%}
+          <a class="tile__link" href="{{ product.url }}">{{ product.title }}</a>
+        {%- else -%}
+          {{ 'products.placeholder_title' | t }}
+        {%- endif -%}
+      </h3>
+      {%- if product != blank -%}
+        {% render 'price', product: product, show_range: true %}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.tile.product",
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:labels.product"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "t:blocks.tile.tag",
+      "info": "t:blocks.tile.tag_info"
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.tile.header_size"
+    },
+    {
+      "type": "select",
+      "id": "span",
+      "label": "t:blocks.tile.span",
+      "options": [
+        {
+          "value": "3",
+          "label": "t:blocks.tile.span_3"
+        },
+        {
+          "value": "4",
+          "label": "t:blocks.tile.span_4"
+        },
+        {
+          "value": "5",
+          "label": "t:blocks.tile.span_5"
+        },
+        {
+          "value": "6",
+          "label": "t:blocks.tile.span_6"
+        },
+        {
+          "value": "7",
+          "label": "t:blocks.tile.span_7"
+        },
+        {
+          "value": "8",
+          "label": "t:blocks.tile.span_8"
+        },
+        {
+          "value": "12",
+          "label": "t:blocks.tile.span_12"
+        }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "select",
+      "id": "rows",
+      "label": "t:blocks.tile.rows",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:options.small"
+        },
+        {
+          "value": "2",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "3",
+          "label": "t:options.large"
+        }
+      ],
+      "default": "1"
+    },
+    {
+      "type": "select",
+      "id": "span_mobile",
+      "label": "t:blocks.tile.span_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:blocks.tile.half"
+        },
+        {
+          "value": "2",
+          "label": "t:options.full_width"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "rows_mobile",
+      "label": "t:blocks.tile.rows_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:options.small"
+        },
+        {
+          "value": "2",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "3",
+          "label": "t:options.large"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.tile.product"
+    }
+  ]
+}
+{% endschema %}

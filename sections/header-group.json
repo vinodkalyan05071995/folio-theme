@@ -1,0 +1,42 @@
+{
+  "type": "header",
+  "name": "t:sections.groups.header",
+  "sections": {
+    "announcement_bar": {
+      "type": "announcement-bar",
+      "blocks": {
+        "announcement_1": {
+          "type": "announcement",
+          "settings": {
+            "text": "Welcome to our store",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "announcement_1"
+      ],
+      "settings": {
+        "auto_rotate": false,
+        "interval": 6,
+        "color_scheme": "scheme-3"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "menu": "main-menu",
+        "menu_style": "mega",
+        "customer_account_menu": "customer-account-main-menu",
+        "logo_position": "left",
+        "sticky": true,
+        "color_scheme": "scheme-2",
+        "hide_on_scroll": true
+      }
+    }
+  },
+  "order": [
+    "announcement_bar",
+    "header"
+  ]
+}

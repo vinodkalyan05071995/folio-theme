@@ -1,0 +1,297 @@
+{{ 'section-cover.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign eager = false
+  if section.index <= 2
+    assign eager = true
+  endif
+  assign layout = section.settings.layout
+  case layout
+    when 'full'
+      assign sizes = '100vw'
+    when 'split'
+      assign sizes = '(min-width: 750px) 50vw, 100vw'
+    else
+      assign sizes = '(min-width: 1100px) 66vw, 100vw'
+  endcase
+  assign title_tag = 'h2'
+  if section.index == 1
+    assign title_tag = 'h1'
+  endif
+-%}
+
+<div
+  class="cover cover--{{ layout }} cover--media-{{ section.settings.media_side }} cover--height-{{ section.settings.height }} section color-{{ section.settings.color_scheme }}"
+  style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px; --cover-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"
+>
+  <div class="cover__inner{% unless layout == 'full' %} page-width{% endunless %}">
+    <figure class="cover__figure">
+      <div class="cover__media media">
+        {% render 'image',
+          image: section.settings.image,
+          mobile_image: section.settings.mobile_image,
+          sizes: sizes,
+          eager: eager,
+          class: 'cover__image',
+          placeholder: 'hero-apparel-1'
+        %}
+      </div>
+      {%- if section.settings.caption != blank and layout != 'full' -%}
+        <figcaption class="cover__caption caption">{{ section.settings.caption }}</figcaption>
+      {%- endif -%}
+    </figure>
+
+    <div class="cover__panel{% if layout == 'full' %} page-width{% endif %}">
+      <div class="cover__content stack">
+        {%- if section.settings.kicker != blank -%}
+          <p class="kicker">{{ section.settings.kicker }}</p>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <{{ title_tag }} class="cover__title display {{ section.settings.title_size }}">
+            {{- section.settings.title -}}
+          </{{ title_tag }}>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="cover__text lede">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank or section.settings.button_label_2 != blank -%}
+          <div class="cover__actions">
+            {%- if section.settings.button_label != blank -%}
+              <a
+                class="button"
+                {% if section.settings.button_link != blank %}
+                  href="{{ section.settings.button_link }}"
+                {% else %}
+                  role="link" aria-disabled="true"
+                {% endif %}
+              >
+                {{- section.settings.button_label | escape -}}
+              </a>
+            {%- endif -%}
+            {%- if section.settings.button_label_2 != blank -%}
+              <a
+                class="button button--secondary"
+                {% if section.settings.button_link_2 != blank %}
+                  href="{{ section.settings.button_link_2 }}"
+                {% else %}
+                  role="link" aria-disabled="true"
+                {% endif %}
+              >
+                {{- section.settings.button_label_2 | escape -}}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.cover.name",
+  "tag": "section",
+  "class": "shopify-section--cover",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.cover.layout",
+      "options": [
+        {
+          "value": "overlap",
+          "label": "t:sections.cover.layout_overlap"
+        },
+        {
+          "value": "split",
+          "label": "t:sections.cover.layout_split"
+        },
+        {
+          "value": "full",
+          "label": "t:sections.cover.layout_full"
+        }
+      ],
+      "default": "overlap"
+    },
+    {
+      "type": "select",
+      "id": "media_side",
+      "label": "t:sections.cover.media_side",
+      "options": [
+        {
+          "value": "end",
+          "label": "t:options.right"
+        },
+        {
+          "value": "start",
+          "label": "t:options.left"
+        }
+      ],
+      "default": "end",
+      "visible_if": "{{ section.settings.layout != 'full' }}"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "t:sections.cover.height",
+      "options": [
+        {
+          "value": "auto",
+          "label": "t:sections.cover.height_auto"
+        },
+        {
+          "value": "medium",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "screen",
+          "label": "t:sections.cover.height_screen"
+        }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.cover.header_media"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image",
+      "info": "t:sections.cover.image_info"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "t:labels.mobile_image",
+      "info": "t:sections.cover.mobile_image_info"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "t:labels.caption",
+      "info": "t:sections.cover.caption_info",
+      "visible_if": "{{ section.settings.layout != 'full' }}"
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "t:sections.cover.overlay_opacity",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 30,
+      "visible_if": "{{ section.settings.layout == 'full' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.cover.header_content"
+    },
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "t:labels.kicker",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Tell your story in a headline"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:sections.cover.title_size",
+      "options": [
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:sections.cover.title_size_xl"
+        }
+      ],
+      "default": "display-xl"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "<p>Introduce your collection, a new season or what makes your brand different.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.cover.button_name_1",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.cover.button_link_1"
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "label": "t:sections.cover.button_name_2"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "t:sections.cover.button_link_2"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.cover.name"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

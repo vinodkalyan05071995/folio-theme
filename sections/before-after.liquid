@@ -1,0 +1,175 @@
+{{ 'section-before-after.css' | asset_url | stylesheet_tag }}
+<script type="module" src="{{ 'before-after.js' | asset_url }}"></script>
+
+<div class="before-after section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width before-after__inner">
+    {%- if section.settings.title != blank or section.settings.text != blank -%}
+      <div class="before-after__text stack">
+        {%- if section.settings.title != blank -%}
+          <h2>{{ section.settings.title }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <image-compare class="before-after__compare" style="--position: {{ section.settings.start }}%; --compare-ratio: {{ section.settings.ratio }};">
+      <div class="before-after__layer before-after__layer--after">
+        {% render 'image', image: section.settings.image_after, sizes: '(min-width: 1100px) 60vw, 100vw', placeholder: 'hero-apparel-2' %}
+        {%- if section.settings.label_after != blank -%}
+          <span class="before-after__label before-after__label--after tag" aria-hidden="true">{{ section.settings.label_after }}</span>
+        {%- endif -%}
+      </div>
+      <div class="before-after__layer before-after__layer--before" compare-before>
+        {% render 'image', image: section.settings.image_before, sizes: '(min-width: 1100px) 60vw, 100vw', placeholder: 'hero-apparel-1' %}
+        {%- if section.settings.label_before != blank -%}
+          <span class="before-after__label before-after__label--before tag" aria-hidden="true">{{ section.settings.label_before }}</span>
+        {%- endif -%}
+      </div>
+      <span class="before-after__handle" aria-hidden="true">
+        {%- render 'icon', name: 'chevron-left' -%}
+        {%- render 'icon', name: 'chevron-right' -%}
+      </span>
+      <label class="visually-hidden" for="Compare-{{ section.id }}">
+        {{- 'sections.before_after.slider_label' | t: before: section.settings.label_before, after: section.settings.label_after -}}
+      </label>
+      <input
+        class="before-after__range"
+        id="Compare-{{ section.id }}"
+        type="range"
+        min="0"
+        max="100"
+        step="1"
+        value="{{ section.settings.start }}"
+        compare-range
+      >
+    </image-compare>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.before_after.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Before and after"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "<p>Drag the slider to compare two images, such as a product before and after use.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_before",
+      "label": "t:sections.before_after.image_before"
+    },
+    {
+      "type": "text",
+      "id": "label_before",
+      "label": "t:sections.before_after.label_before",
+      "default": "Before"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_after",
+      "label": "t:sections.before_after.image_after"
+    },
+    {
+      "type": "text",
+      "id": "label_after",
+      "label": "t:sections.before_after.label_after",
+      "default": "After"
+    },
+    {
+      "type": "range",
+      "id": "start",
+      "label": "t:sections.before_after.start",
+      "min": 10,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "t:sections.before_after.ratio",
+      "options": [
+        {
+          "value": "4 / 5",
+          "label": "t:options.portrait"
+        },
+        {
+          "value": "1 / 1",
+          "label": "t:options.square"
+        },
+        {
+          "value": "4 / 3",
+          "label": "t:sections.spread.landscape"
+        },
+        {
+          "value": "16 / 9",
+          "label": "t:options.wide"
+        }
+      ],
+      "default": "4 / 3"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.before_after.name"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

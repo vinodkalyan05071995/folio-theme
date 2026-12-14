@@ -1,0 +1,129 @@
+{%- liquid
+  assign product = closest.product
+  assign id_prefix = section.id | append: '-' | append: block.id
+-%}
+
+{%- unless product == blank or product.has_only_default_variant -%}
+  <div class="variant-picker" {{ block.shopify_attributes }}>
+    <div region-id="picker-{{ block.id }}" variant-picker class="variant-picker__options">
+      {%- for option in product.options_with_values -%}
+        {%- liquid
+          assign is_swatch = false
+          assign swatch_names = settings.swatch_option_names | downcase | replace: ', ', ',' | split: ','
+          assign option_name = option.name | downcase | strip
+          if block.settings.show_swatches
+            if option.values.first.swatch or swatch_names contains option_name
+              for swatch_value in option.values
+                capture probe
+                  render 'swatch-style', value: swatch_value
+                endcapture
+                if probe != blank
+                  assign is_swatch = true
+                  break
+                endif
+              endfor
+            endif
+          endif
+          assign use_dropdown = false
+          if block.settings.style == 'dropdown' and is_swatch == false
+            assign use_dropdown = true
+          endif
+        -%}
+
+        {%- if use_dropdown -%}
+          <div class="field variant-picker__field" option-group option-position="{{ option.position }}">
+            <label class="field__label" for="Option-{{ id_prefix }}-{{ option.position }}">{{ option.name | escape }}</label>
+            <select
+              id="Option-{{ id_prefix }}-{{ option.position }}"
+              class="select"
+              name="options[{{ option.name | escape }}]"
+              option-input
+            >
+              {%- for value in option.values -%}
+                <option value="{{ value | escape }}" {% if value.selected %}selected{% endif %}>
+                  {{- value | escape -}}
+                  {%- unless value.available %} ({{ 'products.unavailable' | t }}){% endunless -%}
+                </option>
+              {%- endfor -%}
+            </select>
+          </div>
+        {%- else -%}
+          <fieldset
+            class="variant-picker__fieldset{% if is_swatch %} variant-picker__fieldset--swatch{% endif %}"
+            option-group
+            option-position="{{ option.position }}"
+          >
+            <legend class="variant-picker__legend">
+              {{ option.name | escape }}<span class="variant-picker__selected" selected-label>{{ option.selected_value | escape }}</span>
+            </legend>
+            <div class="variant-picker__values">
+              {%- for value in option.values -%}
+                {%- liquid
+                  assign input_id = 'Option-' | append: id_prefix | append: '-' | append: option.position | append: '-' | append: forloop.index0
+                  assign swatch_style = ''
+                  if is_swatch
+                    capture swatch_style
+                      render 'swatch-style', value: value
+                    endcapture
+                  endif
+                -%}
+                <input
+                  type="radio"
+                  class="variant-picker__input visually-hidden"
+                  id="{{ input_id }}"
+                  name="Option-{{ id_prefix }}-{{ option.position }}"
+                  value="{{ value | escape }}"
+                  option-input
+                  {% if value.selected %}checked{% endif %}
+                  {% unless value.available %}unavailable{% endunless %}
+                >
+                <label
+                  for="{{ input_id }}"
+                  class="variant-picker__value{% if is_swatch %} variant-picker__value--swatch{% endif %}{% unless value.available %} variant-picker__value--unavailable{% endunless %}"
+                  {% if is_swatch %}title="{{ value | escape }}"{% endif %}
+                >
+                  {%- if is_swatch -%}
+                    <span class="swatch" style="{{ swatch_style }}" aria-hidden="true"></span>
+                    <span class="visually-hidden">{{ value | escape }}</span>
+                  {%- else -%}
+                    {{ value | escape }}
+                  {%- endif -%}
+                  {%- unless value.available -%}
+                    <span class="visually-hidden">{{ 'products.unavailable' | t }}</span>
+                  {%- endunless -%}
+                </label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+
+  </div>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "t:blocks.product_variant_picker.name",
+  "settings": [
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:blocks.product_variant_picker.style",
+      "options": [
+        { "value": "buttons", "label": "t:blocks.product_variant_picker.style_buttons" },
+        { "value": "dropdown", "label": "t:blocks.product_variant_picker.style_dropdown" }
+      ],
+      "default": "buttons"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_swatches",
+      "label": "t:blocks.product_variant_picker.show_swatches",
+      "info": "t:blocks.product_variant_picker.show_swatches_info",
+      "default": true
+    }
+  ],
+  "presets": [{ "name": "t:blocks.product_variant_picker.name" }]
+}
+{% endschema %}

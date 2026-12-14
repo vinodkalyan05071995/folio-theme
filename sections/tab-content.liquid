@@ -1,0 +1,237 @@
+<script type="module" src="{{ 'tabs.js' | asset_url }}"></script>
+
+<div class="tab-content section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <h2 class="tab-content__title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    <tab-group class="tab-content__group">
+      <div class="tab-content__tablist" role="tablist" aria-label="{{ section.settings.title | default: shop.name | escape }}">
+        {%- for block in section.blocks -%}
+          <button
+            class="tab-content__tab"
+            type="button"
+            role="tab"
+            tab
+            id="Tab-{{ block.id }}"
+            aria-controls="TabPanel-{{ block.id }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+            {{ block.shopify_attributes }}
+          >
+            {{- block.settings.title | escape -}}
+          </button>
+        {%- endfor -%}
+      </div>
+      {%- for block in section.blocks -%}
+        <div
+          class="tab-content__panel{% if block.settings.image != blank %} tab-content__panel--media{% endif %}"
+          role="tabpanel"
+          tab-panel
+          id="TabPanel-{{ block.id }}"
+          aria-labelledby="Tab-{{ block.id }}"
+          tabindex="0"
+          {% unless forloop.first %}
+            hidden
+          {% endunless %}
+        >
+          {%- if block.settings.image != blank -%}
+            <div class="tab-content__media media media--ratio" style="--ratio: 4 / 3;">
+              {% render 'image', image: block.settings.image, sizes: '(min-width: 1100px) 45vw, 100vw', widths: '375, 550, 750, 1100, 1500' %}
+            </div>
+          {%- endif -%}
+          <div class="tab-content__text stack">
+            <div class="rte">{{ block.settings.content }}</div>
+            {%- if block.settings.button_label != blank -%}
+              <a
+                class="button button--secondary"
+                {% if block.settings.button_link != blank %}
+                  href="{{ block.settings.button_link }}"
+                {% else %}
+                  role="link" aria-disabled="true"
+                {% endif %}
+              >
+                {{- block.settings.button_label | escape -}}
+              </a>
+            {%- endif -%}
+          </div>
+        </div>
+      {%- endfor -%}
+    </tab-group>
+  </div>
+</div>
+
+{% stylesheet %}
+  .tab-content__title {
+    margin-block-end: var(--space-6);
+  }
+
+  .tab-content__tablist {
+    display: flex;
+    gap: var(--space-2);
+    overflow-x: auto;
+    margin-block-end: var(--space-6);
+    padding: var(--space-1);
+    border-radius: 999px;
+    background: var(--color-surface);
+    width: fit-content;
+    max-width: 100%;
+    scrollbar-width: none;
+  }
+
+  .tab-content__tab {
+    flex: none;
+    min-height: 2.75rem;
+    padding: var(--space-2) var(--space-5);
+    border-radius: 999px;
+    font-weight: var(--font-body-weight-medium);
+    transition: background-color var(--duration-short), color var(--duration-short);
+  }
+
+  .tab-content__tab[aria-selected='true'] {
+    background: var(--color-foreground);
+    color: var(--color-background);
+  }
+
+  .tab-content__tab[aria-selected='false']:hover {
+    background: var(--color-background);
+  }
+
+  .tab-content__panel {
+    display: grid;
+    gap: var(--space-6);
+    border-radius: var(--radius-md);
+  }
+
+  .tab-content__text {
+    --stack-gap: var(--space-5);
+  }
+
+  @media (min-width: 1100px) {
+    .tab-content__panel--media {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--gutter);
+      align-items: center;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.tab_content.name",
+  "tag": "section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Tabs"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "t:sections.tab_content.tab",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.tab_content.tab_title",
+          "default": "Tab"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:labels.image"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:labels.text",
+          "default": "<p>Use tabs to group related information, such as materials, care and sizing.</p>"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:labels.button_name"
+        },
+        {
+          "type": "url",
+          "id": "button_link",
+          "label": "t:labels.button_link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.tab_content.name",
+      "blocks": [
+        {
+          "type": "tab",
+          "settings": {
+            "title": "Materials"
+          }
+        },
+        {
+          "type": "tab",
+          "settings": {
+            "title": "Care"
+          }
+        },
+        {
+          "type": "tab",
+          "settings": {
+            "title": "Sizing"
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

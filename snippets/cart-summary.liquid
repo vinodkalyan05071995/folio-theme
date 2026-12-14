@@ -1,0 +1,41 @@
+{% doc %}
+  Renders cart discounts, the estimated total and the taxes and shipping note.
+
+  @example
+  {% render 'cart-summary' %}
+{% enddoc %}
+
+<div class="cart-summary" cart-summary>
+  {%- if cart.cart_level_discount_applications.size > 0 -%}
+    <div class="cart-summary__row">
+      <span>{{ 'cart.subtotal' | t }}</span>
+      <span>{{ cart.items_subtotal_price | money }}</span>
+    </div>
+    <ul class="cart-summary__discounts" role="list">
+      {%- for discount in cart.cart_level_discount_applications -%}
+        <li class="cart-summary__row">
+          <span>{{ discount.title | escape }}</span>
+          <span>&minus;{{ discount.total_allocated_amount | money }}</span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  <div class="cart-summary__row cart-summary__total">
+    <span>{{ 'cart.estimated_total' | t }}</span>
+    <span>{{ cart.total_price | money_with_currency }}</span>
+  </div>
+
+  <p class="cart-summary__note text-sm text-muted">
+    {%- if cart.taxes_included -%}
+      {{- 'cart.taxes_included' | t -}}
+    {%- else -%}
+      {{- 'cart.taxes_at_checkout' | t -}}
+    {%- endif %}
+    {% if shop.shipping_policy.body != blank -%}
+      {{- 'cart.shipping_policy_html' | t: link: shop.shipping_policy.url -}}
+    {%- else -%}
+      {{- 'cart.shipping_at_checkout' | t -}}
+    {%- endif -%}
+  </p>
+</div>

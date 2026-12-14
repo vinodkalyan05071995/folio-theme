@@ -1,0 +1,156 @@
+<div class="pull-quote pull-quote--{{ section.settings.alignment }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <figure class="pull-quote__inner page-width">
+    {%- if section.settings.image != blank -%}
+      <div class="pull-quote__portrait media media--ratio" style="--ratio: 1 / 1;">
+        {% render 'image', image: section.settings.image, sizes: '8rem', widths: '128, 256, 384' %}
+      </div>
+    {%- endif -%}
+    <blockquote class="pull-quote__quote display">
+      {{- section.settings.quote -}}
+    </blockquote>
+    {%- if section.settings.attribution != blank -%}
+      <figcaption class="pull-quote__attribution">{{ section.settings.attribution }}</figcaption>
+    {%- endif -%}
+  </figure>
+</div>
+
+{% stylesheet %}
+  .pull-quote__inner {
+    display: grid;
+    gap: var(--space-5);
+    justify-items: start;
+  }
+
+  .pull-quote__quote {
+    max-width: 22ch;
+    font-size: var(--display-lg);
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .pull-quote__quote > p {
+    display: inline;
+  }
+
+  .pull-quote__quote::before {
+    content: '\201C';
+    display: block;
+    height: 0.5em;
+    color: var(--color-accent);
+    font-size: 1.6em;
+    line-height: 1;
+  }
+
+  .pull-quote__portrait {
+    width: 5rem;
+    border-radius: 50%;
+  }
+
+  .pull-quote__attribution {
+    font-size: var(--text-base);
+    color: var(--color-foreground-muted);
+  }
+
+  .pull-quote--center .pull-quote__inner {
+    justify-items: center;
+    text-align: center;
+  }
+
+  @media (min-width: 1100px) {
+    .pull-quote--left .pull-quote__inner {
+      padding-inline-start: calc((100% - var(--page-margin) * 2) / 12 * 2);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.pull_quote.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "quote",
+      "label": "t:sections.pull_quote.quote",
+      "default": "Use a pull quote to highlight a review, a press mention or a line from your founder."
+    },
+    {
+      "type": "text",
+      "id": "attribution",
+      "label": "t:sections.pull_quote.attribution",
+      "default": "Name, publication or role"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:sections.pull_quote.image",
+      "info": "t:sections.pull_quote.image_info"
+    },
+    {
+      "type": "select",
+      "id": "alignment",
+      "label": "t:labels.alignment",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:options.left"
+        },
+        {
+          "value": "center",
+          "label": "t:options.center"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.pull_quote.name"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

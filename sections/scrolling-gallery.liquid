@@ -1,0 +1,209 @@
+{{ 'section-scrolling-gallery.css' | asset_url | stylesheet_tag }}
+<script type="module" src="{{ 'scroll-rail.js' | asset_url }}"></script>
+
+<div class="scrolling-gallery section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <scroll-rail class="scrolling-gallery__inner" style="--card-width: {{ section.settings.card_width }}; --card-ratio-gallery: {{ section.settings.ratio }};">
+    <div class="page-width scrolling-gallery__head">
+      {%- if section.settings.title != blank -%}
+        <h2 class="scrolling-gallery__title">{{ section.settings.title }}</h2>
+      {%- endif -%}
+      {%- if section.blocks.size > 1 -%}
+        <div class="scrolling-gallery__buttons">
+          <button class="icon-button scrolling-gallery__button" type="button" rail-prev aria-controls="Rail-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}" disabled>
+            {%- render 'icon', name: 'arrow-left' -%}
+          </button>
+          <button class="icon-button scrolling-gallery__button" type="button" rail-next aria-controls="Rail-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
+            {%- render 'icon', name: 'arrow-right' -%}
+          </button>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <ul class="scrolling-gallery__rail" id="Rail-{{ section.id }}" rail-track role="list" tabindex="0" aria-label="{{ section.settings.title | default: shop.name | escape }}">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign idx = forloop.index0 | modulo: 3 | plus: 1
+          assign placeholder = 'hero-apparel-' | append: idx
+        -%}
+        <li class="scrolling-gallery__card" rail-item {{ block.shopify_attributes }}>
+          <figure class="scrolling-gallery__figure">
+            <div class="scrolling-gallery__media">
+              {% render 'image', image: block.settings.image, sizes: '(min-width: 1100px) 30vw, 80vw', widths: '375, 550, 750, 1100', placeholder: placeholder %}
+            </div>
+            {%- if block.settings.title != blank or block.settings.text != blank -%}
+              <figcaption class="scrolling-gallery__caption">
+                {%- if block.settings.title != blank -%}
+                  <h3 class="scrolling-gallery__card-title">
+                    {%- if block.settings.link != blank -%}
+                      <a class="scrolling-gallery__link" href="{{ block.settings.link }}">{{ block.settings.title }}</a>
+                    {%- else -%}
+                      {{ block.settings.title }}
+                    {%- endif -%}
+                  </h3>
+                {%- endif -%}
+                {%- if block.settings.text != blank -%}
+                  <p class="text-muted">{{ block.settings.text }}</p>
+                {%- endif -%}
+              </figcaption>
+            {%- endif -%}
+          </figure>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </scroll-rail>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.scrolling_gallery.name",
+  "tag": "section",
+  "max_blocks": 16,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Scrolling gallery"
+    },
+    {
+      "type": "select",
+      "id": "card_width",
+      "label": "t:sections.scrolling_gallery.card_width",
+      "options": [
+        {
+          "value": "clamp(14rem, 60vw, 18rem)",
+          "label": "t:options.small"
+        },
+        {
+          "value": "clamp(16rem, 72vw, 24rem)",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "clamp(18rem, 84vw, 32rem)",
+          "label": "t:options.large"
+        }
+      ],
+      "default": "clamp(16rem, 72vw, 24rem)"
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "t:sections.scrolling_gallery.ratio",
+      "options": [
+        {
+          "value": "4 / 5",
+          "label": "t:options.portrait"
+        },
+        {
+          "value": "2 / 3",
+          "label": "t:options.tall"
+        },
+        {
+          "value": "1 / 1",
+          "label": "t:options.square"
+        },
+        {
+          "value": "4 / 3",
+          "label": "t:sections.spread.landscape"
+        }
+      ],
+      "default": "4 / 5"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "t:sections.scrolling_gallery.card",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:labels.image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:labels.title",
+          "default": "Image title"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:labels.text"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.collage.link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.scrolling_gallery.name",
+      "blocks": [
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        },
+        {
+          "type": "card"
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,254 @@
+{{ 'section-marquee.css' | asset_url | stylesheet_tag }}
+<script type="module" src="{{ 'marquee.js' | asset_url }}"></script>
+
+<div
+  class="marquee-section section color-{{ section.settings.color_scheme }}"
+  style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  {%- if section.blocks.size > 0 -%}
+    <marquee-strip
+      class="marquee marquee--{{ section.settings.style }} marquee--{{ section.settings.size }}{% if section.settings.direction == 'right' %} marquee--reverse{% endif %}"
+      speed="{{ section.settings.speed }}"
+      {% if section.settings.scroll_boost %}
+        scroll-boost
+      {% endif %}
+    >
+      <div class="marquee__viewport">
+        <div class="marquee__track" marquee-track>
+          <div class="marquee__group" marquee-group>
+            {%- render 'marquee-items', section: section, editor_attrs: true -%}
+          </div>
+          {%- comment -%} A second copy keeps the loop seamless before JS fills the width. {%- endcomment -%}
+          <div class="marquee__group" marquee-clone aria-hidden="true" inert>
+            {%- render 'marquee-items', section: section -%}
+          </div>
+        </div>
+      </div>
+      <button
+        class="marquee__toggle icon-button"
+        type="button"
+        marquee-toggle
+        aria-pressed="false"
+        aria-label="{{ 'sections.marquee.pause' | t }}"
+        label-pause="{{ 'sections.marquee.pause' | t }}"
+        label-play="{{ 'sections.marquee.play' | t }}"
+      >
+        <span icon-pause>{% render 'icon', name: 'pause' %}</span>
+        <span icon-play hidden>{% render 'icon', name: 'play' %}</span>
+      </button>
+    </marquee-strip>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.marquee.name",
+  "tag": "section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "t:sections.marquee.style",
+      "options": [
+        {
+          "value": "plain",
+          "label": "t:sections.marquee.style_plain"
+        },
+        {
+          "value": "tiles",
+          "label": "t:sections.marquee.style_tiles"
+        }
+      ],
+      "default": "tiles"
+    },
+    {
+      "type": "select",
+      "id": "size",
+      "label": "t:sections.marquee.size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:options.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:options.large"
+        }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "select",
+      "id": "separator",
+      "label": "t:sections.marquee.separator",
+      "options": [
+        {
+          "value": "star",
+          "label": "t:sections.marquee.separator_star"
+        },
+        {
+          "value": "dot",
+          "label": "t:sections.marquee.separator_dot"
+        },
+        {
+          "value": "none",
+          "label": "t:sections.marquee.separator_none"
+        }
+      ],
+      "default": "star"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.marquee.header_motion"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "t:sections.marquee.speed",
+      "info": "t:sections.marquee.speed_info",
+      "min": 20,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 60
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "t:sections.marquee.direction",
+      "options": [
+        {
+          "value": "left",
+          "label": "t:options.left"
+        },
+        {
+          "value": "right",
+          "label": "t:options.right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "checkbox",
+      "id": "scroll_boost",
+      "label": "t:sections.marquee.scroll_boost",
+      "info": "t:sections.marquee.scroll_boost_info",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-7"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 32
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "name": "t:labels.text",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:labels.text",
+          "default": "Share a short message"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.marquee.link"
+        },
+        {
+          "type": "checkbox",
+          "id": "outline",
+          "label": "t:sections.marquee.outline",
+          "default": false
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "t:labels.image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:labels.image",
+          "info": "t:sections.marquee.image_info"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.marquee.link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.marquee.name",
+      "blocks": [
+        {
+          "type": "text",
+          "settings": {
+            "text": "Free shipping on your first order"
+          }
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "text",
+          "settings": {
+            "text": "New arrivals every week",
+            "outline": true
+          }
+        },
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": ["footer"]
+  }
+}
+{% endschema %}

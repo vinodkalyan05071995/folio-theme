@@ -1,0 +1,312 @@
+{%- comment -%}
+  Collections as a magazine contents page: large titles in a list; on desktop
+  the hovered or focused line shows its image in a pane beside the list.
+{%- endcomment -%}
+
+<div class="contents section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="contents__inner page-width">
+    {%- if section.settings.title != blank -%}
+      <h2 class="contents__heading">{{ section.settings.title }}</h2>
+    {%- endif -%}
+
+    <ul class="contents__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign collection = block.settings.collection
+          assign idx = forloop.index0 | modulo: 4 | plus: 1
+          assign image = block.settings.image | default: collection.featured_image
+          assign placeholder = 'collection-apparel-' | append: idx
+        -%}
+        <li class="contents__item" {{ block.shopify_attributes }}>
+          <a
+            class="contents__link"
+            {% if collection != blank %}
+              href="{{ collection.url }}"
+            {% else %}
+              role="link" aria-disabled="true"
+            {% endif %}
+          >
+            <span class="contents__thumb media">
+              {% render 'image',
+                image: image,
+                sizes: '(min-width: 1100px) 34vw, 4.5rem',
+                widths: '150, 300, 550, 750, 1100',
+                alt: '',
+                placeholder: placeholder
+              %}
+            </span>
+            <span class="contents__title display">
+              {%- if collection != blank -%}
+                {{ collection.title }}
+              {%- else -%}
+                {{ 'sections.contents.placeholder_title' | t }}
+              {%- endif -%}
+            </span>
+            {%- if section.settings.show_count and collection != blank -%}
+              <span class="contents__count text-muted">
+                {{- 'sections.contents.count' | t: count: collection.products_count -}}
+              </span>
+            {%- endif -%}
+            {%- if block.settings.note != blank -%}
+              <span class="contents__note caption">{{ block.settings.note }}</span>
+            {%- endif -%}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% stylesheet %}
+  .contents__inner {
+    position: relative;
+  }
+
+  .contents__heading {
+    margin-block-end: var(--space-6);
+  }
+
+  .contents__list {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  /* Each line is a rounded row; hover/focus fills it and shows the image. */
+  .contents__link {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    grid-template-areas: 'thumb title' 'thumb meta';
+    column-gap: var(--space-4);
+    align-items: center;
+    padding: var(--space-3);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    text-decoration: none;
+    transition: background-color var(--duration-short), color var(--duration-short);
+  }
+
+  .contents__link:hover,
+  .contents__link:focus-visible {
+    background: var(--color-foreground);
+    color: var(--color-background);
+  }
+
+  .contents__thumb {
+    grid-area: thumb;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-md);
+  }
+
+  .contents__thumb img,
+  .contents__thumb svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .contents__title {
+    grid-area: title;
+    font-size: var(--display-sm);
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .contents__count,
+  .contents__note {
+    grid-area: meta;
+    font-size: var(--text-sm);
+    color: inherit;
+    opacity: 0.75;
+  }
+
+  .contents__note + .contents__count,
+  .contents__count + .contents__note {
+    grid-area: auto;
+    grid-column: 2;
+  }
+
+  @media (min-width: 1100px) {
+    .contents__inner {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      column-gap: var(--gutter);
+      min-height: 34rem;
+      align-content: start;
+    }
+
+    .contents__heading {
+      grid-column: 1 / -1;
+    }
+
+    .contents__list {
+      grid-column: 1 / 8;
+    }
+
+    .contents__link {
+      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-areas: 'title meta';
+      align-items: center;
+      min-height: 5.5rem;
+      padding: var(--space-4) var(--space-6);
+    }
+
+    .contents__title {
+      font-size: var(--display-md);
+    }
+
+    .contents__count,
+    .contents__note {
+      grid-area: meta;
+      text-align: end;
+    }
+
+    .contents__note + .contents__count,
+    .contents__count + .contents__note {
+      grid-area: meta;
+    }
+
+    /* The thumbnail becomes a large rounded pane beside the list. */
+    .contents__link .contents__thumb {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-end: var(--page-margin);
+      width: calc((100% - var(--page-margin) * 2) / 12 * 4.6);
+      aspect-ratio: auto;
+      border-radius: var(--radius-lg);
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.97);
+      transition: opacity var(--duration-medium) var(--ease-out), transform var(--duration-medium) var(--ease-out);
+    }
+
+    .contents__heading ~ .contents__list .contents__link .contents__thumb {
+      inset-block-start: calc(var(--display-md) + var(--space-6));
+    }
+
+    .contents__item:first-child .contents__thumb {
+      opacity: 1;
+      transform: none;
+    }
+
+    .contents__list:has(.contents__link:is(:hover, :focus-visible)) .contents__thumb {
+      opacity: 0;
+    }
+
+    .contents__list .contents__link:is(:hover, :focus-visible) .contents__thumb {
+      opacity: 1;
+      transform: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.contents.name",
+  "tag": "section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "In this issue"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_count",
+      "label": "t:sections.contents.show_count",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "t:labels.collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:labels.collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:labels.image",
+          "info": "t:sections.contents.image_info"
+        },
+        {
+          "type": "text",
+          "id": "note",
+          "label": "t:sections.contents.note",
+          "info": "t:sections.contents.note_info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.contents.name",
+      "blocks": [
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        },
+        {
+          "type": "collection"
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

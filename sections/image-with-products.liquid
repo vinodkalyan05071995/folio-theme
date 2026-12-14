@@ -1,0 +1,212 @@
+{%- liquid
+  assign eager = false
+  if section.index == 1
+    assign eager = true
+  endif
+  assign products = section.settings.products
+-%}
+
+<div class="image-products image-products--media-{{ section.settings.media_side }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="image-products__inner page-width">
+    <div class="image-products__media media">
+      {% render 'image',
+        image: section.settings.image,
+        sizes: '(min-width: 1100px) 55vw, 100vw',
+        eager: eager,
+        placeholder: 'hero-apparel-3'
+      %}
+      {%- if section.settings.tag != blank -%}
+        <p class="tag image-products__tag">{{ section.settings.tag }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="image-products__content">
+      {%- if section.settings.title != blank -%}
+        <h2 class="image-products__title">{{ section.settings.title }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="image-products__text text-muted">{{ section.settings.text }}</div>
+      {%- endif -%}
+
+      <ul class="image-products__grid" role="list">
+        {%- if products != blank and products.size > 0 -%}
+          {%- for product in products limit: 4 -%}
+            <li>{% render 'product-card', product: product, sizes: '(min-width: 1100px) 20vw, 50vw', index: forloop.index0 %}</li>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..2) -%}
+            <li>{% render 'product-card', product: blank, sizes: '(min-width: 1100px) 20vw, 50vw', index: forloop.index0 %}</li>
+          {%- endfor -%}
+        {%- endif -%}
+      </ul>
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .image-products__inner {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .image-products__media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: var(--radius-lg);
+  }
+
+  .image-products__media > img,
+  .image-products__media > svg {
+    position: absolute;
+    inset: 0;
+  }
+
+  .image-products__tag {
+    position: absolute;
+    inset-block-start: var(--space-4);
+    inset-inline-start: var(--space-4);
+    background: rgb(255 255 255 / 0.92);
+    color: var(--ink);
+  }
+
+  .image-products__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+  }
+
+  .image-products__title {
+    max-width: 14ch;
+  }
+
+  .image-products__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6) var(--gutter);
+    margin-block-start: auto;
+  }
+
+  @media (min-width: 1100px) {
+    .image-products__inner {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--gutter);
+      align-items: stretch;
+    }
+
+    .image-products--media-end .image-products__media {
+      order: 1;
+    }
+
+    .image-products__media {
+      aspect-ratio: auto;
+      min-height: 36rem;
+    }
+
+    .image-products__content {
+      padding-block: var(--space-4);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.image_with_products.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image"
+    },
+    {
+      "type": "select",
+      "id": "media_side",
+      "label": "t:sections.spread.media_side",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:options.left"
+        },
+        {
+          "value": "end",
+          "label": "t:options.right"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "t:blocks.tile.tag",
+      "info": "t:blocks.tile.tag_info"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Shop the look"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "<p>Show the products that appear in the image.</p>"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "t:sections.image_with_products.products",
+      "limit": 4
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.image_with_products.name"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

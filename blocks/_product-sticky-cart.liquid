@@ -1,0 +1,77 @@
+{%- liquid
+  assign product = closest.product
+  assign current_variant = product.selected_or_first_available_variant
+  assign form_id = 'ProductForm-' | append: section.id
+-%}
+
+{%- if product != blank -%}
+  <sticky-cart class="sticky-cart" watch="{{ form_id }}" inert {{ block.shopify_attributes }}>
+    <script type="module" src="{{ 'sticky-cart.js' | asset_url }}"></script>
+    <div class="sticky-cart__inner">
+      {%- if block.settings.show_image -%}
+        <div class="sticky-cart__media" region-id="sticky-media-{{ block.id }}">
+          {%- assign media = current_variant.featured_media | default: product.featured_media -%}
+          {%- if media -%}
+            {% render 'image', image: media.preview_image, sizes: '44px', widths: '88, 132', alt: '' %}
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      <div class="sticky-cart__text">
+        <span class="sticky-cart__title">{{ product.title }}</span>
+        <div class="sticky-cart__meta" region-id="sticky-meta-{{ block.id }}">
+          {%- if block.settings.show_price -%}
+            {% render 'price', product: product, variant: current_variant %}
+          {%- endif -%}
+          {%- if block.settings.show_variant and product.has_only_default_variant == false -%}
+            <span class="sticky-cart__variant text-muted">
+              {%- for option in product.options_with_values -%}
+                {{ option.selected_value | escape }}{% unless forloop.last %} / {% endunless %}
+              {%- endfor -%}
+            </span>
+            <button type="button" class="link sticky-cart__change" sticky-change>{{ 'products.sticky_cart.change' | t }}</button>
+          {%- endif -%}
+        </div>
+      </div>
+      {%- if block.settings.show_quantity -%}
+        <quantity-input class="quantity sticky-cart__quantity">
+          <button type="button" class="quantity__button" qty-step="down" aria-label="{{ 'accessibility.decrease_quantity' | t: title: product.title | escape }}">
+            {% render 'icon', name: 'minus' %}
+          </button>
+          <label class="visually-hidden" for="StickyQuantity-{{ block.id }}">{{ 'accessibility.quantity_for' | t: title: product.title }}</label>
+          <input class="quantity__input" type="number" id="StickyQuantity-{{ block.id }}" value="1" min="1" step="1" inputmode="numeric" sticky-quantity>
+          <button type="button" class="quantity__button" qty-step="up" aria-label="{{ 'accessibility.increase_quantity' | t: title: product.title | escape }}">
+            {% render 'icon', name: 'plus' %}
+          </button>
+        </quantity-input>
+      {%- endif -%}
+      <div region-id="sticky-button-{{ block.id }}">
+        <button
+          type="submit"
+          form="{{ form_id }}"
+          class="button sticky-cart__button"
+          {% unless current_variant.available %}disabled{% endunless %}
+        >
+          {%- if current_variant.available -%}
+            {{ 'products.add_to_cart' | t }}
+          {%- else -%}
+            {{ 'products.sold_out' | t }}
+          {%- endif -%}
+        </button>
+      </div>
+    </div>
+  </sticky-cart>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.product_sticky_cart.name",
+  "settings": [
+    { "type": "paragraph", "content": "t:blocks.product_sticky_cart.info" },
+    { "type": "checkbox", "id": "show_image", "label": "t:blocks.product_sticky_cart.show_image", "default": true },
+    { "type": "checkbox", "id": "show_price", "label": "t:blocks.product_sticky_cart.show_price", "default": true },
+    { "type": "checkbox", "id": "show_variant", "label": "t:blocks.product_sticky_cart.show_variant", "default": true },
+    { "type": "checkbox", "id": "show_quantity", "label": "t:blocks.product_sticky_cart.show_quantity", "default": false }
+  ],
+  "presets": [{ "name": "t:blocks.product_sticky_cart.name" }]
+}
+{% endschema %}

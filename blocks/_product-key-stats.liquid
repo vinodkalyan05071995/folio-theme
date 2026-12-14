@@ -1,0 +1,46 @@
+{%- liquid
+  # Each rich text paragraph (or plain line) is one stat, written as Value: Label.
+  assign paragraphs = block.settings.stats | replace: '</p>', '<br />' | newline_to_br | split: '<br />'
+-%}
+
+<ul class="product-stats" role="list" {{ block.shopify_attributes }}>
+  {%- assign shown = 0 -%}
+  {%- for paragraph in paragraphs -%}
+    {%- liquid
+      if shown >= 4
+        break
+      endif
+      assign row = paragraph | remove_first: '<p>' | strip_html | strip
+      assign parts = row | split: ':'
+      if parts.size < 2
+        continue
+      endif
+      assign value = parts[0] | strip
+      assign label = parts | slice: 1, parts.size | join: ':' | strip
+      if value == blank or label == blank
+        continue
+      endif
+      assign shown = shown | plus: 1
+    -%}
+    <li class="product-stats__item">
+      <span class="product-stats__value">{{ value | escape }}</span>
+      <span class="product-stats__label">{{ label | escape }}</span>
+    </li>
+  {%- endfor -%}
+</ul>
+
+{% schema %}
+{
+  "name": "t:blocks.product_key_stats.name",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "stats",
+      "label": "t:blocks.product_key_stats.stats",
+      "info": "t:blocks.product_key_stats.stats_info",
+      "default": "<p>100%: Organic cotton</p><p>240 gsm: Mid-weight</p><p>2 years: Warranty</p><p>1.2 kg: Shipping weight</p>"
+    }
+  ],
+  "presets": [{ "name": "t:blocks.product_key_stats.name" }]
+}
+{% endschema %}

@@ -1,0 +1,353 @@
+{{ 'section-footer.css' | asset_url | stylesheet_tag }}
+{%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
+  <script type="module" src="{{ 'localization-form.js' | asset_url }}"></script>
+{%- endif -%}
+
+{%- liquid
+  assign social_networks = 'instagram,tiktok,pinterest,facebook,youtube,x' | split: ','
+  assign has_social = false
+  for network in social_networks
+    assign social_key = 'social_' | append: network
+    if settings[social_key] != blank
+      assign has_social = true
+      break
+    endif
+  endfor
+-%}
+
+<footer class="site-footer section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    {%- if section.blocks.size > 0 -%}
+      <div class="site-footer__blocks">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when 'newsletter' -%}
+              {%- assign form_id = 'FooterNewsletter-' | append: section.id -%}
+              <div class="site-footer__block site-footer__block--newsletter" {{ block.shopify_attributes }}>
+                {%- if block.settings.title != blank -%}
+                  <h2 class="site-footer__newsletter-title display">{{ block.settings.title }}</h2>
+                {%- endif -%}
+                {%- if block.settings.text != blank -%}
+                  <div class="site-footer__newsletter-text rte">{{ block.settings.text }}</div>
+                {%- endif -%}
+                {%- form 'customer', id: form_id, class: 'newsletter-form' -%}
+                  <input type="hidden" name="contact[tags]" value="newsletter">
+                  <div class="newsletter-form__row">
+                    <label for="{{ form_id }}-email" class="visually-hidden">{{ 'general.newsletter.email' | t }}</label>
+                    <input
+                      id="{{ form_id }}-email"
+                      class="newsletter-form__input"
+                      type="email"
+                      name="contact[email]"
+                      required
+                      autocomplete="email"
+                      placeholder="{{ 'general.newsletter.email' | t }}"
+                      {% if form.errors %}
+                        aria-invalid="true"
+                        aria-describedby="{{ form_id }}-error"
+                      {% elsif form.posted_successfully? %}
+                        aria-describedby="{{ form_id }}-success"
+                      {% endif %}
+                    >
+                    <button type="submit" class="button newsletter-form__button">
+                      {{- 'general.newsletter.subscribe' | t -}}
+                    </button>
+                  </div>
+                  {%- if form.errors -%}
+                    <p id="{{ form_id }}-error" class="form-message--error" role="alert">
+                      {{- form.errors.translated_fields.email | capitalize }}
+                      {{ form.errors.messages.email -}}
+                    </p>
+                  {%- elsif form.posted_successfully? -%}
+                    <p id="{{ form_id }}-success" class="form-message--success" role="status">
+                      {{- 'general.newsletter.success' | t -}}
+                    </p>
+                  {%- endif -%}
+                {%- endform -%}
+              </div>
+
+            {%- when 'menu' -%}
+              <nav
+                class="site-footer__block site-footer__block--menu"
+                aria-label="{{ block.settings.title | default: block.settings.menu.title | escape }}"
+                {{ block.shopify_attributes }}
+              >
+                {%- if block.settings.title != blank -%}
+                  <h2 class="site-footer__heading">{{ block.settings.title }}</h2>
+                {%- endif -%}
+                {%- if block.settings.menu.links.size > 0 -%}
+                  <ul class="site-footer__links" role="list">
+                    {%- for link in block.settings.menu.links -%}
+                      <li>
+                        <a
+                          href="{{ link.url }}"
+                          class="site-footer__link"
+                          {% if link.current %}
+                            aria-current="page"
+                          {% endif %}
+                        >
+                          {{- link.title | escape -}}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </nav>
+
+            {%- when 'text' -%}
+              <div class="site-footer__block site-footer__block--text" {{ block.shopify_attributes }}>
+                {%- if block.settings.title != blank -%}
+                  <h2 class="site-footer__heading">{{ block.settings.title }}</h2>
+                {%- endif -%}
+                <div class="rte site-footer__text">{{ block.settings.text }}</div>
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="site-footer__bottom">
+      <div class="site-footer__meta">
+        {%- if section.settings.show_social and has_social -%}
+          <ul class="site-footer__social" role="list">
+            {%- for network in social_networks -%}
+              {%- assign social_key = 'social_' | append: network -%}
+              {%- assign social_url = settings[social_key] -%}
+              {%- if social_url != blank -%}
+                {%- assign network_label_key = 'general.social.' | append: network -%}
+                {%- assign network_label = network_label_key | t -%}
+                <li>
+                  <a
+                    href="{{ social_url }}"
+                    class="icon-button"
+                    target="_blank"
+                    rel="noopener"
+                    aria-label="{{ 'accessibility.social_link' | t: shop: shop.name, network: network_label }} ({{ 'accessibility.new_window' | t }})"
+                  >
+                    {% render 'icon', name: network %}
+                  </a>
+                </li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+
+        {%- if section.settings.show_follow_on_shop -%}
+          <div class="site-footer__follow">
+            {{ shop | login_button: action: 'follow' }}
+          </div>
+        {%- endif -%}
+
+        {%- if localization.available_countries.size > 1 or localization.available_languages.size > 1 -%}
+          <localization-form class="site-footer__localization">
+            {%- form 'localization', id: 'FooterLocalization', class: 'localization-form' -%}
+              {%- if localization.available_countries.size > 1 -%}
+                <div class="field localization-form__field">
+                  <label for="FooterCountry" class="field__label">{{ 'footer.country' | t }}</label>
+                  <select id="FooterCountry" name="country_code" class="select localization-form__select" autocomplete="country">
+                    {%- for country in localization.available_countries -%}
+                      <option
+                        value="{{ country.iso_code }}"
+                        {% if country.iso_code == localization.country.iso_code %}
+                          selected
+                        {% endif %}
+                      >
+                        {{- country.name }} ({{ country.currency.iso_code }} {{ country.currency.symbol -}})
+                      </option>
+                    {%- endfor -%}
+                  </select>
+                </div>
+              {%- endif -%}
+              {%- if localization.available_languages.size > 1 -%}
+                <div class="field localization-form__field">
+                  <label for="FooterLanguage" class="field__label">{{ 'footer.language' | t }}</label>
+                  <select id="FooterLanguage" name="language_code" class="select localization-form__select">
+                    {%- for language in localization.available_languages -%}
+                      <option
+                        value="{{ language.iso_code }}"
+                        lang="{{ language.iso_code }}"
+                        {% if language.iso_code == localization.language.iso_code %}
+                          selected
+                        {% endif %}
+                      >
+                        {{- language.endonym_name | capitalize -}}
+                      </option>
+                    {%- endfor -%}
+                  </select>
+                </div>
+              {%- endif -%}
+              <button type="submit" class="button button--secondary localization-form__submit" localization-submit>
+                {{- 'footer.update_region' | t -}}
+              </button>
+            {%- endform -%}
+          </localization-form>
+        {%- endif -%}
+      </div>
+
+      <div class="site-footer__legal">
+        {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
+          <div class="site-footer__payment">
+            <span class="visually-hidden">{{ 'footer.payment_methods' | t }}</span>
+            <ul class="site-footer__payment-list" role="list">
+              {%- for type in shop.enabled_payment_types -%}
+                <li>{{ type | payment_type_svg_tag: class: 'site-footer__payment-icon' }}</li>
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endif -%}
+        <p class="site-footer__copyright">
+          &copy; {{ 'now' | date: '%Y' }}
+          <a href="{{ routes.root_url }}" class="link-plain">{{ shop.name }}</a>.
+          {{ powered_by_link }}
+        </p>
+      </div>
+    </div>
+
+    {%- if section.settings.show_wordmark -%}
+      <p class="site-footer__wordmark" aria-hidden="true" style="--chars: {{ shop.name.size | at_least: 4 }};">
+        {{- shop.name -}}
+      </p>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "class": "section-footer",
+  "enabled_on": {
+    "groups": [
+      "footer"
+    ]
+  },
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_social",
+      "label": "t:sections.footer.show_social",
+      "info": "t:sections.footer.show_social_info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_follow_on_shop",
+      "label": "t:sections.footer.show_follow_on_shop",
+      "info": "t:sections.footer.show_follow_on_shop_info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_payment_icons",
+      "label": "t:sections.footer.show_payment_icons",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_wordmark",
+      "label": "t:sections.footer.show_wordmark",
+      "info": "t:sections.footer.show_wordmark_info",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "newsletter",
+      "name": "t:sections.footer.newsletter.name",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "title",
+          "label": "t:labels.title",
+          "default": "Subscribe to our emails"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:labels.text",
+          "default": "<p>Be the first to know about new collections and exclusive offers.</p>"
+        },
+        {
+          "type": "paragraph",
+          "content": "t:sections.footer.newsletter.info"
+        }
+      ]
+    },
+    {
+      "type": "menu",
+      "name": "t:sections.footer.menu.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:labels.title",
+          "default": "Quick links"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "t:labels.menu",
+          "default": "footer"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "t:sections.footer.text.name",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:labels.title",
+          "default": "About us"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:labels.text",
+          "default": "<p>Share information about your store with your customers.</p>"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

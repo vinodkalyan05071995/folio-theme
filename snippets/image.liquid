@@ -1,0 +1,80 @@
+{% doc %}
+  Renders a responsive image with focal point, accurate sizes and loading
+  priority. Falls back to a color placeholder illustration when `image` is blank.
+
+  @param {image} image - The image to render
+  @param {string} sizes - The `sizes` attribute, e.g. '(min-width: 750px) 50vw, 100vw'
+  @param {string} [alt] - Alt text override; defaults to image.alt
+  @param {string} [class] - Class on the <img>
+  @param {boolean} [eager] - Load eagerly with high fetch priority (above-the-fold only)
+  @param {string} [widths] - Comma-separated widths; default '375, 550, 750, 1100, 1500, 2000'
+  @param {image} [mobile_image] - Optional art-directed image below 750px
+  @param {string} [placeholder] - Placeholder SVG name used when image is blank
+
+  @example
+  {% render 'image', image: section.settings.image, sizes: '100vw', eager: true %}
+{% enddoc %}
+
+{%- liquid
+  assign widths = widths | default: '375, 550, 750, 1100, 1500, 2000'
+  if eager
+    assign loading = 'eager'
+    assign priority = 'high'
+  else
+    assign loading = 'lazy'
+    assign priority = 'auto'
+  endif
+  if alt == blank
+    assign alt = image.alt | escape
+  endif
+  assign width_list = widths | split: ', '
+  assign focal_style = ''
+  if image.presentation.focal_point
+    assign focal_style = 'object-position: ' | append: image.presentation.focal_point
+  endif
+-%}
+
+{%- if image != blank -%}
+  {%- if mobile_image != blank -%}
+    <picture>
+      <source
+        media="(max-width: 749px)"
+        srcset="
+          {%- for w in width_list -%}
+            {%- assign w_num = w | plus: 0 -%}
+            {%- if w_num <= mobile_image.width -%}{{ mobile_image | image_url: width: w_num }} {{ w_num }}w{% unless forloop.last %}, {% endunless %}{%- endif -%}
+          {%- endfor -%}
+        "
+        width="{{ mobile_image.width }}"
+        height="{{ mobile_image.height }}"
+      >
+      {{
+        image
+        | image_url: width: 2000
+        | image_tag:
+          widths: widths,
+          sizes: sizes,
+          loading: loading,
+          fetchpriority: priority,
+          alt: alt,
+          class: class,
+          style: focal_style
+      }}
+    </picture>
+  {%- else -%}
+    {{
+      image
+      | image_url: width: 2000
+      | image_tag:
+        widths: widths,
+        sizes: sizes,
+        loading: loading,
+        fetchpriority: priority,
+        alt: alt,
+        class: class,
+        style: focal_style
+    }}
+  {%- endif -%}
+{%- else -%}
+  {{- placeholder | default: 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' -}}
+{%- endif -%}

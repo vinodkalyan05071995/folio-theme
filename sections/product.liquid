@@ -1,0 +1,277 @@
+{{ 'section-product.css' | asset_url | stylesheet_tag }}
+<script type="module" src="{{ 'product-info.js' | asset_url }}"></script>
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign gallery_width = section.settings.gallery_width | plus: 0
+  assign full_vw = gallery_width | minus: 4
+  assign half_vw = full_vw | divided_by: 2
+  assign sizes_full = '(min-width: 1100px) ' | append: full_vw | append: 'vw, 92vw'
+  if section.settings.gallery_layout == 'spread'
+    assign sizes_half = '(min-width: 1100px) ' | append: half_vw | append: 'vw, 92vw'
+  else
+    assign sizes_half = sizes_full
+  endif
+  assign eager = false
+  if section.index == 1
+    assign eager = true
+  endif
+  assign sticky = section.settings.sticky_column | default: 'media'
+  assign show_thumbs = false
+  if section.settings.gallery_pagination == 'thumbs'
+    assign show_thumbs = true
+  endif
+-%}
+
+<div class="section section--flush-top color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">{% render 'breadcrumbs' %}</div>
+  <product-info
+    class="product page-width{% if sticky == 'info' %} product--sticky{% elsif sticky == 'media' %} product--sticky-media{% endif %}"
+    style="--gallery-width: {{ gallery_width }}%;"
+    section-id="{{ section.id }}"
+    product-url="{{ product.url }}"
+    variant-id="{{ current_variant.id }}"
+    update-url
+  >
+    <div class="product__media">
+      {% render 'product-gallery',
+        product: product,
+        section_id: section.id,
+        layout: section.settings.gallery_layout,
+        thumbs: show_thumbs,
+        hide_counter: true,
+        eager: eager,
+        sizes_full: sizes_full,
+        sizes_half: sizes_half
+      %}
+    </div>
+
+    <div class="product__info">
+      <div class="product__info-inner product__panel color-{{ section.settings.info_color_scheme }}">
+        {% content_for 'blocks' %}
+      </div>
+    </div>
+
+    <script type="application/json" variant-json>
+      {{ product.variants | json }}
+    </script>
+    <script type="application/json" money-format>
+      {{ shop.money_format | json }}
+    </script>
+  </product-info>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.product.name",
+  "tag": "section",
+  "class": "product-section",
+  "blocks": [
+    {
+      "type": "_product-title"
+    },
+    {
+      "type": "_product-price"
+    },
+    {
+      "type": "_product-variant-picker"
+    },
+    {
+      "type": "_product-buy-buttons"
+    },
+    {
+      "type": "_product-pickup-availability"
+    },
+    {
+      "type": "_product-inventory"
+    },
+    {
+      "type": "_product-description"
+    },
+    {
+      "type": "_product-collapsible"
+    },
+    {
+      "type": "_product-complementary"
+    },
+    {
+      "type": "_product-text"
+    },
+    {
+      "type": "_product-share"
+    },
+    {
+      "type": "_product-rating"
+    },
+    {
+      "type": "_product-benefits"
+    },
+    {
+      "type": "_product-key-stats"
+    },
+    {
+      "type": "_product-spec-table"
+    },
+    {
+      "type": "_product-details"
+    },
+    {
+      "type": "_product-fit-guide"
+    },
+    {
+      "type": "_product-payment-icons"
+    },
+    {
+      "type": "_product-divider"
+    },
+    {
+      "type": "_product-spacer"
+    },
+    {
+      "type": "_product-sticky-cart"
+    },
+    {
+      "type": "_product-custom-liquid"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.product.header_media"
+    },
+    {
+      "type": "select",
+      "id": "gallery_layout",
+      "label": "t:sections.product.gallery_layout",
+      "info": "t:sections.product.gallery_layout_info",
+      "options": [
+        {
+          "value": "spread",
+          "label": "t:sections.product.layout_bento"
+        },
+        {
+          "value": "stacked",
+          "label": "t:sections.product.layout_stacked"
+        },
+        {
+          "value": "carousel",
+          "label": "t:sections.product.layout_carousel"
+        }
+      ],
+      "default": "spread"
+    },
+    {
+      "type": "select",
+      "id": "gallery_pagination",
+      "label": "t:sections.product.gallery_pagination",
+      "info": "t:sections.product.gallery_pagination_info",
+      "options": [
+        {
+          "value": "thumbs",
+          "label": "t:sections.product.pagination_thumbs"
+        },
+        {
+          "value": "bars",
+          "label": "t:sections.product.pagination_bars"
+        }
+      ],
+      "default": "thumbs"
+    },
+    {
+      "type": "select",
+      "id": "gallery_width",
+      "label": "t:sections.product.gallery_width",
+      "options": [
+        {
+          "value": "50",
+          "label": "t:sections.product.width_half"
+        },
+        {
+          "value": "58",
+          "label": "t:sections.product.width_wide"
+        },
+        {
+          "value": "66",
+          "label": "t:sections.product.width_widest"
+        }
+      ],
+      "default": "58"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.product.header_info"
+    },
+    {
+      "type": "select",
+      "id": "sticky_column",
+      "label": "t:sections.product.sticky_column",
+      "info": "t:sections.product.sticky_column_info",
+      "options": [
+        {
+          "value": "media",
+          "label": "t:sections.product.header_media"
+        },
+        {
+          "value": "info",
+          "label": "t:sections.product.header_info"
+        },
+        {
+          "value": "none",
+          "label": "t:sections.marquee.separator_none"
+        }
+      ],
+      "default": "media"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "color_scheme",
+      "id": "info_color_scheme",
+      "label": "t:sections.product.info_color_scheme",
+      "info": "t:sections.product.info_color_scheme_info",
+      "default": "scheme-2"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

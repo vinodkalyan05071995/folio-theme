@@ -1,0 +1,57 @@
+{% doc %}
+  Renders one product media item: image, video, external video or 3D model.
+
+  @param {object} media - The product media
+  @param {string} sizes - Image sizes attribute
+  @param {boolean} [eager] - Load the image eagerly with high priority (first media only)
+  @param {number} [index] - Position in the gallery, used for zoom labels
+
+  @example
+  {% render 'product-media', media: media, sizes: '(min-width: 1100px) 55vw, 100vw', eager: forloop.first, index: forloop.index %}
+{% enddoc %}
+
+{%- liquid
+  assign ratio = media.preview_image.aspect_ratio | default: 1
+-%}
+
+<div class="product-media product-media--{{ media.media_type }}" style="--media-ratio: {{ ratio }};">
+  {%- case media.media_type -%}
+    {%- when 'image' -%}
+      <button
+        type="button"
+        class="product-media__zoom"
+        zoom-open="{{ media.id }}"
+        aria-label="{{ 'products.media.zoom' | t: index: index }}"
+      >
+        {% render 'image', image: media.preview_image, sizes: sizes, eager: eager, alt: media.alt %}
+      </button>
+    {%- when 'video' -%}
+      {{
+        media
+        | video_tag:
+          controls: true,
+          playsinline: true,
+          preload: 'metadata',
+          image_size: '1500x',
+          class: 'product-media__video'
+      }}
+    {%- when 'external_video' -%}
+      <div class="product-media__frame">
+        {{ media | external_video_tag: class: 'product-media__iframe', loading: 'lazy' }}
+      </div>
+    {%- when 'model' -%}
+      <div class="product-media__model" model-media="{{ media.id }}">
+        {{ media | model_viewer_tag: image_size: '1500x', reveal: 'interaction', toggleable: true }}
+      </div>
+      <button
+        type="button"
+        class="button button--secondary product-media__xr"
+        data-shopify-xr
+        data-shopify-model3d-id="{{ media.id }}"
+        data-shopify-title="{{ media.alt | escape }}"
+        data-shopify-xr-hidden
+      >
+        {{ 'products.media.view_in_space' | t }}
+      </button>
+  {%- endcase -%}
+</div>

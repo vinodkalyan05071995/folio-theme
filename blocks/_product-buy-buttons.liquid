@@ -1,0 +1,155 @@
+{%- liquid
+  assign product = closest.product
+  assign current_variant = product.selected_or_first_available_variant
+  assign form_id = 'ProductForm-' | append: section.id
+  assign id_prefix = section.id | append: '-' | append: block.id
+  assign show_dynamic = block.settings.show_dynamic_checkout
+  if product.selling_plan_groups.size > 0 or product.gift_card?
+    assign show_dynamic = false
+  endif
+-%}
+
+<div class="buy-buttons" {{ block.shopify_attributes }}>
+  {%- if product != blank -%}
+    {%- form 'product', product, id: form_id, class: 'buy-buttons__form', novalidate: 'novalidate' -%}
+      <input type="hidden" name="id" value="{{ current_variant.id }}" variant-input>
+
+      {%- comment -%}
+        Subscription choices come from the Shopify Subscriptions app block, which writes
+        selling_plan into this form. A subscription-only product still gets its first plan.
+      {%- endcomment -%}
+      {%- if product.requires_selling_plan and product.selling_plan_groups.size > 0 -%}
+        <input type="hidden" name="selling_plan" value="{{ product.selling_plan_groups.first.selling_plans.first.id }}">
+      {%- endif -%}
+
+      {%- if product.gift_card? and block.settings.show_gift_card_recipient -%}
+        <div class="recipient">
+          <label class="checkbox">
+            <input
+              type="checkbox"
+              id="Recipient-{{ id_prefix }}"
+              name="properties[__shopify_send_gift_card_to_recipient]"
+              value="on"
+              recipient-toggle
+            >
+            <span>{{ 'products.recipient.toggle' | t }}</span>
+          </label>
+          <div class="recipient__fields">
+            <div class="field">
+              <label class="field__label" for="RecipientEmail-{{ id_prefix }}">{{ 'products.recipient.email' | t }}</label>
+              <input class="input" type="email" id="RecipientEmail-{{ id_prefix }}" name="properties[Recipient email]" value="{{ form.email }}" autocomplete="email" recipient-field>
+            </div>
+            <div class="field">
+              <label class="field__label" for="RecipientName-{{ id_prefix }}">{{ 'products.recipient.name' | t }}</label>
+              <input class="input" type="text" id="RecipientName-{{ id_prefix }}" name="properties[Recipient name]" value="{{ form.name }}" recipient-field>
+            </div>
+            <div class="field">
+              <label class="field__label" for="RecipientMessage-{{ id_prefix }}">{{ 'products.recipient.message' | t }}</label>
+              <textarea class="textarea" id="RecipientMessage-{{ id_prefix }}" name="properties[Message]" maxlength="200" recipient-field>{{ form.message }}</textarea>
+            </div>
+            <div class="field">
+              <label class="field__label" for="RecipientDate-{{ id_prefix }}">{{ 'products.recipient.send_on' | t }}</label>
+              <input class="input" type="date" id="RecipientDate-{{ id_prefix }}" name="properties[Send on]" value="{{ form.send_on }}" pattern="\d{4}-\d{2}-\d{2}" recipient-field>
+            </div>
+            <input type="hidden" name="properties[__shopify_offset]" value="" recipient-offset>
+          </div>
+        </div>
+      {%- endif -%}
+
+      <div class="buy-buttons__row">
+        {%- if block.settings.show_quantity -%}
+          <div class="buy-buttons__quantity">
+            <label class="visually-hidden" for="Quantity-{{ id_prefix }}">{{ 'accessibility.quantity_for' | t: title: product.title }}</label>
+            <quantity-input class="quantity">
+              <button type="button" class="quantity__button" qty-step="down" aria-label="{{ 'accessibility.decrease_quantity' | t: title: product.title | escape }}">
+                {% render 'icon', name: 'minus' %}
+              </button>
+              <input
+                class="quantity__input"
+                type="number"
+                id="Quantity-{{ id_prefix }}"
+                name="quantity"
+                value="1"
+                min="1"
+                step="1"
+                inputmode="numeric"
+                quantity-field
+              >
+              <button type="button" class="quantity__button" qty-step="up" aria-label="{{ 'accessibility.increase_quantity' | t: title: product.title | escape }}">
+                {% render 'icon', name: 'plus' %}
+              </button>
+            </quantity-input>
+          </div>
+        {%- endif -%}
+
+        <button
+          type="submit"
+          name="add"
+          class="button button--full buy-buttons__add"
+          add-button
+          {% unless current_variant.available %}disabled{% endunless %}
+        >
+          <span class="button__label" add-label>
+            {%- if current_variant.available -%}
+              {{ 'products.add_to_cart' | t }}
+            {%- else -%}
+              {{ 'products.sold_out' | t }}
+            {%- endif -%}
+          </span>
+        </button>
+      </div>
+
+      <p class="form-message--error buy-buttons__error" form-error role="alert" hidden></p>
+
+      {%- if block.settings.show_installments -%}
+        <div class="buy-buttons__installments">
+          {{ form | payment_terms }}
+        </div>
+      {%- endif -%}
+
+      {%- if show_dynamic -%}
+        <div class="buy-buttons__dynamic">
+          {{ form | payment_button }}
+        </div>
+      {%- endif -%}
+    {%- endform -%}
+  {%- else -%}
+    <button type="button" class="button button--full" disabled>{{ 'products.add_to_cart' | t }}</button>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.product_buy_buttons.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_quantity",
+      "label": "t:blocks.product_buy_buttons.show_quantity",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "t:blocks.product_buy_buttons.show_dynamic_checkout",
+      "info": "t:blocks.product_buy_buttons.show_dynamic_checkout_info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_installments",
+      "label": "t:blocks.product_buy_buttons.show_installments",
+      "info": "t:blocks.product_buy_buttons.show_installments_info",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_gift_card_recipient",
+      "label": "t:blocks.product_buy_buttons.show_gift_card_recipient",
+      "info": "t:blocks.product_buy_buttons.show_gift_card_recipient_info",
+      "default": true
+    }
+  ],
+  "presets": [{ "name": "t:blocks.product_buy_buttons.name" }]
+}
+{% endschema %}

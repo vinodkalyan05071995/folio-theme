@@ -1,0 +1,296 @@
+<div class="icon-text icon-text--{{ section.settings.layout }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <h2 class="icon-text__title display-sm">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    <ul class="icon-text__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="icon-text__item" {{ block.shopify_attributes }}>
+          <span class="icon-text__icon">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 96 | image_tag: width: 32, height: 32, alt: '', loading: 'lazy', class: 'icon-text__image' }}
+            {%- else -%}
+              {% render 'icon-benefit', name: block.settings.icon %}
+            {%- endif -%}
+          </span>
+          <div class="icon-text__text">
+            {%- if block.settings.title != blank -%}
+              <h3 class="icon-text__heading">{{ block.settings.title }}</h3>
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <div class="icon-text__body text-muted">{{ block.settings.text }}</div>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% stylesheet %}
+  .icon-text__title {
+    margin-block-end: var(--space-6);
+  }
+
+  .icon-text__list {
+    display: grid;
+    gap: var(--space-5) var(--gutter);
+  }
+
+  .icon-text__item {
+    display: flex;
+    gap: var(--space-4);
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  .icon-text__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 3.25rem;
+    height: 3.25rem;
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-foreground);
+  }
+
+  .icon-benefit,
+  .icon-text__image {
+    width: 1.75rem;
+    height: 1.75rem;
+    object-fit: contain;
+  }
+
+  .icon-text__text {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+  }
+
+  .icon-text__heading {
+    font-family: var(--font-body-family);
+    font-size: var(--text-lg);
+    font-weight: var(--font-body-weight-bold);
+    letter-spacing: 0;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+
+  .icon-text--tiles .icon-text__item {
+    flex-direction: column;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+  }
+
+  .icon-text--tiles .icon-text__icon {
+    background: var(--color-background);
+  }
+
+  @media (min-width: 750px) {
+    .icon-text__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .icon-text__list {
+      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.icon_with_text.name",
+  "tag": "section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.icon_with_text.layout",
+      "options": [
+        {
+          "value": "row",
+          "label": "t:sections.icon_with_text.layout_row"
+        },
+        {
+          "value": "tiles",
+          "label": "t:sections.icon_with_text.layout_tiles"
+        }
+      ],
+      "default": "row"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "t:sections.icon_with_text.item",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "t:sections.icon_with_text.icon",
+          "options": [
+            {
+              "value": "truck",
+              "label": "t:sections.icon_with_text.icon_truck"
+            },
+            {
+              "value": "return",
+              "label": "t:sections.icon_with_text.icon_return"
+            },
+            {
+              "value": "leaf",
+              "label": "t:sections.icon_with_text.icon_leaf"
+            },
+            {
+              "value": "shield",
+              "label": "t:sections.icon_with_text.icon_shield"
+            },
+            {
+              "value": "star",
+              "label": "t:sections.icon_with_text.icon_star"
+            },
+            {
+              "value": "heart",
+              "label": "t:sections.icon_with_text.icon_heart"
+            },
+            {
+              "value": "gift",
+              "label": "t:sections.icon_with_text.icon_gift"
+            },
+            {
+              "value": "chat",
+              "label": "t:sections.icon_with_text.icon_chat"
+            },
+            {
+              "value": "clock",
+              "label": "t:sections.icon_with_text.icon_clock"
+            },
+            {
+              "value": "lock",
+              "label": "t:sections.icon_with_text.icon_lock"
+            },
+            {
+              "value": "sparkle",
+              "label": "t:sections.icon_with_text.icon_sparkle"
+            },
+            {
+              "value": "recycle",
+              "label": "t:sections.icon_with_text.icon_recycle"
+            }
+          ],
+          "default": "truck"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.icon_with_text.custom_icon",
+          "info": "t:sections.icon_with_text.custom_icon_info"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:labels.title",
+          "default": "Free shipping"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:labels.text",
+          "default": "<p>Tell customers what they get, such as free shipping over a set amount.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.icon_with_text.name",
+      "blocks": [
+        {
+          "type": "item",
+          "settings": {
+            "icon": "truck",
+            "title": "Free shipping"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "return",
+            "title": "Easy returns",
+            "text": "<p>Explain your return window and how returns work.</p>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "lock",
+            "title": "Secure checkout",
+            "text": "<p>Reassure customers about payment and privacy.</p>"
+          }
+        },
+        {
+          "type": "item",
+          "settings": {
+            "icon": "chat",
+            "title": "Real support",
+            "text": "<p>Say how and when customers can reach you.</p>"
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header"
+    ]
+  }
+}
+{% endschema %}

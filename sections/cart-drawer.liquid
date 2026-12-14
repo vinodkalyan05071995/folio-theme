@@ -1,0 +1,75 @@
+{{ 'component-cart.css' | asset_url | stylesheet_tag }}
+<script type="module" src="{{ 'cart.js' | asset_url }}"></script>
+
+<dialog
+  id="cart-drawer"
+  class="drawer cart-drawer color-{{ settings.color_schemes.first.id | default: 'scheme-1' }}"
+  aria-labelledby="CartDrawerTitle"
+  light-dismiss
+  scroll-lock
+>
+  <cart-items class="cart-drawer__inner" section-id="{{ section.id }}" drawer>
+    <div class="cart-drawer__root" cart-root>
+      <div class="drawer__header">
+        <h2 class="drawer__title" id="CartDrawerTitle" tabindex="-1" cart-heading>
+          {{- 'cart.title' | t -}}
+          {%- if cart.item_count > 0 %}
+            <span class="cart-drawer__count text-muted">({{ cart.item_count }})</span>
+          {%- endif -%}
+        </h2>
+        <div class="cart-drawer__header-actions">
+          {%- if cart.item_count > 0 -%}
+            <a class="link text-sm" href="{{ routes.cart_url }}">{{ 'cart.view_cart' | t }}</a>
+          {%- endif -%}
+          <button type="button" class="icon-button" id="CartDrawerClose" close-dialog aria-label="{{ 'accessibility.close' | t }}">
+            {%- render 'icon', name: 'close' -%}
+          </button>
+        </div>
+      </div>
+
+      {%- if cart.item_count > 0 -%}
+        <div class="drawer__body cart-drawer__body">
+          <p class="cart-error form-message--error" role="status" cart-error></p>
+          <form id="CartDrawerForm" action="{{ routes.cart_url }}" method="post" novalidate>
+            <h3 class="visually-hidden">{{ 'cart.items_heading' | t }}</h3>
+            {% render 'cart-lines', section_id: section.id, image_sizes: '6rem' %}
+          </form>
+        </div>
+
+        <div class="drawer__footer cart-drawer__footer">
+          {%- if settings.cart_show_note -%}
+            <details class="cart-drawer__note" details-animate {% if cart.note != blank %}open{% endif %}>
+              <summary class="cart-drawer__note-summary text-sm">
+                <span>{{ 'cart.note' | t }}</span>
+                {% render 'icon', name: 'plus', class: 'cart-drawer__note-icon' %}
+              </summary>
+              <label class="visually-hidden" for="CartDrawerNote">{{ 'cart.note' | t }}</label>
+              <textarea class="textarea" id="CartDrawerNote" name="note" form="CartDrawerForm" cart-note>{{ cart.note }}</textarea>
+            </details>
+          {%- endif -%}
+
+          {% render 'cart-summary' %}
+
+          <div class="cart-drawer__actions">
+            <button type="submit" name="checkout" form="CartDrawerForm" class="button button--full">
+              {{- 'cart.checkout' | t -}}
+            </button>
+          </div>
+        </div>
+      {%- else -%}
+        <div class="drawer__body cart-empty cart-empty--drawer">
+          <p class="cart-error form-message--error" role="status" cart-error></p>
+          <p class="cart-empty__text lede">{{ 'cart.empty' | t }}</p>
+          <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a>
+        </div>
+      {%- endif -%}
+    </div>
+  </cart-items>
+</dialog>
+
+{% schema %}
+{
+  "name": "t:sections.cart_drawer.name",
+  "settings": []
+}
+{% endschema %}

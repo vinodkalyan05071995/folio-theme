@@ -1,0 +1,140 @@
+<div class="newsletter section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="newsletter__inner page-width">
+    <div class="newsletter__text stack">
+      {%- if section.settings.title != blank -%}
+        <h2 class="newsletter__title">{{ section.settings.title }}</h2>
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <div class="lede">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </div>
+
+    {%- form 'customer', id: 'Newsletter-{{ section.id }}', class: 'newsletter__form' -%}
+      <input type="hidden" name="contact[tags]" value="newsletter">
+      {%- if form.posted_successfully? -%}
+        <p class="form-message--success" role="status" tabindex="-1" autofocus>{{ 'general.newsletter.success' | t }}</p>
+      {%- else -%}
+        <div class="newsletter__field">
+          <label class="visually-hidden" for="NewsletterEmail-{{ section.id }}">{{ 'general.newsletter.email' | t }}</label>
+          <input
+            class="input newsletter__input"
+            id="NewsletterEmail-{{ section.id }}"
+            type="email"
+            name="contact[email]"
+            autocomplete="email"
+            autocorrect="off"
+            autocapitalize="off"
+            required
+            placeholder="{{ 'general.newsletter.email' | t }}"
+            {% if form.errors %}
+              aria-invalid="true" aria-describedby="NewsletterError-{{ section.id }}"
+            {% endif %}
+          >
+          <button class="button" type="submit">{{ 'general.newsletter.subscribe' | t }}</button>
+        </div>
+        {%- if form.errors -%}
+          <p class="field__error" id="NewsletterError-{{ section.id }}" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</div>
+
+{% stylesheet %}
+  .newsletter__inner {
+    display: grid;
+    gap: var(--space-6);
+    align-items: end;
+  }
+
+  .newsletter__title {
+    max-width: 14ch;
+  }
+
+  .newsletter__field {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .newsletter__input {
+    flex: 1 1 16rem;
+    border-radius: var(--button-radius);
+    padding-inline: var(--space-5);
+  }
+
+  @media (min-width: 1100px) {
+    .newsletter__inner {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--gutter);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.newsletter.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Subscribe to our emails"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "<p>Be the first to know about new collections and exclusive offers.</p>"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.newsletter.info"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-3"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.newsletter.name"
+    }
+  ]
+}
+{% endschema %}

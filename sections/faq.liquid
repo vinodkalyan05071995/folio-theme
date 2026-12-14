@@ -1,0 +1,308 @@
+<div class="faq faq--{{ section.settings.layout }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="faq__inner page-width">
+    {%- if section.settings.title != blank or section.settings.text != blank or section.settings.image != blank -%}
+      <div class="faq__intro stack">
+        {%- if section.settings.title != blank -%}
+          <h2 class="faq__title">{{ section.settings.title }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="lede text-muted">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <a
+            class="button button--secondary"
+            {% if section.settings.button_link != blank %}
+              href="{{ section.settings.button_link }}"
+            {% else %}
+              role="link" aria-disabled="true"
+            {% endif %}
+          >
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.image != blank -%}
+          <div class="faq__media media media--ratio" style="--ratio: 4 / 3;">
+            {% render 'image', image: section.settings.image, sizes: '(min-width: 1100px) 35vw, 100vw', widths: '375, 550, 750, 1100' %}
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <div class="faq__list">
+      {%- for block in section.blocks -%}
+        <details class="faq__row" details-animate {{ block.shopify_attributes }}{% if forloop.first and section.settings.open_first %} open{% endif %}>
+          <summary class="faq__summary">
+            <h3 class="faq__question">{{ block.settings.heading | default: block.settings.page.title }}</h3>
+            <span class="faq__toggle" aria-hidden="true">{% render 'icon', name: 'plus' %}</span>
+          </summary>
+          <div class="faq__answer rte">
+            {{- block.settings.content -}}
+            {%- if block.settings.page != blank -%}
+              {{ block.settings.page.content }}
+            {%- endif -%}
+          </div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% stylesheet %}
+  .faq__inner {
+    display: grid;
+    gap: var(--space-7);
+  }
+
+  .faq__intro {
+    --stack-gap: var(--space-5);
+    align-self: start;
+  }
+
+  .faq__title {
+    max-width: 14ch;
+  }
+
+  .faq__list {
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .faq__row {
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    interpolate-size: allow-keywords;
+  }
+
+  .faq__summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    min-height: 3.5rem;
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .faq__summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__question {
+    font-family: var(--font-body-family);
+    font-size: var(--text-lg);
+    font-weight: var(--font-body-weight-medium);
+    letter-spacing: 0;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .faq__toggle {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--color-background);
+    transition: transform var(--duration-medium) var(--ease-out);
+  }
+
+  .faq__row[open] .faq__toggle {
+    transform: rotate(45deg);
+  }
+
+  .faq__answer {
+    padding: 0 var(--space-5) var(--space-5);
+    color: var(--color-foreground-muted);
+  }
+
+  /* Smooth open where supported; older browsers just toggle. */
+  .faq__row::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size var(--duration-medium) var(--ease-out), content-visibility var(--duration-medium) allow-discrete;
+  }
+
+  .faq__row[open]::details-content {
+    block-size: auto;
+  }
+
+  @media (min-width: 1100px) {
+    .faq--side .faq__inner {
+      grid-template-columns: 5fr 7fr;
+      gap: var(--gutter);
+    }
+
+    .faq--side .faq__intro {
+      position: sticky;
+      inset-block-start: calc(var(--header-height) + var(--space-5));
+      padding-inline-end: var(--space-7);
+    }
+
+    .faq--stacked .faq__inner {
+      max-width: calc(56rem + var(--page-margin) * 2);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.faq.name",
+  "tag": "section",
+  "max_blocks": 24,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Collapsible content"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_name"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.faq.layout",
+      "options": [
+        {
+          "value": "side",
+          "label": "t:sections.faq.layout_side"
+        },
+        {
+          "value": "stacked",
+          "label": "t:sections.faq.layout_stacked"
+        }
+      ],
+      "default": "side"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "t:sections.faq.open_first",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "t:sections.faq.row",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.faq.question",
+          "default": "Collapsible row"
+        },
+        {
+          "type": "richtext",
+          "id": "content",
+          "label": "t:sections.faq.answer",
+          "default": "<p>Use this row to answer a common question about shipping, sizing, care or returns.</p>"
+        },
+        {
+          "type": "page",
+          "id": "page",
+          "label": "t:sections.faq.page",
+          "info": "t:sections.faq.page_info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.faq.name",
+      "blocks": [
+        {
+          "type": "row",
+          "settings": {
+            "heading": "How long does shipping take?"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "heading": "What is your return policy?"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "heading": "How do I choose my size?"
+          }
+        },
+        {
+          "type": "row",
+          "settings": {
+            "heading": "How do I care for my order?"
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

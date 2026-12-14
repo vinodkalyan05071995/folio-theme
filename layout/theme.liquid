@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}" class="no-js">
+  <head>
+    {% render 'meta-tags' %}
+
+    {%- if settings.favicon -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+    {%- endif -%}
+
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+    {%- unless settings.type_display_font.system? -%}
+      {{ settings.type_display_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+    {%- endunless -%}
+    {%- unless settings.type_body_font.system? -%}
+      {{ settings.type_body_font | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+    {%- endunless -%}
+
+    {% render 'css-variables' %}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    {{ 'component-product-card.css' | asset_url | stylesheet_tag }}
+
+    <script>
+      document.documentElement.classList.replace('no-js', 'js');
+      window.Folio = {
+        routes: {
+          root_url: {{ routes.root_url | json }},
+          cart_url: {{ routes.cart_url | json }},
+          cart_add_url: {{ routes.cart_add_url | json }},
+          cart_change_url: {{ routes.cart_change_url | json }},
+          cart_update_url: {{ routes.cart_update_url | json }},
+          predictive_search_url: {{ routes.predictive_search_url | json }},
+          search_url: {{ routes.search_url | json }},
+          product_recommendations_url: {{ routes.product_recommendations_url | json }}
+        },
+        cartType: {{ settings.cart_type | json }},
+        strings: {
+          cartError: {{ 'cart.general_error' | t | json }},
+          addToCart: {{ 'products.add_to_cart' | t | json }},
+          soldOut: {{ 'products.sold_out' | t | json }},
+          unavailable: {{ 'products.unavailable' | t | json }},
+          addedToCart: {{ 'cart.added' | t | json }},
+          cartUpdated: {{ 'cart.updated' | t | json }},
+          linkCopied: {{ 'products.link_copied' | t | json }},
+          loading: {{ 'accessibility.loading' | t | json }},
+          priceCompareAt: {{ 'products.price.compare_at' | t | json }}
+        }
+      };
+    </script>
+    <script type="importmap">
+      { "imports": { "theme": {{ 'theme.js' | asset_url | json }} } }
+    </script>
+    <script type="module">
+      import 'theme';
+    </script>
+
+    {{ content_for_header }}
+  </head>
+
+  <body class="color-{{ settings.color_schemes.first.id | default: 'scheme-1' }} section-style-{{ settings.section_style }}">
+    <a class="skip-link" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+
+    {% sections 'header-group' %}
+
+    <main id="MainContent" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+
+    {% sections 'footer-group' %}
+
+    {%- if settings.cart_type == 'drawer' and template.name != 'cart' -%}
+      {% section 'cart-drawer' %}
+    {%- endif -%}
+    {%- if settings.card_quick_add -%}
+      {% render 'quick-view-dialog' %}
+    {%- endif -%}
+
+    <div id="live-region" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+  </body>
+</html>

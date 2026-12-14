@@ -1,0 +1,24 @@
+{%- assign product = closest.product -%}
+
+<div class="product-description rte{% if block.settings.drop_cap %} drop-cap{% endif %}" {{ block.shopify_attributes }}>
+  {%- if product != blank -%}
+    {{ product.description }}
+  {%- else -%}
+    <p>{{ 'products.placeholder_description' | t }}</p>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.product_description.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "drop_cap",
+      "label": "t:blocks.product_description.drop_cap",
+      "default": false
+    }
+  ],
+  "presets": [{ "name": "t:blocks.product_description.name" }]
+}
+{% endschema %}

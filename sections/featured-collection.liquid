@@ -1,0 +1,209 @@
+{%- liquid
+  assign collection = section.settings.collection
+  assign limit = section.settings.products_to_show
+  assign feature_every = section.settings.feature_every
+  assign cols = section.settings.columns_desktop
+  assign tablet_cols = cols | at_most: 3
+  assign card_vw = 100 | divided_by: cols
+  assign mobile_vw = '50vw'
+  if section.settings.columns_mobile == '1'
+    assign mobile_vw = '100vw'
+  endif
+  assign sizes = '(min-width: 1100px) ' | append: card_vw | append: 'vw, (min-width: 750px) 33vw, ' | append: mobile_vw
+-%}
+
+<div class="featured-collection section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    {%- if section.settings.title != blank or section.settings.text != blank -%}
+      <div class="section-heading">
+        <div class="section-heading__text">
+          {%- if section.settings.title != blank -%}
+            <h2>{{ section.settings.title }}</h2>
+          {%- endif -%}
+          {%- if section.settings.text != blank -%}
+            <div class="lede text-muted">{{ section.settings.text }}</div>
+          {%- endif -%}
+        </div>
+        {%- if section.settings.show_view_all and collection != blank and collection.products_count > limit -%}
+          <a class="link" href="{{ collection.url }}">
+            {{- 'sections.featured_collection.view_all' | t: title: collection.title -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <ul
+      class="product-grid{% if feature_every > 0 %} product-grid--rhythm{% endif %}"
+      role="list"
+      style="--cols-desktop: {{ cols }}; --cols-tablet: {{ tablet_cols }}; --cols-mobile: {{ section.settings.columns_mobile }};"
+    >
+      {%- if collection != blank and collection.products_count > 0 -%}
+        {%- for product in collection.products limit: limit -%}
+          {%- liquid
+            assign is_feature = false
+            if feature_every > 0
+              assign pos = forloop.index0 | modulo: feature_every
+              if pos == 0
+                assign is_feature = true
+              endif
+            endif
+            assign eager = false
+            if section.index == 1 and forloop.index <= 2
+              assign eager = true
+            endif
+          -%}
+          <li class="product-grid__item{% if is_feature %} product-grid__item--feature{% endif %}">
+            {%- if is_feature -%}
+              {% render 'product-card', product: product, sizes: '(min-width: 1100px) 50vw, 50vw', eager: eager, index: forloop.index0 %}
+            {%- else -%}
+              {% render 'product-card', product: product, sizes: sizes, eager: eager, index: forloop.index0 %}
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..limit) -%}
+          {%- liquid
+            assign is_feature = false
+            if feature_every > 0
+              assign pos = forloop.index0 | modulo: feature_every
+              if pos == 0
+                assign is_feature = true
+              endif
+            endif
+          -%}
+          <li class="product-grid__item{% if is_feature %} product-grid__item--feature{% endif %}">
+            {% render 'product-card', product: blank, sizes: sizes, index: forloop.index0 %}
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.featured_collection.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Featured products"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:labels.collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "t:labels.products_to_show",
+      "min": 2,
+      "max": 24,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "t:sections.featured_collection.show_view_all",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.featured_collection.header_layout"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "t:labels.columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:labels.columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "range",
+      "id": "feature_every",
+      "label": "t:sections.featured_collection.feature_every",
+      "info": "t:sections.featured_collection.feature_every_info",
+      "min": 0,
+      "max": 9,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.featured_collection.name"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

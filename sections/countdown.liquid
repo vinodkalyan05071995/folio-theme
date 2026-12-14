@@ -1,0 +1,274 @@
+{%- liquid
+  assign end_at = section.settings.end_date | strip
+  assign end_ts = 0
+  if end_at != blank
+    assign end_ts = end_at | date: '%s' | plus: 0
+  endif
+  assign now_ts = 'now' | date: '%s' | plus: 0
+  assign ended = false
+  if end_ts > 0 and end_ts <= now_ts
+    assign ended = true
+  endif
+  assign remaining = end_ts | minus: now_ts | at_least: 0
+  assign t_days = remaining | divided_by: 86400
+  assign t_hours = remaining | modulo: 86400 | divided_by: 3600
+  assign t_minutes = remaining | modulo: 3600 | divided_by: 60
+  assign t_seconds = remaining | modulo: 60
+-%}
+
+{%- if end_ts > 0 or request.design_mode -%}
+  {%- unless ended and section.settings.after_end == 'hide' and request.design_mode == false -%}
+    <div class="countdown section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+      <div class="countdown__inner page-width">
+        <div class="countdown__text">
+          {%- if section.settings.tag != blank -%}
+            <p class="tag">{{ section.settings.tag }}</p>
+          {%- endif -%}
+          {%- if section.settings.title != blank -%}
+            <h2 class="countdown__title">{{ section.settings.title }}</h2>
+          {%- endif -%}
+          {%- if section.settings.text != blank -%}
+            <div class="countdown__copy">{{ section.settings.text }}</div>
+          {%- endif -%}
+        </div>
+
+        <countdown-timer
+          class="countdown__timer"
+          end="{{ end_ts }}"
+          after-end="{{ section.settings.after_end }}"
+          {% if ended %}
+            ended
+          {% endif %}
+        >
+          {%- if end_ts == 0 -%}
+            <p class="text-muted">{{ 'shopping.countdown.set_date' | t }}</p>
+          {%- else -%}
+            <div class="countdown__units" timer-units {% if ended %}hidden{% endif %} aria-hidden="true">
+              {%- assign units = 'days,hours,minutes,seconds' | split: ',' -%}
+              {%- for unit in units -%}
+                <div class="countdown__unit">
+                  {%- case unit -%}
+                    {%- when 'days' -%}
+                      {%- assign unit_value = t_days -%}
+                      {%- assign unit_label = 'shopping.countdown.days' | t -%}
+                    {%- when 'hours' -%}
+                      {%- assign unit_value = t_hours -%}
+                      {%- assign unit_label = 'shopping.countdown.hours' | t -%}
+                    {%- when 'minutes' -%}
+                      {%- assign unit_value = t_minutes -%}
+                      {%- assign unit_label = 'shopping.countdown.minutes' | t -%}
+                    {%- else -%}
+                      {%- assign unit_value = t_seconds -%}
+                      {%- assign unit_label = 'shopping.countdown.seconds' | t -%}
+                  {%- endcase -%}
+                  <span class="countdown__value" unit-value="{{ unit }}">{% if unit_value < 10 %}0{% endif %}{{ unit_value }}</span>
+                  <span class="countdown__label">{{ unit_label }}</span>
+                </div>
+              {%- endfor -%}
+            </div>
+            <p class="visually-hidden" role="timer" aria-live="off" timer-announce></p>
+            <p class="countdown__ended" timer-ended {% unless ended %}hidden{% endunless %}>
+              {%- if section.settings.ended_message != blank -%}
+                {{- section.settings.ended_message -}}
+              {%- else -%}
+                {{- 'shopping.countdown.ended' | t -}}
+              {%- endif -%}
+            </p>
+          {%- endif -%}
+        </countdown-timer>
+
+        {%- if section.settings.button_label != blank -%}
+          <a
+            class="button countdown__button"
+            {% if section.settings.button_link != blank %}
+              href="{{ section.settings.button_link }}"
+            {% else %}
+              role="link" aria-disabled="true"
+            {% endif %}
+          >
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+    <script type="module" src="{{ 'countdown.js' | asset_url }}"></script>
+  {%- endunless -%}
+{%- endif -%}
+
+{% stylesheet %}
+  .countdown__inner {
+    display: grid;
+    gap: var(--space-6);
+    align-items: center;
+  }
+
+  .countdown__text {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: start;
+  }
+
+  .countdown__title {
+    max-width: 16ch;
+  }
+
+  .countdown__units {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .countdown__unit {
+    display: grid;
+    gap: var(--space-1);
+    justify-items: center;
+    padding: var(--space-4) var(--space-2);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  .countdown__value {
+    font-family: var(--font-display-family);
+    font-weight: var(--font-display-weight);
+    font-size: var(--display-md);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: var(--font-display-tracking);
+    line-height: 1;
+  }
+
+  .countdown__label {
+    font-size: var(--text-sm);
+    color: var(--color-foreground-muted);
+  }
+
+  .countdown__ended {
+    font-size: var(--text-lg);
+    font-weight: var(--font-body-weight-medium);
+  }
+
+  .countdown__button {
+    justify-self: start;
+  }
+
+  @media (min-width: 1100px) {
+    .countdown__inner {
+      grid-template-columns: 5fr 6fr auto;
+      gap: var(--gutter);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.countdown.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "t:sections.countdown.end_date",
+      "info": "t:sections.countdown.end_date_info",
+      "placeholder": "2027-01-31 23:59 -0500"
+    },
+    {
+      "type": "select",
+      "id": "after_end",
+      "label": "t:sections.countdown.after_end",
+      "options": [
+        {
+          "value": "message",
+          "label": "t:sections.countdown.after_end_message"
+        },
+        {
+          "value": "hide",
+          "label": "t:sections.countdown.after_end_hide"
+        }
+      ],
+      "default": "message"
+    },
+    {
+      "type": "text",
+      "id": "ended_message",
+      "label": "t:sections.countdown.ended_message",
+      "visible_if": "{{ section.settings.after_end == 'message' }}"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "t:blocks.tile.tag",
+      "info": "t:blocks.tile.tag_info"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Seasonal sale ends soon"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_name",
+      "default": "Shop the sale"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-5"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.countdown.name"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

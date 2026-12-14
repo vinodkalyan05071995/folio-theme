@@ -1,0 +1,79 @@
+<div class="not-found section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width not-found__inner stack">
+    <p class="not-found__code display" aria-hidden="true">404</p>
+    <h1 class="display-md">{{ 'general.404.title' | t }}</h1>
+    <p class="lede text-muted">{{ 'general.404.text' | t }}</p>
+    <search class="not-found__search">
+      <form action="{{ routes.search_url }}" method="get" role="search" class="not-found__form">
+        <label class="visually-hidden" for="NotFoundSearch">{{ 'accessibility.search' | t }}</label>
+        <input class="input" id="NotFoundSearch" type="search" name="q" placeholder="{{ 'accessibility.search' | t }}">
+        <button class="button" type="submit">{{ 'accessibility.search' | t }}</button>
+      </form>
+    </search>
+    <p><a class="link" href="{{ routes.root_url }}">{{ 'general.404.home' | t }}</a></p>
+  </div>
+</div>
+
+{% stylesheet %}
+  .not-found__inner {
+    --stack-gap: var(--space-5);
+    max-width: calc(46rem + var(--page-margin) * 2);
+  }
+
+  .not-found__code {
+    font-size: var(--display-xl);
+    color: var(--color-accent);
+  }
+
+  .not-found__form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .not-found__form .input {
+    flex: 1 1 16rem;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.not_found.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ]
+}
+{% endschema %}

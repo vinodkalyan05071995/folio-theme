@@ -1,0 +1,41 @@
+{%- liquid
+  assign product = closest.product
+  assign rating = product.metafields.reviews.rating.value
+  assign count = product.metafields.reviews.rating_count.value | default: 0
+  if rating == blank and request.design_mode
+    assign preview = true
+  endif
+-%}
+
+{%- if rating != blank or preview -%}
+  {%- liquid
+    assign score = rating.rating | default: 4.5
+    assign scale = rating.scale_max | default: 5
+    assign label = 'products.rating.label' | t: rating: score, max: scale
+  -%}
+  <div class="product-rating" {{ block.shopify_attributes }}>
+    <span class="product-rating__stars" style="--rating: {{ score }}; --scale: {{ scale }};" role="img" aria-label="{{ label | escape }}">
+      <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+    </span>
+    {%- if block.settings.show_value -%}
+      <span class="product-rating__value" aria-hidden="true">{{ score }}</span>
+    {%- endif -%}
+    {%- if block.settings.show_count and count > 0 -%}
+      <span class="text-muted">{{ 'products.rating.count' | t: count: count }}</span>
+    {%- elsif preview -%}
+      <span class="text-muted">{{ 'products.rating.count' | t: count: 12 }}</span>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.product_rating.name",
+  "settings": [
+    { "type": "paragraph", "content": "t:blocks.product_rating.info" },
+    { "type": "checkbox", "id": "show_value", "label": "t:blocks.product_rating.show_value", "default": true },
+    { "type": "checkbox", "id": "show_count", "label": "t:blocks.product_rating.show_count", "default": true }
+  ],
+  "presets": [{ "name": "t:blocks.product_rating.name" }]
+}
+{% endschema %}

@@ -1,0 +1,100 @@
+/* Search page: query form and non-product results. */
+
+.search {
+  padding-block: var(--space-6) var(--section-spacing);
+}
+
+.search-hero {
+  display: grid;
+  gap: var(--space-6);
+  margin-block-end: var(--space-7);
+}
+
+.search-hero__form {
+  display: grid;
+  gap: var(--space-2);
+  max-width: 44rem;
+}
+
+.search-hero__row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.3rem;
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+
+.search-hero__row:focus-within {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 2px;
+}
+
+.search-hero__input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  padding-inline-start: var(--space-5);
+}
+
+.search-hero__input:focus-visible {
+  outline: none;
+}
+
+@media (min-width: 1100px) {
+  .search-hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: var(--gutter);
+  }
+}
+
+/* Articles and pages share the grid with product cards. */
+.search-result {
+  position: relative;
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.search-result--page {
+  min-height: 100%;
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  align-content: end;
+}
+
+.search-result__media {
+  margin-block-end: var(--space-2);
+}
+
+.search-result__title {
+  font-size: var(--display-sm);
+}
+
+.search-result__link {
+  text-decoration: none;
+}
+
+.search-result__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.search-result__link:focus-visible {
+  outline: none;
+}
+
+.search-result:has(.search-result__link:focus-visible) {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
+}
+
+.search-result:hover .search-result__title {
+  color: var(--color-accent);
+}

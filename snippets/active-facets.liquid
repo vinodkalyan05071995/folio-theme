@@ -1,0 +1,60 @@
+{% doc %}
+  Lists active filter values as removable pills plus a clear-all link.
+
+  @param {filter[]} filters - collection.filters or search.filters
+  @param {string} clear_url - URL that removes every filter
+
+  @example
+  {% render 'active-facets', filters: collection.filters, clear_url: collection.url %}
+{% enddoc %}
+
+{%- liquid
+  assign active_count = 0
+  for filter in filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != null or filter.max_value.value != null
+        assign active_count = active_count | plus: 1
+      endif
+    else
+      assign active_count = active_count | plus: filter.active_values.size
+    endif
+  endfor
+-%}
+
+<div class="active-facets" facets-active>
+  {%- if active_count > 0 -%}
+    <h2 class="visually-hidden">{{ 'facets.active_filters' | t }}</h2>
+    <ul class="active-facets__list" role="list">
+      {%- for filter in filters -%}
+        {%- if filter.type == 'price_range' -%}
+          {%- if filter.min_value.value != null or filter.max_value.value != null -%}
+            <li>
+              <a class="active-facets__pill" href="{{ filter.url_to_remove }}" facets-link>
+                <span>
+                  {%- assign min = filter.min_value.value | default: 0 | money -%}
+                  {%- assign max = filter.max_value.value | default: filter.range_max | money -%}
+                  {{- 'facets.price_range' | t: min: min, max: max -}}
+                </span>
+                {%- render 'icon', name: 'close' -%}
+                <span class="visually-hidden">{{ 'facets.remove_filter' | t }}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- else -%}
+          {%- for value in filter.active_values -%}
+            <li>
+              <a class="active-facets__pill" href="{{ value.url_to_remove }}" facets-link>
+                <span>{{ filter.label | escape }}: {{ value.label | escape }}</span>
+                {%- render 'icon', name: 'close' -%}
+                <span class="visually-hidden">{{ 'facets.remove_filter' | t }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+      <li>
+        <a class="active-facets__clear link" href="{{ clear_url }}" facets-link>{{ 'facets.clear_all' | t }}</a>
+      </li>
+    </ul>
+  {%- endif -%}
+</div>

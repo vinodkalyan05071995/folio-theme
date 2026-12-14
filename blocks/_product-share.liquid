@@ -1,0 +1,29 @@
+{%- assign product = closest.product -%}
+
+<share-button class="product-share" {{ block.shopify_attributes }}>
+  <button
+    type="button"
+    class="link product-share__button"
+    share-trigger
+    share-url="{{ request.origin }}{{ product.url | default: routes.root_url }}"
+    share-title="{{ product.title | escape }}"
+  >
+    {{ block.settings.label | escape }}
+  </button>
+  <span class="product-share__status text-muted text-sm" share-status role="status"></span>
+</share-button>
+
+{% schema %}
+{
+  "name": "t:blocks.product_share.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:blocks.product_share.label",
+      "default": "Share"
+    }
+  ],
+  "presets": [{ "name": "t:blocks.product_share.name" }]
+}
+{% endschema %}

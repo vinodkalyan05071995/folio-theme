@@ -1,0 +1,220 @@
+{%- liquid
+  assign blog = section.settings.blog
+  assign limit = section.settings.post_limit
+  assign layout = section.settings.layout
+-%}
+
+<div class="featured-blog featured-blog--{{ layout }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    {%- if section.settings.title != blank or section.settings.show_view_all -%}
+      <div class="section-heading">
+        {%- if section.settings.title != blank -%}
+          <h2 class="section-heading__text">{{ section.settings.title }}</h2>
+        {%- endif -%}
+        {%- if section.settings.show_view_all and blog != blank and blog.articles_count > limit -%}
+          <a class="button button--secondary" href="{{ blog.url }}">{{ 'sections.featured_blog.view_all' | t }}</a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <ul class="featured-blog__list" role="list">
+      {%- if blog != blank and blog.articles_count > 0 -%}
+        {%- for article in blog.articles limit: limit -%}
+          {%- liquid
+            assign lead = false
+            if layout == 'lead' and forloop.first
+              assign lead = true
+            endif
+            assign idx = forloop.index0 | modulo: 3 | plus: 1
+            assign placeholder = 'blog-apparel-' | append: idx
+          -%}
+          <li class="featured-blog__item{% if lead %} featured-blog__item--lead{% endif %}">
+            {%- if lead -%}
+              {% render 'article-card', article: article, lead: true, placeholder: placeholder, heading_tag: 'h3', show_author: section.settings.show_author, show_excerpt: true, sizes: '(min-width: 1100px) 50vw, 100vw' %}
+            {%- else -%}
+              {% render 'article-card', article: article, placeholder: placeholder, heading_tag: 'h3', show_author: section.settings.show_author, show_excerpt: section.settings.show_excerpt %}
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..limit) -%}
+          {%- liquid
+            assign lead = false
+            if layout == 'lead' and forloop.first
+              assign lead = true
+            endif
+            assign idx = forloop.index0 | modulo: 3 | plus: 1
+            assign placeholder = 'blog-apparel-' | append: idx
+          -%}
+          <li class="featured-blog__item{% if lead %} featured-blog__item--lead{% endif %}">
+            {% render 'article-card', article: blank, lead: lead, placeholder: placeholder, heading_tag: 'h3', show_excerpt: section.settings.show_excerpt %}
+          </li>
+        {%- endfor -%}
+      {%- endif -%}
+    </ul>
+  </div>
+</div>
+
+{% stylesheet %}
+  .featured-blog__list {
+    display: grid;
+    gap: var(--space-7) var(--gutter);
+  }
+
+  @media (min-width: 750px) {
+    .featured-blog__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .featured-blog--lead .featured-blog__item--lead {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .featured-blog--grid .featured-blog__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    /* Lead story on the left; the rest stack in a compact list on the right. */
+    .featured-blog--lead .featured-blog__list {
+      grid-template-columns: 7fr 5fr;
+      grid-auto-rows: auto;
+      align-items: start;
+    }
+
+    .featured-blog--lead .featured-blog__item--lead {
+      grid-column: 1;
+      grid-row: 1 / span 10;
+    }
+
+    .featured-blog--lead .featured-blog__item--lead .article-card {
+      grid-template-columns: 1fr;
+    }
+
+    .featured-blog--lead .featured-blog__item:not(.featured-blog__item--lead) .article-card {
+      grid-template-columns: 9rem minmax(0, 1fr);
+      align-items: center;
+    }
+
+    .featured-blog--lead .featured-blog__item:not(.featured-blog__item--lead) .article-card__media {
+      --ratio: 1 / 1;
+    }
+
+    .featured-blog--lead .featured-blog__item:not(.featured-blog__item--lead) .article-card__title {
+      font-size: var(--text-xl);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.featured_blog.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Blog posts"
+    },
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "t:sections.featured_blog.blog"
+    },
+    {
+      "type": "range",
+      "id": "post_limit",
+      "label": "t:sections.featured_blog.post_limit",
+      "min": 2,
+      "max": 9,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.featured_blog.layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:sections.featured_blog.layout_grid"
+        },
+        {
+          "value": "lead",
+          "label": "t:sections.featured_blog.layout_lead"
+        }
+      ],
+      "default": "lead"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "t:sections.featured_blog.show_excerpt",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:sections.main_blog.show_author",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "t:sections.featured_blog.show_view_all",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.featured_blog.name"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

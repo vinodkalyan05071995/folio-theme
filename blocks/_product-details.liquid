@@ -1,0 +1,57 @@
+{%- liquid
+  assign product = closest.product
+  assign current_variant = product.selected_or_first_available_variant
+-%}
+
+<div class="product-details-block" {{ block.shopify_attributes }}>
+  <dl class="product-details" region-id="details-{{ block.id }}">
+    {%- if block.settings.show_vendor and product.vendor != blank -%}
+      <div class="product-details__pair">
+        <dt class="product-details__label">{{ 'products.details.vendor' | t }}</dt>
+        <dd class="product-details__value">{{ product.vendor | link_to_vendor }}</dd>
+      </div>
+    {%- endif -%}
+    {%- if block.settings.show_type and product.type != blank -%}
+      <div class="product-details__pair">
+        <dt class="product-details__label">{{ 'products.details.type' | t }}</dt>
+        <dd class="product-details__value">{{ product.type | link_to_type }}</dd>
+      </div>
+    {%- endif -%}
+    {%- if block.settings.show_sku and current_variant.sku != blank -%}
+      <div class="product-details__pair">
+        <dt class="product-details__label">{{ 'products.details.sku' | t }}</dt>
+        <dd class="product-details__value">{{ current_variant.sku }}</dd>
+      </div>
+    {%- endif -%}
+    {%- if block.settings.show_barcode and current_variant.barcode != blank -%}
+      <div class="product-details__pair">
+        <dt class="product-details__label">{{ 'products.details.barcode' | t }}</dt>
+        <dd class="product-details__value">{{ current_variant.barcode }}</dd>
+      </div>
+    {%- endif -%}
+    {%- if block.settings.show_tags and product.tags.size > 0 -%}
+      <div class="product-details__pair product-details__pair--tags">
+        <dt class="product-details__label">{{ 'products.details.tags' | t }}</dt>
+        <dd class="product-details__value">
+          {%- for tag in product.tags -%}
+            <a class="product-details__tag" href="{{ routes.all_products_collection_url }}/{{ tag | handleize }}">{{ tag }}</a>
+          {%- endfor -%}
+        </dd>
+      </div>
+    {%- endif -%}
+  </dl>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.product_details.name",
+  "settings": [
+    { "type": "checkbox", "id": "show_vendor", "label": "t:blocks.product_details.show_vendor", "default": true },
+    { "type": "checkbox", "id": "show_type", "label": "t:blocks.product_details.show_type", "default": true },
+    { "type": "checkbox", "id": "show_sku", "label": "t:blocks.product_details.show_sku", "default": true },
+    { "type": "checkbox", "id": "show_barcode", "label": "t:blocks.product_details.show_barcode", "default": false },
+    { "type": "checkbox", "id": "show_tags", "label": "t:blocks.product_details.show_tags", "default": false }
+  ],
+  "presets": [{ "name": "t:blocks.product_details.name" }]
+}
+{% endschema %}

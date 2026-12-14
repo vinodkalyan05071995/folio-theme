@@ -1,0 +1,113 @@
+{
+  "current": {
+    "sections": {
+      "cart-drawer": {
+        "type": "cart-drawer",
+        "settings": {}
+      }
+    },
+    "content_for_index": [],
+    "blocks": {
+      "1768834845299682660": {
+        "type": "shopify://apps/subscriptions/blocks/app-embed-block/a3bfe9ec-96f8-4508-a003-df608a36d2ad",
+        "disabled": false,
+        "settings": {
+          "color_text_title": "#6D7175",
+          "color_text_body": "#6D7175",
+          "dividers_color": "#8F8D8D",
+          "bacgkround_color": "#FFFFFF",
+          "border_thickness": 1,
+          "border_radius": 0,
+          "subscription_policy_url": ""
+        }
+      }
+    },
+    "color_schemes": {
+      "scheme-1": {
+        "settings": {
+          "background": "#f3f4f6",
+          "foreground": "#16181d",
+          "foreground_muted": "#585d6b",
+          "accent": "#3346f5",
+          "surface": "#e4e6ec",
+          "button_background": "#16181d",
+          "button_foreground": "#ffffff",
+          "border": "#7d8291"
+        }
+      },
+      "scheme-2": {
+        "settings": {
+          "background": "#ffffff",
+          "foreground": "#16181d",
+          "foreground_muted": "#585d6b",
+          "accent": "#3346f5",
+          "surface": "#f3f4f6",
+          "button_background": "#16181d",
+          "button_foreground": "#ffffff",
+          "border": "#7d8291"
+        }
+      },
+      "scheme-3": {
+        "settings": {
+          "background": "#16181d",
+          "foreground": "#f3f4f6",
+          "foreground_muted": "#b4b8c4",
+          "accent": "#a9b4ff",
+          "surface": "#24272f",
+          "button_background": "#f3f4f6",
+          "button_foreground": "#16181d",
+          "border": "#6e7383"
+        }
+      },
+      "scheme-4": {
+        "settings": {
+          "background": "#d6e2ff",
+          "foreground": "#16181d",
+          "foreground_muted": "#3f4558",
+          "accent": "#2433c9",
+          "surface": "#c3d3ff",
+          "button_background": "#16181d",
+          "button_foreground": "#ffffff",
+          "border": "#5f6782"
+        }
+      },
+      "scheme-5": {
+        "settings": {
+          "background": "#ffe7a1",
+          "foreground": "#16181d",
+          "foreground_muted": "#4a4536",
+          "accent": "#2433c9",
+          "surface": "#ffdb73",
+          "button_background": "#16181d",
+          "button_foreground": "#ffffff",
+          "border": "#6b6449"
+        }
+      },
+      "scheme-6": {
+        "settings": {
+          "background": "#cdebdc",
+          "foreground": "#16181d",
+          "foreground_muted": "#3e4d46",
+          "accent": "#2433c9",
+          "surface": "#b5e0cb",
+          "button_background": "#16181d",
+          "button_foreground": "#ffffff",
+          "border": "#5b6e65"
+        }
+      },
+      "scheme-7": {
+        "settings": {
+          "background": "#3346f5",
+          "foreground": "#ffffff",
+          "foreground_muted": "#dde1ff",
+          "accent": "#ffe7a1",
+          "surface": "#2433c9",
+          "button_background": "#ffffff",
+          "button_foreground": "#16181d",
+          "border": "#aab3ff"
+        }
+      }
+    },
+    "swatch_map": "Ice: #CFE6F5\nDawn: #F6C9B8\nPowder: #EDEAF6\nElectric: #4F6BFF\nSunset: #F28C4B"
+  }
+}

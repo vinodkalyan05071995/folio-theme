@@ -1,0 +1,146 @@
+{% doc %}
+  Article card. The lead variant lays image and text side by side on desktop.
+
+  @param {article} [article] - The article; renders a placeholder card when blank
+  @param {boolean} [lead] - Render as the lead story
+  @param {boolean} [eager] - Eager-load the image
+  @param {string} [placeholder] - Placeholder SVG name when the article has no image
+  @param {boolean} [show_author] - Show the author name
+  @param {boolean} [show_excerpt] - Show the excerpt; default true
+  @param {string} [heading_tag] - Title tag; default 'h2'
+  @param {string} [sizes] - Image sizes attribute override
+
+  @example
+  {% render 'article-card', article: article, lead: true %}
+{% enddoc %}
+
+{%- liquid
+  assign heading_tag = heading_tag | default: 'h2'
+  if sizes == blank
+    if lead
+      assign sizes = '(min-width: 1100px) 58vw, 100vw'
+    else
+      assign sizes = '(min-width: 1100px) 33vw, (min-width: 750px) 50vw, 100vw'
+    endif
+  endif
+  assign excerpt_visible = true
+  if show_excerpt == false
+    assign excerpt_visible = false
+  endif
+  assign card_id = article.id | default: placeholder
+-%}
+
+<article class="article-card{% if lead %} article-card--lead{% endif %}" aria-labelledby="ArticleTitle-{{ card_id }}">
+  <div class="article-card__media media media--ratio">
+    {% render 'image', image: article.image, sizes: sizes, eager: eager, alt: article.image.alt, placeholder: placeholder %}
+  </div>
+  <div class="article-card__text">
+    {%- if article != blank -%}
+      <p class="article-card__meta">
+        <span class="tag">{{- article.published_at | time_tag: format: 'date' -}}</span>
+        {%- if show_author and article.author != blank -%}
+          <span class="text-muted">{{ 'blog.by_author' | t: author: article.author }}</span>
+        {%- endif -%}
+      </p>
+      <{{ heading_tag }} class="article-card__title" id="ArticleTitle-{{ card_id }}">
+        <a class="article-card__link" href="{{ article.url }}">{{ article.title }}</a>
+      </{{ heading_tag }}>
+      {%- if excerpt_visible -%}
+        <p class="article-card__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 30 }}</p>
+      {%- endif -%}
+    {%- else -%}
+      <{{ heading_tag }} class="article-card__title" id="ArticleTitle-{{ card_id }}">{{ 'blog.placeholder_title' | t }}</{{ heading_tag }}>
+      {%- if excerpt_visible -%}
+        <p class="article-card__excerpt">{{ 'blog.placeholder_excerpt' | t }}</p>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</article>
+
+{% stylesheet %}
+  .article-card {
+    position: relative;
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    min-width: 0;
+  }
+
+  .article-card__media {
+    --ratio: 4 / 3;
+  }
+
+  .article-card__media img {
+    transition: transform var(--duration-long) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .article-card:hover .article-card__media img {
+      transform: scale(1.04);
+    }
+  }
+
+  .article-card__text {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .article-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .article-card__title {
+    font-size: var(--display-sm);
+    overflow-wrap: anywhere;
+  }
+
+  .article-card__link {
+    text-decoration: none;
+  }
+
+  .article-card__link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  .article-card__link:focus-visible {
+    outline: none;
+  }
+
+  .article-card:has(.article-card__link:focus-visible) {
+    outline: 2px solid var(--color-foreground);
+    outline-offset: 4px;
+    border-radius: var(--radius-md);
+  }
+
+  .article-card__link:hover {
+    color: var(--color-accent);
+  }
+
+  .article-card__excerpt {
+    color: var(--color-foreground-muted);
+    max-width: 44ch;
+  }
+
+  @media (min-width: 1100px) {
+    .article-card--lead {
+      grid-template-columns: 7fr 5fr;
+      gap: var(--gutter);
+      align-items: end;
+    }
+
+    .article-card--lead .article-card__media {
+      --ratio: 3 / 2;
+    }
+
+    .article-card--lead .article-card__title {
+      font-size: var(--display-lg);
+    }
+  }
+{% endstylesheet %}

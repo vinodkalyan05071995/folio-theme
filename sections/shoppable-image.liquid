@@ -1,0 +1,212 @@
+{{ 'section-shoppable-image.css' | asset_url | stylesheet_tag }}
+<script type="module" src="{{ 'shoppable-image.js' | asset_url }}"></script>
+
+{%- liquid
+  assign eager = false
+  if section.index == 1
+    assign eager = true
+  endif
+-%}
+
+<div class="shoppable section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    {%- if section.settings.title != blank or section.settings.text != blank -%}
+      <div class="section-heading">
+        <div class="section-heading__text">
+          {%- if section.settings.title != blank -%}
+            <h2>{{ section.settings.title }}</h2>
+          {%- endif -%}
+          {%- if section.settings.text != blank -%}
+            <div class="text-muted">{{ section.settings.text }}</div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <shoppable-image class="shoppable__stage">
+      <div class="shoppable__media media">
+        {% render 'image',
+          image: section.settings.image,
+          sizes: '(min-width: 1100px) 90vw, 100vw',
+          eager: eager,
+          placeholder: 'hero-apparel-2'
+        %}
+      </div>
+
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign product = block.settings.product
+          assign popup_id = 'Hotspot-' | append: section.id | append: '-' | append: block.id
+          assign side = 'end'
+          if block.settings.horizontal > 60
+            assign side = 'start'
+          endif
+          assign vside = 'below'
+          if block.settings.vertical > 60
+            assign vside = 'above'
+          endif
+        -%}
+        <div
+          class="hotspot hotspot--{{ side }} hotspot--{{ vside }}"
+          style="--hotspot-x: {{ block.settings.horizontal }}%; --hotspot-y: {{ block.settings.vertical }}%;"
+          hotspot
+          {{ block.shopify_attributes }}
+        >
+          <button
+            type="button"
+            class="hotspot__dot"
+            aria-expanded="false"
+            aria-controls="{{ popup_id }}"
+            hotspot-toggle
+          >
+            <span class="visually-hidden">
+              {%- if product != blank -%}
+                {{ 'shopping.hotspot.view' | t: title: product.title }}
+              {%- else -%}
+                {{ 'shopping.hotspot.view' | t: title: forloop.index }}
+              {%- endif -%}
+            </span>
+          </button>
+          <div class="hotspot__card color-scheme-2" id="{{ popup_id }}" hidden hotspot-card>
+            {% render 'hotspot-product', product: product, index: forloop.index0 %}
+          </div>
+        </div>
+      {%- endfor -%}
+    </shoppable-image>
+
+    {%- if section.blocks.size > 0 -%}
+      <ul class="shoppable__list" role="list">
+        {%- for block in section.blocks -%}
+          <li class="shoppable__list-item">
+            {% render 'hotspot-product', product: block.settings.product, index: forloop.index0 %}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.shoppable_image.name",
+  "tag": "section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Shop the look"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image",
+      "info": "t:sections.shoppable_image.image_info"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "hotspot",
+      "name": "t:sections.shoppable_image.hotspot",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "t:labels.product"
+        },
+        {
+          "type": "range",
+          "id": "horizontal",
+          "label": "t:sections.shoppable_image.horizontal",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 40
+        },
+        {
+          "type": "range",
+          "id": "vertical",
+          "label": "t:sections.shoppable_image.vertical",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.shoppable_image.name",
+      "blocks": [
+        {
+          "type": "hotspot",
+          "settings": {
+            "horizontal": 35,
+            "vertical": 40
+          }
+        },
+        {
+          "type": "hotspot",
+          "settings": {
+            "horizontal": 65,
+            "vertical": 65
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,166 @@
+{%- comment -%}
+  Rendered twice: in the product template (related products, async) and via
+  the recommendations endpoint by file name for the complementary block.
+{%- endcomment -%}
+
+{%- liquid
+  assign limit = section.settings.products_to_show | default: 4
+  assign intent = recommendations.intent | default: 'related'
+-%}
+
+{%- if recommendations.performed? and intent == 'complementary' -%}
+  <div recs-content>
+    {%- if recommendations.products_count > 0 -%}
+      <ul class="complementary__list" role="list">
+        {%- for item in recommendations.products -%}
+          <li class="complementary__item">
+            <a class="complementary__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+              {%- if item.featured_media -%}
+                {% render 'image', image: item.featured_media.preview_image, sizes: '96px', widths: '96, 192', alt: '' %}
+              {%- else -%}
+                {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+              {%- endif -%}
+            </a>
+            <div class="complementary__info">
+              <a class="link-plain complementary__name" href="{{ item.url }}">{{ item.title }}</a>
+              {% render 'price', product: item, show_range: true %}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+{%- else -%}
+  {{ 'section-product.css' | asset_url | stylesheet_tag }}
+  <script type="module" src="{{ 'product-recommendations.js' | asset_url }}"></script>
+
+  <div class="section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+    <product-recommendations
+      class="related page-width"
+      recs-url="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&section_id={{ section.id }}&limit={{ limit }}&intent=related"
+      {% unless recommendations.performed? and recommendations.products_count > 0 %}hidden{% endunless %}
+    >
+      <div class="section-heading">
+        <div class="section-heading__text">
+          <h2>{{ section.settings.title | escape }}</h2>
+        </div>
+      </div>
+      <div recs-content>
+        {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+          <ul
+            class="product-grid"
+            role="list"
+            style="--cols-desktop: {{ section.settings.columns_desktop }}; --cols-mobile: {{ section.settings.columns_mobile }};"
+          >
+            {%- for item in recommendations.products -%}
+              <li class="product-grid__item">
+                {% render 'product-card',
+                  product: item,
+                  index: forloop.index0,
+                  sizes: '(min-width: 1100px) 25vw, (min-width: 750px) 33vw, 50vw'
+                %}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+    </product-recommendations>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.product_recommendations.name",
+  "tag": "section",
+  "class": "product-recommendations-section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:sections.product_recommendations.info"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "You may also like"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "t:labels.products_to_show",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "t:labels.columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:labels.columns_mobile",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.product_recommendations.one_column"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.product_recommendations.two_columns"
+        }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "enabled_on": {
+    "templates": [
+      "product"
+    ]
+  }
+}
+{% endschema %}

@@ -1,0 +1,46 @@
+{% doc %}
+  Renders a product or variant price with compare-at, range and unit price.
+
+  @param {product} product - The product
+  @param {variant} [variant] - Variant to price; defaults to selected or first available
+  @param {boolean} [show_range] - Show "from" range when prices vary (cards)
+  @param {string} [class] - Extra class
+
+  @example
+  {% render 'price', product: product, show_range: true %}
+{% enddoc %}
+
+{%- liquid
+  assign target = variant | default: product.selected_or_first_available_variant
+  assign price = target.price
+  assign compare = target.compare_at_price
+  if show_range and product.price_varies
+    assign price = product.price_min
+    assign compare = product.compare_at_price_min
+  endif
+  assign on_sale = false
+  if compare > price
+    assign on_sale = true
+  endif
+-%}
+
+<div class="price{% if on_sale %} price--on-sale{% endif %} {{ class }}" price>
+  {%- if show_range and product.price_varies -%}
+    <span class="price__current">{{ 'products.price.from_html' | t: price: product.price_min | money }}</span>
+  {%- else -%}
+    <span class="visually-hidden">
+      {%- if on_sale -%}{{ 'products.price.sale' | t }}{%- else -%}{{ 'products.price.regular' | t }}{%- endif -%}
+    </span>
+    <span class="price__current">{{ price | money }}</span>
+    {%- if on_sale -%}
+      <span class="visually-hidden">{{ 'products.price.compare_at' | t }}</span>
+      <s class="price__compare">{{ compare | money }}</s>
+    {%- endif -%}
+  {%- endif -%}
+  {%- if target.unit_price_measurement -%}
+    <span class="price__unit">
+      <span class="visually-hidden">{{ 'products.price.unit' | t }}</span>
+      {{- target.unit_price | unit_price_with_measurement: target.unit_price_measurement -}}
+    </span>
+  {%- endif -%}
+</div>

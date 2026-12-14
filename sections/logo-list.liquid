@@ -1,0 +1,224 @@
+<div class="logo-list logo-list--{{ section.settings.layout }}{% if section.settings.grayscale %} logo-list--mono{% endif %} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px; --logo-list-height: {{ section.settings.logo_height }}px;">
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <h2 class="logo-list__title">{{ section.settings.title }}</h2>
+    {%- endif -%}
+    <ul class="logo-list__list" role="list">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign logo = block.settings.image
+          assign alt = block.settings.name | default: logo.alt | escape
+        -%}
+        <li class="logo-list__item" {{ block.shopify_attributes }}>
+          {%- if block.settings.link != blank -%}<a class="logo-list__link" href="{{ block.settings.link }}">{%- endif -%}
+          {%- if logo != blank -%}
+            {%- assign logo_w = section.settings.logo_height | times: logo.aspect_ratio | round -%}
+            {{ logo | image_url: width: 400 | image_tag: alt: alt, loading: 'lazy', width: logo_w, height: section.settings.logo_height, class: 'logo-list__image' }}
+          {%- else -%}
+            {{ 'logo' | placeholder_svg_tag: 'logo-list__placeholder' }}
+            {%- if block.settings.name != blank -%}<span class="visually-hidden">{{ block.settings.name }}</span>{%- endif -%}
+          {%- endif -%}
+          {%- if block.settings.link != blank -%}</a>{%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% stylesheet %}
+  .logo-list__title {
+    margin-block-end: var(--space-6);
+    font-family: var(--font-body-family);
+    font-size: var(--text-lg);
+    font-weight: var(--font-body-weight-medium);
+    letter-spacing: 0;
+    color: var(--color-foreground-muted);
+    text-align: center;
+  }
+
+  .logo-list__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+    gap: var(--space-3);
+  }
+
+  .logo-list__item {
+    display: grid;
+    place-items: center;
+    min-height: calc(var(--logo-list-height) + 3rem);
+    padding: var(--space-4);
+  }
+
+  .logo-list--tiles .logo-list__item {
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+  }
+
+  .logo-list__link {
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+
+  .logo-list__image,
+  .logo-list__placeholder {
+    width: auto;
+    max-width: 100%;
+    height: var(--logo-list-height);
+    object-fit: contain;
+  }
+
+  .logo-list__placeholder {
+    fill: var(--color-foreground-muted);
+  }
+
+  .logo-list--mono .logo-list__image {
+    filter: grayscale(1);
+    opacity: 0.8;
+    transition: filter var(--duration-medium), opacity var(--duration-medium);
+  }
+
+  .logo-list--mono .logo-list__item:hover .logo-list__image {
+    filter: none;
+    opacity: 1;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.logo_list.name",
+  "tag": "section",
+  "max_blocks": 16,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "As seen in"
+    },
+    {
+      "type": "range",
+      "id": "logo_height",
+      "label": "t:sections.logo_list.logo_height",
+      "min": 24,
+      "max": 96,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "grayscale",
+      "label": "t:sections.logo_list.grayscale",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.logo_list.layout",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:sections.logo_list.layout_grid"
+        },
+        {
+          "value": "tiles",
+          "label": "t:sections.logo_list.layout_tiles"
+        }
+      ],
+      "default": "tiles"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "logo",
+      "name": "t:sections.logo_list.logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:labels.image",
+          "info": "t:sections.logo_list.image_info"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "t:sections.logo_list.name_label",
+          "info": "t:sections.logo_list.name_info"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.multicolumn.link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.logo_list.name",
+      "blocks": [
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        },
+        {
+          "type": "logo"
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header"
+    ]
+  }
+}
+{% endschema %}

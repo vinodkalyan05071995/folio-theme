@@ -1,0 +1,45 @@
+<details class="product-collapsible" details-animate {% if block.settings.open %}open{% endif %} {{ block.shopify_attributes }}>
+  <summary class="product-collapsible__summary">
+    <span>{{ block.settings.title | escape }}</span>
+    {% render 'icon', name: 'plus', class: 'product-collapsible__icon' %}
+  </summary>
+  <div class="product-collapsible__content rte">
+    {{ block.settings.content }}
+    {%- if block.settings.page != blank -%}
+      {{ block.settings.page.content }}
+    {%- endif -%}
+  </div>
+</details>
+
+{% schema %}
+{
+  "name": "t:blocks.product_collapsible.name",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Collapsible tab"
+    },
+    {
+      "type": "richtext",
+      "id": "content",
+      "label": "t:blocks.product_collapsible.content",
+      "default": "<p>Use this tab for details like materials, care or shipping.</p>"
+    },
+    {
+      "type": "page",
+      "id": "page",
+      "label": "t:blocks.product_collapsible.page",
+      "info": "t:blocks.product_collapsible.page_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "open",
+      "label": "t:blocks.product_collapsible.open",
+      "default": false
+    }
+  ],
+  "presets": [{ "name": "t:blocks.product_collapsible.name" }]
+}
+{% endschema %}

@@ -1,0 +1,130 @@
+{{ 'section-list-collections.css' | asset_url | stylesheet_tag }}
+<script type="module" src="{{ 'contents-list.js' | asset_url }}"></script>
+
+<div class="section contents color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <div class="page-width">
+    <header class="contents__header">
+      <h1 class="contents__title display-xl">{{ section.settings.title | escape }}</h1>
+      {%- if section.settings.text != blank -%}
+        <div class="contents__intro rte">{{ section.settings.text }}</div>
+      {%- endif -%}
+    </header>
+
+    {%- paginate collections by section.settings.collections_per_page -%}
+      <contents-list class="contents__body">
+        <ul class="contents__list" role="list">
+          {%- for collection in collections -%}
+            {%- assign idx = forloop.index0 | modulo: 4 | plus: 1 -%}
+            <li class="contents__item" contents-item="{{ forloop.index0 }}">
+              <a class="contents__link" href="{{ collection.url }}">
+                <span class="contents__thumb media" aria-hidden="true">
+                  {%- if collection.featured_image -%}
+                    {% render 'image',
+                      image: collection.featured_image,
+                      sizes: '(min-width: 1100px) 1px, 5rem',
+                      widths: '120, 240',
+                      alt: ''
+                    %}
+                  {%- else -%}
+                    {{ 'collection-apparel-' | append: idx | placeholder_svg_tag: 'placeholder-svg' }}
+                  {%- endif -%}
+                </span>
+                <span class="contents__name">{{ collection.title | escape }}</span>
+                <span class="contents__count text-muted">{{ 'collections.product_count' | t: count: collection.all_products_count }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+
+        <div class="contents__pane" aria-hidden="true">
+          <div class="contents__pane-inner">
+            {%- for collection in collections -%}
+              {%- assign idx = forloop.index0 | modulo: 4 | plus: 1 -%}
+              <div class="contents__preview media" contents-preview="{{ forloop.index0 }}" {% if forloop.first %}active{% endif %}>
+                {%- if collection.featured_image -%}
+                  {% render 'image',
+                    image: collection.featured_image,
+                    sizes: '(min-width: 1100px) 40vw, 1px',
+                    widths: '550, 750, 1100',
+                    eager: forloop.first,
+                    alt: collection.featured_image.alt
+                  %}
+                {%- else -%}
+                  {{ 'collection-apparel-' | append: idx | placeholder_svg_tag: 'placeholder-svg' }}
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        </div>
+      </contents-list>
+
+      {% render 'pagination', paginate: paginate %}
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.list_collections.name",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Collections"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "range",
+      "id": "collections_per_page",
+      "min": 6,
+      "max": 48,
+      "step": 6,
+      "label": "t:sections.list_collections.collections_per_page",
+      "default": 24
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,160 @@
+{% doc %}
+  Product media gallery. Desktop: bento (value 'spread'), stacked or carousel layout.
+  Mobile: always a scroll-snap carousel with counter and buttons.
+  The selected variant's media renders first. Images open a zoom dialog.
+
+  @param {product} [product] - The product; renders placeholders when blank
+  @param {string} section_id - The section id, used for unique ids
+  @param {string} layout - 'spread', 'stacked' or 'carousel'
+  @param {boolean} [eager] - Load the first media eagerly (section is first on page)
+  @param {string} sizes_full - Sizes attribute for full-width gallery items
+  @param {string} sizes_half - Sizes attribute for half-width gallery items
+  @param {boolean} [thumbs] - Show clickable thumbnails instead of bar pagination (quick view)
+  @param {boolean} [hide_counter] - Leave out the "1 / 3" counter (product page)
+
+  @example
+  {% render 'product-gallery', product: product, section_id: section.id, layout: 'spread', eager: true, sizes_full: '(min-width: 1100px) 55vw, 100vw', sizes_half: '(min-width: 1100px) 28vw, 100vw' %}
+{% enddoc %}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign featured = current_variant.featured_media | default: product.featured_media
+  assign media_count = product.media.size
+  assign image_index = 0
+-%}
+
+<product-gallery
+  class="product-gallery product-gallery--{{ layout }}"
+  {% if media_count > 1 %}multiple{% endif %}
+>
+  <div class="product-gallery__viewport">
+  <div
+    class="product-gallery__track"
+    gallery-track
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="{{ 'products.media.gallery_label' | t }}"
+    tabindex="0"
+  >
+    <ul class="product-gallery__list" role="list">
+      {%- if media_count > 0 -%}
+        {%- if featured -%}
+          {%- assign image_index = image_index | plus: 1 -%}
+          <li class="product-gallery__item" gallery-item media-id="{{ featured.id }}" media-type="{{ featured.media_type }}">
+            {% render 'product-media', media: featured, sizes: sizes_full, eager: eager, index: image_index %}
+          </li>
+        {%- endif -%}
+        {%- for media in product.media -%}
+          {%- if media.id == featured.id -%}{%- continue -%}{%- endif -%}
+          {%- liquid
+            assign image_index = image_index | plus: 1
+            if layout == 'spread'
+              assign item_sizes = sizes_half
+            else
+              assign item_sizes = sizes_full
+            endif
+          -%}
+          <li class="product-gallery__item" gallery-item media-id="{{ media.id }}" media-type="{{ media.media_type }}">
+            {% render 'product-media', media: media, sizes: item_sizes, eager: false, index: image_index %}
+          </li>
+        {%- endfor -%}
+      {%- else -%}
+        <li class="product-gallery__item" gallery-item>
+          <div class="product-media" style="--media-ratio: 0.8;">
+            {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          </div>
+        </li>
+      {%- endif -%}
+    </ul>
+  </div>
+
+  {%- if media_count > 1 -%}
+    <div class="product-gallery__nav" gallery-nav>
+      <button type="button" class="icon-button product-gallery__arrow" gallery-prev aria-label="{{ 'products.media.previous' | t }}">
+        {% render 'icon', name: 'arrow-left' %}
+      </button>
+      <button type="button" class="icon-button product-gallery__arrow" gallery-next aria-label="{{ 'products.media.next' | t }}">
+        {% render 'icon', name: 'arrow-right' %}
+      </button>
+    </div>
+  {%- endif -%}
+  </div>
+
+  {%- if media_count > 1 -%}
+    <div class="product-gallery__footer">
+      {%- if thumbs -%}
+        <ul class="product-gallery__thumbs" role="list" aria-label="{{ 'products.media.choose' | t }}">
+          {%- assign thumb_index = 0 -%}
+          {%- if featured -%}
+            {%- assign thumb_index = thumb_index | plus: 1 -%}
+            <li>
+              <button type="button" class="product-gallery__thumb" gallery-dot="0" aria-current="true" aria-label="{{ 'products.media.go_to' | t: index: 1 }}">
+                {{ featured.preview_image | image_url: width: 144 | image_tag: loading: 'lazy', alt: '', widths: '72, 144' }}
+              </button>
+            </li>
+          {%- endif -%}
+          {%- for media in product.media -%}
+            {%- if media.id == featured.id -%}{%- continue -%}{%- endif -%}
+            {%- assign thumb_index = thumb_index | plus: 1 -%}
+            <li>
+              <button type="button" class="product-gallery__thumb" gallery-dot="{{ thumb_index | minus: 1 }}" aria-label="{{ 'products.media.go_to' | t: index: thumb_index }}">
+                {{ media.preview_image | image_url: width: 144 | image_tag: loading: 'lazy', alt: '', widths: '72, 144' }}
+              </button>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <div class="product-gallery__dots" role="group" aria-label="{{ 'products.media.choose' | t }}">
+          {%- for i in (1..media_count) -%}
+            <button type="button" class="product-gallery__dot" gallery-dot="{{ forloop.index0 }}" {% if forloop.first %}aria-current="true"{% endif %} aria-label="{{ 'products.media.go_to' | t: index: forloop.index }}">
+              <span class="product-gallery__dot-bar"></span>
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {%- unless hide_counter -%}
+        <p class="product-gallery__counter" aria-live="polite">
+          <span gallery-current>1</span>
+          <span aria-hidden="true">/</span>
+          <span class="visually-hidden">{{ 'products.media.of' | t }}</span>
+          <span>{{ media_count }}</span>
+        </p>
+      {%- endunless -%}
+    </div>
+  {%- endif -%}
+
+  {%- assign images = product.media | where: 'media_type', 'image' -%}
+  {%- if images.size > 0 -%}
+    <dialog
+      class="product-zoom"
+      id="ProductZoom-{{ section_id }}"
+      zoom-dialog
+      scroll-lock
+      aria-label="{{ 'products.media.zoom_label' | t }}"
+    >
+      <button type="button" class="icon-button product-zoom__close" close-dialog aria-label="{{ 'accessibility.close' | t }}">
+        {% render 'icon', name: 'close' %}
+      </button>
+      <ul class="product-zoom__list" role="list">
+        {%- if featured.media_type == 'image' -%}
+          <li zoom-item="{{ featured.id }}">
+            {{ featured.preview_image | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '1100, 1600, 2400', sizes: '100vw', alt: featured.alt }}
+          </li>
+        {%- endif -%}
+        {%- for media in images -%}
+          {%- if media.id == featured.id -%}{%- continue -%}{%- endif -%}
+          <li zoom-item="{{ media.id }}">
+            {{ media.preview_image | image_url: width: 2400 | image_tag: loading: 'lazy', widths: '1100, 1600, 2400', sizes: '100vw', alt: media.alt }}
+          </li>
+        {%- endfor -%}
+      </ul>
+    </dialog>
+  {%- endif -%}
+
+  {%- assign models = product.media | where: 'media_type', 'model' -%}
+  {%- if models.size > 0 -%}
+    <script type="application/json" model-json>
+      {{ models | json }}
+    </script>
+  {%- endif -%}
+</product-gallery>

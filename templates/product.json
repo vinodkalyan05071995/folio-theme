@@ -1,0 +1,221 @@
+{
+  "sections": {
+    "main": {
+      "type": "product",
+      "blocks": {
+        "subscriptions_app_block_9ATqAi": {
+          "type": "shopify://apps/subscriptions/blocks/app-block/a3bfe9ec-96f8-4508-a003-df608a36d2ad",
+          "settings": {
+            "widget_style": "card",
+            "widget_style_card_selector": "radio_button",
+            "subscription_policy_url": "",
+            "color_text_body": "#6D7175",
+            "dividers_color": "#8F8D8D",
+            "background_color": "#FFFFFF",
+            "border_thickness": 1,
+            "border_radius": 0,
+            "product": "{{closest.product}}"
+          }
+        },
+        "title": {
+          "type": "_product-title",
+          "settings": {
+            "show_vendor": false,
+            "link_to_product": false
+          },
+          "blocks": {}
+        },
+        "price": {
+          "type": "_product-price",
+          "settings": {
+            "show_tax_note": true,
+            "show_sku": false
+          },
+          "blocks": {}
+        },
+        "rating": {
+          "type": "_product-rating",
+          "settings": {
+            "show_value": true,
+            "show_count": true
+          },
+          "blocks": {}
+        },
+        "variant_picker": {
+          "type": "_product-variant-picker",
+          "settings": {
+            "style": "buttons",
+            "show_swatches": true
+          },
+          "blocks": {}
+        },
+        "buy_buttons": {
+          "type": "_product-buy-buttons",
+          "settings": {
+            "show_quantity": true,
+            "show_dynamic_checkout": true,
+            "show_installments": true,
+            "show_gift_card_recipient": true
+          },
+          "blocks": {}
+        },
+        "inventory": {
+          "type": "_product-inventory",
+          "settings": {
+            "threshold": 5
+          },
+          "blocks": {}
+        },
+        "pickup": {
+          "type": "_product-pickup-availability",
+          "settings": {},
+          "blocks": {}
+        },
+        "benefits": {
+          "type": "_product-benefits",
+          "settings": {
+            "layout": "list",
+            "icon_1": "truck",
+            "text_1": "Free shipping",
+            "link_1": "",
+            "icon_2": "return",
+            "text_2": "Easy returns",
+            "link_2": "",
+            "icon_3": "lock",
+            "text_3": "Secure checkout",
+            "link_3": ""
+          },
+          "blocks": {}
+        },
+        "description": {
+          "type": "_product-description",
+          "settings": {
+            "drop_cap": true
+          },
+          "blocks": {}
+        },
+        "key_stats": {
+          "type": "_product-key-stats",
+          "settings": {
+            "stats": "<p>100%: Organic cotton</p><p>240 gsm: Mid-weight</p><p>2 years: Warranty</p><p>1.2 kg: Shipping weight</p>"
+          },
+          "blocks": {}
+        },
+        "materials": {
+          "type": "_product-collapsible",
+          "settings": {
+            "title": "Materials and care",
+            "content": "<p>Use this tab for details like materials, care or shipping.</p>",
+            "page": "",
+            "open": false
+          },
+          "blocks": {}
+        },
+        "shipping": {
+          "type": "_product-collapsible",
+          "settings": {
+            "title": "Shipping and returns",
+            "content": "<p>Use this tab for details like materials, care or shipping.</p>",
+            "page": "",
+            "open": false
+          },
+          "blocks": {}
+        },
+        "specs": {
+          "type": "_product-spec-table",
+          "settings": {
+            "title": "Specifications",
+            "rows": "<p>Material: Organic cotton</p><p>Weight: 240 gsm</p><p>Care: Machine wash cold</p><p>Made in: Portugal</p>"
+          },
+          "blocks": {}
+        },
+        "complementary": {
+          "type": "_product-complementary",
+          "settings": {
+            "title": "Pairs well with",
+            "limit": 3
+          },
+          "blocks": {}
+        },
+        "details": {
+          "type": "_product-details",
+          "settings": {
+            "show_vendor": true,
+            "show_type": true,
+            "show_sku": true,
+            "show_barcode": false,
+            "show_tags": false
+          },
+          "blocks": {}
+        },
+        "share": {
+          "type": "_product-share",
+          "settings": {
+            "label": "Share"
+          },
+          "blocks": {}
+        },
+        "payment": {
+          "type": "_product-payment-icons",
+          "settings": {
+            "label": "Secure checkout"
+          },
+          "blocks": {}
+        },
+        "sticky": {
+          "type": "_product-sticky-cart",
+          "settings": {
+            "show_image": true,
+            "show_price": true,
+            "show_variant": true,
+            "show_quantity": false
+          },
+          "blocks": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "price",
+        "rating",
+        "variant_picker",
+        "subscriptions_app_block_9ATqAi",
+        "buy_buttons",
+        "inventory",
+        "pickup",
+        "benefits",
+        "description",
+        "key_stats",
+        "materials",
+        "shipping",
+        "specs",
+        "complementary",
+        "details",
+        "share",
+        "payment",
+        "sticky"
+      ],
+      "settings": {
+        "color_scheme": "scheme-1",
+        "info_color_scheme": "",
+        "gallery_layout": "carousel",
+        "gallery_pagination": "thumbs",
+        "gallery_width": "58",
+        "sticky_column": "media"
+      }
+    },
+    "recommendations": {
+      "type": "product-recommendations",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "title": "You may also like",
+        "products_to_show": 4,
+        "columns_desktop": 4,
+        "columns_mobile": "2"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "recommendations"
+  ]
+}

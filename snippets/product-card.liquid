@@ -1,0 +1,334 @@
+{% doc %}
+  Product card: image (second image on hover), badges, untruncated title,
+  price, rating and badges. The title link covers the whole card.
+  Everything optional is driven by the "Product cards" theme settings.
+
+  @param {product} [product] - The product; renders a placeholder card when blank
+  @param {string} sizes - Image sizes attribute
+  @param {boolean} [eager] - Eager-load the image (first row above the fold)
+  @param {number} [index] - Position, used to vary placeholder art
+
+  @example
+  {% render 'product-card', product: product, sizes: '(min-width: 1100px) 25vw, 50vw', index: forloop.index0 %}
+{% enddoc %}
+
+{%- liquid
+  assign heading_tag = 'h3'
+  assign idx = index | default: 0 | modulo: 4 | plus: 1
+  assign card_class = 'product-card product-card--' | append: settings.card_info_layout
+  unless settings.card_hover_zoom
+    assign card_class = card_class | append: ' product-card--no-zoom'
+  endunless
+-%}
+
+{%- if product != blank -%}
+  {%- liquid
+    assign first_media = product.featured_media
+    assign second_media = null
+    if settings.card_show_second_image and product.media.size > 1
+      assign second_media = product.media[1]
+    endif
+    assign current_variant = product.selected_or_first_available_variant
+
+    # Badges: sold out, sale (three text formats), new (by created date), one custom tag.
+    assign badge_sold_out = false
+    assign badge_sale = ''
+    assign badge_new = false
+    assign badge_custom = ''
+    if product.available == false
+      if settings.card_show_sold_out_badge
+        assign badge_sold_out = true
+      endif
+    elsif settings.card_show_sale_badge and product.compare_at_price_max > product.price_min
+      case settings.card_sale_badge_format
+        when 'percent'
+          assign saved = product.compare_at_price_max | minus: product.price_min
+          assign percent = saved | times: 100.0 | divided_by: product.compare_at_price_max | round
+          assign badge_sale = 'products.percent_off' | t: percent: percent
+        when 'amount'
+          assign saved = product.compare_at_price_max | minus: product.price_min | money
+          assign badge_sale = 'products.save_amount' | t: amount: saved
+        else
+          assign badge_sale = 'products.on_sale' | t
+      endcase
+    endif
+    if settings.card_show_new_badge
+      assign new_window = settings.card_new_badge_days | times: 86400
+      assign created = product.created_at | date: '%s' | plus: 0
+      assign cutoff = 'now' | date: '%s' | minus: new_window
+      if created > cutoff
+        assign badge_new = true
+      endif
+    endif
+    if settings.card_badge_tag_prefix != blank
+      assign prefix = settings.card_badge_tag_prefix | downcase
+      for tag in product.tags
+        assign tag_down = tag | downcase
+        if tag_down contains prefix and tag_down.size > prefix.size
+          assign start = tag_down | split: prefix | first | size
+          if start == 0
+            assign badge_custom = tag | slice: prefix.size, tag.size | strip
+            break
+          endif
+        endif
+      endfor
+    endif
+
+    assign show_rating = false
+    if settings.card_show_rating and product.metafields.reviews.rating.value != blank
+      assign show_rating = true
+      assign rating = product.metafields.reviews.rating.value
+      assign rating_count = product.metafields.reviews.rating_count.value | default: 0
+    endif
+
+    assign show_stock = false
+    if settings.card_show_stock and current_variant.inventory_management == 'shopify' and current_variant.available
+      if current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= settings.card_low_stock_threshold
+        assign show_stock = true
+      endif
+    endif
+
+    assign show_action = false
+    assign show_options_bar = false
+    if product.available
+      if product.has_only_default_variant
+        if settings.card_quick_add
+          assign show_action = true
+        endif
+      else
+        if settings.card_quick_view
+          assign show_action = true
+        endif
+        if settings.card_variant_options
+          assign show_options_bar = true
+        endif
+      endif
+    endif
+  -%}
+  <article class="{{ card_class }}" aria-labelledby="CardTitle-{{ product.id }}-{{ idx }}">
+    <div class="product-card__media" {% if settings.card_image_ratio == 'adapt' and first_media %}style="aspect-ratio: {{ first_media.preview_image.aspect_ratio }};"{% endif %}>
+      {%- if first_media -%}
+        {% render 'image',
+          image: first_media.preview_image,
+          sizes: sizes,
+          eager: eager,
+          widths: '275, 375, 550, 750, 1100',
+          class: 'product-card__image'
+        %}
+        {%- if second_media -%}
+          {% render 'image',
+            image: second_media.preview_image,
+            sizes: sizes,
+            widths: '275, 375, 550, 750, 1100',
+            alt: '',
+            class: 'product-card__image product-card__image--second'
+          %}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-apparel-' | append: idx | placeholder_svg_tag: 'placeholder-svg' }}
+      {%- endif -%}
+
+      {%- if badge_sold_out or badge_sale != '' or badge_new or badge_custom != '' -%}
+        <div class="product-card__badges product-card__badges--{{ settings.card_badge_position }}">
+          {%- if badge_sold_out -%}
+            <span class="badge">{{ 'products.sold_out' | t }}</span>
+          {%- elsif badge_sale != '' -%}
+            <span class="badge badge--sale">{{ badge_sale }}</span>
+          {%- endif -%}
+          {%- if badge_new -%}
+            <span class="badge badge--new">{{ 'products.new_badge' | t }}</span>
+          {%- endif -%}
+          {%- if badge_custom != '' -%}
+            <span class="badge">{{ badge_custom | escape }}</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if show_action or show_options_bar -%}
+        {%- comment -%} One variant: a bag that adds straight to the cart. Options: an eye for quick view and a plus for the in-card picker. {%- endcomment -%}
+        <div class="product-card__actions product-card__actions--{{ settings.card_action_style }}{% unless settings.card_actions_mobile %} product-card__actions--desktop-only{% endunless %}">
+          {%- if product.has_only_default_variant and show_action -%}
+            <button
+              type="button"
+              class="product-card__action icon-button"
+              quick-add
+              product-url="{{ product.url }}"
+              variant-id="{{ current_variant.id }}"
+              aria-label="{{ 'products.add_to_cart' | t }}: {{ product.title | escape }}"
+              title="{{ 'products.add_to_cart' | t }}"
+            >
+              {% render 'icon', name: 'bag-plus' %}
+            </button>
+          {%- elsif show_action -%}
+            <button
+              type="button"
+              class="product-card__action icon-button"
+              quick-view-open
+              product-url="{{ product.url }}"
+              aria-haspopup="dialog"
+              aria-label="{{ 'products.quick_view' | t }}: {{ product.title | escape }}"
+              title="{{ 'products.quick_view' | t }}"
+            >
+              {% render 'icon', name: 'eye' %}
+            </button>
+          {%- endif -%}
+          {%- if show_options_bar -%}
+            <button
+              type="button"
+              class="product-card__action icon-button"
+              card-options-toggle
+              aria-expanded="false"
+              aria-controls="CardOptions-{{ product.id }}-{{ idx }}"
+              aria-label="{{ 'products.choose_options' | t }}: {{ product.title | escape }}"
+              title="{{ 'products.choose_options' | t }}"
+            >
+              {% render 'icon', name: 'plus' %}
+            </button>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+    </div>
+
+    {%- if show_options_bar -%}
+      {%- comment -%} Zero-height anchor so the panel drops from the bar, not the top of the card. {%- endcomment -%}
+      <div class="product-card__options-anchor">
+        {%- comment -%} In-card options panel: pills or swatches per option, live price, add to cart. {%- endcomment -%}
+        <card-options class="product-card__options" id="CardOptions-{{ product.id }}-{{ idx }}" card-options hidden>
+          <button type="button" class="product-card__options-backdrop" card-options-close aria-label="{{ 'accessibility.close' | t }}" tabindex="-1"></button>
+          <form class="product-card__options-panel" card-options-form>
+            <input type="hidden" name="id" value="{{ current_variant.id }}" card-options-id>
+            <div class="product-card__options-head">
+              <span class="product-card__options-title">{{ product.title }}</span>
+              <button type="button" class="icon-button product-card__options-close" card-options-close aria-label="{{ 'accessibility.close' | t }}">
+                {% render 'icon', name: 'close' %}
+              </button>
+            </div>
+            <div class="product-card__options-body">
+              {%- for option in product.options_with_values -%}
+                {%- liquid
+                  assign option_swatch = false
+                  assign swatch_names_opt = settings.swatch_option_names | downcase | replace: ', ', ',' | split: ','
+                  assign opt_name = option.name | downcase | strip
+                  if option.values.first.swatch or swatch_names_opt contains opt_name
+                    for probe_value in option.values
+                      capture probe
+                        render 'swatch-style', value: probe_value, width: 40
+                      endcapture
+                      if probe != blank
+                        assign option_swatch = true
+                        break
+                      endif
+                    endfor
+                  endif
+                -%}
+                <fieldset class="product-card__options-group" card-options-group option-position="{{ option.position }}">
+                  <legend class="product-card__options-legend">
+                    {{ option.name | escape }}
+                    <span class="product-card__options-selected" card-options-selected>{{ option.selected_value | escape }}</span>
+                  </legend>
+                  <div class="product-card__options-values">
+                    {%- for value in option.values -%}
+                      {%- liquid
+                        assign input_id = 'CardOption-' | append: product.id | append: '-' | append: idx | append: '-' | append: option.position | append: '-' | append: forloop.index0
+                        assign swatch_style = ''
+                        if option_swatch
+                          capture swatch_style
+                            render 'swatch-style', value: value, width: 40
+                          endcapture
+                        endif
+                      -%}
+                      <input
+                        type="radio"
+                        class="visually-hidden product-card__options-input"
+                        id="{{ input_id }}"
+                        name="CardOption-{{ product.id }}-{{ idx }}-{{ option.position }}"
+                        value="{{ value | escape }}"
+                        card-options-input
+                        {% if value.selected %}checked{% endif %}
+                      >
+                      <label
+                        for="{{ input_id }}"
+                        class="product-card__pill{% if option_swatch %} product-card__pill--swatch{% endif %}{% unless value.available %} product-card__pill--unavailable{% endunless %}"
+                        {% if option_swatch %}title="{{ value | escape }}"{% endif %}
+                      >
+                        {%- if option_swatch -%}
+                          <span class="swatch" style="{{ swatch_style }}" aria-hidden="true"></span>
+                          <span class="visually-hidden">{{ value | escape }}</span>
+                        {%- else -%}
+                          {{ value | escape }}
+                        {%- endif -%}
+                      </label>
+                    {%- endfor -%}
+                  </div>
+                </fieldset>
+              {%- endfor -%}
+            </div>
+            <div class="product-card__options-footer">
+              <div class="price" card-options-price>
+                <span class="price__current" card-options-current>{{ current_variant.price | money }}</span>
+                <s class="price__compare" card-options-compare {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}>{{ current_variant.compare_at_price | money }}</s>
+              </div>
+              <button type="submit" class="button product-card__options-add" card-options-add {% unless current_variant.available %}disabled{% endunless %}>
+                {% render 'icon', name: 'bag-plus' %}
+                <span class="button__label" card-options-label>
+                  {%- if current_variant.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+                </span>
+              </button>
+            </div>
+          </form>
+          <script type="application/json" card-options-variants>
+            [
+              {%- for variant in product.variants -%}
+                {
+                  "id": {{ variant.id }},
+                  "options": {{ variant.options | json }},
+                  "available": {{ variant.available }},
+                  "price": {{ variant.price | money | json }},
+                  "compare": {% if variant.compare_at_price > variant.price %}{{ variant.compare_at_price | money | json }}{% else %}null{% endif %}
+                }{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ]
+          </script>
+        </card-options>
+      </div>
+    {%- endif -%}
+
+    <div class="product-card__info">
+      {%- if settings.card_show_vendor and product.vendor != blank -%}
+        <p class="product-card__vendor">{{ product.vendor }}</p>
+      {%- endif -%}
+      <div class="product-card__row">
+        <{{ heading_tag }} class="product-card__title" id="CardTitle-{{ product.id }}-{{ idx }}">
+          <a class="product-card__link" href="{{ product.url }}">{{ product.title }}</a>
+        </{{ heading_tag }}>
+        {% render 'price', product: product, show_range: true %}
+      </div>
+      {%- if show_rating -%}
+        <div class="product-card__rating">
+          <span class="product-card__stars" style="--rating: {{ rating.rating }}; --scale: {{ rating.scale_max | default: 5 }};" role="img" aria-label="{{ 'products.rating.label' | t: rating: rating.rating, max: rating.scale_max | default: 5 | escape }}">
+            <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+          </span>
+          {%- if rating_count > 0 -%}
+            <span class="product-card__rating-count">({{ rating_count }})</span>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+      {%- if show_stock -%}
+        <p class="product-card__stock">{{ 'products.inventory_low' | t: count: current_variant.inventory_quantity }}</p>
+      {%- endif -%}
+    </div>
+  </article>
+{%- else -%}
+  <article class="{{ card_class }}" aria-labelledby="CardTitle-placeholder-{{ idx }}">
+    <div class="product-card__media">
+      {{ 'product-apparel-' | append: idx | placeholder_svg_tag: 'placeholder-svg' }}
+    </div>
+    <div class="product-card__info">
+      <div class="product-card__row">
+        <{{ heading_tag }} class="product-card__title" id="CardTitle-placeholder-{{ idx }}">{{ 'products.placeholder_title' | t }}</{{ heading_tag }}>
+        <div class="price"><span class="price__current">{{ 4900 | money }}</span></div>
+      </div>
+    </div>
+  </article>
+{%- endif -%}

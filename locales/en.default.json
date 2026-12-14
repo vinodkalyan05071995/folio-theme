@@ -1,0 +1,355 @@
+{
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "menu": "Menu",
+    "main_menu": "Main menu",
+    "footer_menu": "Footer menu",
+    "account": "Account",
+    "cart_count": {
+      "one": "Cart, {{ count }} item",
+      "other": "Cart, {{ count }} items"
+    },
+    "search": "Search",
+    "decrease_quantity": "Decrease quantity for {{ title }}",
+    "increase_quantity": "Increase quantity for {{ title }}",
+    "quantity_for": "Quantity for {{ title }}",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{ page }}",
+    "pagination": "Pagination",
+    "social_link": "{{ shop }} on {{ network }}",
+    "new_window": "Opens in a new window",
+    "loading": "Loading"
+  },
+  "general": {
+    "404": {
+      "title": "We couldn't find that page",
+      "text": "The link may be broken or the page may have moved. Search the shop or start from the homepage.",
+      "home": "Go to homepage"
+    },
+    "pagination": {
+      "previous": "Previous page",
+      "next": "Next page"
+    },
+    "newsletter": {
+      "email": "Email address",
+      "subscribe": "Subscribe",
+      "success": "Thanks for subscribing."
+    },
+    "social": {
+      "instagram": "Instagram",
+      "tiktok": "TikTok",
+      "pinterest": "Pinterest",
+      "facebook": "Facebook",
+      "youtube": "YouTube",
+      "x": "X"
+    },
+    "continue_shopping": "Continue shopping",
+    "view_all": "View all"
+  },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "on_sale": "Sale",
+    "placeholder_title": "Product title",
+    "colors_available": {
+      "one": "{{ count }} color available",
+      "other": "{{ count }} colors available"
+    },
+    "price": {
+      "from_html": "From {{ price }}",
+      "regular": "Regular price",
+      "sale": "Sale price",
+      "compare_at": "Original price",
+      "unit": "Unit price"
+    },
+    "sku": "SKU: {{ sku }}",
+    "variant": "Variant",
+    "placeholder_description": "Share what makes this product worth owning: materials, fit and how it's made.",
+    "taxes_included": "Tax included.",
+    "taxes_excluded": "Tax excluded.",
+    "shipping_policy_html": " <a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+    "shipping_at_checkout": " Shipping calculated at checkout.",
+    "purchase_options": "Purchase options",
+    "one_time_purchase": "One-time purchase",
+    "inventory_low": {
+      "one": "Only {{ count }} left in stock",
+      "other": "Only {{ count }} left in stock"
+    },
+    "link_copied": "Link copied",
+    "recipient": {
+      "toggle": "Send as a gift to a recipient",
+      "email": "Recipient email",
+      "name": "Recipient name (optional)",
+      "message": "Message (optional)",
+      "send_on": "Send on (optional)"
+    },
+    "pickup": {
+      "available_html": "Pickup available at <strong>{{ location }}</strong>",
+      "unavailable_html": "Pickup currently unavailable at <strong>{{ location }}</strong>",
+      "view_all": "Check availability at other stores",
+      "view_details": "View store information",
+      "ready_in": "Pickup available, usually ready in {{ time }}",
+      "not_available": "Pickup currently unavailable"
+    },
+    "media": {
+      "gallery_label": "Product media",
+      "zoom": "Open image {{ index }} in full screen",
+      "zoom_label": "Full screen images",
+      "previous": "Previous media",
+      "next": "Next media",
+      "of": "of",
+      "view_in_space": "View in your space",
+      "choose": "Choose media",
+      "go_to": "Go to media {{ index }}"
+    },
+    "rating": {
+      "label": "Rated {{ rating }} out of {{ max }} stars",
+      "count": {
+        "one": "{{ count }} review",
+        "other": "{{ count }} reviews"
+      }
+    },
+    "details": {
+      "vendor": "Brand",
+      "type": "Type",
+      "sku": "SKU",
+      "barcode": "Barcode",
+      "tags": "Tags"
+    },
+    "sticky_cart": {
+      "change": "Change"
+    },
+    "quick_view": "Quick view",
+    "new_badge": "New",
+    "percent_off": "{{ percent }}% off",
+    "save_amount": "Save {{ amount }}",
+    "view_options": "View options",
+    "choose_options": "Choose options"
+  },
+  "cart": {
+    "title": "Cart",
+    "added": "Added to cart",
+    "updated": "Cart updated",
+    "general_error": "Your cart couldn't be updated. Refresh the page and try again.",
+    "remove": "Remove",
+    "items_heading": "Items in your cart",
+    "summary": "Order summary",
+    "subtotal": "Subtotal",
+    "estimated_total": "Estimated total",
+    "taxes_included": "Taxes included.",
+    "taxes_at_checkout": "Taxes calculated at checkout.",
+    "shipping_policy_html": "<a href=\"{{ link }}\">Shipping</a> calculated at checkout.",
+    "shipping_at_checkout": "Shipping calculated at checkout.",
+    "note": "Order note",
+    "checkout": "Check out",
+    "update": "Update cart",
+    "view_cart": "View cart",
+    "empty": "Your cart is empty.",
+    "login_html": "Have an account? <a href=\"{{ link }}\">Log in</a> to check out faster."
+  },
+  "header": {
+    "view_all_in": "Shop all {{ title }}",
+    "cart_label_one": "Cart, [count] item",
+    "cart_label_other": "Cart, [count] items"
+  },
+  "announcement": {
+    "label": "Announcements",
+    "carousel": "carousel",
+    "slide": "announcement",
+    "slide_label": "{{ index }} of {{ total }}",
+    "previous": "Previous announcement",
+    "next": "Next announcement",
+    "pause": "Pause announcements",
+    "play": "Play announcements"
+  },
+  "footer": {
+    "country": "Country/region",
+    "language": "Language",
+    "update_region": "Update country and language",
+    "payment_methods": "Payment methods"
+  },
+  "search": {
+    "dialog_title": "Search",
+    "label": "Search the store",
+    "placeholder": "What are you looking for?",
+    "submit": "Search",
+    "suggestions": "Suggestions",
+    "products": "Products",
+    "more": "Collections and pages",
+    "type_collection": "Collection",
+    "type_page": "Page",
+    "type_article": "Article",
+    "view_all_html": "View all results for “{{ terms }}”",
+    "no_results_html": "No results for “{{ terms }}”. Check the spelling or try a broader term.",
+    "results_count": "[count] results available. Use the up and down arrow keys to browse.",
+    "title": "Search",
+    "results_title": "Search results",
+    "results_heading": "Results",
+    "no_results_title": "Nothing found",
+    "page_results_count": {
+      "one": "{{ count }} result for “{{ terms }}”",
+      "other": "{{ count }} results for “{{ terms }}”"
+    }
+  },
+  "sections": {
+    "featured_collection": {
+      "view_all": "View all {{ title }}"
+    },
+    "contents": {
+      "placeholder_title": "Collection title",
+      "count": {
+        "one": "{{ count }} product",
+        "other": "{{ count }} products"
+      }
+    },
+    "video": {
+      "play": "Play video: {{ title }}",
+      "pause": "Pause video"
+    },
+    "before_after": {
+      "slider_label": "Compare {{ before }} and {{ after }}"
+    },
+    "comparison": {
+      "column_fallback": "Column",
+      "no_value": "No value"
+    },
+    "featured_blog": {
+      "view_all": "View all posts"
+    },
+    "image_banner": {
+      "pause_video": "Pause video"
+    },
+    "marquee": {
+      "pause": "Pause marquee",
+      "play": "Play marquee"
+    },
+    "slideshow": {
+      "carousel": "Slideshow",
+      "slide": "Slide",
+      "slide_n": "Slide {{ index }} of {{ count }}",
+      "choose": "Choose a slide",
+      "go_to": "Go to slide {{ index }} of {{ count }}",
+      "pause": "Pause slideshow",
+      "play": "Play slideshow"
+    },
+    "testimonials": {
+      "rating_label": "Rated {{ rating }} out of {{ max }} stars"
+    }
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone number",
+    "message": "Message",
+    "send": "Send message",
+    "success": "Thanks for getting in touch. We'll reply as soon as we can.",
+    "error": "Check the fields below and try again."
+  },
+  "blog": {
+    "tags": "Filter articles by tag",
+    "all": "All",
+    "empty": "No articles have been published yet.",
+    "by_author": "by {{ author }}",
+    "back_to": "Back to {{ title }}",
+    "comments": {
+      "one": "{{ count }} comment",
+      "other": "{{ count }} comments"
+    },
+    "comment_form_title": "Leave a comment",
+    "comment_name": "Name",
+    "comment_email": "Email",
+    "comment_body": "Comment",
+    "comment_submit": "Post comment",
+    "comment_posted": "Your comment was posted.",
+    "comment_moderated": "Your comment was submitted and will appear once it's approved.",
+    "moderated_note": "Comments are approved before they appear.",
+    "placeholder_title": "Article title",
+    "placeholder_excerpt": "Use this space to share news, stories and tips with your customers."
+  },
+  "password": {
+    "notify": "Get an email when we open",
+    "notify_success": "We'll email you when the store opens.",
+    "enter_password": "Enter using password",
+    "password": "Password",
+    "enter": "Enter",
+    "admin_link_html": "Are you the store owner? <a href=\"{{ link }}\" class=\"link\">Log in here</a>"
+  },
+  "gift_card": {
+    "title": "Your {{ value }} gift card for {{ shop }}",
+    "heading": "Your gift card",
+    "balance": "Remaining balance: {{ balance }}",
+    "expired": "This gift card has expired",
+    "expires_on": "Expires on {{ date }}",
+    "code": "Gift card code",
+    "qr_label": "QR code for the gift card",
+    "apple_wallet": "Add to Apple Wallet",
+    "shop": "Start shopping",
+    "print": "Print gift card"
+  },
+  "facets": {
+    "filters": "Filters",
+    "filter_and_sort": "Filter and sort",
+    "sort": "Sort",
+    "sort_by": "Sort by",
+    "from": "From",
+    "to": "To",
+    "max_price_html": "The highest price is {{ price }}",
+    "product_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "apply": "Apply",
+    "active_filters": "Active filters",
+    "price_range": "{{ min }} to {{ max }}",
+    "remove_filter": "Remove filter",
+    "clear_all": "Clear all",
+    "show_results": {
+      "one": "Show {{ count }} result",
+      "other": "Show {{ count }} results"
+    }
+  },
+  "collections": {
+    "product_count": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "products_heading": "Products",
+    "no_matches": "No products match these filters",
+    "no_matches_text": "Remove a filter or clear them all to see more.",
+    "empty": "This collection is empty",
+    "empty_text": "New pieces are added often. Browse everything in the shop for now.",
+    "title": "Collections"
+  },
+  "shopping": {
+    "age": {
+      "back": "Go back"
+    },
+    "breadcrumbs": {
+      "label": "Breadcrumbs",
+      "home": "Home",
+      "search": "Search",
+      "collections": "Collections"
+    },
+    "countdown": {
+      "ended": "This offer has ended.",
+      "set_date": "Set an end date to start the countdown.",
+      "days": "Days",
+      "hours": "Hours",
+      "minutes": "Minutes",
+      "seconds": "Seconds"
+    },
+    "hotspot": {
+      "view": "View {{ title }}"
+    },
+    "quick_view": {
+      "label": "Quick view",
+      "details": "View full details"
+    },
+    "tabs": {
+      "label": "Collections"
+    }
+  }
+}

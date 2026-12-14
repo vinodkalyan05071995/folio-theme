@@ -1,0 +1,208 @@
+{{ 'section-bento.css' | asset_url | stylesheet_tag }}
+
+<div
+  class="bento-section section color-{{ section.settings.color_scheme }}"
+  style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px; --bento-row-desktop: {{ section.settings.row_height }}px; --bento-row: {{ section.settings.row_height | times: 0.75 | round }}px; --bento-gap: {{ section.settings.gap }}px;"
+>
+  <div class="page-width">
+    {%- if section.settings.title != blank -%}
+      <div class="section-heading">
+        <h2 class="section-heading__text">{{ section.settings.title }}</h2>
+      </div>
+    {%- endif -%}
+    <div class="bento">
+      {% content_for 'blocks' %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.bento.name",
+  "tag": "section",
+  "class": "shopify-section--bento",
+  "max_blocks": 12,
+  "blocks": [
+    {
+      "type": "_tile-image"
+    },
+    {
+      "type": "_tile-text"
+    },
+    {
+      "type": "_tile-product"
+    },
+    {
+      "type": "_tile-collection"
+    },
+    {
+      "type": "_tile-video"
+    },
+    {
+      "type": "@app"
+    }
+  ],
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title"
+    },
+    {
+      "type": "range",
+      "id": "row_height",
+      "label": "t:sections.bento.row_height",
+      "min": 140,
+      "max": 320,
+      "step": 10,
+      "unit": "px",
+      "default": 220
+    },
+    {
+      "type": "range",
+      "id": "gap",
+      "label": "t:sections.bento.gap",
+      "min": 0,
+      "max": 32,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.bento.preset_hero",
+      "blocks": {
+        "hero": {
+          "type": "_tile-image",
+          "settings": {
+            "span": "8",
+            "rows": "3",
+            "span_mobile": "2",
+            "rows_mobile": "3",
+            "title": "Make a bold first impression",
+            "text": "<p>Pair your best image with a short line about the collection.</p>",
+            "button_label": "Shop now",
+            "color_scheme": "scheme-3"
+          }
+        },
+        "intro": {
+          "type": "_tile-text",
+          "settings": {
+            "span": "4",
+            "rows": "2",
+            "span_mobile": "2",
+            "rows_mobile": "2",
+            "tag": "New season",
+            "title": "Introduce what's new",
+            "text": "<p>Use this tile for a short announcement or the idea behind a drop.</p>",
+            "button_label": "Learn more",
+            "color_scheme": "scheme-4"
+          }
+        },
+        "collection": {
+          "type": "_tile-collection",
+          "settings": {
+            "span": "4",
+            "rows": "1",
+            "span_mobile": "1",
+            "rows_mobile": "2",
+            "color_scheme": "scheme-5"
+          }
+        }
+      },
+      "block_order": [
+        "hero",
+        "intro",
+        "collection"
+      ]
+    },
+    {
+      "name": "t:sections.bento.preset_grid",
+      "blocks": {
+        "a": {
+          "type": "_tile-collection",
+          "settings": {
+            "span": "6",
+            "rows": "2",
+            "span_mobile": "2",
+            "rows_mobile": "2",
+            "color_scheme": "scheme-6"
+          }
+        },
+        "b": {
+          "type": "_tile-product",
+          "settings": {
+            "span": "3",
+            "rows": "2",
+            "span_mobile": "1",
+            "rows_mobile": "2",
+            "color_scheme": "scheme-2"
+          }
+        },
+        "c": {
+          "type": "_tile-text",
+          "settings": {
+            "span": "3",
+            "rows": "2",
+            "span_mobile": "1",
+            "rows_mobile": "2",
+            "title": "Made to last",
+            "text": "<p>Describe a material, a promise or a care tip.</p>",
+            "color_scheme": "scheme-7"
+          }
+        }
+      },
+      "block_order": [
+        "a",
+        "b",
+        "c"
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

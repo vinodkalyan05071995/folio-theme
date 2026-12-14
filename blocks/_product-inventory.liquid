@@ -1,0 +1,40 @@
+{%- liquid
+  assign product = closest.product
+  assign current_variant = product.selected_or_first_available_variant
+  assign show = false
+  if current_variant.inventory_management == 'shopify' and current_variant.available
+    if current_variant.inventory_quantity > 0 and current_variant.inventory_quantity <= block.settings.threshold
+      assign show = true
+    endif
+  endif
+-%}
+
+<div class="product-inventory" {{ block.shopify_attributes }}>
+  <p region-id="inventory-{{ block.id }}" class="product-inventory__note text-sm" {% unless show %}hidden{% endunless %}>
+    {%- if show -%}
+      {{ 'products.inventory_low' | t: count: current_variant.inventory_quantity }}
+    {%- endif -%}
+  </p>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.product_inventory.name",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "t:blocks.product_inventory.info"
+    },
+    {
+      "type": "range",
+      "id": "threshold",
+      "label": "t:blocks.product_inventory.threshold",
+      "min": 1,
+      "max": 20,
+      "step": 1,
+      "default": 5
+    }
+  ],
+  "presets": [{ "name": "t:blocks.product_inventory.name" }]
+}
+{% endschema %}

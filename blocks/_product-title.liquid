@@ -1,0 +1,44 @@
+{%- liquid
+  assign product = closest.product
+  assign heading_tag = 'h1'
+  if block.settings.link_to_product
+    assign heading_tag = 'h2'
+  endif
+-%}
+
+<div class="product-title" {{ block.shopify_attributes }}>
+  {%- if block.settings.show_vendor and product.vendor != blank -%}
+    <p class="product-title__vendor">{{ product.vendor | link_to_vendor }}</p>
+  {%- endif -%}
+  <{{ heading_tag }} class="product-title__heading">
+    {%- if product == blank -%}
+      {{ 'products.placeholder_title' | t }}
+    {%- elsif block.settings.link_to_product -%}
+      <a class="link-plain" href="{{ product.url }}">{{ product.title }}</a>
+    {%- else -%}
+      {{ product.title }}
+    {%- endif -%}
+  </{{ heading_tag }}>
+</div>
+
+{% schema %}
+{
+  "name": "t:blocks.product_title.name",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "t:blocks.product_title.show_vendor",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "link_to_product",
+      "label": "t:blocks.product_title.link_to_product",
+      "info": "t:blocks.product_title.link_to_product_info",
+      "default": false
+    }
+  ],
+  "presets": [{ "name": "t:blocks.product_title.name" }]
+}
+{% endschema %}
