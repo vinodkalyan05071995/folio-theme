@@ -1,25 +1,5 @@
-import { EVENTS, announce, cart, dragToScroll, emit, prefersReducedMotion, routeUrl, strings } from "theme/theme";
+import { EVENTS, announce, cart, dragToScroll, emit, formatMoney, prefersReducedMotion, routeUrl, strings } from "theme/theme";
 // frontend/entrypoints/product-info.js
-function formatMoney(cents, format) {
-	const value = Number(cents) / 100;
-	const pattern = /\{\{\s*(\w+)\s*\}\}/;
-	const match = format.match(pattern);
-	const key = match ? match[1] : "amount";
-	const withDelimiters = (decimals, thousands, decimal) => {
-		const fixed = value.toFixed(decimals).split(".");
-		const whole = fixed[0].replace(/\B(?=(\d{3})+(?!\d))/g, thousands);
-		return fixed[1] ? `${whole}${decimal}${fixed[1]}` : whole;
-	};
-	const formats = {
-		amount: () => withDelimiters(2, ",", "."),
-		amount_no_decimals: () => withDelimiters(0, ",", "."),
-		amount_with_comma_separator: () => withDelimiters(2, ".", ","),
-		amount_no_decimals_with_comma_separator: () => withDelimiters(0, ".", ","),
-		amount_with_apostrophe_separator: () => withDelimiters(2, "'", "."),
-		amount_with_space_separator: () => withDelimiters(2, " ", ",")
-	};
-	return format.replace(pattern, (formats[key] || formats.amount)());
-}
 var ProductInfo = class extends HTMLElement {
 	#abort = null;
 	connectedCallback() {

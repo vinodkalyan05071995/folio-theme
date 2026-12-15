@@ -411,6 +411,12 @@
       "name": "Featured product",
       "reverse": "Show media on the right"
     },
+    "product_wheel": {
+      "name": "Product wheel",
+      "collection_info": "Shows all products until you select a collection. Product images with a transparent background look best.",
+      "show_options": "Show product options",
+      "show_options_info": "Shows the first option without swatches, such as size."
+    },
     "product_recommendations": {
       "name": "Related products",
       "info": "Recommendations update over time based on order and product data.",
@@ -612,6 +618,23 @@
       "card": "Card",
       "card_width": "Card width",
       "ratio": "Image ratio"
+    },
+    "shop_the_look": {
+      "name": "Shop the look",
+      "header_layout": "Layout",
+      "style_desktop": "Desktop style",
+      "style_mobile": "Mobile style",
+      "style_mobile_info": "Shoppers swipe to change the look.",
+      "style_ring": "3D ring",
+      "style_catwalk": "Catwalk",
+      "style_queue": "Queue",
+      "height": "Height",
+      "height_screen": "Full screen",
+      "look": "Look",
+      "look_name": "Name",
+      "image_info": "1000 x 2000px .png with a transparent background recommended",
+      "piece": "Product",
+      "piece_info": "Belongs to the look above it in the list."
     },
     "shoppable_image": {
       "name": "Shoppable image",

@@ -1,0 +1,310 @@
+/* Product wheel: products ride a large circle whose centre sits low and toward the end
+   edge. --offset is an item's distance from the active slot; the script only changes that. */
+@property --offset {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+@property --turn {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+/* Products roll out of view at the section's own edge, not above its padding. */
+.product-wheel {
+  overflow: clip;
+}
+
+.product-wheel__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.product-wheel__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+/* ---------- Wheel ---------- */
+.product-wheel__stage {
+  /* Slot angle of the active product, and the turn between neighbours. */
+  --rest: -33.5deg;
+  --step: 24deg;
+  --radius: 95cqi;
+  --center-x: 52cqi;
+  --active-y: 42cqb;
+  --item-size: 62cqi;
+  container-type: size;
+  position: relative;
+  isolation: isolate;
+  order: 1;
+  height: clamp(20rem, 100vw, 30rem);
+  margin-inline: calc(-1 * var(--page-margin));
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.product-wheel__item {
+  --angle: calc(var(--rest) + var(--offset) * var(--step));
+  --distance: max(var(--offset), -1 * var(--offset));
+  position: absolute;
+  inset-block-start: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: var(--item-size);
+  height: var(--item-size);
+  opacity: clamp(0, (2.5 - var(--distance)) * 2, 1);
+  transform: translate(calc(50cqi + var(--flow) * (var(--center-x) + var(--radius) * sin(var(--angle))) - 50%), calc(var(--active-y) + var(--radius) * (cos(var(--rest)) - cos(var(--angle))) - 50%)) rotate(calc(var(--flow) * var(--offset) * 14deg)) scale(max(0.3, 1 - 0.36 * var(--distance)));
+  transition: --offset var(--duration-long) var(--ease-out);
+  pointer-events: none;
+}
+
+/* Products that cross the hidden far side must not sweep back through the middle. */
+.product-wheel__item[wrapping],
+.product-wheel__stage[dragging] .product-wheel__item {
+  transition: none;
+}
+
+/* Sized to the picture, so cut-outs float and full photos get rounded corners. */
+.product-wheel__image {
+  width: min(100%, 100% * var(--ratio));
+  aspect-ratio: var(--ratio);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.product-wheel__stage[dragging] .product-wheel__image {
+  cursor: grabbing;
+}
+
+.product-wheel__image > img,
+.product-wheel__image > svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+
+/* ---------- Product details ---------- */
+/* Products roll past behind the text and controls, never over them. */
+.product-wheel__details,
+.product-wheel__options,
+.product-wheel__control {
+  position: relative;
+  z-index: 1;
+}
+
+.product-wheel__details,
+.product-wheel__options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.product-wheel__options {
+  order: 3;
+}
+
+/* Panels share one cell, so the section keeps its height as products change. */
+.product-wheel__panel {
+  grid-area: 1/1;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.product-wheel__panel[active] {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity var(--duration-medium) var(--ease-out);
+}
+
+.product-wheel__count,
+.product-wheel__option-name {
+  margin-block-end: var(--space-2);
+  color: var(--color-foreground-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.product-wheel__title {
+  font-size: var(--display-md);
+  line-height: 1;
+  overflow-wrap: break-word;
+}
+
+.product-wheel__price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block: var(--space-3);
+}
+
+.product-wheel__link {
+  display: inline-block;
+  padding-block: var(--space-1);
+  font-weight: var(--font-body-weight-medium);
+}
+
+/* ---------- Options ---------- */
+.product-wheel__values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.product-wheel__value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 3rem;
+  min-height: var(--control-md);
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-background);
+  font-size: var(--text-sm);
+  text-decoration: none;
+  transition: border-color var(--duration-short);
+}
+
+a.product-wheel__value:hover {
+  border-color: var(--color-foreground);
+}
+
+.product-wheel__value--unavailable {
+  border-color: transparent;
+  color: var(--color-foreground-muted);
+  text-decoration: line-through;
+}
+
+/* ---------- Dial ---------- */
+.product-wheel__control {
+  display: grid;
+  order: 2;
+  gap: var(--space-2);
+  justify-items: center;
+}
+
+/* One step rolls the ridges by a quarter of the dial; the script drags at the same rate. */
+.product-wheel__dial {
+  --dial-size: 14rem;
+  position: relative;
+  width: var(--dial-size);
+  height: var(--control-sm);
+  border-radius: 999px;
+  background-color: var(--color-button);
+  color: var(--color-button-text);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.product-wheel__dial::before {
+  content: "";
+  position: absolute;
+  inset: 0 var(--space-4);
+  background-image: linear-gradient(90deg, currentcolor 1px, transparent 1px);
+  background-position: calc(50% + var(--dial-size) / 32 - var(--flow) * var(--turn) * var(--dial-size) / 4) 50%;
+  background-size: calc(var(--dial-size) / 16) 40%;
+  background-repeat: repeat-x;
+  opacity: 0.55;
+  transition: --turn var(--duration-long) var(--ease-out);
+}
+
+/* Fixed marker the ridges roll past. */
+.product-wheel__dial::after {
+  content: "";
+  position: absolute;
+  inset-block: 22%;
+  inset-inline-start: calc(50% - 1.5px);
+  width: 3px;
+  border-radius: 999px;
+  background: currentcolor;
+}
+
+.product-wheel__dial[dragging]::before {
+  transition: none;
+}
+
+/* The native slider carries keyboard and screen reader support; the dial handles the pointer. */
+.product-wheel__range {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.product-wheel__dial:has(:focus-visible) {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 3px;
+}
+
+/* ---------- Tablet and desktop: details and controls sit over the wheel ---------- */
+@media (width >= 750px) {
+  .product-wheel__body {
+    grid-template: "details . ." auto ". . ." minmax(var(--space-7), 1fr) ". dial options" auto/minmax(0, 1fr) auto minmax(0, 1fr);
+    min-height: clamp(38rem, 54vw, 46rem);
+  }
+  .product-wheel__stage {
+    --radius: 47cqi;
+    --center-x: 33cqi;
+    --active-y: 38cqb;
+    --item-size: min(28cqi, 56cqb);
+    grid-area: 1/1/-1/-1;
+    height: auto;
+  }
+  .product-wheel__details,
+  .product-wheel__options,
+  .product-wheel__control {
+    order: 0;
+  }
+  /* Empty space around the text stays draggable. */
+  .product-wheel__details,
+  .product-wheel__options {
+    pointer-events: none;
+  }
+  .product-wheel__panel[active] :is(a, .price) {
+    pointer-events: auto;
+  }
+  .product-wheel__details {
+    grid-area: details;
+  }
+  /* The text column is a third of a tablet, so the name steps down to keep words whole. */
+  .product-wheel__title {
+    font-size: var(--display-sm);
+    line-height: 1.1;
+  }
+  .product-wheel__control {
+    grid-area: dial;
+    align-self: end;
+  }
+  .product-wheel__options {
+    grid-area: options;
+    place-self: end end;
+    width: min(100%, 17rem);
+  }
+  .product-wheel__options .product-wheel__panel {
+    align-self: end;
+  }
+}
+@media (width >= 1100px) {
+  .product-wheel__title {
+    font-size: min(var(--display-lg), 4.5rem);
+    line-height: 1;
+  }
+}
+/* Under a section heading, the product name steps down a size. */
+.product-wheel__heading ~ .product-wheel__body .product-wheel__title {
+  font-size: var(--display-sm);
+  line-height: 1.1;
+}

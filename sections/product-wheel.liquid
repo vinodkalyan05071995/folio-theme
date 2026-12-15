@@ -1,0 +1,257 @@
+{% render 'vite-tag' with '@styles/sections/section-product-wheel.scss' %}
+{% render 'vite-tag' with 'product-wheel.js' %}
+
+{%- liquid
+  assign collection = section.settings.collection | default: collections.all
+  assign count = collection.products.size | default: 0 | at_most: section.settings.products_to_show
+  assign placeholder_mode = false
+  if count == 0 and request.design_mode
+    assign placeholder_mode = true
+    assign count = section.settings.products_to_show
+  endif
+
+  assign title_tag = 'h3'
+  if section.settings.title == blank
+    assign title_tag = 'h2'
+  endif
+
+  comment
+    From six products the wheel is endless, so half of them start behind the first one.
+  endcomment
+  assign loop_from = 6
+  assign half = count | divided_by: 2
+  assign last = count | minus: 1
+  assign region_label = section.settings.title | default: collection.title | default: shop.name | strip_html | escape
+  assign sizes = '(min-width: 1440px) 24rem, (min-width: 750px) 28vw, 62vw'
+-%}
+
+{%- comment -%} Without products the placeholder wheel shows only in the editor, never to shoppers. {%- endcomment -%}
+{%- if count > 0 -%}
+  <div class="product-wheel section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+    <product-wheel class="product-wheel__inner page-width" role="region" aria-label="{{ region_label }}" {% if count >= loop_from %}endless{% endif %}>
+      {%- if section.settings.title != blank -%}
+        <h2 class="product-wheel__heading">{{ section.settings.title }}</h2>
+      {%- endif -%}
+
+      <div class="product-wheel__body">
+        <div class="product-wheel__stage" wheel-stage>
+          {%- for i in (0..last) -%}
+            {%- liquid
+              assign product = null
+              assign image = null
+              unless placeholder_mode
+                assign product = collection.products[i]
+                assign image = product.featured_media.preview_image
+              endunless
+
+              assign offset = i
+              if count >= loop_from and i > half
+                assign offset = i | minus: count
+              endif
+              assign distance = offset | abs
+              assign art = i | modulo: 4 | plus: 1
+              assign placeholder = 'product-apparel-' | append: art
+              assign eager = false
+              if section.index == 1 and i == 0
+                assign eager = true
+              endif
+              assign ratio = image.aspect_ratio | default: 1
+              assign label = product.title
+              if placeholder_mode
+                assign label = 'products.placeholder_title' | t
+              endif
+            -%}
+            <div
+              class="product-wheel__item"
+              wheel-item
+              item-label="{{ label | escape }}"
+              style="--offset: {{ offset }}; --ratio: {{ ratio }}; z-index: {{ count | minus: distance }};"
+              {% if i == 0 %}active{% else %}aria-hidden="true"{% endif %}
+            >
+              <div class="product-wheel__image">
+                {% render 'image', image: image, sizes: sizes, eager: eager, widths: '275, 375, 550, 750, 1100', placeholder: placeholder %}
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <div class="product-wheel__details">
+          {%- for i in (0..last) -%}
+            {%- liquid
+              assign product = null
+              unless placeholder_mode
+                assign product = collection.products[i]
+              endunless
+              assign position = i | plus: 1
+            -%}
+            <div class="product-wheel__panel" wheel-panel="{{ i }}" {% if i == 0 %}active{% endif %}>
+              {%- if count > 1 -%}
+                <p class="product-wheel__count">
+                  <span aria-hidden="true">{{ position }} / {{ count }}</span>
+                  <span class="visually-hidden">{{ 'sections.product_wheel.position' | t: index: position, count: count }}</span>
+                </p>
+              {%- endif -%}
+              {%- if product != blank -%}
+                <{{ title_tag }} class="product-wheel__title"><a class="link-plain" href="{{ product.url }}">{{ product.title }}</a></{{ title_tag }}>
+                <div class="product-wheel__price">
+                  {% render 'price', product: product, show_range: true %}
+                  {%- unless product.available -%}
+                    <span class="badge">{{ 'products.sold_out' | t }}</span>
+                  {%- endunless -%}
+                </div>
+                <a class="link product-wheel__link" href="{{ product.url }}" product-url="{{ product.url }}" quick-view-open wheel-link>
+                  {{- 'sections.product_wheel.view_details' | t -}}
+                  <span class="visually-hidden">: {{ product.title }}</span>
+                </a>
+              {%- else -%}
+                <{{ title_tag }} class="product-wheel__title">{{ 'products.placeholder_title' | t }}</{{ title_tag }}>
+                <div class="product-wheel__price"><div class="price"><span class="price__current">{{ 4900 | money }}</span></div></div>
+              {%- endif -%}
+            </div>
+          {%- endfor -%}
+        </div>
+
+        {%- if count > 1 -%}
+          <div class="product-wheel__control">
+            <div class="product-wheel__dial" wheel-dial>
+              <input
+                class="product-wheel__range"
+                type="range"
+                min="0"
+                max="{{ last }}"
+                step="1"
+                value="0"
+                autocomplete="off"
+                wheel-range
+                aria-label="{{ 'sections.product_wheel.choose' | t }}"
+              >
+            </div>
+            <p class="caption" aria-hidden="true">{{ 'sections.product_wheel.hint' | t }}</p>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.show_options and placeholder_mode == false -%}
+          <div class="product-wheel__options">
+            {%- for i in (0..last) -%}
+              {%- liquid
+                assign product = collection.products[i]
+                assign picked = null
+                for option in product.options_with_values
+                  if option.values.first.swatch == blank
+                    assign picked = option
+                    break
+                  endif
+                endfor
+              -%}
+              <div class="product-wheel__panel" wheel-panel="{{ i }}" {% if i == 0 %}active{% endif %}>
+                {%- if picked and product.has_only_default_variant == false -%}
+                  <p class="product-wheel__option-name" id="WheelOption-{{ section.id }}-{{ i }}">{{ picked.name }}</p>
+                  <ul class="product-wheel__values" role="list" aria-labelledby="WheelOption-{{ section.id }}-{{ i }}">
+                    {%- for value in picked.values -%}
+                      <li>
+                        {%- if value.available -%}
+                          {%- assign value_url = value.variant.url | default: product.url -%}
+                          <a class="product-wheel__value" href="{{ value_url }}" product-url="{{ value_url }}" quick-view-open>{{ value.name }}</a>
+                        {%- else -%}
+                          <span class="product-wheel__value product-wheel__value--unavailable">
+                            {{- value.name -}}
+                            <span class="visually-hidden">, {{ 'products.sold_out' | t }}</span>
+                          </span>
+                        {%- endif -%}
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+                {%- endif -%}
+              </div>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </product-wheel>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:sections.product_wheel.name",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:labels.collection",
+      "info": "t:sections.product_wheel.collection_info"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "t:labels.products_to_show",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "default": 7
+    },
+    {
+      "type": "checkbox",
+      "id": "show_options",
+      "label": "t:sections.product_wheel.show_options",
+      "info": "t:sections.product_wheel.show_options_info",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.product_wheel.name"
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

@@ -122,6 +122,12 @@
     "src": "frontend/entrypoints/product-recommendations.js",
     "isEntry": true
   },
+  "frontend/entrypoints/product-wheel.js": {
+    "file": "product-wheel.js",
+    "name": "product-wheel",
+    "src": "frontend/entrypoints/product-wheel.js",
+    "isEntry": true
+  },
   "frontend/entrypoints/quick-view.js": {
     "file": "quick-view.js",
     "name": "quick-view",
@@ -144,6 +150,15 @@
     "file": "scroll-rail.js",
     "name": "scroll-rail",
     "src": "frontend/entrypoints/scroll-rail.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
+  "frontend/entrypoints/shop-the-look.js": {
+    "file": "shop-the-look.js",
+    "name": "shop-the-look",
+    "src": "frontend/entrypoints/shop-the-look.js",
     "isEntry": true,
     "imports": [
       "frontend/entrypoints/theme.js"
@@ -347,6 +362,15 @@
     "src": "frontend/styles/sections/section-marquee.scss",
     "isEntry": true
   },
+  "frontend/styles/sections/section-product-wheel.scss": {
+    "file": "section-product-wheel.css",
+    "name": "section-product-wheel",
+    "names": [
+      "section-product-wheel.css"
+    ],
+    "src": "frontend/styles/sections/section-product-wheel.scss",
+    "isEntry": true
+  },
   "frontend/styles/sections/section-product.scss": {
     "file": "section-product.css",
     "name": "section-product",
@@ -372,6 +396,15 @@
       "section-search.css"
     ],
     "src": "frontend/styles/sections/section-search.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-shop-the-look.scss": {
+    "file": "section-shop-the-look.css",
+    "name": "section-shop-the-look",
+    "names": [
+      "section-shop-the-look.css"
+    ],
+    "src": "frontend/styles/sections/section-shop-the-look.scss",
     "isEntry": true
   },
   "frontend/styles/sections/section-shoppable-image.scss": {

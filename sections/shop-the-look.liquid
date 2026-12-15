@@ -1,0 +1,375 @@
+{% render 'vite-tag' with '@styles/sections/section-shop-the-look.scss' %}
+{% render 'vite-tag' with 'shop-the-look.js' %}
+
+{%- liquid
+  assign looks = section.blocks | where: 'type', 'look'
+  assign count = looks.size
+  assign look_tag = 'h3'
+  if section.settings.title == blank
+    assign look_tag = 'h2'
+  endif
+  assign style_mobile = section.settings.style_mobile
+  assign style_desktop = section.settings.style_desktop
+  # One look has no line to stand in, so center it.
+  if count < 2
+    assign style_mobile = 'ring'
+    assign style_desktop = 'ring'
+  endif
+  assign region_label = section.settings.title | default: shop.name | strip_html | escape
+  assign sizes = '(min-width: 1100px) 28vw, (min-width: 750px) 40vw, 70vw'
+-%}
+
+<div class="runway section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  <shop-the-look
+    class="runway__inner page-width runway--mobile-{{ style_mobile }} runway--desktop-{{ style_desktop }} runway--{{ section.settings.height }}"
+    style="--look-count: {{ count | at_least: 1 }};"
+    role="region"
+    aria-label="{{ region_label }}"
+  >
+    {%- if section.settings.title != blank or section.settings.text != blank -%}
+      <div class="runway__head">
+        {%- if section.settings.title != blank -%}
+          <h2>{{ section.settings.title }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="text-muted">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if count > 0 -%}
+      <div class="runway__body">
+        <div class="runway__show">
+          <div class="runway__stage" look-stage>
+            {%- assign look_index = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type != 'look' -%}{%- continue -%}{%- endif -%}
+              {%- liquid
+                assign image = block.settings.image
+                assign ratio = image.aspect_ratio | default: 0.6667
+                assign art = look_index | modulo: 4 | plus: 1
+                assign placeholder = 'product-apparel-' | append: art
+                assign eager = false
+                if section.index == 1 and look_index == 0
+                  assign eager = true
+                endif
+              -%}
+              <div
+                class="look"
+                look-item="{{ look_index }}"
+                style="--look-turn: {{ look_index }}; --look-slot: {{ look_index }}; --ratio: {{ ratio }};"
+                {% if look_index == 0 %}active{% else %}aria-hidden="true"{% endif %}
+                {{ block.shopify_attributes }}
+              >
+                <div class="look__image">
+                  {% render 'image', image: image, sizes: sizes, eager: eager, placeholder: placeholder %}
+                </div>
+                {%- for piece in section.blocks offset: forloop.index -%}
+                  {%- if piece.type == 'look' -%}{%- break -%}{%- endif -%}
+                  {%- assign product = piece.settings.product -%}
+                  {%- if product == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+                  <a
+                    class="look__pin"
+                    style="--pin-x: {{ piece.settings.horizontal }}%; --pin-y: {{ piece.settings.vertical }}%;"
+                    {% if product != blank %}
+                      href="{{ product.url }}"
+                      product-url="{{ product.url }}"
+                      quick-view-open
+                    {% else %}
+                      role="link"
+                      aria-disabled="true"
+                    {% endif %}
+                  >
+                    <span class="look__dot"></span>
+                    <span class="look__label">
+                      {%- if product != blank -%}{{ product.title }}{%- else -%}{{ 'products.placeholder_title' | t }}{%- endif -%}
+                    </span>
+                  </a>
+                {%- endfor -%}
+              </div>
+              {%- assign look_index = look_index | plus: 1 -%}
+            {%- endfor -%}
+          </div>
+
+          {%- if count > 1 -%}
+            <div class="runway__nav">
+              <button class="icon-button runway__arrow" type="button" look-prev aria-label="{{ 'accessibility.previous' | t }}">
+                {%- render 'icon', name: 'arrow-left' -%}
+              </button>
+              <ol class="runway__steps" role="list" aria-label="{{ 'sections.shop_the_look.choose' | t }}">
+                {%- for look in looks -%}
+                  {%- capture fallback -%}{{ 'sections.shop_the_look.look_n' | t: index: forloop.index }}{%- endcapture -%}
+                  <li class="runway__step">
+                    <button
+                      class="runway__stop"
+                      type="button"
+                      look-step="{{ forloop.index0 }}"
+                      {% if forloop.first %}
+                        aria-current="true"
+                      {% endif %}
+                    >
+                      <span class="runway__stop-label">{{ look.settings.name | default: fallback }}</span>
+                    </button>
+                  </li>
+                {%- endfor -%}
+              </ol>
+              <button
+                class="icon-button runway__play"
+                type="button"
+                look-play
+                label-play="{{ 'sections.shop_the_look.play' | t }}"
+                label-pause="{{ 'sections.shop_the_look.pause' | t }}"
+                aria-label="{{ 'sections.shop_the_look.play' | t }}"
+              >
+                <span icon-play>{% render 'icon', name: 'play' %}</span>
+                <span icon-pause hidden>{% render 'icon', name: 'pause' %}</span>
+              </button>
+              <button class="icon-button runway__arrow" type="button" look-next aria-label="{{ 'accessibility.next' | t }}">
+                {%- render 'icon', name: 'arrow-right' -%}
+              </button>
+            </div>
+          {%- endif -%}
+        </div>
+
+        <div class="runway__panels color-{{ section.settings.card_color_scheme }}">
+          {%- assign look_index = 0 -%}
+          {%- for block in section.blocks -%}
+            {%- if block.type != 'look' -%}{%- continue -%}{%- endif -%}
+            {%- liquid
+              assign pieces = 0
+              assign buyable = 0
+              assign total = 0
+              for piece in section.blocks offset: forloop.index
+                if piece.type == 'look'
+                  break
+                endif
+                assign product = piece.settings.product
+                if product != blank or request.design_mode
+                  assign pieces = pieces | plus: 1
+                endif
+                if product.available and product.requires_selling_plan == false
+                  assign buyable = buyable | plus: 1
+                  assign total = total | plus: product.selected_or_first_available_variant.price
+                endif
+              endfor
+              assign number = look_index | plus: 1
+              assign line = 0
+            -%}
+            {%- capture fallback -%}{{ 'sections.shop_the_look.look_n' | t: index: number }}{%- endcapture -%}
+            <form
+              class="runway__panel"
+              method="post"
+              look-panel="{{ look_index }}"
+              {% if look_index == 0 %}active{% endif %}
+            >
+              <div class="runway__panel-head">
+                <{{ look_tag }} class="runway__name">{{ block.settings.name | default: fallback }}</{{ look_tag }}>
+                {%- if pieces > 0 -%}
+                  <p class="caption">{{ 'sections.shop_the_look.pieces' | t: count: pieces }}</p>
+                {%- endif -%}
+              </div>
+
+              {%- if pieces > 0 -%}
+                <ul class="runway__pieces" role="list">
+                  {%- for piece in section.blocks offset: forloop.index -%}
+                    {%- if piece.type == 'look' -%}{%- break -%}{%- endif -%}
+                    {%- assign product = piece.settings.product -%}
+                    {%- if product == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
+                    {%- liquid
+                      assign art = forloop.index0 | modulo: 4 | plus: 1
+                      assign variant = product.selected_or_first_available_variant
+                      assign can_add = false
+                      if product.available and product.requires_selling_plan == false
+                        assign can_add = true
+                      endif
+                    -%}
+                    <li class="piece" look-piece look-index="{{ look_index }}" {{ piece.shopify_attributes }}>
+                      <div class="piece__media media">
+                        {%- if product.featured_media -%}
+                          {% render 'image', image: product.featured_media.preview_image, sizes: '5rem', widths: '100, 200, 300', alt: '' %}
+                        {%- else -%}
+                          {{ 'product-apparel-' | append: art | placeholder_svg_tag: 'placeholder-svg' }}
+                        {%- endif -%}
+                      </div>
+                      <div class="piece__info">
+                        <p class="piece__title">
+                          {%- if product != blank -%}
+                            <a class="link-plain" href="{{ product.url }}" product-url="{{ product.url }}" quick-view-open>{{ product.title }}</a>
+                          {%- else -%}
+                            {{ 'products.placeholder_title' | t }}
+                          {%- endif -%}
+                        </p>
+                        <div piece-price>
+                          {%- if product != blank -%}
+                            {% render 'price', product: product, variant: variant %}
+                          {%- else -%}
+                            <div class="price"><span class="price__current">{{ 4900 | money }}</span></div>
+                          {%- endif -%}
+                        </div>
+                        {%- if product != blank and product.available == false -%}
+                          <p class="caption">{{ 'products.sold_out' | t }}</p>
+                        {%- endif -%}
+                        {%- if can_add -%}
+                          {%- if product.has_only_default_variant -%}
+                            <input type="hidden" name="items[{{ line }}][id]" value="{{ variant.id }}" price="{{ variant.price }}" piece-variant>
+                          {%- else -%}
+                            <select
+                              class="select piece__select"
+                              name="items[{{ line }}][id]"
+                              aria-label="{{ 'sections.shop_the_look.option_for' | t: title: product.title | escape }}"
+                              autocomplete="off"
+                              piece-variant
+                            >
+                              {%- for option_variant in product.variants -%}
+                                {%- capture price_html -%}{% render 'price', product: product, variant: option_variant %}{%- endcapture -%}
+                                <option
+                                  value="{{ option_variant.id }}"
+                                  price="{{ option_variant.price }}"
+                                  price-html="{{ price_html | strip | escape }}"
+                                  {% if option_variant.id == variant.id %}
+                                    selected
+                                  {% endif %}
+                                  {% unless option_variant.available %}
+                                    disabled
+                                  {% endunless %}
+                                >
+                                  {{- option_variant.title | escape -}}
+                                  {%- unless option_variant.available %} ({{ 'products.sold_out' | t }}){% endunless -%}
+                                </option>
+                              {%- endfor -%}
+                            </select>
+                          {%- endif -%}
+                          <input type="hidden" name="items[{{ line }}][quantity]" value="1">
+                          {%- assign line = line | plus: 1 -%}
+                        {%- endif -%}
+                      </div>
+                      {%- if can_add -%}
+                        <button class="icon-button piece__add" type="button" piece-add aria-label="{{ 'sections.shop_the_look.add_piece' | t: title: product.title | escape }}">
+                          {%- render 'icon', name: 'plus' -%}
+                        </button>
+                      {%- endif -%}
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- endif -%}
+
+              {%- if buyable > 0 -%}
+                <div class="runway__foot">
+                  <p class="runway__total">
+                    <span>{{ 'sections.shop_the_look.total' | t }}</span>
+                    <span look-total>{{ total | money }}</span>
+                  </p>
+                  {%- comment -%} The address sits on the button: Shopify's analytics expects one product per cart form. {%- endcomment -%}
+                  <button class="button button--full" type="submit" formaction="{{ routes.cart_add_url }}" look-add>
+                    <span class="button__label">{{ 'sections.shop_the_look.add_all' | t }}</span>
+                  </button>
+                  <p class="field__error" role="alert" look-error hidden></p>
+                </div>
+              {%- endif -%}
+            </form>
+            {%- assign look_index = look_index | plus: 1 -%}
+          {%- endfor -%}
+        </div>
+      </div>
+      <p class="visually-hidden" role="status" look-status></p>
+      <script type="application/json" money-format>
+        {{ shop.money_format | json }}
+      </script>
+    {%- endif -%}
+  </shop-the-look>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.shop_the_look.name",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "t:labels.header_content" },
+    { "type": "text", "id": "title", "label": "t:labels.title", "default": "Shop the look" },
+    { "type": "richtext", "id": "text", "label": "t:labels.text", "default": "<p>Choose a look to see every piece in it.</p>" },
+    { "type": "header", "content": "t:sections.shop_the_look.header_layout" },
+    {
+      "type": "select",
+      "id": "style_desktop",
+      "label": "t:sections.shop_the_look.style_desktop",
+      "options": [
+        { "value": "ring", "label": "t:sections.shop_the_look.style_ring" },
+        { "value": "catwalk", "label": "t:sections.shop_the_look.style_catwalk" },
+        { "value": "queue", "label": "t:sections.shop_the_look.style_queue" }
+      ],
+      "default": "ring"
+    },
+    {
+      "type": "select",
+      "id": "style_mobile",
+      "label": "t:sections.shop_the_look.style_mobile",
+      "info": "t:sections.shop_the_look.style_mobile_info",
+      "options": [
+        { "value": "ring", "label": "t:sections.shop_the_look.style_ring" },
+        { "value": "catwalk", "label": "t:sections.shop_the_look.style_catwalk" },
+        { "value": "queue", "label": "t:sections.shop_the_look.style_queue" }
+      ],
+      "default": "catwalk"
+    },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "t:sections.shop_the_look.height",
+      "options": [
+        { "value": "medium", "label": "t:options.medium" },
+        { "value": "large", "label": "t:options.large" },
+        { "value": "screen", "label": "t:sections.shop_the_look.height_screen" }
+      ],
+      "default": "large"
+    },
+    { "type": "header", "content": "t:labels.header_colors" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-1" },
+    { "type": "color_scheme", "id": "card_color_scheme", "label": "t:sections.slideshow.card_color_scheme", "default": "scheme-2" },
+    { "type": "header", "content": "t:labels.header_spacing" },
+    { "type": "range", "id": "padding_top", "label": "t:labels.padding_top", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 },
+    { "type": "range", "id": "padding_bottom", "label": "t:labels.padding_bottom", "min": 0, "max": 160, "step": 4, "unit": "px", "default": 96 }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "t:sections.shop_the_look.look",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "t:labels.image", "info": "t:sections.shop_the_look.image_info" },
+        { "type": "text", "id": "name", "label": "t:sections.shop_the_look.look_name" }
+      ]
+    },
+    {
+      "type": "piece",
+      "name": "t:sections.shop_the_look.piece",
+      "settings": [
+        { "type": "product", "id": "product", "label": "t:labels.product", "info": "t:sections.shop_the_look.piece_info" },
+        { "type": "range", "id": "horizontal", "label": "t:sections.shoppable_image.horizontal", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 50 },
+        { "type": "range", "id": "vertical", "label": "t:sections.shoppable_image.vertical", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 30 }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.shop_the_look.name",
+      "blocks": [
+        { "type": "look" },
+        { "type": "piece", "settings": { "vertical": 30 } },
+        { "type": "piece", "settings": { "vertical": 65 } },
+        { "type": "look" },
+        { "type": "piece", "settings": { "vertical": 30 } },
+        { "type": "piece", "settings": { "vertical": 65 } },
+        { "type": "look" },
+        { "type": "piece", "settings": { "vertical": 30 } },
+        { "type": "piece", "settings": { "vertical": 65 } },
+        { "type": "look" },
+        { "type": "piece", "settings": { "vertical": 30 } },
+        { "type": "piece", "settings": { "vertical": 65 } },
+        { "type": "look" },
+        { "type": "piece", "settings": { "vertical": 30 } },
+        { "type": "piece", "settings": { "vertical": 65 } }
+      ]
+    }
+  ],
+  "disabled_on": { "groups": ["header", "footer"] }
+}
+{% endschema %}

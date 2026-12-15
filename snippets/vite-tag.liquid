@@ -38,12 +38,16 @@
   <script src="{{ 'product-info.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/entrypoints/product-recommendations.js" or path == "product-recommendations.js" %}
   <script src="{{ 'product-recommendations.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
+{% elsif path == "/frontend/entrypoints/product-wheel.js" or path == "product-wheel.js" %}
+  <script src="{{ 'product-wheel.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/entrypoints/quick-view.js" or path == "quick-view.js" %}
   <script src="{{ 'quick-view.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/entrypoints/recently-viewed.js" or path == "recently-viewed.js" %}
   <script src="{{ 'recently-viewed.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/entrypoints/scroll-rail.js" or path == "scroll-rail.js" %}
   <script src="{{ 'scroll-rail.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
+{% elsif path == "/frontend/entrypoints/shop-the-look.js" or path == "shop-the-look.js" %}
+  <script src="{{ 'shop-the-look.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/entrypoints/shoppable-image.js" or path == "shoppable-image.js" %}
   <script src="{{ 'shoppable-image.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/entrypoints/slideshow.js" or path == "slideshow.js" %}
@@ -90,12 +94,16 @@
   {{ 'section-list-collections.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-marquee.scss" or path == "../styles/sections/section-marquee.scss" %}
   {{ 'section-marquee.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
+{% elsif path == "/frontend/styles/sections/section-product-wheel.scss" or path == "../styles/sections/section-product-wheel.scss" %}
+  {{ 'section-product-wheel.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-product.scss" or path == "../styles/sections/section-product.scss" %}
   {{ 'section-product.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-scrolling-gallery.scss" or path == "../styles/sections/section-scrolling-gallery.scss" %}
   {{ 'section-scrolling-gallery.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-search.scss" or path == "../styles/sections/section-search.scss" %}
   {{ 'section-search.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
+{% elsif path == "/frontend/styles/sections/section-shop-the-look.scss" or path == "../styles/sections/section-shop-the-look.scss" %}
+  {{ 'section-shop-the-look.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-shoppable-image.scss" or path == "../styles/sections/section-shoppable-image.scss" %}
   {{ 'section-shoppable-image.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-slideshow.scss" or path == "../styles/sections/section-slideshow.scss" %}

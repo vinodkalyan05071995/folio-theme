@@ -26,7 +26,8 @@
 
 <div class="price{% if on_sale %} price--on-sale{% endif %} {{ class }}" price>
   {%- if show_range and product.price_varies -%}
-    <span class="price__current">{{ 'products.price.from_html' | t: price: product.price_min | money }}</span>
+    {%- assign price_min = product.price_min | money -%}
+    <span class="price__current">{{ 'products.price.from_html' | t: price: price_min }}</span>
   {%- else -%}
     <span class="visually-hidden">
       {%- if on_sale -%}{{ 'products.price.sale' | t }}{%- else -%}{{ 'products.price.regular' | t }}{%- endif -%}

@@ -241,6 +241,26 @@
       "pause": "Pause slideshow",
       "play": "Play slideshow"
     },
+    "shop_the_look": {
+      "choose": "Choose a look",
+      "look_n": "Look {{ index }}",
+      "pieces": {
+        "one": "{{ count }} piece",
+        "other": "{{ count }} pieces"
+      },
+      "option_for": "Option for {{ title }}",
+      "add_piece": "Add {{ title }} to cart",
+      "total": "Total",
+      "add_all": "Add full look to cart",
+      "play": "Play looks",
+      "pause": "Pause looks"
+    },
+    "product_wheel": {
+      "choose": "Choose a product",
+      "hint": "Drag to turn",
+      "position": "Product {{ index }} of {{ count }}",
+      "view_details": "View details"
+    },
     "scrolling_gallery": {
       "carousel": "Gallery",
       "slide": "Slide",

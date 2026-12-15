@@ -32,6 +32,27 @@ function debounce(fn, wait = 250) {
 function prefersReducedMotion() {
 	return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
+/** Minimal money formatter for prices worked out in the browser. */
+function formatMoney(cents, format) {
+	const value = Number(cents) / 100;
+	const pattern = /\{\{\s*(\w+)\s*\}\}/;
+	const match = format.match(pattern);
+	const key = match ? match[1] : "amount";
+	const withDelimiters = (decimals, thousands, decimal) => {
+		const fixed = value.toFixed(decimals).split(".");
+		const whole = fixed[0].replace(/\B(?=(\d{3})+(?!\d))/g, thousands);
+		return fixed[1] ? `${whole}${decimal}${fixed[1]}` : whole;
+	};
+	const formats = {
+		amount: () => withDelimiters(2, ",", "."),
+		amount_no_decimals: () => withDelimiters(0, ",", "."),
+		amount_with_comma_separator: () => withDelimiters(2, ".", ","),
+		amount_no_decimals_with_comma_separator: () => withDelimiters(0, ".", ","),
+		amount_with_apostrophe_separator: () => withDelimiters(2, "'", "."),
+		amount_with_space_separator: () => withDelimiters(2, " ", ",")
+	};
+	return format.replace(pattern, (formats[key] || formats.amount)());
+}
 /** Lets mouse users drag a scroll-snap track. Touch and trackpads already swipe natively. */
 function dragToScroll(track) {
 	let startX = 0;
@@ -287,4 +308,4 @@ function measureHeader() {
 measureHeader();
 window.addEventListener("resize", debounce(measureHeader, 150));
 document.addEventListener("shopify:section:load", measureHeader);
-export { EVENTS, announce, cart, closeDialog, debounce, dragToScroll, emit, fetchSections, on, openDialog, prefersReducedMotion, registerCartSection, routeUrl, strings };
+export { EVENTS, announce, cart, closeDialog, debounce, dragToScroll, emit, fetchSections, formatMoney, on, openDialog, prefersReducedMotion, registerCartSection, routeUrl, strings };
