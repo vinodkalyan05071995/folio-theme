@@ -77,9 +77,10 @@
   .comparison__card::after {
     content: '';
     position: absolute;
-    inset: 0 0 0 auto;
+    inset-block: 0;
+    inset-inline: auto 0;
     width: var(--space-8);
-    background: linear-gradient(to right, transparent, var(--color-surface));
+    background: linear-gradient(calc(90deg * var(--flow)), transparent, var(--color-surface));
     opacity: 0;
     pointer-events: none;
     animation: comparison-fade linear both;

@@ -130,7 +130,7 @@
     --star-fill: calc(var(--rating) / 5 * 100%);
     font-size: var(--text-lg);
     letter-spacing: 0.03em;
-    background: linear-gradient(90deg, var(--color-foreground) var(--star-fill), var(--color-border) var(--star-fill));
+    background: linear-gradient(calc(90deg * var(--flow)), var(--color-foreground) var(--star-fill), var(--color-border) var(--star-fill));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

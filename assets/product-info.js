@@ -258,7 +258,8 @@ var ProductGallery = class extends HTMLElement {
 		if (!this.isCarousel) return;
 		if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
 			event.preventDefault();
-			this.#step(event.key === "ArrowLeft" ? -1 : 1);
+			const rtl = getComputedStyle(this.track).direction === "rtl" ? -1 : 1;
+			this.#step((event.key === "ArrowLeft" ? -1 : 1) * rtl);
 		}
 	};
 	#syncControls() {
