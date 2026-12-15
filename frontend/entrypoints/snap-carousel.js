@@ -66,6 +66,17 @@ class SnapCarousel extends HTMLElement {
       if (i === this.#index) dot.setAttribute('aria-current', 'true');
       else dot.removeAttribute('aria-current');
     });
+    this.#revealDot();
+  }
+
+  /** Keeps the current dot in view when the pagination itself scrolls, without moving the page. */
+  #revealDot() {
+    const strip = this.querySelector('[carousel-dots]');
+    const dot = this.dots[this.#index];
+    if (!strip || !dot || strip.scrollWidth <= strip.clientWidth) return;
+    const inset = (strip.clientWidth - dot.offsetWidth) / 2;
+    const left = strip.scrollLeft + dot.getBoundingClientRect().left - strip.getBoundingClientRect().left - inset;
+    strip.scrollTo({ left, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }
 
   #onBlockSelect = (event) => {

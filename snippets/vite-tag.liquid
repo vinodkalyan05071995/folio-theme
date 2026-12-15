@@ -110,4 +110,6 @@
   {{ 'section-slideshow.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-spread.scss" or path == "../styles/sections/section-spread.scss" %}
   {{ 'section-spread.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
+{% elsif path == "/frontend/styles/sections/section-timeline.scss" or path == "../styles/sections/section-timeline.scss" %}
+  {{ 'section-timeline.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% endif %}

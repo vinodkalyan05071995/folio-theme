@@ -241,6 +241,11 @@
       "pause": "Pause slideshow",
       "play": "Play slideshow"
     },
+    "timeline": {
+      "carousel": "Timeline",
+      "choose": "Choose a milestone",
+      "milestone_n": "Milestone {{ index }} of {{ count }}"
+    },
     "shop_the_look": {
       "choose": "Choose a look",
       "look_n": "Look {{ index }}",

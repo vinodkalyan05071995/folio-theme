@@ -1,130 +1,107 @@
-{% render 'vite-tag' with 'scroll-rail.js' %}
+{% render 'vite-tag' with '@styles/sections/section-timeline.scss' %}
+{% render 'vite-tag' with 'snap-carousel.js' %}
 
 {%- liquid
   assign item_tag = 'h3'
   if section.settings.title == blank
     assign item_tag = 'h2'
   endif
+  assign count = section.blocks.size
+  assign region_label = section.settings.title | default: shop.name | strip_html | escape
 -%}
 
 <div class="timeline section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
-  <scroll-rail class="timeline__inner page-width">
-    {%- if section.settings.title != blank or section.settings.text != blank -%}
-      <div class="section-heading">
-        <div class="section-heading__text">
-          {%- if section.settings.title != blank -%}
-            <h2>{{ section.settings.title }}</h2>
-          {%- endif -%}
-          {%- if section.settings.text != blank -%}
-            <div class="lede text-muted">{{ section.settings.text }}</div>
-          {%- endif -%}
-        </div>
-      </div>
-    {%- endif -%}
-    <ol class="timeline__list" role="list" rail-track tabindex="0" aria-label="{{ section.settings.title | default: shop.name | escape }}">
-      {%- for block in section.blocks -%}
-        <li class="timeline__item color-{{ block.settings.color_scheme }}" rail-item {{ block.shopify_attributes }}>
-          {%- if block.settings.label != blank -%}
-            <p class="timeline__label">{{ block.settings.label }}</p>
-          {%- endif -%}
-          {%- if block.settings.image != blank -%}
-            <div class="timeline__media media media--ratio" style="--ratio: 4 / 3;">
-              {% render 'image', image: block.settings.image, sizes: '(min-width: 1100px) 30vw, (min-width: 750px) 44vw, 80vw', widths: '375, 550, 750, 1100' %}
-            </div>
-          {%- endif -%}
-          <div class="timeline__text">
-            {%- if block.settings.title != blank -%}
-              <{{ item_tag }} class="timeline__title">{{ block.settings.title }}</{{ item_tag }}>
+  <snap-carousel class="timeline__inner page-width" role="region" aria-roledescription="{{ 'sections.timeline.carousel' | t }}" aria-label="{{ region_label }}">
+    {%- if section.settings.title != blank or section.settings.text != blank or count > 1 -%}
+      <div class="timeline__head">
+        {%- if section.settings.title != blank or section.settings.text != blank -%}
+          <div class="timeline__intro">
+            {%- if section.settings.title != blank -%}
+              <h2>{{ section.settings.title }}</h2>
             {%- endif -%}
-            {%- if block.settings.text != blank -%}
-              <div class="timeline__body">{{ block.settings.text }}</div>
+            {%- if section.settings.text != blank -%}
+              <div class="lede text-muted">{{ section.settings.text }}</div>
             {%- endif -%}
           </div>
-        </li>
-      {%- endfor -%}
-    </ol>
-  </scroll-rail>
+        {%- endif -%}
+        {%- if count > 1 -%}
+          <div class="timeline__buttons">
+            <button class="icon-button timeline__button" type="button" carousel-prev aria-controls="Timeline-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}" aria-disabled="true">
+              {%- render 'icon', name: 'arrow-left' -%}
+            </button>
+            <button class="icon-button timeline__button" type="button" carousel-next aria-controls="Timeline-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
+              {%- render 'icon', name: 'arrow-right' -%}
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if count > 1 -%}
+      <ol class="timeline__axis" role="list" carousel-dots aria-label="{{ 'sections.timeline.choose' | t }}">
+        {%- for block in section.blocks -%}
+          <li class="timeline__step">
+            <button
+              class="timeline__stop"
+              type="button"
+              carousel-dot="{{ forloop.index0 }}"
+              aria-controls="Timeline-{{ section.id }}"
+              {% if forloop.first %}
+                aria-current="true"
+              {% endif %}
+            >
+              <span class="timeline__node"></span>
+              <span class="timeline__stop-label">{{ block.settings.label | default: block.settings.title | default: forloop.index }}</span>
+            </button>
+          </li>
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
+
+    {%- if count > 0 -%}
+      <ol class="timeline__track" id="Timeline-{{ section.id }}" role="list" carousel-track tabindex="0" aria-label="{{ region_label }}">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign idx = forloop.index0 | modulo: 3 | plus: 1
+            assign placeholder = 'hero-apparel-' | append: idx
+            assign eager = false
+            if forloop.first and section.index == 1
+              assign eager = true
+            endif
+
+            assign label_class = 'timeline__label'
+            assign label_number = block.settings.label | plus: 0 | append: ''
+            if block.settings.label.size <= 4 and label_number == block.settings.label
+              assign label_class = 'timeline__label timeline__label--year'
+            elsif block.settings.label.size <= 8
+              assign label_class = 'timeline__label timeline__label--short'
+            endif
+          -%}
+          <li class="timeline__milestone" carousel-item aria-label="{{ 'sections.timeline.milestone_n' | t: index: forloop.index, count: count }}" {{ block.shopify_attributes }}>
+            <div class="timeline__media media">
+              {% render 'image', image: block.settings.image, sizes: '(min-width: 1100px) 56vw, (min-width: 750px) 48vw, 100vw', eager: eager, placeholder: placeholder %}
+            </div>
+            <div class="timeline__panel color-{{ block.settings.color_scheme }}">
+              {%- if block.settings.label != blank -%}
+                <p class="{{ label_class }}">{{ block.settings.label }}</p>
+              {%- endif -%}
+              {%- if block.settings.title != blank or block.settings.text != blank -%}
+                <div class="timeline__text">
+                  {%- if block.settings.title != blank -%}
+                    <{{ item_tag }} class="display-sm">{{ block.settings.title }}</{{ item_tag }}>
+                  {%- endif -%}
+                  {%- if block.settings.text != blank -%}
+                    <div class="rte">{{ block.settings.text }}</div>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
+  </snap-carousel>
 </div>
-
-{% stylesheet %}
-  .timeline__inner {
-    display: block;
-  }
-
-  /* A snap rail read in order: it bleeds to the page edge so the next step peeks in.
-     Two classes so the ol[role="list"] reset does not strip the padding. */
-  .timeline .timeline__list {
-    --rail-cols: 1.25;
-
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: calc((100% - (var(--rail-cols) - 1) * var(--gutter)) / var(--rail-cols));
-    gap: var(--gutter);
-    margin-inline: calc(-1 * var(--page-margin));
-    padding-inline: var(--page-margin);
-    padding-block-end: var(--space-2);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--page-margin);
-    scrollbar-width: none;
-  }
-
-  .timeline .timeline__list:focus-visible {
-    outline-offset: -2px;
-  }
-
-  .timeline__item {
-    display: grid;
-    gap: var(--space-4);
-    align-content: start;
-    min-width: 0;
-    padding: var(--space-5);
-    border-radius: var(--radius-lg);
-    background: var(--color-background);
-    color: var(--color-foreground);
-    scroll-snap-align: start;
-  }
-
-  .timeline__label {
-    font-family: var(--font-display-family);
-    font-weight: var(--font-display-weight);
-    font-size: var(--display-md);
-    letter-spacing: var(--font-display-tracking);
-    line-height: 0.95;
-    overflow-wrap: anywhere;
-  }
-
-  .timeline__text {
-    display: grid;
-    gap: var(--space-2);
-  }
-
-  .timeline__title {
-    font-family: var(--font-body-family);
-    font-size: var(--text-lg);
-    font-weight: var(--font-body-weight-bold);
-    letter-spacing: 0;
-    line-height: 1.3;
-    overflow-wrap: anywhere;
-  }
-
-  .timeline__body {
-    color: var(--color-foreground-muted);
-  }
-
-  @media (min-width: 750px) {
-    .timeline .timeline__list {
-      --rail-cols: 2.25;
-    }
-  }
-
-  @media (min-width: 1100px) {
-    .timeline .timeline__list {
-      --rail-cols: 3;
-    }
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
@@ -243,9 +220,17 @@
         {
           "type": "milestone",
           "settings": {
-            "label": "2024",
+            "label": "2023",
             "title": "A home of our own",
             "color_scheme": "scheme-6"
+          }
+        },
+        {
+          "type": "milestone",
+          "settings": {
+            "label": "2025",
+            "title": "What comes next",
+            "color_scheme": "scheme-7"
           }
         }
       ]

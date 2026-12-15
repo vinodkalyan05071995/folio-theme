@@ -433,5 +433,14 @@
     ],
     "src": "frontend/styles/sections/section-spread.scss",
     "isEntry": true
+  },
+  "frontend/styles/sections/section-timeline.scss": {
+    "file": "section-timeline.css",
+    "name": "section-timeline",
+    "names": [
+      "section-timeline.css"
+    ],
+    "src": "frontend/styles/sections/section-timeline.scss",
+    "isEntry": true
   }
 }

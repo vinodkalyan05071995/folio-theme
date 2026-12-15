@@ -1,0 +1,253 @@
+/* Timeline: a chronological axis drives a stage of milestones. Each milestone pairs an
+   image tile with a color tile that carries the date at poster size. */
+
+.timeline__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.timeline__head {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-5);
+}
+
+.timeline__intro {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* Arrows are hidden on phones, where swipe and the axis do the job. */
+.timeline__buttons {
+  display: none;
+  flex: none;
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+
+.timeline__button {
+  border: 1px solid var(--color-border);
+}
+
+.timeline__button[aria-disabled='true'] {
+  opacity: 0.55;
+  border-color: transparent;
+  color: var(--color-foreground-muted);
+  cursor: not-allowed;
+}
+
+.timeline__button[aria-disabled='true']:hover {
+  background: transparent;
+}
+
+/* ---------- Axis ---------- */
+
+/* Bleeds to the page edge so a long history scrolls off it.
+   Doubled selector outranks the list reset in base.css. */
+.timeline__axis.timeline__axis {
+  display: flex;
+  margin-inline: calc(-1 * var(--page-margin));
+  padding: var(--space-1) var(--page-margin);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.timeline__axis::-webkit-scrollbar {
+  display: none;
+}
+
+.timeline__step {
+  --node-size: 1rem;
+
+  position: relative;
+  flex: 1 0 auto;
+  min-width: 5rem;
+}
+
+/* The line ends on the last milestone. */
+.timeline__step:last-child {
+  flex-grow: 0;
+  min-width: 0;
+}
+
+.timeline__step:not(:last-child)::before,
+.timeline__step:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(var(--space-2) + var(--node-size) / 2 - 1px);
+  height: 2px;
+  background: var(--color-hairline);
+}
+
+.timeline__step:not(:last-child)::after {
+  background: var(--color-foreground);
+  transform: scaleX(0);
+  transform-origin: var(--flow-start) center;
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+
+.timeline__step:not(:last-child):has(~ .timeline__step > [aria-current])::after {
+  transform: scaleX(1);
+}
+
+.timeline__stop {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding-block: var(--space-2);
+  padding-inline-end: var(--space-5);
+  border-radius: var(--radius-sm);
+  color: var(--color-foreground-muted);
+  text-align: start;
+  transition: color var(--duration-short);
+}
+
+.timeline__step:last-child .timeline__stop {
+  padding-inline-end: 0;
+}
+
+.timeline__stop:hover,
+.timeline__stop[aria-current] {
+  color: var(--color-foreground);
+}
+
+.timeline__node {
+  width: var(--node-size);
+  height: var(--node-size);
+  border: 2px solid currentcolor;
+  border-radius: 50%;
+  background: var(--color-background);
+  transition: background-color var(--duration-short), border-color var(--duration-short);
+}
+
+/* Milestones already passed are solid; the current one is a ring around a dot. */
+.timeline__step:has(~ .timeline__step > [aria-current]) .timeline__node {
+  border-color: var(--color-foreground);
+  background: var(--color-foreground);
+}
+
+.timeline__stop[aria-current] .timeline__node {
+  background: var(--color-foreground);
+  box-shadow: inset 0 0 0 2px var(--color-background);
+}
+
+.timeline__stop-label {
+  font-family: var(--font-display-family);
+  font-weight: var(--font-display-weight);
+  font-size: var(--text-xl);
+  letter-spacing: calc(var(--font-display-tracking) / 2);
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+/* ---------- Stage ---------- */
+.timeline__track.timeline__track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: var(--gutter);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  border-radius: var(--radius-lg);
+}
+
+.timeline__track::-webkit-scrollbar {
+  display: none;
+}
+
+.timeline__milestone {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: var(--space-3);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.timeline__media {
+  aspect-ratio: 5 / 4;
+  border-radius: var(--radius-lg);
+}
+
+.timeline__media > img,
+.timeline__media > svg {
+  position: absolute;
+  inset: 0;
+}
+
+.timeline__panel {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+}
+
+/* Sized to the tile, so a year fills it at any width. Longer labels step down and wrap. */
+.timeline__label {
+  font-family: var(--font-display-family);
+  font-style: var(--font-display-style);
+  font-weight: var(--font-display-weight);
+  font-size: var(--display-md);
+  letter-spacing: var(--font-display-tracking);
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.timeline__label--year {
+  font-size: calc(min(44cqi, 17rem) * var(--font-display-scale));
+  line-height: 0.8;
+}
+
+.timeline__label--short {
+  font-size: calc(min(19cqi, 7rem) * var(--font-display-scale));
+  line-height: 0.9;
+}
+
+.timeline__text {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 32rem;
+  margin-block-start: auto;
+}
+
+@media (width >= 750px) {
+  .timeline__inner {
+    gap: var(--space-6);
+  }
+
+  .timeline__buttons {
+    display: flex;
+  }
+
+  .timeline__milestone {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: minmax(26rem, auto);
+  }
+
+  .timeline__media {
+    aspect-ratio: auto;
+  }
+}
+
+@media (width >= 1100px) {
+  .timeline__milestone {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: minmax(clamp(30rem, 42vw, 40rem), auto);
+  }
+
+  .timeline__panel {
+    padding: var(--space-6);
+  }
+}
