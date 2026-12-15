@@ -71,7 +71,7 @@
   font-size: 0.9rem;
   line-height: 1;
   letter-spacing: 0.03em;
-  background: linear-gradient(90deg, var(--color-accent) var(--fill), var(--color-border) var(--fill));
+  background: linear-gradient(calc(90deg * var(--flow)), var(--color-accent) var(--fill), var(--color-border) var(--fill));
   background-clip: text;
   color: transparent;
 }
@@ -614,10 +614,12 @@
   .quick-view__media {
     position: sticky;
     inset-block-start: 0;
-    padding: var(--space-4) 0 var(--space-4) var(--space-4);
+    padding-block: var(--space-4);
+    padding-inline: var(--space-4) 0;
   }
   .quick-view__info {
-    padding: var(--space-7) var(--space-7) var(--space-7) var(--space-6);
+    padding-block: var(--space-7);
+    padding-inline: var(--space-6) var(--space-7);
   }
 }
 @keyframes modal-in {

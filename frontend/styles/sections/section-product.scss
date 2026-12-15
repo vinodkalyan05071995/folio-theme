@@ -338,7 +338,7 @@
   position: absolute;
   inset-block-end: var(--space-3);
   inset-inline-start: 50%;
-  transform: translateX(-50%);
+  transform: translateX(calc(-50% * var(--flow)));
   min-height: 2.5rem;
   padding-block: var(--space-2);
 }
@@ -831,7 +831,7 @@
   font-size: 1.1rem;
   line-height: 1;
   letter-spacing: 0.03em;
-  background: linear-gradient(90deg, var(--color-accent) var(--fill), var(--color-border) var(--fill));
+  background: linear-gradient(calc(90deg * var(--flow)), var(--color-accent) var(--fill), var(--color-border) var(--fill));
   /* stylelint-disable-next-line property-no-vendor-prefix -- older Safari needs the prefix for text clipping. */
   -webkit-background-clip: text;
   background-clip: text;
@@ -980,7 +980,8 @@
 
 .product-details__tag {
   display: inline-block;
-  margin: 0 var(--space-1) var(--space-1) 0;
+  margin-block-end: var(--space-1);
+  margin-inline-end: var(--space-1);
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
   background: var(--color-surface);
@@ -1045,7 +1046,8 @@
   width: 100%;
   max-width: 100%;
   margin-inline: auto;
-  padding: 0.3rem 0.3rem 0.3rem var(--space-3);
+  padding-block: 0.3rem;
+  padding-inline: var(--space-3) 0.3rem;
   border-radius: 999px;
   background: var(--color-background);
   color: var(--color-foreground);

@@ -174,7 +174,7 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .scrolling-gallery__dot[aria-current=true] .scrolling-gallery__dot-bar {
-    transform-origin: left center;
+    transform-origin: var(--flow-start) center;
     animation: scrolling-gallery-bar-grow var(--duration-medium) var(--ease-out);
   }
 }

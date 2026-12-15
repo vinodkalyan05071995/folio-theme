@@ -302,11 +302,12 @@ class ProductGallery extends HTMLElement {
     if (!this.isCarousel) return;
     cancelAnimationFrame(this.raf);
     this.raf = requestAnimationFrame(() => {
-      const left = this.track.scrollLeft + this.track.offsetLeft;
+      const edge = getComputedStyle(this.track).direction === 'rtl' ? 'right' : 'left';
+      const start = this.track.getBoundingClientRect()[edge];
       let best = 0;
       let bestDistance = Number.POSITIVE_INFINITY;
       this.items.forEach((item, index) => {
-        const distance = Math.abs(item.offsetLeft - left);
+        const distance = Math.abs(item.getBoundingClientRect()[edge] - start);
         if (distance < bestDistance) {
           bestDistance = distance;
           best = index;
@@ -353,7 +354,9 @@ class ProductGallery extends HTMLElement {
     if (!item) return;
     const behavior = prefersReducedMotion() ? 'auto' : 'smooth';
     if (this.isCarousel) {
-      this.track.scrollTo({ left: item.offsetLeft - this.track.offsetLeft, behavior });
+      // Measured, not offsetLeft, so RTL tracks (negative scrollLeft) land on the right item.
+      const left = item.getBoundingClientRect().left - this.track.getBoundingClientRect().left + this.track.scrollLeft;
+      this.track.scrollTo({ left, behavior });
     } else {
       const top =
         item.getBoundingClientRect().top +

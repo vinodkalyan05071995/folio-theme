@@ -158,7 +158,7 @@
 
 @keyframes marquee-scroll {
   to {
-    transform: translateX(var(--marquee-shift, -50%));
+    transform: translateX(calc(var(--marquee-shift, -50%) * var(--flow)));
   }
 }
 

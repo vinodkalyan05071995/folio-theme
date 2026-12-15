@@ -37,6 +37,11 @@
   clip-path: inset(0 calc(100% - var(--position, 50%)) 0 0);
 }
 
+/* The native range runs right to left in RTL, so the clip follows it. */
+[dir='rtl'] .before-after__layer--before {
+  clip-path: inset(0 0 0 calc(100% - var(--position, 50%)));
+}
+
 .before-after__label {
   position: absolute;
   inset-block-start: var(--space-4);
@@ -84,15 +89,16 @@
   color: var(--ink);
 }
 
+/* Physical sides: RTL already mirrors the whole icon, corners included. */
 .before-after__handle .icon:first-child {
   border-radius: 999px 0 0 999px;
-  padding-inline-start: 0.35rem;
+  padding-left: 0.35rem;
   width: 1.4rem;
 }
 
 .before-after__handle .icon:last-child {
   border-radius: 0 999px 999px 0;
-  padding-inline-end: 0.35rem;
+  padding-right: 0.35rem;
   width: 1.4rem;
 }
 

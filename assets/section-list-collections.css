@@ -34,7 +34,8 @@
   grid-template-areas: "thumb name" "thumb count";
   align-items: center;
   column-gap: var(--space-4);
-  padding: var(--space-3) var(--space-5) var(--space-3) var(--space-3);
+  padding-block: var(--space-3);
+  padding-inline: var(--space-3) var(--space-5);
   border-radius: var(--radius-lg);
   text-decoration: none;
 }
@@ -118,7 +119,7 @@
     font-size: var(--display-lg);
   }
   .contents__item[active] .contents__name {
-    transform: translateX(0.25em);
+    transform: translateX(calc(0.25em * var(--flow)));
   }
   .contents__pane {
     display: block;

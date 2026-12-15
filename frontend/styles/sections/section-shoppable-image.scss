@@ -22,9 +22,10 @@
   }
 }
 
+/* Physical left/right: photos do not mirror in RTL, so neither do points on them. */
 .hotspot {
   position: absolute;
-  inset-inline-start: var(--hotspot-x);
+  left: var(--hotspot-x);
   inset-block-start: var(--hotspot-y);
   z-index: 1;
   transform: translate(-50%, -50%);
@@ -75,7 +76,7 @@
   background: var(--color-background);
   color: var(--color-foreground);
   inset-block-start: calc(100% + var(--space-3));
-  inset-inline-start: 50%;
+  left: 50%;
   width: min(18rem, 70vw);
   padding: var(--space-3);
   border-radius: var(--radius-md);
@@ -90,12 +91,13 @@
 
 @media (width >= 750px) {
   .hotspot--end .hotspot__card {
-    inset-inline-start: 0;
+    left: 0;
     transform: none;
   }
 
   .hotspot--start .hotspot__card {
-    inset-inline: auto 0;
+    right: 0;
+    left: auto;
     transform: none;
   }
 }

@@ -209,7 +209,7 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   .slideshow__dot[aria-current=true] .slideshow__dot-bar {
-    transform-origin: left center;
+    transform-origin: var(--flow-start) center;
     animation: slideshow-bar-grow var(--duration-medium) var(--ease-out);
   }
 }
@@ -243,7 +243,7 @@
 /* Progress fill shows the time to the next slide while autoplay runs. */
 @media (prefers-reduced-motion: no-preference) {
   slide-show[playing] .slideshow__dot[aria-current=true] .slideshow__dot-bar::after {
-    transform-origin: left center;
+    transform-origin: var(--flow-start) center;
     animation: slide-progress var(--slide-interval, 6s) linear;
   }
 }

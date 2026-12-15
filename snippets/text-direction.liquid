@@ -1,0 +1,17 @@
+{% doc %}
+  Outputs the dir attribute for <html>, based on the current locale.
+  The whole attribute, because whitespace inside dir="" makes browsers ignore it.
+
+  @example
+  <html {% render 'text-direction' %}>
+{% enddoc %}
+
+{%- liquid
+  assign language = request.locale.iso_code | split: '-' | first | downcase
+  assign rtl_languages = 'ar,ckb,dv,fa,he,ps,sd,ug,ur,yi' | split: ','
+  assign direction = 'ltr'
+  if rtl_languages contains language
+    assign direction = 'rtl'
+  endif
+-%}
+dir="{{ direction }}"
