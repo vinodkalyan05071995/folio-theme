@@ -213,6 +213,8 @@
 .cover--full .cover__panel .button--secondary {
   --button-fg: var(--paper);
   --button-border: var(--paper);
+  --button-hover-bg: var(--paper);
+  --button-hover-fg: var(--ink);
 }
 
 /* The one orchestrated moment: the title rises into place on first paint. */

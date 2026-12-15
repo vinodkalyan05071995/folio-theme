@@ -441,6 +441,9 @@
 
 @media (hover: hover) and (width >= 750px) {
   .product-card__action:disabled {
+    cursor: not-allowed;
+    color: var(--color-foreground-muted);
+    background: rgb(var(--paper-rgb)/70%);
     opacity: 1;
   }
 }

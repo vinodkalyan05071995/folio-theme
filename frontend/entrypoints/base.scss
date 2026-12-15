@@ -448,18 +448,6 @@ h6 {
 
 .rte a {
   color: var(--color-foreground);
-  text-decoration-color: var(--color-accent);
-  transition:
-    color var(--duration-short),
-    text-decoration-thickness var(--duration-short) var(--ease-out),
-    text-underline-offset var(--duration-short) var(--ease-out);
-}
-
-.rte a:hover,
-.rte a:focus-visible {
-  color: var(--color-accent);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
 }
 
 .drop-cap > p:first-child::first-letter {
@@ -475,24 +463,29 @@ h6 {
 
 /* ---------- Links ---------- */
 
-/* Hover: the underline darkens, thickens and dips a touch below the text. */
-.link {
-  text-decoration: underline;
-  text-decoration-color: var(--color-border);
-  text-decoration-thickness: 1px; /* the shorthand above resets it to auto */
+/* Underlines are backgrounds so an accent line can draw over the muted one:
+   in from the start on hover, out toward the end on leave. Wraps across lines. */
+.link,
+.rte a {
+  --link-line: var(--color-border);
+
+  text-decoration: none;
+  background-image: linear-gradient(currentcolor, currentcolor), linear-gradient(var(--link-line), var(--link-line));
+  background-repeat: no-repeat;
+  background-position: 100% 100%, 0 100%;
+  background-size: 0% 2px, 100% 1px;
   transition:
     color var(--duration-short),
-    text-decoration-color var(--duration-short),
-    text-decoration-thickness var(--duration-short) var(--ease-out),
-    text-underline-offset var(--duration-short) var(--ease-out);
+    background-size var(--duration-medium) var(--ease-out);
 }
 
 .link:hover,
-.link:focus-visible {
+.link:focus-visible,
+.rte a:hover,
+.rte a:focus-visible {
   color: var(--color-accent);
-  text-decoration-color: currentcolor;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 0.3em;
+  background-position: 0 100%, 0 100%;
+  background-size: 100% 2px, 100% 1px;
 }
 
 .link-plain {
@@ -530,7 +523,12 @@ h6 {
   --button-bg: var(--color-button);
   --button-fg: var(--color-button-text);
   --button-border: var(--color-button);
+  --button-hover-bg: var(--color-accent);
+  --button-hover-fg: var(--color-background);
 
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -549,28 +547,40 @@ h6 {
   background: var(--button-bg);
   cursor: pointer;
   transition:
-    background-color var(--duration-short),
-    color var(--duration-short),
-    border-color var(--duration-short),
+    color var(--duration-medium) var(--ease-out),
+    border-color var(--duration-medium) var(--ease-out),
     transform var(--duration-short) var(--ease-out);
 }
 
+/* Hover: a pill of the hover colour rises from below and fills the button.
+   Hover colours live in their own variables so section overrides of the
+   resting colours can't cancel it. */
+.button::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--button-hover-bg);
+  transform: translateY(102%);
+  transition: transform var(--duration-medium) var(--ease-out);
+}
+
 .button:hover {
-  --button-bg: var(--color-accent);
-  --button-border: var(--color-accent);
-  --button-fg: var(--color-background);
+  color: var(--button-hover-fg);
+  border-color: var(--button-hover-bg);
+}
+
+.button:hover::before {
+  transform: translateY(0);
 }
 
 .button--secondary {
   --button-bg: transparent;
   --button-fg: var(--color-foreground);
   --button-border: var(--color-foreground);
-}
-
-.button--secondary:hover {
-  --button-bg: var(--color-foreground);
-  --button-fg: var(--color-background);
-  --button-border: var(--color-foreground);
+  --button-hover-bg: var(--color-foreground);
+  --button-hover-fg: var(--color-background);
 }
 
 .button--full {
@@ -622,15 +632,11 @@ h6 {
   }
 }
 
-/* Hover lifts a hair and the icon button swells; press squashes. Pointer only,
-   so touch screens never leave a button stuck mid-lift. */
+/* Icon buttons swell slightly on hover. Pointer only, so a tap never
+   leaves one stuck enlarged. */
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .button:not(:disabled, [aria-busy='true']):hover {
-    transform: translateY(-1px);
-  }
-
   .icon-button:not(:disabled, [aria-disabled='true']):hover {
-    transform: scale(1.06);
+    transform: scale(1.08);
   }
 }
 

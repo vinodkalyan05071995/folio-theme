@@ -53,6 +53,12 @@
       "frontend/entrypoints/theme.js"
     ]
   },
+  "frontend/entrypoints/deferred-video.js": {
+    "file": "deferred-video.js",
+    "name": "deferred-video",
+    "src": "frontend/entrypoints/deferred-video.js",
+    "isEntry": true
+  },
   "frontend/entrypoints/facets.js": {
     "file": "facets.js",
     "name": "facets",
@@ -153,6 +159,15 @@
     "file": "slideshow.js",
     "name": "slideshow",
     "src": "frontend/entrypoints/slideshow.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
+  "frontend/entrypoints/snap-carousel.js": {
+    "file": "snap-carousel.js",
+    "name": "snap-carousel",
+    "src": "frontend/entrypoints/snap-carousel.js",
     "isEntry": true,
     "imports": [
       "frontend/entrypoints/theme.js"
