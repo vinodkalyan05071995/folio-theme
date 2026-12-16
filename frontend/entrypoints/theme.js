@@ -164,18 +164,27 @@ export const cart = {
       formData.set('sections', sections.join(','));
       formData.set('sections_url', window.location.pathname);
     }
-    const response = await fetch(`${routeUrl('cart_add_url')}.js`, {
-      method: 'POST',
-      headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
-      body: formData,
-    });
-    const json = await response.json();
-    if (!response.ok || json.status) {
+    let json = {};
+    let ok = false;
+    try {
+      const response = await fetch(`${routeUrl('cart_add_url')}.js`, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' },
+        body: formData,
+      });
+      json = await response.json();
+      ok = response.ok && !json.status;
+    } catch {
+      // Offline or a non-JSON reply: shoppers get the translated general message below.
+    }
+    if (!ok) {
       const message = json.description || json.message || strings().cartError;
       emit(EVENTS.cartError, { message, source });
       throw new Error(message);
     }
     emit(EVENTS.cartUpdated, { action: 'add', item: json, sections: parseSections(json.sections), source });
+    // Without a drawer, the cart page is the confirmation, wherever the add came from.
+    if (window.Folio?.cartType === 'page') window.location.href = routeUrl('cart_url');
     return json;
   },
 

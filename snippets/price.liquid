@@ -16,7 +16,8 @@
   assign compare = target.compare_at_price
   if show_range and product.price_varies
     assign price = product.price_min
-    assign compare = product.compare_at_price_min
+    assign cheapest = product.variants | where: 'price', product.price_min | first
+    assign compare = cheapest.compare_at_price
   endif
   assign on_sale = false
   if compare > price
@@ -33,10 +34,10 @@
       {%- if on_sale -%}{{ 'products.price.sale' | t }}{%- else -%}{{ 'products.price.regular' | t }}{%- endif -%}
     </span>
     <span class="price__current">{{ price | money }}</span>
-    {%- if on_sale -%}
-      <span class="visually-hidden">{{ 'products.price.compare_at' | t }}</span>
-      <s class="price__compare">{{ compare | money }}</s>
-    {%- endif -%}
+  {%- endif -%}
+  {%- if on_sale -%}
+    <span class="visually-hidden">{{ 'products.price.compare_at' | t }}</span>
+    <s class="price__compare">{{ compare | money }}</s>
   {%- endif -%}
   {%- if target.unit_price_measurement -%}
     <span class="price__unit">

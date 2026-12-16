@@ -10,12 +10,9 @@
 {%- liquid
   assign span = block.settings.span | plus: 0 | at_least: 1
   assign span_mobile = block.settings.span_mobile | plus: 0 | at_least: 1
-  assign span_tablet = 3
-  if span == 12
-    assign span_tablet = 6
-  elsif span > 5
-    assign span_tablet = 4
-  endif
+  capture span_tablet
+    render 'tile-span-tablet', block: block
+  endcapture
   assign desktop_vw = span | times: 100 | divided_by: 12
   assign tablet_vw = span_tablet | times: 100 | divided_by: 6
   assign mobile_vw = span_mobile | times: 100 | divided_by: 2

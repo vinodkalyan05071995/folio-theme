@@ -33,7 +33,7 @@ async function open(trigger) {
 		const [content] = await Promise.all([fetchView(trigger.getAttribute("product-url")), loadProductInfo()]);
 		body.replaceChildren(document.adoptNode(content));
 		status.textContent = "";
-		body.querySelector("#QuickViewTitle")?.focus();
+		body.querySelector("#QuickViewTitle")?.focus({ preventScroll: true });
 	} catch (error) {
 		if (error.name === "AbortError") return;
 		window.location.href = trigger.getAttribute("product-url");
@@ -47,12 +47,19 @@ document.addEventListener("click", (event) => {
 	event.preventDefault();
 	open(trigger);
 });
+function setAddError(button, message = "") {
+	const region = document.getElementById(button?.getAttribute("aria-describedby"));
+	if (!region) return;
+	region.textContent = message;
+	region.hidden = !message;
+}
 function optionsPanel(el) {
 	return el?.closest(".product-card")?.querySelector("[card-options]");
 }
 function closeOptions(panel) {
 	if (!panel || panel.hidden) return;
 	panel.hidden = true;
+	setAddError(panel.querySelector("[card-options-add]"));
 	panel.closest(".product-card")?.querySelector("[card-options-toggle]")?.setAttribute("aria-expanded", "false");
 }
 function closeAllOptions(except) {
@@ -83,6 +90,7 @@ function syncOptions(panel) {
 	const compare = panel.querySelector("[card-options-compare]");
 	const button = panel.querySelector("[card-options-add]");
 	const label = panel.querySelector("[card-options-label]");
+	setAddError(button);
 	if (!variant) {
 		button.disabled = true;
 		if (label) label.textContent = text.unavailable || "";
@@ -140,12 +148,15 @@ document.addEventListener("submit", async (event) => {
 	const formData = new FormData();
 	formData.set("id", form.querySelector("[card-options-id]").value);
 	formData.set("quantity", "1");
+	setAddError(button);
 	button.setAttribute("aria-busy", "true");
 	button.disabled = true;
 	try {
 		await cart.addForm(formData, button);
 		closeOptions(form.closest("[card-options]"));
-	} catch {} finally {
+	} catch (error) {
+		setAddError(button, error.message);
+	} finally {
 		button.removeAttribute("aria-busy");
 		button.disabled = false;
 	}
@@ -162,10 +173,13 @@ document.addEventListener("click", async (event) => {
 	const formData = new FormData();
 	formData.set("id", variantId);
 	formData.set("quantity", "1");
+	setAddError(trigger);
 	trigger.setAttribute("aria-busy", "true");
 	try {
 		await cart.addForm(formData, trigger);
-	} catch {} finally {
+	} catch (error) {
+		setAddError(trigger, error.message);
+	} finally {
 		trigger.removeAttribute("aria-busy");
 	}
 });

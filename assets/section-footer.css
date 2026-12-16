@@ -69,11 +69,6 @@
   font-size: var(--text-base);
 }
 
-.newsletter-form__input::placeholder {
-  color: var(--color-foreground-muted);
-  opacity: 1;
-}
-
 /* The ring sits on .newsletter-form__row:focus-within above, around the whole pill. */
 .newsletter-form__input:focus-visible {
   outline: none;

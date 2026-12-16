@@ -39,7 +39,8 @@ async function open(trigger) {
     const [content] = await Promise.all([fetchView(trigger.getAttribute('product-url')), loadProductInfo()]);
     body.replaceChildren(document.adoptNode(content));
     status.textContent = '';
-    body.querySelector('#QuickViewTitle')?.focus();
+    // On phones the title sits below the gallery; scrolling to it would hide the image.
+    body.querySelector('#QuickViewTitle')?.focus({ preventScroll: true });
   } catch (error) {
     if (error.name === 'AbortError') return;
     // Fall back to the product page when the view can't load.
@@ -56,6 +57,14 @@ document.addEventListener('click', (event) => {
   open(trigger);
 });
 
+/* A card has no cart region of its own, so a failed add is shown beside the control that caused it. */
+function setAddError(button, message = '') {
+  const region = document.getElementById(button?.getAttribute('aria-describedby'));
+  if (!region) return;
+  region.textContent = message;
+  region.hidden = !message;
+}
+
 /* Card options panel: the "View options" bar opens an in-card picker with its own add button.
    Variants resolve client-side from the JSON the card ships. */
 function optionsPanel(el) {
@@ -65,6 +74,7 @@ function optionsPanel(el) {
 function closeOptions(panel) {
   if (!panel || panel.hidden) return;
   panel.hidden = true;
+  setAddError(panel.querySelector('[card-options-add]'));
   panel.closest('.product-card')?.querySelector('[card-options-toggle]')?.setAttribute('aria-expanded', 'false');
 }
 
@@ -100,6 +110,7 @@ function syncOptions(panel) {
   const compare = panel.querySelector('[card-options-compare]');
   const button = panel.querySelector('[card-options-add]');
   const label = panel.querySelector('[card-options-label]');
+  setAddError(button);
   if (!variant) {
     button.disabled = true;
     if (label) label.textContent = text.unavailable || '';
@@ -161,13 +172,14 @@ document.addEventListener('submit', async (event) => {
   const formData = new FormData();
   formData.set('id', form.querySelector('[card-options-id]').value);
   formData.set('quantity', '1');
+  setAddError(button);
   button.setAttribute('aria-busy', 'true');
   button.disabled = true;
   try {
     await cart.addForm(formData, button);
     closeOptions(form.closest('[card-options]'));
-  } catch {
-    // cart.addForm already announced the error through the cart error event.
+  } catch (error) {
+    setAddError(button, error.message);
   } finally {
     button.removeAttribute('aria-busy');
     button.disabled = false;
@@ -188,11 +200,12 @@ document.addEventListener('click', async (event) => {
   const formData = new FormData();
   formData.set('id', variantId);
   formData.set('quantity', '1');
+  setAddError(trigger);
   trigger.setAttribute('aria-busy', 'true');
   try {
     await cart.addForm(formData, trigger);
-  } catch {
-    // cart.addForm already announced the error through the cart error event.
+  } catch (error) {
+    setAddError(trigger, error.message);
   } finally {
     trigger.removeAttribute('aria-busy');
   }

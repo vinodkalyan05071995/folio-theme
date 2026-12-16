@@ -31,6 +31,8 @@ import { EVENTS, emit, on, cart, registerCartSection, fetchSections, swapFrom } 
 - `<cart-items>` (frontend/entrypoints/cart.js) listens for `cartUpdated`, swaps its markup and
   opens the drawer after an add. Quick view and the card options panel close
   themselves on that event.
+- With the cart type set to "page", `cart.addForm` goes to the cart page after a
+  successful add. On failure it throws a translated message; the caller shows it.
 
 ## Section rendering
 

@@ -43,7 +43,8 @@
         aria-pressed="false"
         aria-label="{{ 'sections.image_banner.pause_video' | t }}"
       >
-        {%- render 'icon', name: 'pause' -%}
+        <span icon-pause>{% render 'icon', name: 'pause' %}</span>
+        <span icon-play>{% render 'icon', name: 'play' %}</span>
       </button>
     {%- endif -%}
 

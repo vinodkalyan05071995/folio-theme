@@ -79,11 +79,6 @@
   color: var(--color-foreground);
 }
 
-.search-dialog__input::placeholder {
-  color: var(--color-foreground-muted);
-  opacity: 1;
-}
-
 /* The ring is drawn on the pill form below (focus-within), so the input drops its own. */
 .search-dialog__input:focus-visible {
   outline: none;

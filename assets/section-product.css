@@ -1,5 +1,10 @@
 /* Product, featured product and product recommendations. */
 /* ---------- Layout ---------- */
+/* Sits under the header, so the top padding setting is halved. */
+.product-section {
+  --pad-top: 0.5;
+}
+
 .product {
   display: grid;
   gap: var(--space-6);
@@ -15,6 +20,7 @@
   display: grid;
   gap: var(--space-5);
   align-content: start;
+  overflow-wrap: anywhere;
 }
 
 /* Blocks with nothing to show take no grid gap: no element output (a default-variant
@@ -89,7 +95,6 @@
   grid-auto-flow: column;
   grid-auto-columns: 88%;
   gap: var(--space-3);
-  align-items: start;
 }
 
 .product-gallery:not([multiple]) .product-gallery__list {
@@ -97,8 +102,19 @@
 }
 
 .product-gallery__item {
+  display: flex;
+  flex-direction: column;
   scroll-snap-align: start;
   min-width: 0;
+}
+
+/* Slides share the tallest one's height, so mixed image shapes leave no gap below. */
+.product-gallery__item > .product-media {
+  flex: 1 0 auto;
+}
+
+.product-gallery__item .product-media :is(img, video) {
+  object-fit: contain;
 }
 
 /* Arrows float over the media edges from tablet up; on phones swipe does the job. */
@@ -252,6 +268,9 @@
   }
   .product-gallery--spread .product-gallery__item:not(:first-child) .product-media {
     aspect-ratio: 4/5;
+  }
+  .product-gallery--spread .product-media img {
+    object-fit: cover;
   }
   .product-gallery--stacked .product-gallery__list {
     gap: var(--space-3);

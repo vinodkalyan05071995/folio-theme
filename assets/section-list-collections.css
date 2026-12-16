@@ -69,7 +69,6 @@
 .contents__count {
   grid-area: count;
   font-size: var(--text-sm);
-  opacity: 0.75;
 }
 
 .contents__pane {

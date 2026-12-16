@@ -7,4 +7,5 @@
   @example
   <div {% render 'tile-attrs', block: block, type: 'image' %}>
 {% enddoc %}
-class="tile tile--{{ type }} color-{{ block.settings.color_scheme }}" style="--tile-span: {{ block.settings.span }}; --tile-span-tablet: {% if block.settings.span == '12' %}6{% elsif block.settings.span > '5' %}4{% else %}3{% endif %}; --tile-rows: {{ block.settings.rows }}; --tile-span-mobile: {{ block.settings.span_mobile }}; --tile-rows-mobile: {{ block.settings.rows_mobile }};" {{ block.shopify_attributes }}
+{%- capture span_tablet -%}{% render 'tile-span-tablet', block: block %}{%- endcapture -%}
+class="tile tile--{{ type }} color-{{ block.settings.color_scheme }}" style="--tile-span: {{ block.settings.span }}; --tile-span-tablet: {{ span_tablet }}; --tile-rows: {{ block.settings.rows }}; --tile-span-mobile: {{ block.settings.span_mobile }}; --tile-rows-mobile: {{ block.settings.rows_mobile }};" {{ block.shopify_attributes }}

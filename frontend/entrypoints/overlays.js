@@ -28,6 +28,8 @@ function inEditorPreview(el) {
 }
 
 class AgeGate extends HTMLElement {
+  #confirmed = false;
+
   connectedCallback() {
     this.dialog = this.querySelector('[age-dialog]');
     if (!this.dialog) return;
@@ -36,6 +38,10 @@ class AgeGate extends HTMLElement {
 
     // The age gate cannot be dismissed with Escape; a choice is required.
     this.dialog.addEventListener('cancel', (event) => event.preventDefault());
+    // Browsers let a second Escape or Back gesture through, so reopen until there is an answer.
+    this.dialog.addEventListener('close', () => {
+      if (!this.#confirmed && this.isConnected) this.dialog.showModal();
+    });
     this.addEventListener('click', this.#onClick);
     this.dialog.showModal();
   }
@@ -59,6 +65,7 @@ class AgeGate extends HTMLElement {
         // biome-ignore lint/suspicious/noDocumentCookie: Cookie Store API is missing in Safari and Firefox.
         document.cookie = `folio_age_ok=1; max-age=${days * 86400}; path=/; SameSite=Lax`;
       }
+      this.#confirmed = true;
       this.dialog.close();
     } else if (event.target.closest('[age-decline]')) {
       ask.hidden = true;

@@ -155,6 +155,7 @@
               quick-add
               product-url="{{ product.url }}"
               variant-id="{{ current_variant.id }}"
+              aria-describedby="CardAddError-{{ uid }}"
               aria-label="{{ 'products.add_to_cart' | t }}: {{ product.title | escape }}"
               title="{{ 'products.add_to_cart' | t }}"
             >
@@ -270,7 +271,8 @@
                 <span class="price__current" card-options-current>{{ current_variant.price | money }}</span>
                 <s class="price__compare" card-options-compare {% unless current_variant.compare_at_price > current_variant.price %}hidden{% endunless %}>{{ current_variant.compare_at_price | money }}</s>
               </div>
-              <button type="submit" class="button product-card__options-add" card-options-add {% unless current_variant.available %}disabled{% endunless %}>
+              <p class="form-message--error" id="CardOptionsError-{{ uid }}" role="alert" hidden></p>
+              <button type="submit" class="button product-card__options-add" card-options-add aria-describedby="CardOptionsError-{{ uid }}" {% unless current_variant.available %}disabled{% endunless %}>
                 {% render 'icon', name: 'bag-plus' %}
                 <span class="button__label" card-options-label>
                   {%- if current_variant.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
@@ -305,6 +307,9 @@
         </{{ heading_tag }}>
         {% render 'price', product: product, show_range: true %}
       </div>
+      {%- if product.has_only_default_variant and show_action -%}
+        <p class="form-message--error" id="CardAddError-{{ uid }}" role="alert" hidden></p>
+      {%- endif -%}
       {%- if show_rating -%}
         <div class="product-card__rating">
           <span class="product-card__stars" style="--rating: {{ rating.rating }}; --scale: {{ rating.scale_max | default: 5 }};" role="img" aria-label="{{ 'products.rating.label' | t: rating: rating.rating, max: rating.scale_max | default: 5 | escape }}">

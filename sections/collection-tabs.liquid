@@ -5,8 +5,17 @@
   assign cols = section.settings.columns_desktop
   assign card_vw = 100 | divided_by: cols
   assign sizes = '(min-width: 1100px) ' | append: card_vw | append: 'vw, (min-width: 750px) 33vw, 50vw'
+  assign first_tab = 0
+  for block in section.blocks
+    if block.settings.collection != blank or request.design_mode
+      assign first_tab = forloop.index
+      break
+    endif
+  endfor
 -%}
 
+{%- comment -%} Tabs without a collection show only in the editor, never to shoppers. {%- endcomment -%}
+{%- if first_tab > 0 or request.design_mode -%}
 <div class="collection-tabs section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
     <div class="collection-tabs__head">
@@ -28,6 +37,9 @@
             {%- for block in section.blocks -%}
               {%- liquid
                 assign collection = block.settings.collection
+                if collection == blank and request.design_mode == false
+                  continue
+                endif
                 assign label = block.settings.label
                 if label == blank
                   assign label = collection.title
@@ -42,8 +54,8 @@
                 role="tab"
                 id="Tab-{{ section.id }}-{{ forloop.index }}"
                 aria-controls="Panel-{{ section.id }}-{{ forloop.index }}"
-                aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
-                tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+                aria-selected="{% if forloop.index == first_tab %}true{% else %}false{% endif %}"
+                tabindex="{% if forloop.index == first_tab %}0{% else %}-1{% endif %}"
                 tab
                 {{ block.shopify_attributes }}
               >
@@ -57,6 +69,7 @@
 
     {%- for block in section.blocks -%}
       {%- assign collection = block.settings.collection -%}
+      {%- if collection == blank and request.design_mode == false -%}{%- continue -%}{%- endif -%}
       <div
         class="collection-tabs__panel"
         role="tabpanel"
@@ -64,7 +77,7 @@
         aria-labelledby="Tab-{{ section.id }}-{{ forloop.index }}"
         tabindex="0"
         tab-panel
-        {% unless forloop.first %}
+        {% unless forloop.index == first_tab %}
           hidden
         {% endunless %}
       >
@@ -77,7 +90,7 @@
             {%- for product in collection.products limit: section.settings.products_to_show -%}
               {%- liquid
                 assign card_eager = false
-                if forloop.parentloop.first and forloop.index <= cols and section.index <= 2
+                if forloop.parentloop.index == first_tab and forloop.index <= cols and section.index <= 2
                   assign card_eager = true
                 endif
               -%}
@@ -103,6 +116,7 @@
     {%- endfor -%}
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {

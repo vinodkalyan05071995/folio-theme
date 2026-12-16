@@ -17,7 +17,10 @@
 -%}
 <div {% render 'tile-attrs', block: block, type: 'video' %}>
   <div class="tile__media{% if block.settings.title != blank %} tile__media--overlay{% endif %}" style="--tile-overlay: 0.35;">
-    {%- if video != blank -%}
+    {%- if video != blank and block.settings.image != blank -%}
+      {%- assign poster = block.settings.image | image_url: width: 1100 -%}
+      {{ video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, poster: poster, class: 'tile__video', aria-label: label }}
+    {%- elsif video != blank -%}
       {{ video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '1100x', class: 'tile__video', aria-label: label }}
     {%- elsif block.settings.image != blank -%}
       {% render 'image', image: block.settings.image, sizes: sizes, eager: eager %}
@@ -27,7 +30,8 @@
   </div>
   {%- if video != blank -%}
     <button class="tile__pause icon-button" type="button" video-toggle aria-pressed="false" aria-label="{{ 'sections.video.pause' | t }}">
-      {%- render 'icon', name: 'pause' -%}
+      <span icon-pause>{% render 'icon', name: 'pause' %}</span>
+      <span icon-play>{% render 'icon', name: 'play' %}</span>
     </button>
   {%- endif -%}
   {%- if block.settings.title != blank -%}

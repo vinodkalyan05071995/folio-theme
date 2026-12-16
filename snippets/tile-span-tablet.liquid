@@ -1,0 +1,15 @@
+{% doc %}
+  Echoes a bento tile's width on the 6-column tablet grid. Desktop rows that add
+  up to 12 columns, such as 8 + 4, 7 + 5, 4 + 4 + 4 or 6 + 3 + 3, stay free of holes.
+
+  @param {object} block - The tile block
+
+  @example
+  {% render 'tile-span-tablet', block: block %}
+{% enddoc %}
+{%- case block.settings.span -%}
+  {%- when '4', '5' -%}2
+  {%- when '7', '8' -%}4
+  {%- when '6', '12' -%}6
+  {%- else -%}3
+{%- endcase -%}

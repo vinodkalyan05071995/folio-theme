@@ -28,17 +28,19 @@
         <div class="image-products__text text-muted">{{ section.settings.text }}</div>
       {%- endif -%}
 
-      <ul class="image-products__grid" role="list">
-        {%- if products != blank and products.size > 0 -%}
-          {%- for product in products limit: 4 -%}
-            <li>{% render 'product-card', product: product, sizes: '(min-width: 1100px) 20vw, 50vw', index: forloop.index0 %}</li>
-          {%- endfor -%}
-        {%- else -%}
-          {%- for i in (1..2) -%}
-            <li>{% render 'product-card', product: blank, sizes: '(min-width: 1100px) 20vw, 50vw', index: forloop.index0 %}</li>
-          {%- endfor -%}
-        {%- endif -%}
-      </ul>
+      {%- if products.size > 0 or request.design_mode -%}
+        <ul class="image-products__grid" role="list">
+          {%- if products != blank and products.size > 0 -%}
+            {%- for product in products limit: 4 -%}
+              <li>{% render 'product-card', product: product, sizes: '(min-width: 1100px) 20vw, 50vw', index: forloop.index0 %}</li>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for i in (1..2) -%}
+              <li>{% render 'product-card', product: blank, sizes: '(min-width: 1100px) 20vw, 50vw', index: forloop.index0 %}</li>
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+      {%- endif -%}
     </div>
   </div>
 </div>

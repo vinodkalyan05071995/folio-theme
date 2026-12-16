@@ -144,16 +144,21 @@ var cart = {
 			formData.set("sections", sections.join(","));
 			formData.set("sections_url", window.location.pathname);
 		}
-		const response = await fetch(`${routeUrl("cart_add_url")}.js`, {
-			method: "POST",
-			headers: {
-				Accept: "application/json",
-				"X-Requested-With": "XMLHttpRequest"
-			},
-			body: formData
-		});
-		const json = await response.json();
-		if (!response.ok || json.status) {
+		let json = {};
+		let ok = false;
+		try {
+			const response = await fetch(`${routeUrl("cart_add_url")}.js`, {
+				method: "POST",
+				headers: {
+					Accept: "application/json",
+					"X-Requested-With": "XMLHttpRequest"
+				},
+				body: formData
+			});
+			json = await response.json();
+			ok = response.ok && !json.status;
+		} catch {}
+		if (!ok) {
 			const message = json.description || json.message || strings().cartError;
 			emit(EVENTS.cartError, {
 				message,
@@ -167,6 +172,7 @@ var cart = {
 			sections: parseSections(json.sections),
 			source
 		});
+		if (window.Folio?.cartType === "page") window.location.href = routeUrl("cart_url");
 		return json;
 	},
 	async change(line, quantity, source) {

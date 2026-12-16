@@ -47,6 +47,7 @@
 @media (width >= 750px) {
   .collection-hero--image {
     grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-auto-flow: dense; /* the title follows the image in the DOM but sits beside it */
   }
   .collection-hero--image > .breadcrumbs {
     grid-column: 1/-1;

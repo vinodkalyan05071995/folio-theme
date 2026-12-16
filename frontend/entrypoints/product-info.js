@@ -1,14 +1,4 @@
-import {
-  announce,
-  cart,
-  dragToScroll,
-  EVENTS,
-  emit,
-  formatMoney,
-  prefersReducedMotion,
-  routeUrl,
-  strings,
-} from '@theme';
+import { announce, cart, dragToScroll, EVENTS, emit, formatMoney, prefersReducedMotion, strings } from '@theme';
 
 class ProductInfo extends HTMLElement {
   #abort = null;
@@ -75,22 +65,27 @@ class ProductInfo extends HTMLElement {
     const variant = this.variants.find((v) => v.options.every((value, i) => value === options[i]));
     const input = this.querySelector('[variant-input]');
 
-    if (!variant) {
-      this.#setButton(false, strings().unavailable);
-      return;
-    }
-
+    // With no match, the form and URL must not keep the last variant: accelerated checkout would sell it.
     if (input) {
-      input.value = variant.id;
+      input.value = variant?.id ?? '';
       input.dispatchEvent(new Event('change', { bubbles: true }));
     }
-    this.setAttribute('variant-id', variant.id);
+    this.querySelector('[dynamic-checkout]')?.toggleAttribute('hidden', !variant);
 
     if (this.hasAttribute('update-url')) {
       const url = new URL(window.location.href);
-      url.searchParams.set('variant', variant.id);
+      if (variant) url.searchParams.set('variant', variant.id);
+      else url.searchParams.delete('variant');
       window.history.replaceState({}, '', url);
     }
+
+    if (!variant) {
+      // A pending render of the last variant would switch the button back on.
+      this.#abort?.abort();
+      this.#setButton(false, strings().unavailable);
+      return;
+    }
+    this.setAttribute('variant-id', variant.id);
 
     if (variant.featured_media) {
       this.querySelector('product-gallery')?.showMedia(variant.featured_media.id);
@@ -191,10 +186,6 @@ class ProductInfo extends HTMLElement {
 
     try {
       await cart.addForm(new FormData(form), 'product');
-      if (window.Folio?.cartType === 'page') {
-        window.location.href = routeUrl('cart_url');
-        return;
-      }
       announce(strings().addedToCart);
     } catch (err) {
       if (error) {
@@ -325,13 +316,17 @@ class ProductGallery extends HTMLElement {
       const active = Number(dot.getAttribute('gallery-dot')) === this.current;
       if (active) dot.setAttribute('aria-current', 'true');
       else dot.removeAttribute('aria-current');
-      if (active && dot.matches('.product-gallery__thumb'))
-        dot.scrollIntoView({
-          block: 'nearest',
-          inline: 'nearest',
-          behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-        });
+      if (active) this.#revealDot(dot);
     }
+  }
+
+  /* Scrolls the thumbnail strip only: scrollIntoView would also scroll the page or quick view past the image. */
+  #revealDot(dot) {
+    const strip = dot.closest('ul');
+    if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+    const inset = (strip.clientWidth - dot.offsetWidth) / 2;
+    const left = strip.scrollLeft + dot.getBoundingClientRect().left - strip.getBoundingClientRect().left - inset;
+    strip.scrollTo({ left, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
   }
 
   #step(delta) {

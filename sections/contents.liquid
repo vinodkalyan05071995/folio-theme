@@ -42,14 +42,14 @@
                 {{ 'sections.contents.placeholder_title' | t }}
               {%- endif -%}
             </span>
-            {%- if section.settings.show_count and collection != blank -%}
-              <span class="collection-list__count text-muted">
-                {{- 'sections.contents.count' | t: count: collection.products_count -}}
-              </span>
-            {%- endif -%}
-            {%- if block.settings.note != blank -%}
-              <span class="collection-list__note caption">{{ block.settings.note }}</span>
-            {%- endif -%}
+            <span class="collection-list__meta">
+              {%- if section.settings.show_count and collection != blank -%}
+                <span>{{ 'sections.contents.count' | t: count: collection.products_count }}</span>
+              {%- endif -%}
+              {%- if block.settings.note != blank -%}
+                <span>{{ block.settings.note }}</span>
+              {%- endif -%}
+            </span>
           </a>
         </li>
       {%- endfor -%}
@@ -114,18 +114,11 @@
     overflow-wrap: break-word;
   }
 
-  .collection-list__count,
-  .collection-list__note {
+  .collection-list__meta {
     grid-area: meta;
+    display: grid;
     font-size: var(--text-sm);
-    color: inherit;
     opacity: 0.75;
-  }
-
-  .collection-list__note + .collection-list__count,
-  .collection-list__count + .collection-list__note {
-    grid-area: auto;
-    grid-column: 2;
   }
 
   @media (width >= 1100px) {
@@ -146,7 +139,7 @@
     }
 
     .collection-list__link {
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) fit-content(35%);
       grid-template-areas: 'title meta';
       align-items: center;
       min-height: 5.5rem;
@@ -157,15 +150,8 @@
       font-size: var(--display-md);
     }
 
-    .collection-list__count,
-    .collection-list__note {
-      grid-area: meta;
+    .collection-list__meta {
       text-align: end;
-    }
-
-    .collection-list__note + .collection-list__count,
-    .collection-list__count + .collection-list__note {
-      grid-area: meta;
     }
 
     /* The thumbnail becomes a large rounded pane beside the list. */

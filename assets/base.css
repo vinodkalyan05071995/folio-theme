@@ -195,8 +195,10 @@ h2,
 h3,
 h4,
 h5,
-h6 {
-  overflow-wrap: break-word;
+h6,
+blockquote,
+.button {
+  overflow-wrap: anywhere; /* also lets grid columns shrink below a long word */
 }
 
 p {
@@ -278,10 +280,6 @@ p {
     --padding-scale: 1;
   }
 }
-.section--flush-top {
-  --pad-top: 0;
-}
-
 .section--flush-bottom {
   --pad-bottom: 0;
 }
@@ -570,6 +568,12 @@ h6 {
   transition: transform var(--duration-medium) var(--ease-out);
 }
 
+/* Background video control: the pressed state picks the icon. */
+[aria-pressed=true] > [icon-pause],
+[aria-pressed=false] > [icon-play] {
+  display: none;
+}
+
 .button:hover {
   color: var(--button-hover-fg);
   border-color: var(--button-hover-bg);
@@ -692,6 +696,12 @@ h6 {
   color: var(--color-foreground);
   font-size: max(16px, var(--text-base));
   transition: border-color var(--duration-short);
+}
+
+/* Browser default gray is too faint on dark schemes. */
+::placeholder {
+  color: var(--color-foreground-muted);
+  opacity: 1;
 }
 
 .input:hover,

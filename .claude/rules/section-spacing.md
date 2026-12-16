@@ -39,7 +39,7 @@ puts them first inside it.
 ```
 
 - The value is the desktop padding; tablets get 75% and phones 50% of it.
-- `--pad-top` / `--pad-bottom` multipliers (`.section--flush-top`, the cover's
-  half spacing) still apply on top of the setting.
+- `--pad-top` / `--pad-bottom` multipliers (page headers and the cover
+  use half the top spacing) still apply on top of the setting.
 - Sections without the settings (header, drawers, popups, hidden render
   sections) fall back to the global `--section-spacing`.

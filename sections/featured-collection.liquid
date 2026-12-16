@@ -11,6 +11,14 @@
   endif
   assign cols = section.settings.columns_desktop
   assign tablet_cols = cols | at_most: 3
+  assign show_link = false
+  if section.settings.show_view_all and collection != blank and collection.products_count > limit
+    assign show_link = true
+  endif
+  assign show_text = false
+  if section.settings.title != blank or section.settings.text != blank
+    assign show_text = true
+  endif
   capture sizes
     render 'grid-sizes', cols: cols, tablet_cols: tablet_cols, mobile_cols: section.settings.columns_mobile
   endcapture
@@ -30,19 +38,21 @@
 {%- if collection != blank or request.design_mode -%}
 <div class="featured-collection section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <{{ wrap_tag }} class="page-width featured-collection__inner">
-    {%- if section.settings.title != blank or section.settings.text != blank -%}
-      <div class="section-heading">
-        <div class="section-heading__text">
-          {%- if section.settings.title != blank -%}
-            <h2>{{ section.settings.title }}</h2>
-          {%- endif -%}
-          {%- if section.settings.text != blank -%}
-            <div class="lede text-muted">{{ section.settings.text }}</div>
-          {%- endif -%}
-        </div>
-        {%- if slider or section.settings.show_view_all -%}
+    {%- if show_text or show_link or slider -%}
+      <div class="section-heading{% unless show_text or show_link %} featured-collection__head--arrows{% endunless %}">
+        {%- if show_text -%}
+          <div class="section-heading__text">
+            {%- if section.settings.title != blank -%}
+              <h2>{{ section.settings.title }}</h2>
+            {%- endif -%}
+            {%- if section.settings.text != blank -%}
+              <div class="lede text-muted">{{ section.settings.text }}</div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+        {%- if show_link or slider -%}
           <div class="featured-collection__tools">
-            {%- if section.settings.show_view_all and collection != blank and collection.products_count > limit -%}
+            {%- if show_link -%}
               <a class="link" href="{{ collection.url }}">
                 {{- 'sections.featured_collection.view_all' | t: title: collection.title -}}
               </a>
@@ -131,6 +141,10 @@
     gap: var(--space-2);
   }
 
+  .featured-collection__head--arrows {
+    display: none;
+  }
+
   .featured-collection__button {
     border: 1px solid var(--color-border);
   }
@@ -170,8 +184,13 @@
   }
 
   @media (width >= 750px) {
-    .featured-collection__buttons {
+    .featured-collection__buttons,
+    .featured-collection__head--arrows {
       display: flex;
+    }
+
+    .featured-collection__tools:only-child {
+      margin-inline-start: auto;
     }
 
     .product-grid.product-grid--rail {

@@ -18,12 +18,16 @@ function inEditorPreview(el) {
 	return window.Shopify?.designMode && el.getAttribute("preview") === "true";
 }
 var AgeGate = class extends HTMLElement {
+	#confirmed = false;
 	connectedCallback() {
 		this.dialog = this.querySelector("[age-dialog]");
 		if (!this.dialog) return;
 		if (window.Shopify?.designMode && !inEditorPreview(this)) return;
 		if (!window.Shopify?.designMode && getCookie("folio_age_ok") === "1") return;
 		this.dialog.addEventListener("cancel", (event) => event.preventDefault());
+		this.dialog.addEventListener("close", () => {
+			if (!this.#confirmed && this.isConnected) this.dialog.showModal();
+		});
 		this.addEventListener("click", this.#onClick);
 		this.dialog.showModal();
 	}
@@ -40,6 +44,7 @@ var AgeGate = class extends HTMLElement {
 		if (event.target.closest("[age-confirm]")) {
 			const days = Number(this.getAttribute("days")) || 30;
 			if (!window.Shopify?.designMode) document.cookie = `folio_age_ok=1; max-age=${days * 86400}; path=/; SameSite=Lax`;
+			this.#confirmed = true;
 			this.dialog.close();
 		} else if (event.target.closest("[age-decline]")) {
 			ask.hidden = true;

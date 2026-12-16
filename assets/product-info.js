@@ -1,4 +1,4 @@
-import { EVENTS, announce, cart, dragToScroll, emit, formatMoney, prefersReducedMotion, routeUrl, strings } from "theme/theme";
+import { EVENTS, announce, cart, dragToScroll, emit, formatMoney, prefersReducedMotion, strings } from "theme/theme";
 // frontend/entrypoints/product-info.js
 var ProductInfo = class extends HTMLElement {
 	#abort = null;
@@ -53,20 +53,23 @@ var ProductInfo = class extends HTMLElement {
 		const options = this.#selectedOptions();
 		const variant = this.variants.find((v) => v.options.every((value, i) => value === options[i]));
 		const input = this.querySelector("[variant-input]");
+		if (input) {
+			input.value = variant?.id ?? "";
+			input.dispatchEvent(new Event("change", { bubbles: true }));
+		}
+		this.querySelector("[dynamic-checkout]")?.toggleAttribute("hidden", !variant);
+		if (this.hasAttribute("update-url")) {
+			const url = new URL(window.location.href);
+			if (variant) url.searchParams.set("variant", variant.id);
+			else url.searchParams.delete("variant");
+			window.history.replaceState({}, "", url);
+		}
 		if (!variant) {
+			this.#abort?.abort();
 			this.#setButton(false, strings().unavailable);
 			return;
 		}
-		if (input) {
-			input.value = variant.id;
-			input.dispatchEvent(new Event("change", { bubbles: true }));
-		}
 		this.setAttribute("variant-id", variant.id);
-		if (this.hasAttribute("update-url")) {
-			const url = new URL(window.location.href);
-			url.searchParams.set("variant", variant.id);
-			window.history.replaceState({}, "", url);
-		}
 		if (variant.featured_media) this.querySelector("product-gallery")?.showMedia(variant.featured_media.id);
 		emit(EVENTS.variantChanged, {
 			variant,
@@ -153,10 +156,6 @@ var ProductInfo = class extends HTMLElement {
 		if (offset) offset.value = String((/* @__PURE__ */ new Date()).getTimezoneOffset());
 		try {
 			await cart.addForm(new FormData(form), "product");
-			if (window.Folio?.cartType === "page") {
-				window.location.href = routeUrl("cart_url");
-				return;
-			}
 			announce(strings().addedToCart);
 		} catch (err) {
 			if (error) {
@@ -270,12 +269,18 @@ var ProductGallery = class extends HTMLElement {
 			const active = Number(dot.getAttribute("gallery-dot")) === this.current;
 			if (active) dot.setAttribute("aria-current", "true");
 			else dot.removeAttribute("aria-current");
-			if (active && dot.matches(".product-gallery__thumb")) dot.scrollIntoView({
-				block: "nearest",
-				inline: "nearest",
-				behavior: prefersReducedMotion() ? "auto" : "smooth"
-			});
+			if (active) this.#revealDot(dot);
 		}
+	}
+	#revealDot(dot) {
+		const strip = dot.closest("ul");
+		if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+		const inset = (strip.clientWidth - dot.offsetWidth) / 2;
+		const left = strip.scrollLeft + dot.getBoundingClientRect().left - strip.getBoundingClientRect().left - inset;
+		strip.scrollTo({
+			left,
+			behavior: prefersReducedMotion() ? "auto" : "smooth"
+		});
 	}
 	#step(delta) {
 		const index = Math.min(this.items.length - 1, Math.max(0, (this.current || 0) + delta));
