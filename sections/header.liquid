@@ -130,33 +130,11 @@
 
                         {%- if is_mega and has_grandchildren -%}
                           <div class="mega-menu color-{{ section.settings.color_scheme }}">
-                            <div class="mega-menu__inner{% if section.settings.promo_image != blank %} mega-menu__inner--promo{% endif %}">
+                            <div class="mega-menu__inner">
                               <p class="mega-menu__title display">
                                 <a href="{{ link.url }}" class="link-plain">{{ link.title | escape }}</a>
                               </p>
                               {% render 'mega-menu-columns', links: link.links %}
-                              {%- if section.settings.promo_image != blank -%}
-                                <a
-                                  class="mega-menu__promo link-plain color-{{ section.settings.promo_color_scheme }}"
-                                  {% if section.settings.promo_link != blank %}
-                                    href="{{ section.settings.promo_link }}"
-                                  {% else %}
-                                    href="{{ link.url }}"
-                                  {% endif %}
-                                >
-                                  <span class="mega-menu__promo-media">
-                                    {% render 'image',
-                                      image: section.settings.promo_image,
-                                      sizes: '22rem',
-                                      widths: '300, 450, 600, 800',
-                                      alt: ''
-                                    %}
-                                  </span>
-                                  {%- if section.settings.promo_title != blank -%}
-                                    <span class="mega-menu__promo-title">{{ section.settings.promo_title | escape }}</span>
-                                  {%- endif -%}
-                                </a>
-                              {%- endif -%}
                             </div>
                           </div>
                         {%- else -%}
@@ -528,35 +506,6 @@
       "label": "t:sections.header.overlay_color_scheme",
       "default": "scheme-3",
       "visible_if": "{{ section.settings.overlay_home }}"
-    },
-    {
-      "type": "header",
-      "content": "t:sections.header.header_promo"
-    },
-    {
-      "type": "paragraph",
-      "content": "t:sections.header.promo_info"
-    },
-    {
-      "type": "image_picker",
-      "id": "promo_image",
-      "label": "t:labels.image"
-    },
-    {
-      "type": "text",
-      "id": "promo_title",
-      "label": "t:labels.title"
-    },
-    {
-      "type": "url",
-      "id": "promo_link",
-      "label": "t:sections.header.promo_link"
-    },
-    {
-      "type": "color_scheme",
-      "id": "promo_color_scheme",
-      "label": "t:labels.color_scheme",
-      "default": "scheme-4"
     }
   ]
 }
