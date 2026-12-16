@@ -1,16 +1,13 @@
 {%- liquid
-  assign tab_links = block.settings.menu.links
-  assign has_panels = false
-  for tab in tab_links
-    if tab.links.size > 0
-      assign has_panels = true
-      break
-    endif
-  endfor
+  assign tab_menu = block.settings.menu
+  if tab_menu == blank
+    assign tab_menu = section.settings.menu
+  endif
+  assign tab_links = tab_menu.links
 -%}
 
 {%- comment -%} Entry format read by sections/header.liquid: name, type, desktop panel, drawer content. {%- endcomment -%}
-{%- if block.settings.menu_item != blank and has_panels -%}
+{%- if block.settings.menu_item != blank and tab_links.size > 0 -%}
   <!--menu-entry-->{{ block.settings.menu_item }}<!--menu-part-->tabs<!--menu-part-->
   {% render 'vite-tag' with 'tabs.js' %}
   <tab-group class="menu-tabs" {{ block.shopify_attributes }}>

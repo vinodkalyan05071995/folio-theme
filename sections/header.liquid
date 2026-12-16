@@ -425,6 +425,10 @@
   ],
   "settings": [
     {
+      "type": "header",
+      "content": "t:labels.menu"
+    },
+    {
       "type": "link_list",
       "id": "menu",
       "label": "t:labels.menu",
@@ -456,17 +460,34 @@
       "type": "link_list",
       "id": "customer_account_menu",
       "label": "t:sections.header.customer_account_menu",
+      "info": "t:sections.header.customer_account_menu_info",
       "default": "customer-account-main-menu"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.header_layout"
     },
     {
       "type": "select",
       "id": "logo_position",
       "label": "t:sections.header.logo_position",
+      "info": "t:sections.header.logo_position_info",
       "options": [
         { "value": "left", "label": "t:options.left" },
         { "value": "center", "label": "t:options.center" }
       ],
       "default": "left"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "info": "t:sections.header.color_scheme_info",
+      "default": "scheme-2"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.header_scrolling"
     },
     {
       "type": "checkbox",
@@ -484,12 +505,6 @@
       "visible_if": "{{ section.settings.sticky }}"
     },
     {
-      "type": "color_scheme",
-      "id": "color_scheme",
-      "label": "t:labels.color_scheme",
-      "default": "scheme-2"
-    },
-    {
       "type": "header",
       "content": "t:sections.header.header_overlay"
     },
@@ -503,7 +518,8 @@
     {
       "type": "color_scheme",
       "id": "overlay_color_scheme",
-      "label": "t:sections.header.overlay_color_scheme",
+      "label": "t:labels.color_scheme",
+      "info": "t:sections.header.overlay_color_scheme_info",
       "default": "scheme-3",
       "visible_if": "{{ section.settings.overlay_home }}"
     }

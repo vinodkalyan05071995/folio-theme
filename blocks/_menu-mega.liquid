@@ -1,13 +1,18 @@
 {%- capture cards -%}{% content_for 'blocks' %}{%- endcapture -%}
 
 {%- liquid
-  # Find the header menu item this block is named after.
-  assign wanted = block.settings.menu_item | strip | downcase
+  # Attach to the named menu item, or to the first one with links when no name is set.
+  assign entry_name = block.settings.menu_item | strip
+  assign wanted = entry_name | downcase
   assign parent_link = null
   for link in section.settings.menu.links
     assign link_name = link.title | strip | downcase
     if link_name == wanted
       assign parent_link = link
+      break
+    elsif wanted == blank and link.links.size > 0
+      assign parent_link = link
+      assign entry_name = link.title
       break
     endif
   endfor
@@ -26,26 +31,40 @@
 -%}
 
 {%- comment -%} Entry format read by sections/header.liquid: name, type, desktop panel, drawer content. {%- endcomment -%}
-{%- if parent_link != null and parent_link.links.size > 0 -%}
-  <!--menu-entry-->{{ block.settings.menu_item }}<!--menu-part-->mega<!--menu-part-->
-  <div class="mega-menu__content{% if desktop_cards != blank %} mega-menu__content--split{% endif %}" {{ block.shopify_attributes }}>
-    {% render 'mega-menu-columns',
-      links: parent_link.links,
-      columns: block.settings.columns,
-      highlight: block.settings.highlight_last
-    %}
-    {%- if desktop_cards != blank -%}
-      <ul
-        class="menu-cards menu-cards--aside menu-cards--{{ block.settings.text_position }}"
-        role="list"
-        style="--ratio: {{ block.settings.image_ratio }};"
-      >
-        {{ desktop_cards }}
-      </ul>
-    {%- endif -%}
-  </div>
-  <!--menu-part-->
-  {% render 'menu-drawer-links', links: parent_link.links, highlight: block.settings.highlight_last %}
+{%- comment -%} Without links to show, the cards still get a panel of their own. {%- endcomment -%}
+{%- if entry_name != blank -%}
+  {%- if parent_link.links.size > 0 -%}
+    <!--menu-entry-->{{ entry_name }}<!--menu-part-->mega<!--menu-part-->
+    <div class="mega-menu__content{% if desktop_cards != blank %} mega-menu__content--split{% endif %}" {{ block.shopify_attributes }}>
+      {% render 'mega-menu-columns',
+        links: parent_link.links,
+        columns: block.settings.columns,
+        highlight: block.settings.highlight_last
+      %}
+      {%- if desktop_cards != blank -%}
+        <ul
+          class="menu-cards menu-cards--aside menu-cards--{{ block.settings.text_position }}"
+          role="list"
+          style="--ratio: {{ block.settings.image_ratio }};"
+        >
+          {{ desktop_cards }}
+        </ul>
+      {%- endif -%}
+    </div>
+    <!--menu-part-->
+    {% render 'menu-drawer-links', links: parent_link.links, highlight: block.settings.highlight_last %}
+  {%- elsif desktop_cards != blank -%}
+    <!--menu-entry-->{{ entry_name }}<!--menu-part-->cards<!--menu-part-->
+    <ul
+      class="menu-cards menu-cards--{{ block.settings.text_position }}"
+      role="list"
+      style="--ratio: {{ block.settings.image_ratio }}; --menu-columns: {{ block.settings.columns }};"
+      {{ block.shopify_attributes }}
+    >
+      {{ desktop_cards }}
+    </ul>
+    <!--menu-part-->
+  {%- endif -%}
   {%- if drawer_cards != blank -%}
     <li>
       <ul
@@ -68,8 +87,7 @@
       "type": "text",
       "id": "menu_item",
       "label": "t:blocks.menu.menu_item",
-      "info": "t:blocks.menu.mega_item_info",
-      "default": "Shop"
+      "info": "t:blocks.menu.mega_item_info"
     },
     {
       "type": "range",
@@ -90,6 +108,10 @@
     {
       "type": "header",
       "content": "t:blocks.menu.header_cards"
+    },
+    {
+      "type": "paragraph",
+      "content": "t:blocks.menu.cards_info"
     },
     {
       "type": "select",
