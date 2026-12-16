@@ -8,9 +8,9 @@
 #   templates/*.json
 # Ignore templates and sections with a regular expression:
 #   /(templates|sections)/.*\.json/
-.parts/
-docs/
-.claude/
+.parts/*
+docs/*
+.claude/*
 
 # Vite build manifest; only needed at build time.
 assets/manifest.json
