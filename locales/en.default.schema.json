@@ -702,7 +702,13 @@
       "style_buttons": "Buttons",
       "style_dropdown": "Dropdown",
       "show_swatches": "Show swatches",
-      "show_swatches_info": "Uses the swatches set for each option value in the product admin."
+      "show_swatches_info": "Uses the swatches set for each option value in the product admin.",
+      "header_size_guide": "Size guide",
+      "size_guide_page": "Page",
+      "size_guide_page_info": "The link shows when a page or an image is set. Connect a dynamic source to use a different guide for each product.",
+      "size_guide_label": "Link label",
+      "size_guide_options": "Option names",
+      "size_guide_options_info": "The link shows beside these product options. Separate names with commas."
     },
     "product_buy_buttons": {
       "name": "Buy buttons",
@@ -830,7 +836,7 @@
     },
     "product_fit_guide": {
       "name": "Fit guide",
-      "info": "Uses the product metafield custom.fit (a number from 1 to 5) when it's set. Otherwise the fit below applies to every product.",
+      "info": "Enter a number from 1 (runs small) to 5 (runs large), or connect a dynamic source to set the fit for each product. Hidden when empty.",
       "fit": "Fit",
       "label_small": "Small fit label",
       "label_true": "True to size label",

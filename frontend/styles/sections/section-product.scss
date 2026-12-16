@@ -484,6 +484,45 @@
   font-weight: var(--font-body-weight-medium);
 }
 
+/* Floating the legend takes it out of the fieldset's border slot, so it can share a row. */
+.variant-picker__fieldset--guide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--space-4);
+}
+
+.variant-picker__fieldset--guide .variant-picker__legend {
+  float: inline-start;
+}
+
+.variant-picker__fieldset--guide .variant-picker__values {
+  grid-column: 1 / -1;
+}
+
+.variant-picker__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.variant-picker__guide {
+  align-self: start;
+  min-block-size: 1.5rem;
+  font-size: var(--text-sm);
+}
+
+.size-guide {
+  display: grid;
+  align-content: start;
+  gap: var(--space-5);
+}
+
+.size-guide__image {
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
 .variant-picker__selected {
   font-weight: var(--font-body-weight);
   color: var(--color-foreground-muted);
@@ -1187,16 +1226,18 @@
 .fit-guide__scale {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
+  align-items: center;
   gap: var(--space-1);
 }
 
 .fit-guide__step {
-  height: 6px;
+  height: 4px;
   border-radius: 999px;
-  background: var(--color-surface);
+  background: var(--color-hairline);
 }
 
 .fit-guide__step[aria-current='true'] {
+  height: 12px;
   background: var(--color-accent);
 }
 

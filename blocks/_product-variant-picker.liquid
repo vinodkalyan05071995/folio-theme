@@ -1,7 +1,33 @@
 {%- liquid
   assign product = closest.product
   assign id_prefix = section.id | append: '-' | append: block.id
+
+  assign guide_page = block.settings.size_guide_page
+  assign guide_image = block.settings.size_guide_image
+  assign guide_label = block.settings.size_guide_label | strip
+  assign guide_options = block.settings.size_guide_options | downcase | replace: ', ', ',' | split: ','
+  assign guide_id = 'SizeGuide-' | append: id_prefix
+  assign has_guide = false
+  if guide_label != blank
+    if guide_page.content != blank or guide_image != blank
+      assign has_guide = true
+    endif
+  endif
+  assign guide_shown = false
 -%}
+
+{%- capture guide_button -%}
+  <button
+    type="button"
+    class="link variant-picker__guide"
+    open-dialog="{{ guide_id }}"
+    aria-haspopup="dialog"
+    aria-expanded="false"
+    aria-controls="{{ guide_id }}"
+  >
+    {{- guide_label | escape -}}
+  </button>
+{%- endcapture -%}
 
 {%- unless product == blank or product.has_only_default_variant -%}
   <div class="variant-picker" {{ block.shopify_attributes }}>
@@ -28,11 +54,19 @@
           if block.settings.style == 'dropdown' and is_swatch == false
             assign use_dropdown = true
           endif
+          assign option_has_guide = false
+          if has_guide and guide_options contains option_name
+            assign option_has_guide = true
+            assign guide_shown = true
+          endif
         -%}
 
         {%- if use_dropdown -%}
           <div class="field variant-picker__field" option-group option-position="{{ option.position }}">
-            <label class="field__label" for="Option-{{ id_prefix }}-{{ option.position }}">{{ option.name | escape }}</label>
+            <div class="variant-picker__head">
+              <label class="field__label" for="Option-{{ id_prefix }}-{{ option.position }}">{{ option.name | escape }}</label>
+              {%- if option_has_guide %}{{ guide_button }}{% endif -%}
+            </div>
             <select
               id="Option-{{ id_prefix }}-{{ option.position }}"
               class="select"
@@ -49,13 +83,14 @@
           </div>
         {%- else -%}
           <fieldset
-            class="variant-picker__fieldset{% if is_swatch %} variant-picker__fieldset--swatch{% endif %}"
+            class="variant-picker__fieldset{% if is_swatch %} variant-picker__fieldset--swatch{% endif %}{% if option_has_guide %} variant-picker__fieldset--guide{% endif %}"
             option-group
             option-position="{{ option.position }}"
           >
             <legend class="variant-picker__legend">
               {{ option.name | escape }}<span class="variant-picker__selected" selected-label>{{ option.selected_value | escape }}</span>
             </legend>
+            {%- if option_has_guide %}{{ guide_button }}{% endif -%}
             <div class="variant-picker__values">
               {%- for value in option.values -%}
                 {%- liquid
@@ -99,6 +134,31 @@
       {%- endfor -%}
     </div>
 
+    {%- comment -%} Outside the region, so a variant change never replaces it. {%- endcomment -%}
+    {%- if guide_shown -%}
+      <dialog id="{{ guide_id }}" class="drawer" aria-labelledby="{{ guide_id }}-title" light-dismiss scroll-lock>
+        <div class="drawer__header">
+          <h2 class="drawer__title" id="{{ guide_id }}-title" tabindex="-1">{{ guide_label | escape }}</h2>
+          <button type="button" class="icon-button" close-dialog aria-label="{{ 'accessibility.close' | t }}">
+            {% render 'icon', name: 'close' %}
+          </button>
+        </div>
+        <div class="drawer__body size-guide">
+          {%- if guide_image != blank -%}
+            {%- assign guide_alt = guide_image.alt | default: guide_label | escape -%}
+            {% render 'image',
+              image: guide_image,
+              alt: guide_alt,
+              class: 'size-guide__image',
+              sizes: '(min-width: 750px) 27rem, 90vw'
+            %}
+          {%- endif -%}
+          {%- if guide_page.content != blank -%}
+            <div class="rte">{{ guide_page.content }}</div>
+          {%- endif -%}
+        </div>
+      </dialog>
+    {%- endif -%}
   </div>
 {%- endunless -%}
 
@@ -122,6 +182,34 @@
       "label": "t:blocks.product_variant_picker.show_swatches",
       "info": "t:blocks.product_variant_picker.show_swatches_info",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.product_variant_picker.header_size_guide"
+    },
+    {
+      "type": "page",
+      "id": "size_guide_page",
+      "label": "t:blocks.product_variant_picker.size_guide_page",
+      "info": "t:blocks.product_variant_picker.size_guide_page_info"
+    },
+    {
+      "type": "image_picker",
+      "id": "size_guide_image",
+      "label": "t:labels.image"
+    },
+    {
+      "type": "text",
+      "id": "size_guide_label",
+      "label": "t:blocks.product_variant_picker.size_guide_label",
+      "default": "Size guide"
+    },
+    {
+      "type": "text",
+      "id": "size_guide_options",
+      "label": "t:blocks.product_variant_picker.size_guide_options",
+      "info": "t:blocks.product_variant_picker.size_guide_options_info",
+      "default": "Size"
     }
   ],
   "presets": [{ "name": "t:blocks.product_variant_picker.name" }]

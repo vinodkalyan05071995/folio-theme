@@ -1,6 +1,6 @@
 {%- liquid
-  assign product = closest.product
-  assign fit = product.metafields.custom.fit.value | default: block.settings.fit | plus: 0 | at_least: 1 | at_most: 5
+  # Text setting, since range settings can't connect to dynamic sources. 0 means blank or not a number.
+  assign fit = block.settings.fit_value | plus: 0 | round | at_least: 0 | at_most: 5
   if fit < 3
     assign fit_label = block.settings.label_small
   elsif fit > 3
@@ -10,29 +10,30 @@
   endif
 -%}
 
-<div class="fit-guide" {{ block.shopify_attributes }}>
-  <div class="fit-guide__head">
-    <span>{{ block.settings.title | escape }}</span>
-    <span class="fit-guide__value">{{ fit_label | escape }}</span>
+{%- if fit > 0 -%}
+  <div class="fit-guide" {{ block.shopify_attributes }}>
+    <div class="fit-guide__head">
+      <span>{{ block.settings.title | escape }}</span>
+      <span class="fit-guide__value">{{ fit_label | escape }}</span>
+    </div>
+    <div class="fit-guide__scale" role="img" aria-label="{{ block.settings.title | escape }}: {{ fit_label | escape }}">
+      {%- for i in (1..5) -%}
+        <span class="fit-guide__step" {% if i == fit %}aria-current="true"{% endif %}></span>
+      {%- endfor -%}
+    </div>
+    <div class="fit-guide__ends" aria-hidden="true">
+      <span>{{ block.settings.label_small | escape }}</span>
+      <span>{{ block.settings.label_large | escape }}</span>
+    </div>
   </div>
-  <div class="fit-guide__scale" role="img" aria-label="{{ block.settings.title | escape }}: {{ fit_label | escape }}">
-    {%- for i in (1..5) -%}
-      <span class="fit-guide__step" {% if i == fit %}aria-current="true"{% endif %}></span>
-    {%- endfor -%}
-  </div>
-  <div class="fit-guide__ends" aria-hidden="true">
-    <span>{{ block.settings.label_small | escape }}</span>
-    <span>{{ block.settings.label_large | escape }}</span>
-  </div>
-</div>
+{%- endif -%}
 
 {% schema %}
 {
   "name": "t:blocks.product_fit_guide.name",
   "settings": [
-    { "type": "paragraph", "content": "t:blocks.product_fit_guide.info" },
     { "type": "text", "id": "title", "label": "t:labels.title", "default": "Fit" },
-    { "type": "range", "id": "fit", "label": "t:blocks.product_fit_guide.fit", "min": 1, "max": 5, "step": 1, "default": 3 },
+    { "type": "text", "id": "fit_value", "label": "t:blocks.product_fit_guide.fit", "info": "t:blocks.product_fit_guide.info", "default": "3" },
     { "type": "text", "id": "label_small", "label": "t:blocks.product_fit_guide.label_small", "default": "Runs small" },
     { "type": "text", "id": "label_true", "label": "t:blocks.product_fit_guide.label_true", "default": "True to size" },
     { "type": "text", "id": "label_large", "label": "t:blocks.product_fit_guide.label_large", "default": "Runs large" }
