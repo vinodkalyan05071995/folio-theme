@@ -12,8 +12,44 @@ custom element in `assets/`. Pick the pattern first.
 |---|---|---|---|
 | A row of cards that scrolls sideways with prev/next from tablet up | `<scroll-rail>` | `frontend/entrypoints/scroll-rail.js` | featured collection slider, multicolumn rail |
 | Fixed-width cards that snap one at a time with prev/next, bar pagination, drag and arrow keys | `<snap-carousel>` | `frontend/entrypoints/snap-carousel.js` | `sections/scrolling-gallery.liquid` |
-| Full-width slides with autoplay and pagination | `<slide-show>` | `frontend/entrypoints/slideshow.js` | `sections/slideshow.liquid` + `blocks/_slide.liquid` |
+| Full-width slides with autoplay and pagination | `<slide-show>` | `frontend/entrypoints/slideshow.js` | `sections/slideshow.liquid` + `blocks/_slide*.liquid` |
 | Product media with arrows, bars or thumbnails | `<product-gallery>` | `frontend/entrypoints/product-info.js` | `snippets/product-gallery.liquid` |
+
+## Slider base: start here for a new slider
+
+`SliderBase` in `frontend/entrypoints/slider-base.js` owns the active index, prev/next,
+dots, drag, swipe, arrow keys, RTL, reduced motion and editor block selection.
+`<slide-show>` and `<snap-carousel>` both extend it. Use it as is:
+
+```liquid
+{% render 'vite-tag' with 'slider-base.js' %}
+<slider-base loop>
+  <div slider-track tabindex="0">… <div slider-item>…</div> …</div>
+  <button type="button" class="icon-button" slider-prev aria-label="{{ 'accessibility.previous' | t }}">…</button>
+  <button type="button" slider-dot aria-label="…">…</button>
+</slider-base>
+```
+
+The section styles the track (the scroll rail CSS below). `loop` wraps at the ends.
+`transition="fade"` expects the items stacked in one cell, with `[active]` visible.
+
+Or extend it to add a feature:
+
+```js
+import { SliderBase } from './slider-base.js';
+
+class LookbookSlider extends SliderBase {
+  static hooks = { track: 'look-track', item: 'look' }; // the rest keep their defaults
+  onInit() {
+    this.addEventListener('mouseenter', this.#hold, { signal: this.signal });
+  }
+  onChange(index, previous) {} // previous is null on first paint
+  onDestroy() {}
+}
+```
+
+Also available: `index`, `items`, `activeItem`, `goTo(index)`, and a bubbling
+`slider:change` event with `{ index, previous }` for code outside the element.
 
 ## Scroll rail
 
@@ -51,11 +87,16 @@ a `role="region"` with `aria-roledescription`; give each item
 
 ## Slideshow
 
-Slides are theme blocks rendered with `{% content_for 'blocks' %}`. Shopify wraps
+Three slide blocks (`_slide` image, `_slide-video`, `_slide-text`) share
+`snippets/slide.liquid`. `transition="fade"` stacks them in one cell instead of
+scrolling. Videos sit in `<template slide-video>` and play only while their slide is
+active and on screen; `[play-toggle]` pauses both the rotation and the video.
+
+Slides are rendered with `{% content_for 'blocks' %}`. Shopify wraps
 each block in `div.shopify-block`, so the track sets
 `.slideshow__track > .shopify-block { display: contents; }` to keep the slide as
-the snap column. Controls: bar pagination straight on the image (`[slide-dot]`,
-paper bars, the active one wider and solid, progress fill while
+the snap column. Controls: bar pagination straight on the image, or on a paper
+pill when a text or side-by-side slide is present (`[slide-dot]`, the active one wider and solid, progress fill while
 `slide-show[playing]`), round arrow buttons (`[slide-prev]`, `[slide-next]`, shown
 from tablet up) and an optional `[play-toggle]`. The region has
 `aria-roledescription` and a merchant-set label; each slide has

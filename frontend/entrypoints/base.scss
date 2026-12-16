@@ -139,6 +139,7 @@ snap-carousel,
 shop-the-look,
 shoppable-image,
 slide-show,
+slider-base,
 sticky-header,
 tab-group {
   display: block;
@@ -547,8 +548,8 @@ h6 {
   --button-bg: var(--color-button);
   --button-fg: var(--color-button-text);
   --button-border: var(--color-button);
-  --button-hover-bg: var(--color-accent);
-  --button-hover-fg: var(--color-background);
+  --button-hover-bg: var(--color-button-hover);
+  --button-hover-fg: var(--color-button-hover-text);
 
   position: relative;
   isolation: isolate;
@@ -607,10 +608,10 @@ h6 {
 
 .button--secondary {
   --button-bg: transparent;
-  --button-fg: var(--color-foreground);
-  --button-border: var(--color-foreground);
-  --button-hover-bg: var(--color-foreground);
-  --button-hover-fg: var(--color-background);
+  --button-fg: var(--color-button-secondary);
+  --button-border: var(--color-button-secondary);
+  --button-hover-bg: var(--color-button-secondary-hover);
+  --button-hover-fg: var(--color-button-secondary-hover-text);
 }
 
 .button--full {
@@ -717,8 +718,8 @@ h6 {
   padding: 0.7rem var(--space-4);
   border: 1px solid var(--color-border);
   border-radius: var(--input-radius);
-  background: var(--color-background);
-  color: var(--color-foreground);
+  background: var(--color-input);
+  color: var(--color-input-text);
   font-size: max(16px, var(--text-base));
   transition: border-color var(--duration-short);
 }
@@ -945,7 +946,7 @@ figure.figure {
 }
 
 .price--on-sale .price__current {
-  color: var(--color-sale);
+  color: var(--color-sale-price);
 }
 
 .price__unit {

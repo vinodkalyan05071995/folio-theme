@@ -238,6 +238,7 @@
       "slide_n": "Slide {{ index }} of {{ count }}",
       "choose": "Choose a slide",
       "go_to": "Go to slide {{ index }} of {{ count }}",
+      "open_slide": "Open slide {{ index }}",
       "pause": "Pause slideshow",
       "play": "Play slideshow"
     },

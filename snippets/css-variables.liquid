@@ -66,6 +66,7 @@
     --color-success: {{ settings.color_success }};
   }
 
+  {% comment %} Schemes saved before a color existed leave it blank, so each falls back to the scheme's own colors. {% endcomment %}
   {% for scheme in settings.color_schemes %}
     .color-{{ scheme.id }}
     {%- if forloop.first %}, :root{% endif %} {
@@ -76,6 +77,18 @@
       --color-surface: {{ scheme.settings.surface }};
       --color-button: {{ scheme.settings.button_background }};
       --color-button-text: {{ scheme.settings.button_foreground }};
+      --color-button-hover: {{ scheme.settings.button_background_hover | default: scheme.settings.accent }};
+      --color-button-hover-text: {{ scheme.settings.button_foreground_hover | default: scheme.settings.background }};
+      --color-button-secondary: {{ scheme.settings.button_secondary_foreground | default: scheme.settings.foreground }};
+      --color-button-secondary-hover: {{ scheme.settings.button_secondary_background_hover | default: scheme.settings.foreground }};
+      --color-button-secondary-hover-text: {{ scheme.settings.button_secondary_foreground_hover | default: scheme.settings.background }};
+      --color-input: {{ scheme.settings.input_background | default: scheme.settings.background }};
+      --color-input-text: {{ scheme.settings.input_foreground | default: scheme.settings.foreground }};
+      --color-control: {{ scheme.settings.control_background | default: '#ffffff' }};
+      --color-control-icon: {{ scheme.settings.control_foreground | default: '#16181d' }};
+      --color-control-hover: {{ scheme.settings.control_background_hover | default: '#16181d' }};
+      --color-control-hover-icon: {{ scheme.settings.control_foreground_hover | default: '#ffffff' }};
+      --color-sale-price: {{ scheme.settings.sale_price | default: settings.color_sale }};
       --color-border: {{ scheme.settings.border }};
       --color-overlay: {{ scheme.settings.foreground | color_modify: 'alpha', 0.45 }};
       --color-hairline: {{ scheme.settings.foreground | color_modify: 'alpha', 0.14 }};

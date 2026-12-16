@@ -17,7 +17,19 @@
           "surface": "#e4e6ec",
           "button_background": "#16181d",
           "button_foreground": "#ffffff",
-          "border": "#7d8291"
+          "border": "#7d8291",
+          "sale_price": "#c81e35",
+          "button_background_hover": "#3346f5",
+          "button_foreground_hover": "#f3f4f6",
+          "button_secondary_foreground": "#16181d",
+          "button_secondary_background_hover": "#16181d",
+          "button_secondary_foreground_hover": "#f3f4f6",
+          "input_background": "#f3f4f6",
+          "input_foreground": "#16181d",
+          "control_background": "#ffffff",
+          "control_foreground": "#16181d",
+          "control_background_hover": "#16181d",
+          "control_foreground_hover": "#ffffff"
         }
       },
       "scheme-2": {
@@ -29,7 +41,19 @@
           "surface": "#f3f4f6",
           "button_background": "#16181d",
           "button_foreground": "#ffffff",
-          "border": "#7d8291"
+          "border": "#7d8291",
+          "sale_price": "#c81e35",
+          "button_background_hover": "#3346f5",
+          "button_foreground_hover": "#ffffff",
+          "button_secondary_foreground": "#16181d",
+          "button_secondary_background_hover": "#16181d",
+          "button_secondary_foreground_hover": "#ffffff",
+          "input_background": "#ffffff",
+          "input_foreground": "#16181d",
+          "control_background": "#ffffff",
+          "control_foreground": "#16181d",
+          "control_background_hover": "#16181d",
+          "control_foreground_hover": "#ffffff"
         }
       },
       "scheme-3": {
@@ -41,7 +65,19 @@
           "surface": "#24272f",
           "button_background": "#f3f4f6",
           "button_foreground": "#16181d",
-          "border": "#6e7383"
+          "border": "#6e7383",
+          "sale_price": "#ff8a96",
+          "button_background_hover": "#a9b4ff",
+          "button_foreground_hover": "#16181d",
+          "button_secondary_foreground": "#f3f4f6",
+          "button_secondary_background_hover": "#f3f4f6",
+          "button_secondary_foreground_hover": "#16181d",
+          "input_background": "#16181d",
+          "input_foreground": "#f3f4f6",
+          "control_background": "#ffffff",
+          "control_foreground": "#16181d",
+          "control_background_hover": "#16181d",
+          "control_foreground_hover": "#ffffff"
         }
       },
       "scheme-4": {
@@ -53,7 +89,19 @@
           "surface": "#c3d3ff",
           "button_background": "#16181d",
           "button_foreground": "#ffffff",
-          "border": "#5f6782"
+          "border": "#5f6782",
+          "sale_price": "#b3152b",
+          "button_background_hover": "#2433c9",
+          "button_foreground_hover": "#d6e2ff",
+          "button_secondary_foreground": "#16181d",
+          "button_secondary_background_hover": "#16181d",
+          "button_secondary_foreground_hover": "#d6e2ff",
+          "input_background": "#d6e2ff",
+          "input_foreground": "#16181d",
+          "control_background": "#ffffff",
+          "control_foreground": "#16181d",
+          "control_background_hover": "#16181d",
+          "control_foreground_hover": "#ffffff"
         }
       },
       "scheme-5": {
@@ -65,7 +113,19 @@
           "surface": "#ffdb73",
           "button_background": "#16181d",
           "button_foreground": "#ffffff",
-          "border": "#6b6449"
+          "border": "#6b6449",
+          "sale_price": "#b3152b",
+          "button_background_hover": "#2433c9",
+          "button_foreground_hover": "#ffe7a1",
+          "button_secondary_foreground": "#16181d",
+          "button_secondary_background_hover": "#16181d",
+          "button_secondary_foreground_hover": "#ffe7a1",
+          "input_background": "#ffe7a1",
+          "input_foreground": "#16181d",
+          "control_background": "#ffffff",
+          "control_foreground": "#16181d",
+          "control_background_hover": "#16181d",
+          "control_foreground_hover": "#ffffff"
         }
       },
       "scheme-6": {
@@ -77,7 +137,19 @@
           "surface": "#b5e0cb",
           "button_background": "#16181d",
           "button_foreground": "#ffffff",
-          "border": "#5b6e65"
+          "border": "#5b6e65",
+          "sale_price": "#b3152b",
+          "button_background_hover": "#2433c9",
+          "button_foreground_hover": "#cdebdc",
+          "button_secondary_foreground": "#16181d",
+          "button_secondary_background_hover": "#16181d",
+          "button_secondary_foreground_hover": "#cdebdc",
+          "input_background": "#cdebdc",
+          "input_foreground": "#16181d",
+          "control_background": "#ffffff",
+          "control_foreground": "#16181d",
+          "control_background_hover": "#16181d",
+          "control_foreground_hover": "#ffffff"
         }
       },
       "scheme-7": {
@@ -89,7 +161,19 @@
           "surface": "#2433c9",
           "button_background": "#ffffff",
           "button_foreground": "#16181d",
-          "border": "#aab3ff"
+          "border": "#aab3ff",
+          "sale_price": "#ffe7a1",
+          "button_background_hover": "#ffe7a1",
+          "button_foreground_hover": "#3346f5",
+          "button_secondary_foreground": "#ffffff",
+          "button_secondary_background_hover": "#ffffff",
+          "button_secondary_foreground_hover": "#3346f5",
+          "input_background": "#3346f5",
+          "input_foreground": "#ffffff",
+          "control_background": "#ffffff",
+          "control_foreground": "#16181d",
+          "control_background_hover": "#16181d",
+          "control_foreground_hover": "#ffffff"
         }
       }
     },

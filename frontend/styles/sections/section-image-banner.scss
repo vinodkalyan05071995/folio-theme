@@ -140,6 +140,11 @@
   position: absolute;
   inset-block-start: var(--space-4);
   inset-inline-end: var(--space-4);
-  background: rgb(var(--paper-rgb) / 90%);
-  color: var(--ink);
+  background: color-mix(in srgb, var(--color-control) 90%, transparent);
+  color: var(--color-control-icon);
+}
+
+.image-banner__pause.icon-button:hover {
+  background: var(--color-control-hover);
+  color: var(--color-control-hover-icon);
 }

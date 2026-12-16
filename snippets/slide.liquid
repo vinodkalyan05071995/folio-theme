@@ -1,0 +1,162 @@
+{% doc %}
+  Renders one slideshow slide: image, video or text only. The three slide blocks
+  share their setting ids, so the markup lives here once.
+
+  @param {object} block - The slide block
+  @param {string} type - 'image', 'video' or 'text'
+
+  @example
+  {% render 'slide', block: block, type: 'image' %}
+{% enddoc %}
+
+{%- liquid
+  assign slide_index = 1
+  for b in section.blocks
+    if b.id == block.id
+      assign slide_index = forloop.index
+      break
+    endif
+  endfor
+  assign eager = false
+  if section.index <= 2 and slide_index == 1
+    assign eager = true
+  endif
+  assign title_tag = 'h2'
+  if section.index == 1 and slide_index == 1
+    assign title_tag = 'h1'
+  endif
+  assign placeholder_index = slide_index | minus: 1 | modulo: 3 | plus: 1
+  assign placeholder = 'hero-apparel-' | append: placeholder_index
+
+  assign layout = block.settings.layout
+  if type == 'text'
+    assign layout = 'text'
+  endif
+
+  # 'bottom-start' becomes the place-self pair 'end start'; 'center' is both axes.
+  assign place = block.settings.text_position | split: '-'
+  assign place_block = place[0] | replace: 'top', 'start' | replace: 'bottom', 'end'
+  assign place_inline = place[1] | default: 'center'
+  assign place_mobile = block.settings.text_position_mobile | replace: 'top', 'start' | replace: 'bottom', 'end'
+  assign align = block.settings.text_alignment | replace: 'left', 'start' | replace: 'right', 'end'
+  assign align_mobile = block.settings.text_alignment_mobile | replace: 'left', 'start' | replace: 'right', 'end'
+
+  assign image = block.settings.image
+  assign mobile_image = block.settings.mobile_image
+  assign image_alt = image.alt
+  assign video = block.settings.video
+  assign mobile_video = block.settings.mobile_video
+  if type == 'video' and image == blank and video != blank
+    assign image = video.preview_image
+    assign image_alt = video.alt
+    assign mobile_image = mobile_video.preview_image
+  endif
+
+  assign ratio_image = mobile_image | default: image
+
+  assign sizes = '100vw'
+  if layout == 'split'
+    assign sizes = '(min-width: 750px) 50vw, 100vw'
+  endif
+
+  assign has_content = false
+  if block.settings.title != blank or block.settings.text != blank or block.settings.tag != blank or block.settings.button_label != blank or block.settings.button_label_2 != blank
+    assign has_content = true
+  endif
+-%}
+
+<div
+  class="slide slide--{{ layout }}{% if layout == 'split' %} slide--media-{{ block.settings.media_side }}{% endif %} color-{{ block.settings.color_scheme }}"
+  style="--slide-place: {{ place_block }} {{ place_inline }}; --slide-place-mobile: {{ place_mobile }} {{ align_mobile }}; --slide-align: {{ align }}; --slide-align-mobile: {{ align_mobile }}; --slide-content-width: {{ block.settings.content_width }}px; --slide-overlay: {{ block.settings.overlay_opacity | default: 60 | divided_by: 100.0 }};"
+  slide
+  {% if image != blank and layout != 'text' %}
+    slide-ratio="{{ image.aspect_ratio }} {{ ratio_image.aspect_ratio }}"
+  {% endif %}
+  role="group"
+  aria-roledescription="{{ 'sections.slideshow.slide' | t }}"
+  aria-label="{{ 'sections.slideshow.slide_n' | t: index: slide_index, count: section.blocks.size }}"
+  {% if slide_index == 1 %}
+    active
+  {% else %}
+    aria-hidden="true"
+  {% endif %}
+  {{ block.shopify_attributes }}
+>
+  {%- unless layout == 'text' -%}
+    <div class="slide__media">
+      {% render 'image',
+        image: image,
+        mobile_image: mobile_image,
+        sizes: sizes,
+        eager: eager,
+        alt: image_alt,
+        placeholder: placeholder,
+        class: 'slide__image'
+      %}
+      {%- comment -%} The script plays a copy of these only while the slide is showing. {%- endcomment -%}
+      {%- if type == 'video' and video != blank -%}
+        <template slide-video>
+          {{- video | video_tag: autoplay: false, loop: true, muted: true, playsinline: true, controls: false, image_size: '1500x', class: 'slide__video', aria-hidden: 'true' -}}
+        </template>
+        {%- if mobile_video != blank -%}
+          <template slide-video-mobile>
+            {{- mobile_video | video_tag: autoplay: false, loop: true, muted: true, playsinline: true, controls: false, image_size: '750x', class: 'slide__video', aria-hidden: 'true' -}}
+          </template>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  {%- endunless -%}
+
+  {%- if block.settings.slide_link != blank -%}
+    {%- assign link_fallback = 'sections.slideshow.open_slide' | t: index: slide_index -%}
+    <a
+      class="slide__link"
+      href="{{ block.settings.slide_link }}"
+      aria-label="{{ block.settings.title | default: link_fallback | strip_html | escape }}"
+    ></a>
+  {%- endif -%}
+
+  {%- if has_content -%}
+    <div class="slide__content">
+      <div class="slide__card">
+        {%- if block.settings.tag != blank -%}
+          <p class="tag">{{ block.settings.tag }}</p>
+        {%- endif -%}
+        {%- if block.settings.title != blank -%}
+          <{{ title_tag }} class="slide__title {{ block.settings.title_size }}">{{ block.settings.title }}</{{ title_tag }}>
+        {%- endif -%}
+        {%- if block.settings.text != blank -%}
+          <div class="slide__text">{{ block.settings.text }}</div>
+        {%- endif -%}
+        {%- if block.settings.button_label != blank or block.settings.button_label_2 != blank -%}
+          <div class="slide__actions">
+            {%- if block.settings.button_label != blank -%}
+              <a
+                class="button"
+                {% if block.settings.button_link != blank %}
+                  href="{{ block.settings.button_link }}"
+                {% else %}
+                  role="link" aria-disabled="true"
+                {% endif %}
+              >
+                {{- block.settings.button_label | escape -}}
+              </a>
+            {%- endif -%}
+            {%- if block.settings.button_label_2 != blank -%}
+              <a
+                class="button button--secondary"
+                {% if block.settings.button_link_2 != blank %}
+                  href="{{ block.settings.button_link_2 }}"
+                {% else %}
+                  role="link" aria-disabled="true"
+                {% endif %}
+              >
+                {{- block.settings.button_label_2 | escape -}}
+              </a>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endif -%}
+</div>

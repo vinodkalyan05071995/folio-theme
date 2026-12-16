@@ -1,83 +1,72 @@
-import { debounce, dragToScroll, prefersReducedMotion } from "theme/theme";
+import { prefersReducedMotion } from "theme/theme";
+import { SliderBase } from "theme/slider-base";
 // frontend/entrypoints/slideshow.js
 var FOCUSABLE = "a[href], button, input, select, textarea, [tabindex]";
-/** Accessible scroll-snap slideshow with optional autoplay. */
-var SlideShow = class extends HTMLElement {
-	#index = 0;
+/** Hero slideshow: the slider base plus autoplay, background video and hidden off-screen slides. */
+var SlideShow = class extends SliderBase {
+	static hooks = {
+		track: "slides-track",
+		item: "slide",
+		prev: "slide-prev",
+		next: "slide-next",
+		dot: "slide-dot",
+		dots: "slide-dots"
+	};
 	#timer = null;
 	#paused = false;
 	#hovering = false;
 	#focused = false;
-	connectedCallback() {
-		this.track = this.querySelector("[slides-track]");
-		this.slides = [...this.querySelectorAll("[slide]")];
-		this.dots = [...this.querySelectorAll("[slide-dot]")];
+	#visible = false;
+	#observer = null;
+	get loop() {
+		return true;
+	}
+	onInit() {
+		const { signal } = this;
 		this.toggle = this.querySelector("[play-toggle]");
-		if (!this.track || this.slides.length === 0) return;
 		this.interval = Number(this.getAttribute("autoplay")) || 0;
-		this.#paused = !this.interval || prefersReducedMotion();
-		this.querySelector("[slide-prev]")?.addEventListener("click", () => this.goTo(this.#index - 1, true));
-		this.querySelector("[slide-next]")?.addEventListener("click", () => this.goTo(this.#index + 1, true));
-		for (const dot of this.dots) dot.addEventListener("click", () => this.goTo(Number(dot.getAttribute("slide-dot")), true));
-		this.toggle?.addEventListener("click", () => this.#setPaused(!this.#paused));
-		this.track.addEventListener("scroll", this.#onScroll, { passive: true });
-		dragToScroll(this.track);
-		this.addEventListener("mouseenter", () => this.#hold("hovering", true));
-		this.addEventListener("mouseleave", () => this.#hold("hovering", false));
-		this.addEventListener("focusin", () => this.#hold("focused", true));
+		this.toggle?.addEventListener("click", () => this.#setPaused(!this.#paused), { signal });
+		this.addEventListener("mouseenter", () => this.#hold("hovering", true), { signal });
+		this.addEventListener("mouseleave", () => this.#hold("hovering", false), { signal });
+		this.addEventListener("focusin", () => this.#hold("focused", true), { signal });
 		this.addEventListener("focusout", (event) => {
 			if (!this.contains(event.relatedTarget)) this.#hold("focused", false);
-		});
-		document.addEventListener("shopify:block:select", this.#onBlockSelect);
-		document.addEventListener("shopify:block:deselect", this.#onBlockDeselect);
-		this.#sync();
-		this.#setPaused(this.#paused);
-	}
-	disconnectedCallback() {
-		this.#stop();
-		document.removeEventListener("shopify:block:select", this.#onBlockSelect);
-		document.removeEventListener("shopify:block:deselect", this.#onBlockDeselect);
-	}
-	goTo(index, userInitiated = false) {
-		const count = this.slides.length;
-		this.#index = (index + count) % count;
-		const slide = this.slides[this.#index];
-		const behavior = prefersReducedMotion() ? "auto" : "smooth";
-		const left = slide.getBoundingClientRect().left - this.track.getBoundingClientRect().left + this.track.scrollLeft;
-		this.track.scrollTo({
-			left,
-			behavior
-		});
-		this.#sync();
-		if (userInitiated) this.#restart();
-	}
-	#onScroll = debounce(() => {
-		const width = this.track.clientWidth || 1;
-		const index = Math.round(this.track.scrollLeft / width);
-		const direction = getComputedStyle(this.track).direction === "rtl" ? -1 : 1;
-		const next = Math.abs(index * direction);
-		if (next !== this.#index && next < this.slides.length) {
-			this.#index = next;
-			this.#sync();
+		}, { signal });
+		document.addEventListener("shopify:block:select", (event) => this.#holdForEditor(event, true), { signal });
+		document.addEventListener("shopify:block:deselect", (event) => this.#holdForEditor(event, false), { signal });
+		if (this.querySelector("[slide-video]")) {
+			this.#observer = new IntersectionObserver(([entry]) => {
+				this.#visible = entry.isIntersecting;
+				this.#syncVideos();
+			});
+			this.#observer.observe(this);
 		}
-	}, 80);
-	#sync() {
-		this.slides.forEach((slide, i) => {
-			const active = i === this.#index;
+		this.#setPaused(prefersReducedMotion());
+	}
+	onChange(index) {
+		this.items.forEach((slide, i) => {
+			const active = i === index;
 			if (active) slide.removeAttribute("aria-hidden");
 			else slide.setAttribute("aria-hidden", "true");
 			for (const el of slide.querySelectorAll(FOCUSABLE)) if (active) el.removeAttribute("tabindex");
 			else el.setAttribute("tabindex", "-1");
 		});
-		this.dots.forEach((dot, i) => {
-			if (i === this.#index) dot.setAttribute("aria-current", "true");
-			else dot.removeAttribute("aria-current");
-		});
+		const hasVideo = Boolean(this.activeItem.querySelector("[slide-video]"));
+		this.toggle?.toggleAttribute("hidden", !this.interval && !hasVideo);
+		this.#syncVideos();
+		this.#restart();
+	}
+	onDestroy() {
+		this.#stop();
+		this.#observer?.disconnect();
 	}
 	#hold(kind, value) {
 		if (kind === "hovering") this.#hovering = value;
 		else this.#focused = value;
 		this.#restart();
+	}
+	#holdForEditor(event, value) {
+		if (this.contains(event.target)) this.#hold("hovering", value);
 	}
 	#setPaused(paused) {
 		this.#paused = paused;
@@ -86,6 +75,7 @@ var SlideShow = class extends HTMLElement {
 			this.toggle.querySelector("[icon-pause]")?.toggleAttribute("hidden", paused);
 			this.toggle.querySelector("[icon-play]")?.toggleAttribute("hidden", !paused);
 		}
+		this.#syncVideos();
 		this.#restart();
 	}
 	#restart() {
@@ -95,24 +85,39 @@ var SlideShow = class extends HTMLElement {
 		this.toggleAttribute("playing", Boolean(running));
 		if (running) {
 			this.style.setProperty("--slide-interval", `${this.interval}ms`);
-			this.#timer = setInterval(() => this.goTo(this.#index + 1), this.interval);
+			this.#timer = setInterval(() => this.goTo(this.index + 1), this.interval);
 		}
 	}
 	#stop() {
 		clearInterval(this.#timer);
 		this.#timer = null;
 	}
-	#onBlockSelect = (event) => {
-		const index = this.slides.indexOf(event.target.closest?.("[slide]") || event.target);
-		if (index < 0) return;
-		this.#hovering = true;
-		this.goTo(index);
-		this.#restart();
-	};
-	#onBlockDeselect = (event) => {
-		if (!this.contains(event.target)) return;
-		this.#hovering = false;
-		this.#restart();
-	};
+	/** Plays the active slide's video while it is on screen; every other video is paused. */
+	#syncVideos() {
+		this.items.forEach((slide, i) => {
+			const playing = i === this.index && this.#visible && !this.#paused;
+			const video = slide.querySelector("[video-player]") || playing && this.#createVideo(slide);
+			if (!video) return;
+			if (!playing) {
+				video.pause();
+				return;
+			}
+			video.play().catch((error) => {
+				if (error.name === "NotAllowedError") this.#setPaused(true);
+			});
+		});
+	}
+	/** The video stays in a template until its slide first shows, so hidden slides download nothing. */
+	#createVideo(slide) {
+		const template = window.matchMedia("(width < 750px)").matches && slide.querySelector("[slide-video-mobile]") || slide.querySelector("[slide-video]");
+		const video = template?.content.querySelector("video")?.cloneNode(true);
+		if (!video) return null;
+		video.removeAttribute("poster");
+		video.setAttribute("video-player", "");
+		video.muted = true;
+		video.addEventListener("playing", () => video.setAttribute("ready", ""), { once: true });
+		template.after(video);
+		return video;
+	}
 };
 if (!customElements.get("slide-show")) customElements.define("slide-show", SlideShow);

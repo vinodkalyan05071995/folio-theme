@@ -134,14 +134,19 @@
 
 .product-gallery__arrow {
   pointer-events: auto;
-  background: var(--color-background);
+  background: var(--color-control);
+  color: var(--color-control-icon);
   box-shadow: 0 0 0 1px var(--color-hairline);
   transition: opacity var(--duration-short), transform var(--duration-short) var(--ease-out);
 }
 
+.product-gallery__arrow.icon-button:hover {
+  background: var(--color-control-hover);
+  color: var(--color-control-hover-icon);
+}
+
 .product-gallery__arrow[aria-disabled=true] {
   opacity: 0.35;
-  color: var(--color-foreground-muted);
   cursor: not-allowed;
   pointer-events: none;
 }

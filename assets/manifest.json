@@ -170,13 +170,23 @@
     "src": "frontend/entrypoints/shoppable-image.js",
     "isEntry": true
   },
+  "frontend/entrypoints/slider-base.js": {
+    "file": "slider-base.js",
+    "name": "slider-base",
+    "src": "frontend/entrypoints/slider-base.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
   "frontend/entrypoints/slideshow.js": {
     "file": "slideshow.js",
     "name": "slideshow",
     "src": "frontend/entrypoints/slideshow.js",
     "isEntry": true,
     "imports": [
-      "frontend/entrypoints/theme.js"
+      "frontend/entrypoints/theme.js",
+      "frontend/entrypoints/slider-base.js"
     ]
   },
   "frontend/entrypoints/snap-carousel.js": {
@@ -185,7 +195,7 @@
     "src": "frontend/entrypoints/snap-carousel.js",
     "isEntry": true,
     "imports": [
-      "frontend/entrypoints/theme.js"
+      "frontend/entrypoints/slider-base.js"
     ]
   },
   "frontend/entrypoints/sticky-cart.js": {

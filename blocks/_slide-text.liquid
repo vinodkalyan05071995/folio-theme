@@ -1,0 +1,190 @@
+{% render 'slide', block: block, type: 'text' %}
+
+{% schema %}
+{
+  "name": "t:sections.slideshow.text_slide",
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:sections.cover.header_content"
+    },
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "t:blocks.tile.tag",
+      "info": "t:blocks.tile.tag_info"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Say it in one line"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:sections.cover.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:sections.cover.title_size_xl"
+        }
+      ],
+      "default": "display-xl"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:sections.cover.button_name_1",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:sections.cover.button_link_1"
+    },
+    {
+      "type": "text",
+      "id": "button_label_2",
+      "label": "t:sections.cover.button_name_2"
+    },
+    {
+      "type": "url",
+      "id": "button_link_2",
+      "label": "t:sections.cover.button_link_2"
+    },
+    {
+      "type": "url",
+      "id": "slide_link",
+      "label": "t:sections.slideshow.slide_link",
+      "info": "t:sections.slideshow.slide_link_info"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.slideshow.header_desktop"
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "t:sections.slideshow.text_position",
+      "options": [
+        {
+          "value": "top-start",
+          "label": "t:sections.image_banner.top_left"
+        },
+        {
+          "value": "top-center",
+          "label": "t:sections.image_banner.top_center"
+        },
+        {
+          "value": "top-end",
+          "label": "t:sections.image_banner.top_right"
+        },
+        {
+          "value": "center-start",
+          "label": "t:sections.image_banner.middle_left"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.image_banner.middle_center"
+        },
+        {
+          "value": "center-end",
+          "label": "t:sections.image_banner.middle_right"
+        },
+        {
+          "value": "bottom-start",
+          "label": "t:sections.image_banner.bottom_left"
+        },
+        {
+          "value": "bottom-center",
+          "label": "t:sections.image_banner.bottom_center"
+        },
+        {
+          "value": "bottom-end",
+          "label": "t:sections.image_banner.bottom_right"
+        }
+      ],
+      "default": "center-start"
+    },
+    {
+      "type": "text_alignment",
+      "id": "text_alignment",
+      "label": "t:sections.slideshow.text_alignment",
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "label": "t:sections.slideshow.content_width",
+      "min": 320,
+      "max": 960,
+      "step": 20,
+      "unit": "px",
+      "default": 800
+    },
+    {
+      "type": "header",
+      "content": "t:sections.slideshow.header_mobile"
+    },
+    {
+      "type": "select",
+      "id": "text_position_mobile",
+      "label": "t:sections.slideshow.text_position",
+      "options": [
+        {
+          "value": "top",
+          "label": "t:sections.slideshow.top"
+        },
+        {
+          "value": "center",
+          "label": "t:sections.slideshow.middle"
+        },
+        {
+          "value": "bottom",
+          "label": "t:sections.slideshow.bottom"
+        }
+      ],
+      "default": "center"
+    },
+    {
+      "type": "text_alignment",
+      "id": "text_alignment_mobile",
+      "label": "t:sections.slideshow.text_alignment",
+      "default": "left"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-5"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.slideshow.text_slide"
+    }
+  ]
+}
+{% endschema %}

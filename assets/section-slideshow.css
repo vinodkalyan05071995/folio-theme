@@ -1,28 +1,59 @@
-/* Slideshow: a rounded frame of full-bleed slides with a floating text card. */
+/* Slideshow: a rounded frame of image, video and text slides. Each slide sets its own layout:
+   a floating card, text over the media, media beside text, or text on a color block. */
 .slideshow {
   --slide-height: min(72svh, 44rem);
+  --slide-pad: clamp(var(--space-4), 3vw, 2.5rem);
   --pad-top: 0.25;
 }
 
-.slideshow--height-small {
+.slideshow--mobile-height-small {
   --slide-height: min(48svh, 28rem);
 }
 
-.slideshow--height-medium {
+.slideshow--mobile-height-medium {
   --slide-height: min(62svh, 36rem);
 }
 
-.slideshow--height-screen {
+.slideshow--mobile-height-screen {
   --slide-height: calc(100svh - var(--header-height) - 1rem);
 }
 
+/* 100cqi is the frame width: .slideshow__region is the container. */
+.slideshow--mobile-height-adapt {
+  --slide-height: calc(100cqi / var(--slide-ratio-mobile));
+}
+
+@media (width >= 750px) {
+  .slideshow--height-small {
+    --slide-height: min(48svh, 28rem);
+  }
+  .slideshow--height-medium {
+    --slide-height: min(62svh, 36rem);
+  }
+  .slideshow--height-large {
+    --slide-height: min(72svh, 44rem);
+  }
+  .slideshow--height-screen {
+    --slide-height: calc(100svh - var(--header-height) - 1rem);
+  }
+  .slideshow--height-adapt {
+    --slide-height: calc(100cqi / var(--slide-ratio));
+  }
+}
 .slideshow__frame {
   display: block;
   margin-inline: clamp(var(--space-2), 1.2vw, var(--space-4));
 }
 
+.slideshow--page .slideshow__frame {
+  width: calc(100% - var(--page-margin) * 2);
+  max-width: var(--page-width);
+  margin-inline: auto;
+}
+
 .slideshow__region {
   position: relative;
+  container-type: inline-size;
 }
 
 .slideshow__track {
@@ -49,101 +80,192 @@
   position: relative;
   display: grid;
   min-height: var(--slide-height);
-  padding: clamp(var(--space-4), 3vw, 2.5rem);
   scroll-snap-align: start;
   scroll-snap-stop: always;
   isolation: isolate;
+}
+
+/* Fade: every slide shares one cell and only the active one is visible. */
+slide-show[transition=fade] .slideshow__track {
+  grid-auto-flow: row;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+slide-show[transition=fade] .slide {
+  grid-area: 1/1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--duration-long) var(--ease-out), visibility var(--duration-long);
+}
+
+slide-show[transition=fade] .slide[active] {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
 }
 
 .slide__media {
   position: absolute;
   inset: 0;
   z-index: -1;
+  overflow: hidden;
   background: var(--color-surface);
 }
 
 .slide__media img,
 .slide__media picture,
-.slide__media svg {
+.slide__media svg,
+.slide__media video {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.slide__card {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-4);
-  width: min(100%, 30rem);
-  padding: clamp(1.25rem, 2.5vw, var(--space-6));
+/* The cover image shows through until the first frame plays. */
+.slide__video {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--duration-medium);
+}
+
+.slide__video[ready] {
+  opacity: 1;
+}
+
+.slide__link {
+  position: absolute;
+  inset: 0;
   border-radius: var(--radius-lg);
-  background: var(--color-background);
+}
+
+/* The track clips anything outside the slide, so the ring goes inside. */
+.slide__link:focus-visible {
+  outline-offset: -6px;
+}
+
+.slide__content {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  padding: var(--slide-pad);
+  background: transparent;
   color: var(--color-foreground);
 }
 
+/* With a slide link, only the real links in the text sit above it. */
+.slide__link + .slide__content {
+  pointer-events: none;
+}
+
+.slide__link + .slide__content a {
+  pointer-events: auto;
+}
+
+.slide__card {
+  display: flex;
+  flex-direction: column;
+  align-items: var(--slide-align-mobile);
+  gap: var(--space-4);
+  width: 100%;
+  max-width: var(--slide-content-width);
+  min-width: 0;
+  place-self: var(--slide-place-mobile);
+  text-align: var(--slide-align-mobile);
+}
+
 .slide__title {
-  max-width: 14ch;
+  max-width: 100%;
 }
 
 .slide__text > * + * {
   margin-block-start: 0.5em;
 }
 
-.slide--text-top-start .slide__card {
-  place-self: start start;
+.slide__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: var(--slide-align-mobile);
+  gap: var(--space-3);
 }
 
-.slide--text-center .slide__card {
-  place-self: center center;
-  align-items: center;
-  text-align: center;
+.slide--card .slide__card {
+  padding: clamp(1.25rem, 2.5vw, var(--space-6));
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
 }
 
-.slide--text-bottom-start .slide__card {
-  place-self: end start;
+/* The overlay takes the slide's own background color, so any scheme keeps its text readable. */
+.slide--plain .slide__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-background);
+  opacity: var(--slide-overlay);
 }
 
-.slide--text-bottom-center .slide__card {
-  place-self: end center;
-  align-items: center;
-  text-align: center;
+.slide--text,
+.slide--split .slide__content {
+  background: var(--color-background);
 }
 
-.slide--text-bottom-end .slide__card {
-  place-self: end end;
+/* Split: media on top on phones, beside the text from tablet up. */
+.slide--split {
+  grid-template-rows: minmax(14rem, 1fr) auto;
 }
 
-/* Leave room for the control bar under the card on small screens. */
-.slideshow__region:has(.slideshow__controls) .slide {
-  padding-block-end: calc(clamp(var(--space-4), 3vw, 2.5rem) + 3.5rem);
+.slide--split .slide__media {
+  position: relative;
+  z-index: 0;
 }
 
-/* Split: image on one side, card fills the other. */
+.slide--split .slide__media > * {
+  position: absolute;
+  inset: 0;
+}
+
+.slide--split .slide__link {
+  z-index: 1;
+}
+
+.slide--split .slide__content {
+  z-index: 1;
+}
+
+/* Leave room for the control bar under the text. */
+.slideshow__region:has(.slideshow__controls) .slide__content {
+  padding-block-end: calc(var(--slide-pad) + 3.5rem);
+}
+
 @media (width >= 750px) {
-  .slideshow--split .slide {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 0;
+  .slide__card {
+    align-items: var(--slide-align);
+    place-self: var(--slide-place);
+    text-align: var(--slide-align);
   }
-  .slideshow--split .slide__media {
-    position: relative;
-    grid-column: 1;
-    z-index: 0;
+  .slide__actions {
+    justify-content: var(--slide-align);
   }
-  .slideshow--split .slide__card {
-    grid-column: 2;
-    justify-content: center;
-    width: 100%;
-    max-width: none;
+  .slide--text .slide__content,
+  .slide--split .slide__content {
     padding: clamp(var(--space-6), 5vw, 4.5rem);
-    border-radius: 0;
-    place-self: stretch stretch;
   }
-  .slideshow--split .slide__title {
-    font-size: var(--display-lg);
+  .slide--split {
+    grid-template-rows: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .slideshow--split .slideshow__region:has(.slideshow__controls) .slide {
-    padding-block-end: 0;
+  .slide--split .slide__media {
+    grid-area: 1/1;
+  }
+  .slide--split .slide__content {
+    grid-area: 1/2;
+  }
+  .slide--media-right .slide__media {
+    grid-column: 2;
+  }
+  .slide--media-right .slide__content {
+    grid-column: 1;
   }
 }
 /* Controls: progress bars centred along the bottom edge, round buttons at the corner.
@@ -188,17 +310,18 @@
   display: none;
 }
 
-/* From tablet up the bars centre and grow; on phones they sit left, clear of the buttons.
-   In the split layout they centre over the image half, where paper bars stay readable. */
+/* Arrows alone are the only way to move, so phones show them too. */
+.slideshow__controls--arrows .slideshow__arrow {
+  display: inline-grid;
+}
+
+/* From tablet up the bars centre and grow; on phones they sit left, clear of the buttons. */
 @media (width >= 750px) {
   .slideshow__arrow {
     display: inline-grid;
   }
   .slideshow__dots {
     inset-inline: 0;
-  }
-  .slideshow--split .slideshow__dots {
-    inset-inline: 0 50%;
   }
   .slideshow__dot {
     width: 1.5rem;
@@ -252,6 +375,26 @@
     transform: scaleX(0);
   }
 }
+/* Color slides would swallow paper bars, so the bars get the same backing as the buttons. */
+.slideshow__region:has(.slide--text, .slide--split) .slideshow__dots {
+  padding-inline: var(--space-3);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-control) 92%, transparent);
+  box-shadow: 0 0 0 1px rgb(var(--ink-rgb)/8%);
+}
+
+.slideshow__region:has(.slide--text, .slide--split) .slideshow__dot-bar {
+  background: color-mix(in srgb, var(--color-control-icon) 50%, transparent);
+}
+
+.slideshow__region:has(.slide--text, .slide--split) .slideshow__dot:hover .slideshow__dot-bar {
+  background: color-mix(in srgb, var(--color-control-icon) 70%, transparent);
+}
+
+.slideshow__region:has(.slide--text, .slide--split) .slideshow__dot[aria-current=true] .slideshow__dot-bar::after {
+  background: var(--color-control-icon);
+}
+
 .slideshow__nav {
   position: relative;
   z-index: 1;
@@ -264,15 +407,15 @@
 .slideshow__button {
   width: 2.75rem;
   height: 2.75rem;
-  background: rgb(var(--paper-rgb)/92%);
-  color: var(--ink);
+  background: color-mix(in srgb, var(--color-control) 92%, transparent);
+  color: var(--color-control-icon);
   box-shadow: 0 0 0 1px rgb(var(--ink-rgb)/8%);
   transition: background-color var(--duration-short), color var(--duration-short), transform var(--duration-short) var(--ease-out);
 }
 
 .slideshow__button:hover {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--color-control-hover);
+  color: var(--color-control-hover-icon);
 }
 
 .slideshow__button:active {

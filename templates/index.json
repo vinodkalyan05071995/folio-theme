@@ -73,7 +73,6 @@
       ],
       "name": "t:sections.slideshow.name",
       "settings": {
-        "layout": "panel",
         "height": "large",
         "autoplay": false,
         "speed": 6,

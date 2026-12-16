@@ -187,8 +187,13 @@
   inset-block-start: var(--space-3);
   inset-inline-end: var(--space-3);
   z-index: 2;
-  background: rgb(var(--paper-rgb)/90%);
-  color: var(--ink);
+  background: color-mix(in srgb, var(--color-control) 90%, transparent);
+  color: var(--color-control-icon);
+}
+
+.tile__pause.icon-button:hover {
+  background: var(--color-control-hover);
+  color: var(--color-control-hover-icon);
 }
 
 /* The first bento on the page gets the single load-in moment. */

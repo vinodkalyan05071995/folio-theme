@@ -75,8 +75,19 @@
             "default": "#E4E6EC"
           },
           {
+            "type": "color",
+            "id": "border",
+            "label": "t:settings_schema.colors.border",
+            "default": "#7D8291"
+          },
+          {
+            "type": "color",
+            "id": "sale_price",
+            "label": "t:settings_schema.colors.sale_price"
+          },
+          {
             "type": "header",
-            "content": "t:settings_schema.colors.header_buttons"
+            "content": "t:settings_schema.colors.header_primary_button"
           },
           {
             "type": "color",
@@ -92,9 +103,70 @@
           },
           {
             "type": "color",
-            "id": "border",
-            "label": "t:settings_schema.colors.border",
-            "default": "#7D8291"
+            "id": "button_background_hover",
+            "label": "t:settings_schema.colors.button_background_hover"
+          },
+          {
+            "type": "color",
+            "id": "button_foreground_hover",
+            "label": "t:settings_schema.colors.button_foreground_hover"
+          },
+          {
+            "type": "header",
+            "content": "t:settings_schema.colors.header_secondary_button"
+          },
+          {
+            "type": "color",
+            "id": "button_secondary_foreground",
+            "label": "t:settings_schema.colors.button_secondary_foreground"
+          },
+          {
+            "type": "color",
+            "id": "button_secondary_background_hover",
+            "label": "t:settings_schema.colors.button_secondary_background_hover"
+          },
+          {
+            "type": "color",
+            "id": "button_secondary_foreground_hover",
+            "label": "t:settings_schema.colors.button_secondary_foreground_hover"
+          },
+          {
+            "type": "header",
+            "content": "t:settings_schema.colors.header_inputs"
+          },
+          {
+            "type": "color",
+            "id": "input_background",
+            "label": "t:settings_schema.colors.input_background"
+          },
+          {
+            "type": "color",
+            "id": "input_foreground",
+            "label": "t:settings_schema.colors.input_foreground"
+          },
+          {
+            "type": "header",
+            "content": "t:settings_schema.colors.header_controls"
+          },
+          {
+            "type": "color",
+            "id": "control_background",
+            "label": "t:settings_schema.colors.control_background"
+          },
+          {
+            "type": "color",
+            "id": "control_foreground",
+            "label": "t:settings_schema.colors.control_foreground"
+          },
+          {
+            "type": "color",
+            "id": "control_background_hover",
+            "label": "t:settings_schema.colors.control_background_hover"
+          },
+          {
+            "type": "color",
+            "id": "control_foreground_hover",
+            "label": "t:settings_schema.colors.control_foreground_hover"
           }
         ],
         "role": {

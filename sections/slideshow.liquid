@@ -1,15 +1,41 @@
 {% render 'vite-tag' with '@styles/sections/section-slideshow.scss' %}
 {% render 'vite-tag' with 'slideshow.js' %}
 
+{%- capture slides -%}{% content_for 'blocks' %}{%- endcapture -%}
+
 {%- liquid
   assign autoplay = section.settings.autoplay
   assign speed = section.settings.speed | times: 1000
   assign label = section.settings.label | default: shop.name
+  assign navigation = section.settings.navigation
+  assign multiple = false
+  if section.blocks.size > 1
+    assign multiple = true
+  else
+    assign autoplay = false
+  endif
+
+  # A section can't read its theme blocks' settings, so these come from the rendered slides.
+  assign has_video = false
+  if slides contains '<template slide-video'
+    assign has_video = true
+  endif
+  assign ratio = 1.78
+  assign ratio_mobile = 0.8
+  if slides contains 'slide-ratio="'
+    assign ratios = slides | split: 'slide-ratio="' | slice: 1, 1 | first | split: '"' | first | split: ' '
+    assign ratio = ratios[0]
+    assign ratio_mobile = ratios[1]
+  endif
 -%}
 
-<div class="slideshow slideshow--{{ section.settings.layout }} slideshow--height-{{ section.settings.height }} section" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+<div
+  class="slideshow slideshow--{{ section.settings.width }} slideshow--height-{{ section.settings.height }} slideshow--mobile-height-{{ section.settings.height_mobile }} section color-{{ section.settings.color_scheme }}"
+  style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px; --slide-ratio: {{ ratio }}; --slide-ratio-mobile: {{ ratio_mobile }};"
+>
   <slide-show
     class="slideshow__frame"
+    transition="{{ section.settings.transition }}"
     {% if autoplay %}
       autoplay="{{ speed }}"
     {% endif %}
@@ -21,29 +47,31 @@
       aria-label="{{ label | escape }}"
     >
       <div class="slideshow__track" slides-track id="Slides-{{ section.id }}" aria-live="{% if autoplay %}off{% else %}polite{% endif %}">
-        {% content_for 'blocks' %}
+        {{ slides }}
       </div>
 
-      {%- if section.blocks.size > 1 -%}
-        <div class="slideshow__controls">
-          <div class="slideshow__dots" role="group" aria-label="{{ 'sections.slideshow.choose' | t }}">
-            {%- for block in section.blocks -%}
-              <button
-                class="slideshow__dot"
-                type="button"
-                slide-dot="{{ forloop.index0 }}"
-                aria-controls="Slides-{{ section.id }}"
-                aria-label="{{ 'sections.slideshow.go_to' | t: index: forloop.index, count: forloop.length }}"
-                {% if forloop.first %}
-                  aria-current="true"
-                {% endif %}
-              >
-                <span class="slideshow__dot-bar"></span>
-              </button>
-            {%- endfor -%}
-          </div>
+      {%- if multiple or has_video -%}
+        <div class="slideshow__controls slideshow__controls--{{ navigation }}">
+          {%- if multiple and navigation != 'arrows' -%}
+            <div class="slideshow__dots" role="group" aria-label="{{ 'sections.slideshow.choose' | t }}">
+              {%- for block in section.blocks -%}
+                <button
+                  class="slideshow__dot"
+                  type="button"
+                  slide-dot="{{ forloop.index0 }}"
+                  aria-controls="Slides-{{ section.id }}"
+                  aria-label="{{ 'sections.slideshow.go_to' | t: index: forloop.index, count: forloop.length }}"
+                  {% if forloop.first %}
+                    aria-current="true"
+                  {% endif %}
+                >
+                  <span class="slideshow__dot-bar"></span>
+                </button>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
           <div class="slideshow__nav">
-            {%- if autoplay -%}
+            {%- if autoplay or has_video -%}
               <button
                 class="slideshow__button icon-button"
                 type="button"
@@ -51,17 +79,22 @@
                 aria-label="{{ 'sections.slideshow.pause' | t }}"
                 label-pause="{{ 'sections.slideshow.pause' | t }}"
                 label-play="{{ 'sections.slideshow.play' | t }}"
+                {% unless autoplay %}
+                  hidden
+                {% endunless %}
               >
                 <span icon-pause>{% render 'icon', name: 'pause' %}</span>
                 <span icon-play hidden>{% render 'icon', name: 'play' %}</span>
               </button>
             {%- endif -%}
-            <button class="slideshow__button slideshow__arrow icon-button" type="button" slide-prev aria-controls="Slides-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}">
-              {%- render 'icon', name: 'arrow-left' -%}
-            </button>
-            <button class="slideshow__button slideshow__arrow icon-button" type="button" slide-next aria-controls="Slides-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
-              {%- render 'icon', name: 'arrow-right' -%}
-            </button>
+            {%- if multiple and navigation != 'bars' -%}
+              <button class="slideshow__button slideshow__arrow icon-button" type="button" slide-prev aria-controls="Slides-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}">
+                {%- render 'icon', name: 'arrow-left' -%}
+              </button>
+              <button class="slideshow__button slideshow__arrow icon-button" type="button" slide-next aria-controls="Slides-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
+                {%- render 'icon', name: 'arrow-right' -%}
+              </button>
+            {%- endif -%}
           </div>
         </div>
       {%- endif -%}
@@ -78,33 +111,39 @@
   "blocks": [
     {
       "type": "_slide"
+    },
+    {
+      "type": "_slide-video"
+    },
+    {
+      "type": "_slide-text"
     }
   ],
   "settings": [
     {
       "type": "header",
-      "content": "t:labels.header_content"
+      "content": "t:sections.slideshow.header_size"
     },
     {
       "type": "select",
-      "id": "layout",
-      "label": "t:sections.cover.layout",
+      "id": "width",
+      "label": "t:sections.slideshow.width",
       "options": [
         {
-          "value": "panel",
-          "label": "t:sections.slideshow.layout_panel"
+          "value": "wide",
+          "label": "t:options.wide"
         },
         {
-          "value": "split",
-          "label": "t:sections.cover.layout_split"
+          "value": "page",
+          "label": "t:sections.slideshow.width_page"
         }
       ],
-      "default": "panel"
+      "default": "wide"
     },
     {
       "type": "select",
       "id": "height",
-      "label": "t:sections.cover.height",
+      "label": "t:sections.slideshow.height",
       "options": [
         {
           "value": "small",
@@ -121,9 +160,82 @@
         {
           "value": "screen",
           "label": "t:sections.cover.height_screen"
+        },
+        {
+          "value": "adapt",
+          "label": "t:sections.slideshow.height_adapt"
         }
       ],
       "default": "large"
+    },
+    {
+      "type": "select",
+      "id": "height_mobile",
+      "label": "t:sections.slideshow.height_mobile",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:options.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:options.large"
+        },
+        {
+          "value": "screen",
+          "label": "t:sections.cover.height_screen"
+        },
+        {
+          "value": "adapt",
+          "label": "t:sections.slideshow.height_adapt"
+        }
+      ],
+      "default": "large"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.slideshow.header_navigation"
+    },
+    {
+      "type": "select",
+      "id": "navigation",
+      "label": "t:sections.slideshow.navigation",
+      "options": [
+        {
+          "value": "both",
+          "label": "t:sections.slideshow.navigation_both"
+        },
+        {
+          "value": "bars",
+          "label": "t:sections.slideshow.navigation_bars"
+        },
+        {
+          "value": "arrows",
+          "label": "t:sections.slideshow.navigation_arrows"
+        }
+      ],
+      "default": "both",
+      "info": "t:sections.slideshow.navigation_info"
+    },
+    {
+      "type": "select",
+      "id": "transition",
+      "label": "t:sections.slideshow.transition",
+      "options": [
+        {
+          "value": "slide",
+          "label": "t:sections.slideshow.transition_slide"
+        },
+        {
+          "value": "fade",
+          "label": "t:sections.slideshow.transition_fade"
+        }
+      ],
+      "default": "slide"
     },
     {
       "type": "checkbox",
@@ -147,6 +259,17 @@
       "id": "label",
       "label": "t:sections.slideshow.label",
       "info": "t:sections.slideshow.label_info"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "info": "t:sections.slideshow.section_color_scheme_info",
+      "default": "scheme-1"
     },
     {
       "type": "header",
@@ -187,19 +310,28 @@
           }
         },
         "slide_2": {
-          "type": "_slide",
+          "type": "_slide-text",
           "settings": {
-            "title": "Give the next collection its own slide",
-            "text": "<p>Show a different collection or a seasonal offer.</p>",
+            "title": "Say something worth a whole slide",
+            "text": "<p>Announce a launch, a sale or what your brand stands for.</p>",
+            "button_label": "Read more"
+          }
+        },
+        "slide_3": {
+          "type": "_slide-video",
+          "settings": {
+            "title": "Show the product in motion",
+            "text": "<p>Add a short video that loops without sound.</p>",
             "button_label": "See the collection",
-            "text_position": "bottom-end",
-            "color_scheme": "scheme-5"
+            "layout": "split",
+            "color_scheme": "scheme-4"
           }
         }
       },
       "block_order": [
         "slide_1",
-        "slide_2"
+        "slide_2",
+        "slide_3"
       ]
     }
   ],

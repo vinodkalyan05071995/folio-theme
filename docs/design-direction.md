@@ -31,6 +31,10 @@ a heavy, characterful grotesk, with generous radius and quiet, responsive motion
   panels, drawers), all scaled by the "Corner style" setting. Buttons are pills.
 - Colors: `--color-background/foreground/foreground-muted/accent/surface/button/
   button-text/border/hairline` from the active scheme. Accent is cobalt `#3346F5`.
+  Also per scheme: `--color-button-hover(-text)`, `--color-button-secondary(-hover,
+  -hover-text)`, `--color-input(-text)`, `--color-control(-icon, -hover, -hover-icon)`
+  for buttons over images, and `--color-sale-price`. Blank ones fall back to the scheme's
+  base colors in `css-variables.liquid`.
 - Spacing: `--space-1..10` (4px base). Section rhythm `--section-spacing`.
 - Grid: `.page-width`, `.grid-12`, `.bento` (+ `--tile-span`, `--tile-rows`,
   `--tile-span-mobile`, `--tile-rows-mobile`), `.product-grid`.
