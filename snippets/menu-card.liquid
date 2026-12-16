@@ -1,0 +1,84 @@
+{% doc %}
+  Card inside a header menu panel: media, title and an optional price or count.
+  The title link covers the whole card. Ratio and text position come from the parent `.menu-cards`.
+
+  @param {image} [image] - Card image; a placeholder shows when blank
+  @param {string} placeholder - Placeholder SVG name used when image is blank
+  @param {string} [title] - Card title
+  @param {string} [url] - Where the card links to
+  @param {string} [meta] - Small line under the title
+  @param {product} [product] - Shows this product's price
+  @param {video} [video] - Plays in place of the image while the menu is open
+  @param {string} [attributes] - Block attributes for the theme editor
+
+  @example
+  {% render 'menu-card', image: collection.featured_image, placeholder: 'collection-apparel-1', title: collection.title, url: collection.url %}
+{% enddoc %}
+
+{%- liquid
+  assign link_text = title
+  if link_text == blank
+    assign link_text = image.alt | default: shop.name
+  endif
+-%}
+
+<li class="menu-card" {{ attributes }}>
+  <div class="menu-card__media media media--ratio">
+    {%- if video != blank -%}
+      {%- assign poster = image | default: video.preview_image | image_url: width: 800 -%}
+      {{
+        video
+        | video_tag:
+          autoplay: false,
+          loop: true,
+          muted: true,
+          playsinline: true,
+          controls: false,
+          preload: 'none',
+          poster: poster,
+          menu-video: true,
+          aria-label: link_text
+      }}
+    {%- else -%}
+      {% render 'image',
+        image: image,
+        sizes: '(min-width: 1100px) 24vw, 60vw',
+        widths: '200, 300, 450, 600, 800',
+        alt: '',
+        placeholder: placeholder
+      %}
+    {%- endif -%}
+  </div>
+  {%- if title != blank or url != blank -%}
+    <div class="menu-card__text">
+      {%- if url != blank -%}
+        <a class="menu-card__title menu-card__link" href="{{ url }}">
+          {%- if title != blank -%}
+            {{- title | escape -}}
+          {%- else -%}
+            <span class="visually-hidden">{{ link_text | escape }}</span>
+          {%- endif -%}
+        </a>
+      {%- else -%}
+        <span class="menu-card__title">{{ title | escape }}</span>
+      {%- endif -%}
+      {%- if product != blank -%}
+        {% render 'price', product: product, show_range: true %}
+      {%- elsif meta != blank -%}
+        <span class="menu-card__meta">{{ meta }}</span>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  {%- if video != blank -%}
+    <button
+      class="menu-card__pause icon-button"
+      type="button"
+      menu-video-toggle
+      aria-pressed="false"
+      aria-label="{{ 'sections.video.pause' | t }}"
+    >
+      <span icon-pause>{% render 'icon', name: 'pause' %}</span>
+      <span icon-play>{% render 'icon', name: 'play' %}</span>
+    </button>
+  {%- endif -%}
+</li>

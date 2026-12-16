@@ -1,0 +1,49 @@
+{% doc %}
+  Link columns for a mega menu panel: each link is a heading, its children the list below.
+
+  @param {object} links - The links to render as columns
+  @param {number} [columns] - Columns on desktop; fills the available width when blank
+  @param {boolean} [highlight] - Emphasize the last link of every list
+
+  @example
+  {% render 'mega-menu-columns', links: link.links, columns: 4 %}
+{% enddoc %}
+
+<ul
+  class="mega-menu__columns{% if columns != blank %} mega-menu__columns--fixed{% endif %}"
+  role="list"
+  {% if columns != blank %}
+    style="--menu-columns: {{ columns }};"
+  {% endif %}
+>
+  {%- for child in links -%}
+    <li class="mega-menu__column">
+      <a
+        href="{{ child.url }}"
+        class="mega-menu__heading link-plain"
+        {% if child.current %}
+          aria-current="page"
+        {% endif %}
+      >
+        {{- child.title | escape -}}
+      </a>
+      {%- if child.links.size > 0 -%}
+        <ul class="mega-menu__list" role="list">
+          {%- for grandchild in child.links -%}
+            <li>
+              <a
+                href="{{ grandchild.url }}"
+                class="mega-menu__link link-draw{% if highlight and forloop.last %} mega-menu__link--highlight{% endif %}"
+                {% if grandchild.current %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{- grandchild.title | escape -}}
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </li>
+  {%- endfor -%}
+</ul>

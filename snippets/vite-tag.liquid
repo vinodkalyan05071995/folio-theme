@@ -86,6 +86,8 @@
   {{ 'section-cover.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-footer.scss" or path == "../styles/sections/section-footer.scss" %}
   {{ 'section-footer.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
+{% elsif path == "/frontend/styles/sections/section-header-menus.scss" or path == "../styles/sections/section-header-menus.scss" %}
+  {{ 'section-header-menus.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-header.scss" or path == "../styles/sections/section-header.scss" %}
   {{ 'section-header.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-image-banner.scss" or path == "../styles/sections/section-image-banner.scss" %}

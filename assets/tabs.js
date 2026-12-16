@@ -38,8 +38,10 @@ var TabGroup = class extends HTMLElement {
 		const index = tabs.indexOf(tab);
 		const rtl = getComputedStyle(this).direction === "rtl";
 		let next = null;
-		if (event.key === "ArrowRight") next = tabs[(index + (rtl ? -1 : 1) + tabs.length) % tabs.length];
-		if (event.key === "ArrowLeft") next = tabs[(index + (rtl ? 1 : -1) + tabs.length) % tabs.length];
+		const vertical = tab.closest("[role=\"tablist\"]")?.getAttribute("aria-orientation") === "vertical";
+		const step = rtl && !vertical ? -1 : 1;
+		if (event.key === (vertical ? "ArrowDown" : "ArrowRight")) next = tabs[(index + step + tabs.length) % tabs.length];
+		if (event.key === (vertical ? "ArrowUp" : "ArrowLeft")) next = tabs[(index - step + tabs.length) % tabs.length];
 		if (event.key === "Home") next = tabs[0];
 		if (event.key === "End") next = tabs[tabs.length - 1];
 		if (!next) return;

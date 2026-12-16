@@ -1,0 +1,48 @@
+{% doc %}
+  List items for the mobile menu drawer. Links with children become nested accordions.
+
+  @param {object} links - The links to render
+  @param {boolean} [highlight] - Emphasize the last link of every list
+
+  @example
+  {% render 'menu-drawer-links', links: link.links %}
+{% enddoc %}
+
+{%- for item in links -%}
+  <li>
+    {%- if item.links.size > 0 -%}
+      <details class="menu-drawer__details">
+        <summary class="menu-drawer__sublink">
+          <span>{{ item.title | escape }}</span>
+          {% render 'icon', name: 'plus', class: 'menu-drawer__toggle' %}
+        </summary>
+        <ul class="menu-drawer__sublist" role="list">
+          {%- if item.url != blank and item.url != '#' -%}
+            <li>
+              <a
+                href="{{ item.url }}"
+                class="menu-drawer__sublink"
+                {% if item.current %}
+                  aria-current="page"
+                {% endif %}
+              >
+                {{- 'header.view_all_in' | t: title: item.title -}}
+              </a>
+            </li>
+          {%- endif -%}
+          {% render 'menu-drawer-links', links: item.links, highlight: highlight %}
+        </ul>
+      </details>
+    {%- else -%}
+      <a
+        href="{{ item.url }}"
+        class="menu-drawer__sublink{% if highlight and forloop.last %} menu-drawer__sublink--highlight{% endif %}"
+        {% if item.current %}
+          aria-current="page"
+        {% endif %}
+      >
+        {{- item.title | escape -}}
+      </a>
+    {%- endif -%}
+  </li>
+{%- endfor -%}

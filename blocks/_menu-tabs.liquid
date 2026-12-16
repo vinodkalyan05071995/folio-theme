@@ -1,0 +1,109 @@
+{%- liquid
+  assign tab_links = block.settings.menu.links
+  assign has_panels = false
+  for tab in tab_links
+    if tab.links.size > 0
+      assign has_panels = true
+      break
+    endif
+  endfor
+-%}
+
+{%- comment -%} Entry format read by sections/header.liquid: name, type, desktop panel, drawer content. {%- endcomment -%}
+{%- if block.settings.menu_item != blank and has_panels -%}
+  <!--menu-entry-->{{ block.settings.menu_item }}<!--menu-part-->tabs<!--menu-part-->
+  {% render 'vite-tag' with 'tabs.js' %}
+  <tab-group class="menu-tabs" {{ block.shopify_attributes }}>
+    <div
+      class="menu-tabs__rail"
+      role="tablist"
+      aria-orientation="vertical"
+      aria-label="{{ block.settings.menu_item | escape }}"
+    >
+      {%- for tab in tab_links -%}
+        <button
+          type="button"
+          class="menu-tabs__tab"
+          role="tab"
+          tab
+          id="MenuTab-{{ block.id }}-{{ forloop.index }}"
+          aria-controls="MenuPanel-{{ block.id }}-{{ forloop.index }}"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          {% unless forloop.first %}
+            tabindex="-1"
+          {% endunless %}
+        >
+          <span>{{ tab.title | escape }}</span>
+          {% render 'icon', name: 'chevron-right', class: 'menu-tabs__chevron' %}
+        </button>
+      {%- endfor -%}
+    </div>
+    {%- for tab in tab_links -%}
+      <div
+        class="menu-tabs__panel"
+        role="tabpanel"
+        id="MenuPanel-{{ block.id }}-{{ forloop.index }}"
+        aria-labelledby="MenuTab-{{ block.id }}-{{ forloop.index }}"
+        {% unless forloop.first %}
+          hidden
+        {% endunless %}
+      >
+        {%- if tab.links.size > 0 -%}
+          {% render 'mega-menu-columns',
+            links: tab.links,
+            columns: block.settings.columns,
+            highlight: block.settings.highlight_last
+          %}
+        {%- endif -%}
+        {%- if tab.url != blank and tab.url != '#' -%}
+          <a class="menu-tabs__all link" href="{{ tab.url }}">{{ 'header.view_all_in' | t: title: tab.title }}</a>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </tab-group>
+  <!--menu-part-->
+  {% render 'menu-drawer-links', links: tab_links, highlight: block.settings.highlight_last %}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.menu.tabs",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "menu_item",
+      "label": "t:blocks.menu.menu_item",
+      "info": "t:blocks.menu.menu_item_info",
+      "default": "Shop"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:labels.menu",
+      "info": "t:blocks.menu.tabs_menu_info"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:labels.columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "highlight_last",
+      "label": "t:blocks.menu.highlight_last",
+      "info": "t:blocks.menu.highlight_last_info",
+      "default": false
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.menu.tabs"
+    }
+  ]
+}
+{% endschema %}

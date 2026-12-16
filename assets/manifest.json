@@ -326,6 +326,15 @@
     "src": "frontend/styles/sections/section-footer.scss",
     "isEntry": true
   },
+  "frontend/styles/sections/section-header-menus.scss": {
+    "file": "section-header-menus.css",
+    "name": "section-header-menus",
+    "names": [
+      "section-header-menus.css"
+    ],
+    "src": "frontend/styles/sections/section-header-menus.scss",
+    "isEntry": true
+  },
   "frontend/styles/sections/section-header.scss": {
     "file": "section-header.css",
     "name": "section-header",

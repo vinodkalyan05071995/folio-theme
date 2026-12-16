@@ -1,0 +1,113 @@
+{%- liquid
+  assign products = block.settings.products
+  if products.count == 0 or products == blank
+    assign products = block.settings.collection.products
+  endif
+-%}
+
+{%- capture cards -%}
+  {%- if products.size > 0 -%}
+    {%- for product in products limit: 6 -%}
+      {%- assign idx = forloop.index0 | modulo: 4 | plus: 1 -%}
+      {%- assign placeholder = 'product-apparel-' | append: idx -%}
+      {% render 'menu-card',
+        image: product.featured_image,
+        placeholder: placeholder,
+        title: product.title,
+        url: product.url,
+        product: product
+      %}
+    {%- endfor -%}
+  {%- elsif request.design_mode -%}
+    {%- for i in (1..4) -%}
+      {%- assign placeholder = 'product-apparel-' | append: i -%}
+      {%- assign title = 'products.placeholder_title' | t -%}
+      {% render 'menu-card', placeholder: placeholder, title: title %}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- comment -%} Entry format read by sections/header.liquid: name, type, desktop panel, drawer content. {%- endcomment -%}
+{%- if block.settings.menu_item != blank and cards != blank -%}
+  <!--menu-entry-->{{ block.settings.menu_item }}<!--menu-part-->cards<!--menu-part-->
+  <ul
+    class="menu-cards menu-cards--below"
+    role="list"
+    style="--ratio: {{ block.settings.image_ratio }}; --menu-columns: {{ block.settings.columns }};"
+    {{ block.shopify_attributes }}
+  >
+    {{ cards }}
+  </ul>
+  <!--menu-part-->
+  <li>
+    <ul
+      class="menu-cards menu-cards--drawer menu-cards--below"
+      role="list"
+      style="--ratio: {{ block.settings.image_ratio }};"
+    >
+      {{ cards }}
+    </ul>
+  </li>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.menu.products",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "menu_item",
+      "label": "t:blocks.menu.menu_item",
+      "info": "t:blocks.menu.menu_item_info",
+      "default": "Products"
+    },
+    {
+      "type": "product_list",
+      "id": "products",
+      "label": "t:blocks.menu.products_label",
+      "limit": 6
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "t:labels.collection",
+      "info": "t:blocks.menu.products_collection_info"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:labels.columns_desktop",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "default": 5
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:blocks.menu.image_ratio",
+      "options": [
+        {
+          "value": "1 / 1",
+          "label": "t:options.square"
+        },
+        {
+          "value": "4 / 5",
+          "label": "t:options.portrait"
+        },
+        {
+          "value": "3 / 2",
+          "label": "t:blocks.menu.landscape"
+        }
+      ],
+      "default": "4 / 5"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.menu.products"
+    }
+  ]
+}
+{% endschema %}

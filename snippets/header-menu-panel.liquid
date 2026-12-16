@@ -1,0 +1,58 @@
+{% doc %}
+  Desktop menu item whose panel comes from a header menu block.
+
+  @param {object} entry - Split block output: name, type, desktop panel, drawer content
+  @param {object} [link] - The header menu link this panel replaces
+  @param {string} color_scheme - Color scheme id for the panel
+
+  @example
+  {% render 'header-menu-panel', entry: entry, link: link, color_scheme: section.settings.color_scheme %}
+{% enddoc %}
+
+{%- liquid
+  assign name = link.title | default: entry[0] | strip
+  assign is_active = false
+  if link.active or link.child_active
+    assign is_active = true
+  endif
+
+  # Cards must not hide the item's own links; a mega menu, tabs or cards built from them already cover it.
+  assign type = entry[1] | strip
+  assign show_links = false
+  if link.links.size > 0 and type == 'cards'
+    assign show_links = true
+  endif
+-%}
+
+<details
+  class="site-nav__details"
+  menu-details
+  {% if link.url != blank and link.url != '#' %}
+    menu-url="{{ link.url }}"
+  {% endif %}
+>
+  <summary
+    class="site-nav__link{% if is_active %} site-nav__link--active{% endif %}"
+    {% if is_active %}
+      aria-current="page"
+    {% endif %}
+  >
+    <span>{{ name | escape }}</span>
+    {% render 'icon', name: 'chevron-down', class: 'site-nav__chevron' %}
+  </summary>
+  <div class="mega-menu mega-menu--block color-{{ color_scheme }}" menu-panel>
+    <div class="mega-menu__inner{% if type != 'mega' %} mega-menu__inner--stack{% endif %}{% if show_links %} mega-menu__inner--links{% endif %}">
+      <p class="mega-menu__title display">
+        {%- if link.url != blank and link.url != '#' -%}
+          <a href="{{ link.url }}" class="link-plain">{{ name | escape }}</a>
+        {%- else -%}
+          {{- name | escape -}}
+        {%- endif -%}
+      </p>
+      {%- if show_links -%}
+        {% render 'mega-menu-columns', links: link.links %}
+      {%- endif -%}
+      {{ entry[2] }}
+    </div>
+  </div>
+</details>

@@ -1,0 +1,246 @@
+/* Panels and cards from the header's menu blocks. Loaded only when a block is in use;
+   the shared panel, column and drawer rules live in section-header.scss. */
+/* ---------- Panel ---------- */
+.mega-menu--block {
+  max-height: calc(100dvh - var(--panel-top, var(--header-height)) - var(--space-4));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Cards and tabs need the full width, so the title sits above them. */
+.mega-menu__inner--stack {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+/* The menu item's own links keep a column beside the cards. */
+.mega-menu__inner--links {
+  grid-template-columns: minmax(10rem, 1fr) minmax(0, 4fr);
+  gap: var(--space-5) var(--space-6);
+}
+
+.mega-menu__inner--links > .mega-menu__title {
+  grid-column: 1/-1;
+}
+
+.mega-menu__inner--links > .mega-menu__columns {
+  align-content: start;
+}
+
+.mega-menu__content {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.mega-menu__content--split {
+  grid-template-columns: minmax(0, 1fr) minmax(14rem, 1fr);
+}
+
+.mega-menu__columns--fixed {
+  grid-template-columns: repeat(var(--menu-columns), minmax(0, 1fr));
+}
+
+/* Beside cards the columns have half the room, so they wrap to fit. */
+.mega-menu__content--split .mega-menu__columns--fixed {
+  grid-template-columns: repeat(auto-fill, minmax(max(8rem, 100% / var(--menu-columns) - var(--space-5)), 1fr));
+}
+
+.mega-menu__link--highlight,
+.menu-drawer__sublink--highlight {
+  color: var(--color-accent);
+  font-weight: var(--font-body-weight-bold);
+}
+
+/* ---------- Cards ---------- */
+.menu-cards {
+  display: grid;
+  grid-template-columns: repeat(var(--menu-columns, 4), minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
+  align-items: start;
+}
+
+.menu-cards--aside {
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+}
+
+.menu-card {
+  position: relative;
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  border-radius: var(--radius-md);
+}
+
+.menu-card__media :is(img, video) {
+  transition: transform var(--duration-long) var(--ease-out);
+}
+
+.menu-card__text {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.menu-card__title {
+  font-weight: var(--font-body-weight-medium);
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+/* The link covers the card; the focus ring follows the card's shape. */
+.menu-card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+}
+
+.menu-card__link:focus-visible {
+  outline: none;
+}
+
+.menu-card:has(.menu-card__link:focus-visible) {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 3px;
+}
+
+.menu-card__link:hover {
+  color: var(--color-accent);
+}
+
+.menu-card__meta,
+.menu-card .price {
+  font-size: var(--text-sm);
+}
+
+.menu-card__meta {
+  color: var(--color-foreground-muted);
+}
+
+.menu-card .menu-card__pause {
+  position: absolute;
+  inset-block-start: var(--space-3);
+  inset-inline-end: var(--space-3);
+  z-index: 2;
+  background: rgb(var(--paper-rgb)/90%);
+  color: var(--ink);
+}
+
+.menu-card__pause[aria-pressed=false] [icon-play],
+.menu-card__pause[aria-pressed=true] [icon-pause] {
+  display: none;
+}
+
+/* Title over the image, on a scrim that keeps it readable. */
+.menu-cards--over .menu-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgb(var(--ink-rgb)/75%), rgb(var(--ink-rgb)/10%) 70%);
+}
+
+.menu-cards--over .menu-card__text {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  padding: var(--space-4);
+}
+
+.menu-cards--over :is(.menu-card__title, .menu-card__link:hover, .menu-card__meta) {
+  color: var(--paper);
+}
+
+/* Compact: a thumbnail beside the title. */
+.menu-cards--compact .menu-card {
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: center;
+}
+
+.menu-cards--compact .menu-card__media {
+  --ratio: 1 / 1;
+}
+
+@media (hover: hover) {
+  .menu-card:hover .menu-card__media :is(img, video) {
+    transform: scale(1.03);
+  }
+}
+/* ---------- Tabs ---------- */
+.menu-tabs {
+  display: grid;
+  grid-template-columns: minmax(12rem, 3fr) minmax(0, 9fr);
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.menu-tabs__rail {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.menu-tabs__tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: var(--control-md);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  font-weight: var(--font-body-weight-medium);
+  text-align: start;
+  transition: background-color var(--duration-short);
+}
+
+.menu-tabs__tab:hover,
+.menu-tabs__tab[aria-selected=true] {
+  background: var(--color-surface);
+}
+
+.menu-tabs__tab[aria-selected=true] {
+  font-weight: var(--font-body-weight-bold);
+}
+
+.menu-tabs__tab:focus-visible {
+  outline-offset: -2px;
+}
+
+.menu-tabs__chevron {
+  flex: none;
+  width: 0.85rem;
+  height: 0.85rem;
+}
+
+.menu-tabs__panel {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+}
+
+.menu-tabs__panel > .mega-menu__columns {
+  width: 100%;
+}
+
+/* ---------- Mobile drawer: cards become a swipeable row ---------- */
+/* Scoped to the drawer to outrank the base reset on role="list". */
+.menu-drawer .menu-cards--drawer {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: min(70%, 14rem);
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3) var(--space-3);
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--space-3);
+}
+
+.menu-cards--drawer .menu-card {
+  scroll-snap-align: start;
+}
+
+/* Compact cards are already short rows, so they stack. */
+.menu-drawer .menu-cards--drawer.menu-cards--compact {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: row;
+}

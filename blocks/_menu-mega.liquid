@@ -1,0 +1,142 @@
+{%- capture cards -%}{% content_for 'blocks' %}{%- endcapture -%}
+
+{%- liquid
+  # Find the header menu item this block is named after.
+  assign wanted = block.settings.menu_item | strip | downcase
+  assign parent_link = null
+  for link in section.settings.menu.links
+    assign link_name = link.title | strip | downcase
+    if link_name == wanted
+      assign parent_link = link
+      break
+    endif
+  endfor
+
+  # Each card arrives as a desktop and a drawer version; collect them separately.
+  assign card_parts = cards | split: '<!--menu-card-end-->'
+  assign desktop_cards = ''
+  assign drawer_cards = ''
+  for card in card_parts
+    assign versions = card | split: '<!--menu-card-drawer-->'
+    if versions.size > 1
+      assign desktop_cards = desktop_cards | append: versions[0]
+      assign drawer_cards = drawer_cards | append: versions[1]
+    endif
+  endfor
+-%}
+
+{%- comment -%} Entry format read by sections/header.liquid: name, type, desktop panel, drawer content. {%- endcomment -%}
+{%- if parent_link != null and parent_link.links.size > 0 -%}
+  <!--menu-entry-->{{ block.settings.menu_item }}<!--menu-part-->mega<!--menu-part-->
+  <div class="mega-menu__content{% if desktop_cards != blank %} mega-menu__content--split{% endif %}" {{ block.shopify_attributes }}>
+    {% render 'mega-menu-columns',
+      links: parent_link.links,
+      columns: block.settings.columns,
+      highlight: block.settings.highlight_last
+    %}
+    {%- if desktop_cards != blank -%}
+      <ul
+        class="menu-cards menu-cards--aside menu-cards--{{ block.settings.text_position }}"
+        role="list"
+        style="--ratio: {{ block.settings.image_ratio }};"
+      >
+        {{ desktop_cards }}
+      </ul>
+    {%- endif -%}
+  </div>
+  <!--menu-part-->
+  {% render 'menu-drawer-links', links: parent_link.links, highlight: block.settings.highlight_last %}
+  {%- if drawer_cards != blank -%}
+    <li>
+      <ul
+        class="menu-cards menu-cards--drawer menu-cards--{{ block.settings.text_position }}"
+        role="list"
+        style="--ratio: {{ block.settings.image_ratio }};"
+      >
+        {{ drawer_cards }}
+      </ul>
+    </li>
+  {%- endif -%}
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.menu.mega",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "menu_item",
+      "label": "t:blocks.menu.menu_item",
+      "info": "t:blocks.menu.mega_item_info",
+      "default": "Shop"
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:labels.columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "highlight_last",
+      "label": "t:blocks.menu.highlight_last",
+      "info": "t:blocks.menu.highlight_last_info",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "t:blocks.menu.header_cards"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:blocks.menu.image_ratio",
+      "options": [
+        {
+          "value": "1 / 1",
+          "label": "t:options.square"
+        },
+        {
+          "value": "4 / 5",
+          "label": "t:options.portrait"
+        },
+        {
+          "value": "3 / 2",
+          "label": "t:blocks.menu.landscape"
+        }
+      ],
+      "default": "4 / 5"
+    },
+    {
+      "type": "select",
+      "id": "text_position",
+      "label": "t:blocks.tile.text_position",
+      "options": [
+        {
+          "value": "below",
+          "label": "t:blocks.tile.below_image"
+        },
+        {
+          "value": "over",
+          "label": "t:blocks.tile.over_image"
+        }
+      ],
+      "default": "below"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "_menu-card"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.menu.mega"
+    }
+  ]
+}
+{% endschema %}

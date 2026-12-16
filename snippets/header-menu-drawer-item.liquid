@@ -1,0 +1,34 @@
+{% doc %}
+  Mobile drawer accordion whose content comes from a header menu block.
+
+  @param {object} entry - Split block output: name, type, desktop panel, drawer content
+  @param {object} [link] - The header menu link this item replaces
+
+  @example
+  {% render 'header-menu-drawer-item', entry: entry, link: link %}
+{% enddoc %}
+
+{%- liquid
+  assign name = link.title | default: entry[0] | strip
+  assign type = entry[1] | strip
+-%}
+
+<details class="menu-drawer__details">
+  <summary class="menu-drawer__link display">
+    <span>{{ name | escape }}</span>
+    {% render 'icon', name: 'plus', class: 'menu-drawer__toggle' %}
+  </summary>
+  <ul class="menu-drawer__sublist" role="list">
+    {%- if link.url != blank and link.url != '#' -%}
+      <li>
+        <a href="{{ link.url }}" class="menu-drawer__sublink">
+          {{- 'header.view_all_in' | t: title: name -}}
+        </a>
+      </li>
+    {%- endif -%}
+    {%- if type == 'cards' -%}
+      {% render 'menu-drawer-links', links: link.links %}
+    {%- endif -%}
+    {{ entry[3] }}
+  </ul>
+</details>
