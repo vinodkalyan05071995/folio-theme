@@ -1,9 +1,4 @@
 /* Filters: drawer, side bar and active pills. Shared by collection and search. */
-.facets {
-  display: grid;
-  gap: var(--space-2);
-}
-
 .facets__sort {
   padding-block-end: var(--space-4);
 }
@@ -21,11 +16,6 @@
   padding: var(--space-3) var(--space-4);
   font-weight: var(--font-body-weight-medium);
   cursor: pointer;
-  list-style: none;
-}
-
-.facet__summary::-webkit-details-marker {
-  display: none;
 }
 
 .facet__active-count {
@@ -207,8 +197,4 @@
   background: var(--color-foreground);
   color: var(--color-background);
   border-color: var(--color-foreground);
-}
-
-.active-facets__clear {
-  font-size: var(--text-sm);
 }

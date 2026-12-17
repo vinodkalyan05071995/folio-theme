@@ -12,7 +12,7 @@
 
     {%- paginate collections by section.settings.collections_per_page -%}
       <contents-list class="contents__body">
-        <ul class="contents__list" role="list">
+        <ul class="contents__list grid gap-2" role="list">
           {%- for collection in collections -%}
             {%- assign idx = forloop.index0 | modulo: 4 | plus: 1 -%}
             <li class="contents__item" contents-item="{{ forloop.index0 }}">

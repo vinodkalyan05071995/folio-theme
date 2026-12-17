@@ -94,11 +94,6 @@
   color: var(--color-foreground-muted);
 }
 
-.site-footer__links {
-  display: grid;
-  gap: var(--space-1);
-}
-
 .site-footer__link {
   display: inline-block;
   padding-block: 0.3rem;
@@ -132,12 +127,6 @@
   align-items: end;
   justify-content: space-between;
   gap: var(--space-5);
-}
-
-.site-footer__social {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
 }
 
 .site-footer__social .icon-button {
@@ -181,20 +170,9 @@
   gap: var(--space-4);
 }
 
-.site-footer__payment-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
 .site-footer__payment-icon {
   width: 2.375rem;
   height: 1.5rem;
-}
-
-.site-footer__copyright {
-  font-size: var(--text-sm);
-  color: var(--color-foreground-muted);
 }
 
 .site-footer__copyright a {

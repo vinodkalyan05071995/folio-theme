@@ -1,9 +1,9 @@
 {%- if shop.enabled_payment_types.size > 0 -%}
-  <div class="product-payment" {{ block.shopify_attributes }}>
+  <div class="product-payment grid gap-2" {{ block.shopify_attributes }}>
     {%- if block.settings.label != blank -%}
-      <p class="product-payment__label">{{ block.settings.label | escape }}</p>
+      <p class="product-payment__label text-sm text-muted">{{ block.settings.label | escape }}</p>
     {%- endif -%}
-    <ul class="product-payment__list" role="list">
+    <ul class="product-payment__list cluster gap-2" role="list">
       {%- for type in shop.enabled_payment_types -%}
         <li>{{ type | payment_type_svg_tag: class: 'product-payment__icon' }}</li>
       {%- endfor -%}

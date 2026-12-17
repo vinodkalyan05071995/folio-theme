@@ -3,7 +3,7 @@
   assign current_variant = product.selected_or_first_available_variant
 -%}
 
-<div class="product-price" {{ block.shopify_attributes }}>
+<div class="product-price grid gap-2" {{ block.shopify_attributes }}>
   <div region-id="price-{{ block.id }}">
     {%- if product != blank -%}
       {% render 'price', product: product, variant: current_variant, class: 'product-price__price' %}

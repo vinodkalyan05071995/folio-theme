@@ -587,10 +587,6 @@
   outline: none;
 }
 
-.quick-view__excerpt {
-  font-size: var(--text-sm);
-}
-
 @media (width >= 750px) {
   /* inset: 0 with height: auto would stretch a fixed dialog to the viewport. */
   .quick-view-dialog {

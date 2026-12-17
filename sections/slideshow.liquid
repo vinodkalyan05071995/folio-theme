@@ -46,7 +46,7 @@
       aria-roledescription="{{ 'sections.slideshow.carousel' | t }}"
       aria-label="{{ label | escape }}"
     >
-      <div class="slideshow__track" slides-track id="Slides-{{ section.id }}" aria-live="{% if autoplay %}off{% else %}polite{% endif %}">
+      <div class="slideshow__track no-scrollbar" slides-track id="Slides-{{ section.id }}" aria-live="{% if autoplay %}off{% else %}polite{% endif %}">
         {{ slides }}
       </div>
 
@@ -65,7 +65,7 @@
                     aria-current="true"
                   {% endif %}
                 >
-                  <span class="slideshow__dot-bar"></span>
+                  <span class="slideshow__dot-bar dot-bar dot-bar--grow"></span>
                 </button>
               {%- endfor -%}
             </div>

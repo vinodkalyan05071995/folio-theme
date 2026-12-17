@@ -14,7 +14,7 @@
         {%- if section.settings.text != blank -%}
           <div class="text-muted">{{ section.settings.text }}</div>
         {%- endif -%}
-        <div class="overlay-dialog__actions">
+        <div class="overlay-dialog__actions cluster gap-3">
           <button type="button" class="button" age-confirm>{{ section.settings.confirm_label }}</button>
           <button type="button" class="button button--secondary" age-decline>{{ section.settings.decline_label }}</button>
         </div>

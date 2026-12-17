@@ -36,10 +36,10 @@
           </form>
         </div>
 
-        <div class="drawer__footer cart-drawer__footer">
+        <div class="drawer__footer cart-drawer__footer grid gap-4">
           {%- if settings.cart_show_note -%}
             <details class="cart-drawer__note" details-animate {% if cart.note != blank %}open{% endif %}>
-              <summary class="cart-drawer__note-summary text-sm">
+              <summary class="cart-drawer__note-summary summary-plain text-sm">
                 <span>{{ 'cart.note' | t }}</span>
                 {% render 'icon', name: 'plus', class: 'cart-drawer__note-icon' %}
               </summary>

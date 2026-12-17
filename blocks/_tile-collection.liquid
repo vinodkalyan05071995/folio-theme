@@ -16,7 +16,7 @@
   endcapture
 -%}
 <div {% render 'tile-attrs', block: block, type: 'collection' %}>
-  <div class="tile__media tile__media--overlay" style="--tile-overlay: 0.3;">
+  <div class="tile__media fill media-fill media-zoom tile__media--overlay" style="--tile-overlay: 0.3;">
     {% render 'image', image: image, sizes: sizes, eager: eager, alt: '', placeholder: placeholder %}
   </div>
   <div class="tile__body tile__body--overlay tile__body--split">
@@ -25,7 +25,7 @@
     {%- endif -%}
     <{{ tile_heading }} class="tile__title display-sm">
       {%- if collection != blank -%}
-        <a class="tile__link" href="{{ collection.url }}">{{ collection.title }}</a>
+        <a class="tile__link link-cover link-cover--raised" href="{{ collection.url }}">{{ collection.title }}</a>
       {%- else -%}
         {{ 'sections.contents.placeholder_title' | t }}
       {%- endif -%}

@@ -21,13 +21,13 @@
 
 <div class="runway section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <shop-the-look
-    class="runway__inner page-width runway--mobile-{{ style_mobile }} runway--desktop-{{ style_desktop }} runway--{{ section.settings.height }}"
+    class="runway__inner grid grid-single gap-5 page-width runway--mobile-{{ style_mobile }} runway--desktop-{{ style_desktop }} runway--{{ section.settings.height }}"
     style="--look-count: {{ count | at_least: 1 }};"
     role="region"
     aria-label="{{ region_label }}"
   >
     {%- if section.settings.title != blank or section.settings.text != blank -%}
-      <div class="runway__head">
+      <div class="runway__head grid gap-2">
         {%- if section.settings.title != blank -%}
           {% render 'heading', content: section.settings.title, size: section.settings.title_size %}
         {%- endif -%}
@@ -38,8 +38,8 @@
     {%- endif -%}
 
     {%- if count > 0 -%}
-      <div class="runway__body">
-        <div class="runway__show">
+      <div class="runway__body grid grid-single gap-5">
+        <div class="runway__show grid grid-single gap-5">
           <div class="runway__stage" look-stage>
             {%- assign look_index = 0 -%}
             {%- for block in section.blocks -%}
@@ -184,7 +184,7 @@
                       endif
                     -%}
                     <li class="piece" look-piece look-index="{{ look_index }}" {{ piece.shopify_attributes }}>
-                      <div class="piece__media media">
+                      <div class="piece__media media media--ratio">
                         {%- if product.featured_media -%}
                           {% render 'image', image: product.featured_media.preview_image, sizes: '5rem', widths: '100, 200, 300', alt: '' %}
                         {%- else -%}
@@ -194,7 +194,7 @@
                       <div class="piece__info">
                         <p class="piece__title">
                           {%- if product != blank -%}
-                            <a class="link-plain" href="{{ product.url }}" product-url="{{ product.url }}" quick-view-open>{{ product.title }}</a>
+                            <a class="link-plain link-accent" href="{{ product.url }}" product-url="{{ product.url }}" quick-view-open>{{ product.title }}</a>
                           {%- else -%}
                             {{ 'products.placeholder_title' | t }}
                           {%- endif -%}

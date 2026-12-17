@@ -87,10 +87,6 @@
   transition: color var(--duration-short) var(--ease-out);
 }
 
-.marquee__link:hover {
-  color: var(--color-accent);
-}
-
 .marquee__item--outline .marquee__link:hover {
   -webkit-text-stroke-color: var(--color-accent);
 }

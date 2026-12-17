@@ -73,12 +73,7 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scrollbar-width: none;
   border-radius: var(--radius-lg);
-}
-
-.slideshow__track::-webkit-scrollbar {
-  display: none;
 }
 
 /* Theme blocks arrive wrapped in .shopify-block; the slide itself is the column. */
@@ -116,20 +111,9 @@ slide-show[transition='fade'] .slide[active] {
 }
 
 .slide__media {
-  position: absolute;
-  inset: 0;
   z-index: -1;
   overflow: hidden;
   background: var(--color-surface);
-}
-
-.slide__media img,
-.slide__media picture,
-.slide__media svg,
-.slide__media video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 /* The cover image shows through until the first frame plays. */
@@ -199,10 +183,7 @@ slide-show[transition='fade'] .slide[active] {
 }
 
 .slide__actions {
-  display: flex;
-  flex-wrap: wrap;
   justify-content: var(--slide-align-mobile);
-  gap: var(--space-3);
 }
 
 .slide--card .slide__card {
@@ -369,27 +350,10 @@ body:has(sticky-header[overlay]) main > .shopify-section:first-child .slide:not(
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .slideshow__dot[aria-current='true'] .slideshow__dot-bar {
-    transform-origin: var(--flow-start) center;
-    animation: slideshow-bar-grow var(--duration-medium) var(--ease-out);
-  }
-}
-
-@keyframes slideshow-bar-grow {
-  from {
-    transform: scaleX(0.55);
-  }
-}
-
 .slideshow__dot-bar {
   position: relative;
-  width: 100%;
-  height: 4px;
-  border-radius: 999px;
   background: rgb(var(--paper-rgb) / 50%);
   overflow: hidden;
-  transition: background-color var(--duration-short);
 }
 
 .slideshow__dot:hover .slideshow__dot-bar {

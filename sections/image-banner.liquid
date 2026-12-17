@@ -17,7 +17,7 @@
     class="image-banner__frame image-banner__frame--{{ section.settings.position }} image-banner__frame--{{ section.settings.content_style }}"
     style="--banner-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"
   >
-    <div class="image-banner__media">
+    <div class="image-banner__media fill media-fill">
       {%- if video != blank -%}
         {{ video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '1500x', class: 'image-banner__video', aria-label: section.settings.title | strip_html }}
       {%- else -%}
@@ -56,7 +56,7 @@
           <div class="image-banner__text">{{ section.settings.text }}</div>
         {%- endif -%}
         {%- if section.settings.button_label != blank or section.settings.button_label_2 != blank -%}
-          <div class="image-banner__actions">
+          <div class="image-banner__actions cluster gap-3">
             {%- if section.settings.button_label != blank -%}
               <a
                 class="button"

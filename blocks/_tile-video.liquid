@@ -12,7 +12,7 @@
   endcapture
 -%}
 <div {% render 'tile-attrs', block: block, type: 'video' %}>
-  <div class="tile__media{% if block.settings.title != blank %} tile__media--overlay{% endif %}" style="--tile-overlay: 0.35;">
+  <div class="tile__media fill media-fill media-zoom{% if block.settings.title != blank %} tile__media--overlay{% endif %}" style="--tile-overlay: 0.35;">
     {%- if video != blank and block.settings.image != blank -%}
       {%- assign poster = block.settings.image | image_url: width: 1100 -%}
       {{ video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, poster: poster, class: 'tile__video', aria-label: label }}

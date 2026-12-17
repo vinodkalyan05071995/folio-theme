@@ -78,7 +78,7 @@
                   {% render 'heading', content: block.settings.title, class: 'site-footer__heading' %}
                 {%- endif -%}
                 {%- if block.settings.menu.links.size > 0 -%}
-                  <ul class="site-footer__links" role="list">
+                  <ul class="site-footer__links grid gap-1" role="list">
                     {%- for link in block.settings.menu.links -%}
                       <li>
                         <a
@@ -111,7 +111,7 @@
     <div class="site-footer__bottom">
       <div class="site-footer__meta">
         {%- if section.settings.show_social and has_social -%}
-          <ul class="site-footer__social" role="list">
+          <ul class="site-footer__social cluster gap-2" role="list">
             {%- for network in social_networks -%}
               {%- assign social_key = 'social_' | append: network -%}
               {%- assign social_url = settings[social_key] -%}
@@ -196,14 +196,14 @@
         {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
           <div class="site-footer__payment">
             <span class="visually-hidden">{{ 'footer.payment_methods' | t }}</span>
-            <ul class="site-footer__payment-list" role="list">
+            <ul class="site-footer__payment-list cluster gap-2" role="list">
               {%- for type in shop.enabled_payment_types -%}
                 <li>{{ type | payment_type_svg_tag: class: 'site-footer__payment-icon' }}</li>
               {%- endfor -%}
             </ul>
           </div>
         {%- endif -%}
-        <p class="site-footer__copyright">
+        <p class="site-footer__copyright text-sm text-muted">
           &copy; {{ 'now' | date: '%Y' }}
           <a href="{{ routes.root_url }}" class="link-plain">{{ shop.name }}</a>.
           {{ powered_by_link }}

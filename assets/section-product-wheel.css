@@ -15,18 +15,6 @@
   overflow: clip;
 }
 
-.product-wheel__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
-}
-
-.product-wheel__body {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
-}
-
 /* ---------- Wheel ---------- */
 .product-wheel__stage {
   /* Slot angle of the active product, and the turn between neighbours. */
@@ -153,12 +141,6 @@
 }
 
 /* ---------- Options ---------- */
-.product-wheel__values {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
 .product-wheel__value {
   display: inline-flex;
   align-items: center;

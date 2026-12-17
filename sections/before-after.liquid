@@ -2,7 +2,7 @@
 {% render 'vite-tag' with 'before-after.js' %}
 
 <div class="before-after section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
-  <div class="page-width before-after__inner">
+  <div class="page-width before-after__inner grid gap-6">
     {%- if section.settings.title != blank or section.settings.text != blank -%}
       <div class="before-after__text stack">
         {%- if section.settings.title != blank -%}
@@ -27,13 +27,13 @@
       endif
     -%}
     <image-compare class="before-after__compare" style="--position: {{ section.settings.start }}%; --compare-ratio: {{ section.settings.ratio }};">
-      <div class="before-after__layer before-after__layer--after">
+      <div class="before-after__layer fill media-fill before-after__layer--after">
         {% render 'image', image: section.settings.image_after, sizes: sizes, eager: eager, placeholder: 'hero-apparel-2' %}
         {%- if section.settings.label_after != blank -%}
           <span class="before-after__label before-after__label--after tag" aria-hidden="true">{{ section.settings.label_after }}</span>
         {%- endif -%}
       </div>
-      <div class="before-after__layer before-after__layer--before" compare-before>
+      <div class="before-after__layer fill media-fill before-after__layer--before" compare-before>
         {% render 'image', image: section.settings.image_before, sizes: sizes, eager: eager, placeholder: 'hero-apparel-1' %}
         {%- if section.settings.label_before != blank -%}
           <span class="before-after__label before-after__label--before tag" aria-hidden="true">{{ section.settings.label_before }}</span>

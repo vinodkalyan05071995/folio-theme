@@ -13,11 +13,6 @@
   --cover-media-height: calc(100svh - var(--header-height));
 }
 
-.cover__figure {
-  display: grid;
-  gap: var(--space-2);
-}
-
 .cover__media {
   aspect-ratio: 4 / 5;
 }
@@ -60,9 +55,6 @@
 }
 
 .cover__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
   padding-block-start: var(--space-2);
 }
 

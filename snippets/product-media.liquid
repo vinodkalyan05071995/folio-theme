@@ -36,11 +36,11 @@
           class: 'product-media__video'
       }}
     {%- when 'external_video' -%}
-      <div class="product-media__frame">
+      <div class="product-media__frame fill">
         {{ media | external_video_tag: class: 'product-media__iframe', loading: 'lazy' }}
       </div>
     {%- when 'model' -%}
-      <div class="product-media__model" model-media="{{ media.id }}">
+      <div class="product-media__model fill" model-media="{{ media.id }}">
         {{ media | model_viewer_tag: image_size: '1500x', reveal: 'interaction', toggleable: true }}
       </div>
       <button

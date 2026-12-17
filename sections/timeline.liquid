@@ -7,7 +7,7 @@
 -%}
 
 <div class="timeline section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
-  <snap-carousel class="timeline__inner page-width" role="region" aria-roledescription="{{ 'sections.timeline.carousel' | t }}" aria-label="{{ region_label }}">
+  <snap-carousel class="timeline__inner grid grid-single gap-5 page-width" role="region" aria-roledescription="{{ 'sections.timeline.carousel' | t }}" aria-label="{{ region_label }}">
     {%- if section.settings.title != blank or section.settings.text != blank or count > 1 -%}
       <div class="timeline__head">
         {%- if section.settings.title != blank or section.settings.text != blank -%}
@@ -21,11 +21,11 @@
           </div>
         {%- endif -%}
         {%- if count > 1 -%}
-          <div class="timeline__buttons">
-            <button class="icon-button timeline__button" type="button" carousel-prev aria-controls="Timeline-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}" aria-disabled="true">
+          <div class="timeline__buttons arrow-group gap-2">
+            <button class="icon-button timeline__button arrow-button" type="button" carousel-prev aria-controls="Timeline-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}" aria-disabled="true">
               {%- render 'icon', name: 'arrow-left' -%}
             </button>
-            <button class="icon-button timeline__button" type="button" carousel-next aria-controls="Timeline-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
+            <button class="icon-button timeline__button arrow-button" type="button" carousel-next aria-controls="Timeline-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
               {%- render 'icon', name: 'arrow-right' -%}
             </button>
           </div>
@@ -34,7 +34,7 @@
     {%- endif -%}
 
     {%- if count > 1 -%}
-      <ol class="timeline__axis" role="list" carousel-dots aria-label="{{ 'sections.timeline.choose' | t }}">
+      <ol class="timeline__axis no-scrollbar" role="list" carousel-dots aria-label="{{ 'sections.timeline.choose' | t }}">
         {%- for block in section.blocks -%}
           <li class="timeline__step">
             <button
@@ -55,7 +55,7 @@
     {%- endif -%}
 
     {%- if count > 0 -%}
-      <ol class="timeline__track" id="Timeline-{{ section.id }}" role="list" carousel-track tabindex="0" aria-label="{{ region_label }}">
+      <ol class="timeline__track no-scrollbar" id="Timeline-{{ section.id }}" role="list" carousel-track tabindex="0" aria-label="{{ region_label }}">
         {%- for block in section.blocks -%}
           {%- liquid
             assign idx = forloop.index0 | modulo: 3 | plus: 1
@@ -74,7 +74,7 @@
             endif
           -%}
           <li class="timeline__milestone" carousel-item aria-label="{{ 'sections.timeline.milestone_n' | t: index: forloop.index, count: count }}" {{ block.shopify_attributes }}>
-            <div class="timeline__media media">
+            <div class="timeline__media media media--ratio">
               {% render 'image', image: block.settings.image, sizes: '(min-width: 1100px) 56vw, (min-width: 750px) 48vw, 100vw', eager: eager, placeholder: placeholder %}
             </div>
             <div class="timeline__panel color-{{ block.settings.color_scheme }}">

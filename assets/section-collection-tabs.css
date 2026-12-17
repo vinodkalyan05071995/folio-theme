@@ -15,7 +15,6 @@
   overflow-x: auto;
   border-radius: 999px;
   background: var(--color-surface);
-  scrollbar-width: none;
 }
 
 .collection-tabs__tab {

@@ -37,18 +37,7 @@
 }
 
 .collage__media {
-  position: absolute;
-  inset: 0;
   z-index: -1;
-}
-
-.collage__media img,
-.collage__media svg,
-.collage__media video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--duration-long) var(--ease-out);
 }
 
 .collage__media--video {
@@ -88,27 +77,6 @@
 
 .collage__label--product .price {
   font-weight: var(--font-body-weight);
-}
-
-.collage__link {
-  text-decoration: none;
-}
-
-.collage__link::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-/* The ring is drawn on .collage__item by the :has() rule below. */
-.collage__link:focus-visible {
-  outline: none;
-}
-
-.collage__item:has(.collage__link:focus-visible) {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 3px;
 }
 
 @media (width >= 750px) {

@@ -16,7 +16,7 @@
   assign heading_tag = 'h3'
   assign idx = index | default: 0 | modulo: 4 | plus: 1
   assign uid = product.id | append: '-' | append: section.id | append: '-' | append: index
-  assign card_class = 'product-card product-card--' | append: settings.card_info_layout
+  assign card_class = 'product-card focus-card product-card--' | append: settings.card_info_layout
   unless settings.card_hover_zoom
     assign card_class = card_class | append: ' product-card--no-zoom'
   endunless
@@ -297,13 +297,13 @@
       </div>
     {%- endif -%}
 
-    <div class="product-card__info">
+    <div class="product-card__info grid gap-1">
       {%- if settings.card_show_vendor and product.vendor != blank -%}
-        <p class="product-card__vendor">{{ product.vendor }}</p>
+        <p class="product-card__vendor text-sm text-muted">{{ product.vendor }}</p>
       {%- endif -%}
       <div class="product-card__row">
         <{{ heading_tag }} class="product-card__title" id="CardTitle-{{ uid }}">
-          <a class="product-card__link" href="{{ product.url }}">{{ product.title }}</a>
+          <a class="product-card__link link-cover link-cover--raised" href="{{ product.url }}">{{ product.title }}</a>
         </{{ heading_tag }}>
         {% render 'price', product: product, show_range: true %}
       </div>
@@ -330,7 +330,7 @@
     <div class="product-card__media">
       {{ 'product-apparel-' | append: idx | placeholder_svg_tag: 'placeholder-svg' }}
     </div>
-    <div class="product-card__info">
+    <div class="product-card__info grid gap-1">
       <div class="product-card__row">
         <{{ heading_tag }} class="product-card__title" id="CardTitle-placeholder-{{ uid }}">{{ 'products.placeholder_title' | t }}</{{ heading_tag }}>
         <div class="price"><span class="price__current">{{ 4900 | money }}</span></div>

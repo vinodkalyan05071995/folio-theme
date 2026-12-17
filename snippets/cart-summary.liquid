@@ -5,7 +5,7 @@
   {% render 'cart-summary' %}
 {% enddoc %}
 
-<div class="cart-summary" cart-summary>
+<div class="cart-summary grid gap-2" cart-summary>
   {%- if cart.cart_level_discount_applications.size > 0 -%}
     <div class="cart-summary__row">
       <span>{{ 'cart.subtotal' | t }}</span>

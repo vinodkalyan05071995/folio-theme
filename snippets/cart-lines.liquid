@@ -8,7 +8,7 @@
   {% render 'cart-lines', section_id: section.id %}
 {% enddoc %}
 
-<ul class="cart-lines" role="list" cart-lines>
+<ul class="cart-lines grid gap-2" role="list" cart-lines>
   {%- for item in cart.items -%}
     {%- liquid
       assign idx = forloop.index0 | modulo: 4 | plus: 1
@@ -34,7 +34,7 @@
 
       <div class="cart-line__info">
         <h3 class="cart-line__title" id="{{ title_id }}">
-          <a class="link-plain" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+          <a class="link-plain link-accent" href="{{ item.url }}">{{ item.product.title | escape }}</a>
         </h3>
 
         {%- liquid

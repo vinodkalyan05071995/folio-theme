@@ -11,7 +11,7 @@
 
 <div class="buy-buttons" {{ block.shopify_attributes }}>
   {%- if product != blank -%}
-    {%- form 'product', product, id: form_id, class: 'buy-buttons__form', novalidate: 'novalidate' -%}
+    {%- form 'product', product, id: form_id, class: 'buy-buttons__form grid gap-4', novalidate: 'novalidate' -%}
       <input type="hidden" name="id" value="{{ current_variant.id }}" variant-input>
 
       {%- comment -%}
@@ -23,7 +23,7 @@
       {%- endif -%}
 
       {%- if product.gift_card? and block.settings.show_gift_card_recipient -%}
-        <div class="recipient">
+        <div class="recipient grid gap-4">
           <label class="checkbox">
             <input
               type="checkbox"

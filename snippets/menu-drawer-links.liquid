@@ -12,7 +12,7 @@
   <li>
     {%- if item.links.size > 0 -%}
       <details class="menu-drawer__details">
-        <summary class="menu-drawer__sublink">
+        <summary class="menu-drawer__sublink summary-plain">
           <span>{{ item.title | escape }}</span>
           {% render 'icon', name: 'plus', class: 'menu-drawer__toggle' %}
         </summary>

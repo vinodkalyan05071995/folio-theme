@@ -10,7 +10,7 @@
 -%}
 
 {%- if items.size > 0 -%}
-  <ul class="product-benefits product-benefits--{{ block.settings.layout }}" role="list" {{ block.shopify_attributes }}>
+  <ul class="product-benefits grid gap-2 product-benefits--{{ block.settings.layout }}" role="list" {{ block.shopify_attributes }}>
     {%- for i in items -%}
       {%- liquid
         assign icon_key = 'icon_' | append: i

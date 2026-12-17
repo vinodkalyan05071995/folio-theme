@@ -16,7 +16,7 @@
 
 {%- assign form_id = 'FacetsForm-' | append: id_prefix | append: '-' | append: section_id -%}
 
-<form class="facets" id="{{ form_id }}" action="{{ action }}" method="get" facets-form>
+<form class="facets grid gap-2" id="{{ form_id }}" action="{{ action }}" method="get" facets-form>
   {%- if terms != blank -%}
     <input type="hidden" name="q" value="{{ terms | escape }}">
     <input type="hidden" name="options[prefix]" value="last">
@@ -47,7 +47,7 @@
       endif
     -%}
     <details class="facet" id="{{ filter_id }}" {% if is_open %}open{% endif %} facet-group>
-      <summary class="facet__summary">
+      <summary class="facet__summary summary-plain">
         <span>{{ filter.label | escape }}</span>
         {%- if filter.active_values.size > 0 -%}
           <span class="facet__active-count">({{ filter.active_values.size }})</span>

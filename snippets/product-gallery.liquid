@@ -29,7 +29,7 @@
 >
   <div class="product-gallery__viewport">
   <div
-    class="product-gallery__track"
+    class="product-gallery__track no-scrollbar"
     gallery-track
     role="region"
     aria-roledescription="carousel"
@@ -84,12 +84,12 @@
   {%- if media_count > 1 -%}
     <div class="product-gallery__footer">
       {%- if thumbs -%}
-        <ul class="product-gallery__thumbs" role="list" aria-label="{{ 'products.media.choose' | t }}">
+        <ul class="product-gallery__thumbs no-scrollbar" role="list" aria-label="{{ 'products.media.choose' | t }}">
           {%- assign thumb_index = 0 -%}
           {%- if featured -%}
             {%- assign thumb_index = thumb_index | plus: 1 -%}
             <li>
-              <button type="button" class="product-gallery__thumb" gallery-dot="0" aria-current="true" aria-label="{{ 'products.media.go_to' | t: index: 1 }}">
+              <button type="button" class="product-gallery__thumb media-fill" gallery-dot="0" aria-current="true" aria-label="{{ 'products.media.go_to' | t: index: 1 }}">
                 {{ featured.preview_image | image_url: width: 144 | image_tag: loading: 'lazy', alt: '', widths: '72, 144' }}
               </button>
             </li>
@@ -98,7 +98,7 @@
             {%- if media.id == featured.id -%}{%- continue -%}{%- endif -%}
             {%- assign thumb_index = thumb_index | plus: 1 -%}
             <li>
-              <button type="button" class="product-gallery__thumb" gallery-dot="{{ thumb_index | minus: 1 }}" aria-label="{{ 'products.media.go_to' | t: index: thumb_index }}">
+              <button type="button" class="product-gallery__thumb media-fill" gallery-dot="{{ thumb_index | minus: 1 }}" aria-label="{{ 'products.media.go_to' | t: index: thumb_index }}">
                 {{ media.preview_image | image_url: width: 144 | image_tag: loading: 'lazy', alt: '', widths: '72, 144' }}
               </button>
             </li>
@@ -108,7 +108,7 @@
         <div class="product-gallery__dots" role="group" aria-label="{{ 'products.media.choose' | t }}">
           {%- for i in (1..media_count) -%}
             <button type="button" class="product-gallery__dot" gallery-dot="{{ forloop.index0 }}" {% if forloop.first %}aria-current="true"{% endif %} aria-label="{{ 'products.media.go_to' | t: index: forloop.index }}">
-              <span class="product-gallery__dot-bar"></span>
+              <span class="product-gallery__dot-bar dot-bar"></span>
             </button>
           {%- endfor -%}
         </div>

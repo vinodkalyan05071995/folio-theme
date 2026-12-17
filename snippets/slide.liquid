@@ -79,7 +79,7 @@
   {{ block.shopify_attributes }}
 >
   {%- unless layout == 'text' -%}
-    <div class="slide__media">
+    <div class="slide__media fill media-fill">
       {% render 'image',
         image: image,
         mobile_image: mobile_image,
@@ -125,7 +125,7 @@
           <div class="slide__text">{{ block.settings.text }}</div>
         {%- endif -%}
         {%- if block.settings.button_label != blank or block.settings.button_label_2 != blank -%}
-          <div class="slide__actions">
+          <div class="slide__actions cluster gap-3">
             {%- if block.settings.button_label != blank -%}
               <a
                 class="button"

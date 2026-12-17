@@ -94,7 +94,7 @@
               >
                 <{{ card_tag }} class="mc-card__inner"{% if link != blank %} href="{{ link }}"{% endif %}>
                   <div class="mc-card__slot">
-                    <div class="mc-card__media">
+                    <div class="mc-card__media media media--ratio media-zoom">
                       {% render 'image', image: block.settings.image, sizes: '(min-width: 750px) 340px, 260px', widths: '300, 450, 600, 900', eager: eager, placeholder: placeholder %}
                       {%- if section.settings.show_image_tag and block.settings.image_tag != blank -%}
                         <span class="tag mc-card__tag">{{ block.settings.image_tag | escape }}</span>

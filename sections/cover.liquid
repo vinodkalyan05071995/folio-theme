@@ -21,7 +21,7 @@
   style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px; --cover-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"
 >
   <div class="cover__inner{% unless layout == 'full' %} page-width{% endunless %}">
-    <figure class="cover__figure">
+    <figure class="cover__figure grid gap-2">
       <div class="cover__media media">
         {% render 'image',
           image: section.settings.image,
@@ -51,7 +51,7 @@
           <div class="cover__text lede">{{ section.settings.text }}</div>
         {%- endif -%}
         {%- if section.settings.button_label != blank or section.settings.button_label_2 != blank -%}
-          <div class="cover__actions">
+          <div class="cover__actions cluster gap-3">
             {%- if section.settings.button_label != blank -%}
               <a
                 class="button"

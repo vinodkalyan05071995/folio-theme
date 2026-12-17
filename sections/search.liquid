@@ -124,7 +124,7 @@
                         {%- if forloop.index <= 4 -%}{%- assign card_eager = true -%}{%- endif -%}
                         {% render 'product-card', product: item, sizes: card_sizes, index: forloop.index0, eager: card_eager %}
                       {%- when 'article' -%}
-                        <article class="search-result" aria-labelledby="SearchResult-{{ section.id }}-{{ forloop.index }}">
+                        <article class="search-result focus-card" aria-labelledby="SearchResult-{{ section.id }}-{{ forloop.index }}">
                           {%- if item.image -%}
                             <div class="search-result__media media media--ratio" style="--ratio: var(--card-ratio);">
                               {% render 'image', image: item.image, sizes: card_sizes, widths: '275, 375, 550, 750' %}
@@ -132,15 +132,15 @@
                           {%- endif -%}
                           <p class="search-result__type text-sm text-muted">{{ 'search.type_article' | t }}</p>
                           <h3 class="search-result__title" id="SearchResult-{{ section.id }}-{{ forloop.index }}">
-                            <a class="search-result__link" href="{{ item.url }}">{{ item.title | escape }}</a>
+                            <a class="search-result__link link-cover" href="{{ item.url }}">{{ item.title | escape }}</a>
                           </h3>
                           <p class="search-result__excerpt text-sm">{{ item.excerpt_or_content | strip_html | truncatewords: 24 }}</p>
                         </article>
                       {%- when 'page' -%}
-                        <article class="search-result search-result--page" aria-labelledby="SearchResult-{{ section.id }}-{{ forloop.index }}">
+                        <article class="search-result focus-card search-result--page" aria-labelledby="SearchResult-{{ section.id }}-{{ forloop.index }}">
                           <p class="search-result__type text-sm text-muted">{{ 'search.type_page' | t }}</p>
                           <h3 class="search-result__title" id="SearchResult-{{ section.id }}-{{ forloop.index }}">
-                            <a class="search-result__link" href="{{ item.url }}">{{ item.title | escape }}</a>
+                            <a class="search-result__link link-cover" href="{{ item.url }}">{{ item.title | escape }}</a>
                           </h3>
                           <p class="search-result__excerpt text-sm">{{ item.content | strip_html | truncatewords: 24 }}</p>
                         </article>

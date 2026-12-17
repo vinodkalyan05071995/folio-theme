@@ -14,7 +14,7 @@
   <div class="fit-guide" {{ block.shopify_attributes }}>
     <div class="fit-guide__head">
       <span>{{ block.settings.title | escape }}</span>
-      <span class="fit-guide__value">{{ fit_label | escape }}</span>
+      <span class="fit-guide__value font-medium">{{ fit_label | escape }}</span>
     </div>
     <div class="fit-guide__scale" role="img" aria-label="{{ block.settings.title | escape }}: {{ fit_label | escape }}">
       {%- for i in (1..5) -%}

@@ -55,6 +55,8 @@
 
 /* Articles and pages share the grid with product cards. */
 .search-result {
+  --focus-offset: 4px;
+
   position: relative;
   display: grid;
   gap: var(--space-2);
@@ -77,24 +79,8 @@
   font-size: var(--display-sm);
 }
 
-.search-result__link {
-  text-decoration: none;
-}
-
-.search-result__link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-
-/* The ring is drawn on .search-result by the :has() rule below. */
-.search-result__link:focus-visible {
-  outline: none;
-}
 
 .search-result:has(.search-result__link:focus-visible) {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 4px;
   border-radius: var(--radius-md);
 }
 

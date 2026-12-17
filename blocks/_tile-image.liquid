@@ -10,7 +10,7 @@
   endcapture
 -%}
 <div {% render 'tile-attrs', block: block, type: 'image' %}>
-  <div class="tile__media tile__media--{{ block.settings.text_position }}" style="--tile-overlay: {{ block.settings.overlay | divided_by: 100.0 }};">
+  <div class="tile__media fill media-fill media-zoom tile__media--{{ block.settings.text_position }}" style="--tile-overlay: {{ block.settings.overlay | divided_by: 100.0 }};">
     {% render 'image', image: block.settings.image, sizes: sizes, eager: eager, placeholder: placeholder %}
   </div>
   {%- if block.settings.text_position != 'none' -%}
@@ -84,13 +84,15 @@
     },
     {
       "type": "header",
-      "content": "t:blocks.tile.header_content"
+      "content": "t:blocks.tile.header_content",
+      "visible_if": "{{ block.settings.text_position != 'none' }}"
     },
     {
       "type": "text",
       "id": "tag",
       "label": "t:blocks.tile.tag",
-      "info": "t:blocks.tile.tag_info"
+      "info": "t:blocks.tile.tag_info",
+      "visible_if": "{{ block.settings.text_position != 'none' }}"
     },
     {
       "type": "richtext",
@@ -128,17 +130,20 @@
       "type": "richtext",
       "id": "text",
       "label": "t:labels.text",
-      "default": "<p>Add a short description.</p>"
+      "default": "<p>Add a short description.</p>",
+      "visible_if": "{{ block.settings.text_position != 'none' }}"
     },
     {
       "type": "text",
       "id": "button_label",
-      "label": "t:labels.button_name"
+      "label": "t:labels.button_name",
+      "visible_if": "{{ block.settings.text_position != 'none' }}"
     },
     {
       "type": "url",
       "id": "button_link",
-      "label": "t:labels.button_link"
+      "label": "t:labels.button_link",
+      "visible_if": "{{ block.settings.text_position != 'none' }}"
     },
     {
       "type": "header",

@@ -1001,6 +1001,8 @@ figure.figure {
 
 /* ---------- Product card ---------- */
 .product-card {
+  --focus-offset: 4px;
+
   position: relative;
   display: grid;
   gap: var(--space-3);
@@ -1055,11 +1057,6 @@ figure.figure {
   z-index: 1;
 }
 
-.product-card__info {
-  display: grid;
-  gap: var(--space-1);
-}
-
 .product-card__title {
   font-family: var(--font-body-family);
   font-size: var(--text-base);
@@ -1069,32 +1066,7 @@ figure.figure {
   text-wrap: pretty;
 }
 
-.product-card__link {
-  text-decoration: none;
-}
 
-/* Whole card is clickable via the title link; one tab stop. */
-.product-card__link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-/* The ring is drawn on the whole card by the :has() rule below. */
-.product-card__link:focus-visible {
-  outline: none;
-}
-
-.product-card:has(.product-card__link:focus-visible) {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 4px;
-}
-
-.product-card__vendor {
-  font-size: var(--text-sm);
-  color: var(--color-foreground-muted);
-}
 
 /* ---------- Product grid ---------- */
 .product-grid {
@@ -1394,4 +1366,161 @@ a.pagination__item:hover {
   border: 1px dashed var(--color-border);
   color: var(--color-foreground-muted);
   text-align: center;
+}
+
+/* ---------- Utilities ----------
+   Last in base.css, so they beat base components; section files load later and still win. */
+
+/* Layout */
+.grid {
+  display: grid;
+}
+
+/* One column that shrinks below its content, so wide tracks inside can scroll. */
+.grid-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.gap-1 {
+  gap: var(--space-1);
+}
+
+.gap-2 {
+  gap: var(--space-2);
+}
+
+.gap-3 {
+  gap: var(--space-3);
+}
+
+.gap-4 {
+  gap: var(--space-4);
+}
+
+.gap-5 {
+  gap: var(--space-5);
+}
+
+.gap-6 {
+  gap: var(--space-6);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+}
+
+/* Text; sizes and muted color are in Typography above. */
+.font-medium {
+  font-weight: var(--font-body-weight-medium);
+}
+
+.link-accent:hover {
+  color: var(--color-accent);
+}
+
+/* Media inside fills its box. Use .media when the box also needs a frame. */
+.media-fill :is(img, picture, svg, video) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Eases the hover scale; each section sets its own hover trigger. */
+.media-zoom :is(img, svg, video) {
+  transition: transform var(--duration-long) var(--ease-out);
+}
+
+/* Cards with one link: the link covers the card and the card draws the focus ring. */
+.link-cover {
+  text-decoration: none;
+}
+
+.link-cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.link-cover--raised::after {
+  z-index: 1;
+}
+
+.focus-card .link-cover:focus-visible {
+  outline: none;
+}
+
+.focus-card:has(.link-cover:focus-visible) {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: var(--focus-offset, 3px);
+}
+
+/* Controls */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.summary-plain {
+  list-style: none;
+}
+
+.summary-plain::-webkit-details-marker {
+  display: none;
+}
+
+/* Carousel arrows are hidden on phones, where swipe does the job. */
+.arrow-group {
+  display: none;
+}
+
+@media (width >= 750px) {
+  .arrow-group {
+    display: flex;
+  }
+}
+
+.arrow-button {
+  border: 1px solid var(--color-border);
+}
+
+.arrow-button[aria-disabled='true'] {
+  opacity: 0.55;
+  border-color: transparent;
+  color: var(--color-foreground-muted);
+  cursor: not-allowed;
+}
+
+.arrow-button[aria-disabled='true']:hover {
+  background: transparent;
+}
+
+/* Pagination bar; the active one can grow in. */
+.dot-bar {
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-hairline);
+  transition: background-color var(--duration-short);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [aria-current='true'] > .dot-bar--grow {
+    transform-origin: var(--flow-start) center;
+    animation: dot-bar-grow var(--duration-medium) var(--ease-out);
+  }
+}
+
+@keyframes dot-bar-grow {
+  from {
+    transform: scaleX(0.55);
+  }
 }
