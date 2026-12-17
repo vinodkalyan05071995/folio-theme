@@ -273,7 +273,12 @@
       "go_to": "Go to slide {{ index }} of {{ count }}"
     },
     "testimonials": {
-      "rating_label": "Rated {{ rating }} out of {{ max }} stars"
+      "rating_label": "Rated {{ rating }} out of {{ max }} stars",
+      "carousel": "Carousel",
+      "slide": "Slide",
+      "slide_n": "Testimonial {{ index }} of {{ count }}",
+      "choose": "Choose a testimonial",
+      "go_to": "Go to testimonial {{ index }} of {{ count }}"
     },
     "faq": {
       "question_placeholder": "Add a question"

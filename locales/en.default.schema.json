@@ -762,6 +762,7 @@
       "layout": "Layout",
       "layout_grid": "Grid",
       "layout_rail": "Scrolling rail",
+      "layout_single": "Single slide",
       "card_scheme": "Card style",
       "card_surface": "Surface",
       "card_blocks": "Color blocks",

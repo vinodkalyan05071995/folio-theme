@@ -1,27 +1,42 @@
+{% render 'vite-tag' with '@styles/sections/section-testimonials.scss' %}
+
 {%- liquid
   assign rail = false
+  assign single = false
   assign wrap_tag = 'div'
-  if section.settings.layout == 'rail'
-    assign rail = true
-    assign wrap_tag = 'scroll-rail'
-  endif
+  assign count = section.blocks.size
+  assign label = section.settings.title | strip_html | default: shop.name
+  case section.settings.layout
+    when 'rail'
+      assign rail = true
+      assign wrap_tag = 'scroll-rail'
+    when 'single'
+      assign single = true
+      assign wrap_tag = 'snap-carousel'
+  endcase
 -%}
 
 {%- if rail -%}
   {% render 'vite-tag' with 'scroll-rail.js' %}
+{%- elsif single -%}
+  {% render 'vite-tag' with 'snap-carousel.js' %}
 {%- endif -%}
 
 <div class="testimonials testimonials--{{ section.settings.layout }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
-  <{{ wrap_tag }} class="testimonials__inner page-width">
+  <{{ wrap_tag }}
+    class="testimonials__inner page-width"
+    {% if single %}role="region" aria-roledescription="{{ 'sections.testimonials.carousel' | t }}" aria-label="{{ label | escape }}"{% endif %}
+  >
     {%- if section.settings.title != blank -%}
-      <div class="section-heading">
+      <div class="section-heading{% if single %} section-heading--center{% endif %}">
         {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'section-heading__text' %}
       </div>
     {%- endif -%}
     <ul
-      class="testimonials__list"
+      class="testimonials__list{% if single %} no-scrollbar{% endif %}"
       role="list"
-      {% if rail %}rail-track tabindex="0" aria-label="{{ section.settings.title | strip_html | default: shop.name | escape }}"{% endif %}
+      {% if rail %}rail-track tabindex="0" aria-label="{{ label | escape }}"{% endif %}
+      {% if single %}id="Testimonials-{{ section.id }}" carousel-track tabindex="0" aria-label="{{ label | escape }}"{% endif %}
     >
       {%- for block in section.blocks -%}
         {%- liquid
@@ -31,6 +46,7 @@
         <li
           class="testimonials__card{% if section.settings.card_scheme == 'blocks' %} testimonials__card--scheme color-{{ block.settings.color_scheme }}{% endif %}"
           {% if rail %}rail-item{% endif %}
+          {% if single %}carousel-item aria-roledescription="{{ 'sections.testimonials.slide' | t }}" aria-label="{{ 'sections.testimonials.slide_n' | t: index: forloop.index, count: count }}"{% endif %}
           {{ block.shopify_attributes }}
         >
           <figure class="testimonials__figure">
@@ -66,156 +82,34 @@
         </li>
       {%- endfor -%}
     </ul>
+    {%- if single and count > 1 -%}
+      <div class="testimonials__controls">
+        <button class="testimonials__arrow icon-button arrow-button" type="button" carousel-prev aria-controls="Testimonials-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}" aria-disabled="true">
+          {%- render 'icon', name: 'arrow-left' -%}
+        </button>
+        <div class="testimonials__dots" role="group" aria-label="{{ 'sections.testimonials.choose' | t }}">
+          {%- for block in section.blocks -%}
+            <button
+              class="testimonials__dot"
+              type="button"
+              carousel-dot="{{ forloop.index0 }}"
+              aria-controls="Testimonials-{{ section.id }}"
+              aria-label="{{ 'sections.testimonials.go_to' | t: index: forloop.index, count: count }}"
+              {% if forloop.first %}
+                aria-current="true"
+              {% endif %}
+            >
+              <span class="testimonials__dot-bar dot-bar dot-bar--grow"></span>
+            </button>
+          {%- endfor -%}
+        </div>
+        <button class="testimonials__arrow icon-button arrow-button" type="button" carousel-next aria-controls="Testimonials-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
+          {%- render 'icon', name: 'arrow-right' -%}
+        </button>
+      </div>
+    {%- endif -%}
   </{{ wrap_tag }}>
 </div>
-
-{% stylesheet %}
-  .testimonials__inner {
-    display: block;
-  }
-
-  .testimonials__list {
-    display: grid;
-    gap: var(--gutter);
-  }
-
-  /* Rail: a snap rail that bleeds to the page edge so the next card peeks in as the
-     cue to swipe or drag. Card width matches the grid column so both line up with
-     the heading. Two classes so the ul[role="list"] reset does not strip the padding. */
-  .testimonials--rail .testimonials__list {
-    --rail-cols: 1.25;
-
-    grid-auto-flow: column;
-    grid-auto-columns: calc((100% - (var(--rail-cols) - 1) * var(--gutter)) / var(--rail-cols));
-    margin-inline: calc(-1 * var(--page-margin));
-    padding-inline: var(--page-margin);
-    padding-block-end: var(--space-2);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--page-margin);
-    scrollbar-width: none;
-  }
-
-  .testimonials--rail .testimonials__list:focus-visible {
-    outline-offset: -2px;
-  }
-
-  .testimonials--rail .testimonials__card {
-    scroll-snap-align: start;
-  }
-
-  .testimonials__card {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    gap: var(--space-5);
-    min-width: 0;
-    padding: clamp(var(--space-5), 2.5vw, var(--space-6));
-    border-radius: var(--radius-lg);
-    background: var(--color-surface);
-    color: var(--color-foreground);
-  }
-
-  .testimonials__card--scheme {
-    background: var(--color-background);
-  }
-
-  .testimonials__figure {
-    display: grid;
-    gap: var(--space-5);
-  }
-
-  .testimonials__stars {
-    --star-fill: calc(var(--rating) / 5 * 100%);
-    font-size: var(--text-lg);
-    letter-spacing: 0.03em;
-    background: linear-gradient(calc(90deg * var(--flow)), var(--color-foreground) var(--star-fill), var(--color-border) var(--star-fill));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  .testimonials__quote {
-    font-family: var(--font-display-family);
-    font-weight: var(--font-display-weight);
-    font-size: var(--text-xl);
-    letter-spacing: var(--font-display-tracking);
-    line-height: 1.2;
-    overflow-wrap: anywhere;
-  }
-
-  .testimonials__author {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-  }
-
-  .testimonials__avatar {
-    width: 3rem;
-    height: 3rem;
-    border-radius: 50%;
-    object-fit: cover;
-  }
-
-  .testimonials__who {
-    display: grid;
-    font-size: var(--text-sm);
-    overflow-wrap: anywhere;
-  }
-
-  .testimonials__name {
-    font-weight: var(--font-body-weight-bold);
-  }
-
-  .testimonials__role {
-    color: var(--color-foreground-muted);
-  }
-
-  /* A hairline row, not a second card inside the card. */
-  .testimonials__product {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-height: 2.75rem;
-    padding-block-start: var(--space-4);
-    border-block-start: 1px solid var(--color-hairline);
-    font-size: var(--text-sm);
-    font-weight: var(--font-body-weight-medium);
-    text-decoration: none;
-  }
-
-  .testimonials__product img {
-    width: 2.5rem;
-    height: 2.5rem;
-    border-radius: var(--radius-sm);
-    object-fit: cover;
-  }
-
-  .testimonials__product:hover span {
-    text-decoration: underline;
-  }
-
-  @media (min-width: 750px) {
-    .testimonials--grid .testimonials__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .testimonials--rail .testimonials__list {
-      --rail-cols: 2.25;
-    }
-  }
-
-  @media (min-width: 1100px) {
-    .testimonials--grid .testimonials__list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-
-    .testimonials--rail .testimonials__list {
-      --rail-cols: 3;
-    }
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
@@ -269,6 +163,10 @@
         {
           "value": "rail",
           "label": "t:sections.testimonials.layout_rail"
+        },
+        {
+          "value": "single",
+          "label": "t:sections.testimonials.layout_single"
         }
       ],
       "default": "rail"
