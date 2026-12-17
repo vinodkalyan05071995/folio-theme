@@ -17,13 +17,18 @@
         </div>
       {%- endif -%}
       <div class="overlay-dialog__inner">
-        {%- if section.settings.title != blank -%}
-          <div class="{{ section.settings.title_size }} heading-rich" id="PopupTitle-{{ section.id }}" tabindex="-1" autofocus>{{ section.settings.title }}</div>
+        {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
+          <div class="{{ section.settings.title_size }} heading-rich" id="PopupTitle-{{ section.id }}" tabindex="-1" autofocus>
+            {%- if section.settings.subheading != blank or section.settings.text != blank -%}
+              <p class="heading-rich__kicker">{{ section.settings.subheading }}</p>
+            {%- endif -%}
+            {{- section.settings.title -}}
+          {%- if section.settings.text != blank -%}
+            <div class="heading-rich__paragraph rte">{{ section.settings.text }}</div>
+          {%- endif -%}
+          </div>
         {%- else -%}
           <h2 class="visually-hidden" id="PopupTitle-{{ section.id }}" tabindex="-1" autofocus>{{ 'general.newsletter.title' | t }}</h2>
-        {%- endif -%}
-        {%- if section.settings.text != blank -%}
-          <div class="text-muted">{{ section.settings.text }}</div>
         {%- endif -%}
         {%- form 'customer', id: 'PopupForm', class: 'overlay-dialog__form' -%}
           <input type="hidden" name="contact[tags]" value="newsletter">
@@ -93,7 +98,12 @@
       ],
       "default": "display-sm"
     },
-    { "type": "richtext", "id": "text", "label": "t:labels.text", "default": "<p>Be the first to know about new collections and exclusive offers.</p>" },
+    { "type": "text", "id": "subheading", "label": "t:labels.subheading", "info": "t:labels.kicker_info" },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.paragraph"
+    },
     { "type": "paragraph", "content": "t:sections.newsletter.info" },
     { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-4" }
   ],

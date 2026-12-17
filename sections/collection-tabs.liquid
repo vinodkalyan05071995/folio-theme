@@ -19,8 +19,16 @@
 <div class="collection-tabs section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
     <div class="collection-tabs__head">
-      {%- if section.settings.title != blank -%}
-        <div class="collection-tabs__title {{ section.settings.title_size }} heading-rich" id="TabsTitle-{{ section.id }}">{{ section.settings.title }}</div>
+      {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
+        <div class="collection-tabs__title {{ section.settings.title_size }} heading-rich" id="TabsTitle-{{ section.id }}">
+          {%- if section.settings.subheading != blank or section.settings.text != blank -%}
+            <p class="heading-rich__kicker">{{ section.settings.subheading }}</p>
+          {%- endif -%}
+          {{- section.settings.title -}}
+        {%- if section.settings.text != blank -%}
+          <div class="heading-rich__paragraph rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+        </div>
       {%- endif -%}
 
       {%- if section.blocks.size > 0 -%}
@@ -28,7 +36,7 @@
           <div
             class="collection-tabs__list no-scrollbar"
             role="tablist"
-            {% if section.settings.title != blank %}
+            {% if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank %}
               aria-labelledby="TabsTitle-{{ section.id }}"
             {% else %}
               aria-label="{{ 'shopping.tabs.label' | t }}"
@@ -157,6 +165,17 @@
         }
       ],
       "default": "display-md"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.paragraph"
     },
     {
       "type": "range",

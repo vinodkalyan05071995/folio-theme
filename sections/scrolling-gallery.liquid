@@ -9,8 +9,8 @@
 <div class="scrolling-gallery section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <snap-carousel class="scrolling-gallery__inner page-width" style="--card-width: {{ section.settings.card_width }}; --card-ratio-gallery: {{ section.settings.ratio }};">
     <div class="scrolling-gallery__head">
-      {%- if section.settings.title != blank -%}
-        {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'scrolling-gallery__title' %}
+      {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
+        {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'scrolling-gallery__title' %}
       {%- endif -%}
       {%- if count > 1 -%}
         <div class="scrolling-gallery__buttons arrow-group gap-2">
@@ -124,6 +124,17 @@
         }
       ],
       "default": "display-md"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.paragraph"
     },
     {
       "type": "select",

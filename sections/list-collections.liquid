@@ -4,10 +4,7 @@
 <div class="section contents color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
     <header class="contents__header">
-      {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'contents__title' %}
-      {%- if section.settings.text != blank -%}
-        <div class="contents__intro rte">{{ section.settings.text }}</div>
-      {%- endif -%}
+      {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'contents__title' %}
     </header>
 
     {%- paginate collections by section.settings.collections_per_page -%}
@@ -101,9 +98,15 @@
       "default": "display-xl"
     },
     {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
       "type": "richtext",
       "id": "text",
-      "label": "t:labels.text"
+      "label": "t:labels.paragraph"
     },
     {
       "type": "range",

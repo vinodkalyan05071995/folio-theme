@@ -8,10 +8,10 @@
 {%- if blog.articles_count > 0 or request.design_mode -%}
 <div class="featured-blog featured-blog--{{ layout }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
-    {%- if section.settings.title != blank or section.settings.show_view_all -%}
+    {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.show_view_all -%}
       <div class="section-heading">
-        {%- if section.settings.title != blank -%}
-          {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'section-heading__text' %}
+        {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
+          {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'section-heading__text' %}
         {%- endif -%}
         {%- if section.settings.show_view_all and blog != blank and blog.articles_count > limit -%}
           <a class="button button--secondary" href="{{ blog.url }}">{{ 'sections.featured_blog.view_all' | t }}</a>
@@ -150,6 +150,17 @@
         }
       ],
       "default": "display-md"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.paragraph"
     },
     {
       "type": "blog",

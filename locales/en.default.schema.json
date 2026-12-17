@@ -180,6 +180,8 @@
     "text": "Text",
     "kicker": "Tagline",
     "kicker_info": "Short label above the title. Leave blank to hide.",
+    "subheading": "Sub heading",
+    "paragraph": "Paragraph",
     "button_name": "Button label",
     "button_link": "Button link",
     "product_link": "Product link",

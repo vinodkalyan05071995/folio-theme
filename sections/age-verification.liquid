@@ -10,10 +10,15 @@
         {%- if settings.logo -%}
           {{ settings.logo | image_url: width: 400 | image_tag: alt: shop.name, class: 'overlay-dialog__logo', style: 'height: var(--logo-height); width: auto;' }}
         {%- endif -%}
-        <div class="{{ section.settings.title_size }} heading-rich" id="AgeGateTitle-{{ section.id }}">{{ section.settings.title }}</div>
+        <div class="{{ section.settings.title_size }} heading-rich" id="AgeGateTitle-{{ section.id }}">
+          {%- if section.settings.subheading != blank or section.settings.text != blank -%}
+            <p class="heading-rich__kicker">{{ section.settings.subheading }}</p>
+          {%- endif -%}
+          {{- section.settings.title -}}
         {%- if section.settings.text != blank -%}
-          <div class="text-muted">{{ section.settings.text }}</div>
+          <div class="heading-rich__paragraph rte">{{ section.settings.text }}</div>
         {%- endif -%}
+        </div>
         <div class="overlay-dialog__actions cluster gap-3">
           <button type="button" class="button" age-confirm>{{ section.settings.confirm_label }}</button>
           <button type="button" class="button button--secondary" age-decline>{{ section.settings.decline_label }}</button>
@@ -48,7 +53,12 @@
         { "value": "display-xl", "label": "t:options.extra_large" }
       ], "default": "display-sm"
     },
-    { "type": "richtext", "id": "text", "label": "t:labels.text", "default": "<p>You must be of legal drinking age in your country to enter this store.</p>" },
+    { "type": "text", "id": "subheading", "label": "t:labels.subheading", "info": "t:labels.kicker_info" },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.paragraph"
+    },
     { "type": "text", "id": "confirm_label", "label": "t:sections.age_verification.confirm_label", "default": "Yes, enter" },
     { "type": "text", "id": "decline_label", "label": "t:sections.age_verification.decline_label", "default": "No, leave" },
     { "type": "header", "content": "t:sections.age_verification.header_declined" },

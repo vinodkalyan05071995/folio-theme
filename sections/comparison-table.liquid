@@ -5,8 +5,8 @@
 <div class="comparison section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
     <div class="comparison__card">
-      {%- if section.settings.title != blank -%}
-        {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'comparison__title' %}
+      {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
+        {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'comparison__title' %}
       {%- endif -%}
       <div class="comparison__scroller" role="region" aria-labelledby="ComparisonCaption-{{ section.id }}" tabindex="0">
         <table class="comparison__table{% if section.settings.highlight_first %} comparison__table--highlight{% endif %}">
@@ -239,6 +239,17 @@
         }
       ],
       "default": "display-sm"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.paragraph"
     },
     {
       "type": "textarea",

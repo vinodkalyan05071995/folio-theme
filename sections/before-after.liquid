@@ -3,13 +3,10 @@
 
 <div class="before-after section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width before-after__inner grid gap-6">
-    {%- if section.settings.title != blank or section.settings.text != blank -%}
+    {%- if section.settings.title != blank or section.settings.subheading != blank -%}
       <div class="before-after__text stack">
-        {%- if section.settings.title != blank -%}
-          {% render 'heading', content: section.settings.title, size: section.settings.title_size %}
-        {%- endif -%}
-        {%- if section.settings.text != blank -%}
-          <div class="rte">{{ section.settings.text }}</div>
+        {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
+          {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size %}
         {%- endif -%}
       </div>
     {%- endif -%}
@@ -100,10 +97,15 @@
       "default": "display-md"
     },
     {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
       "type": "richtext",
       "id": "text",
-      "label": "t:labels.text",
-      "default": "<p>Drag the slider to compare two images, such as a product before and after use.</p>"
+      "label": "t:labels.paragraph"
     },
     {
       "type": "image_picker",

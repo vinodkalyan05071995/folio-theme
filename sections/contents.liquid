@@ -35,11 +35,11 @@
 <div class="collection-list collection-list--title-{{ section.settings.collection_title_size }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   {%- if slider -%}
   <scroll-rail class="collection-list__slider page-width">
-    {%- if section.settings.title != blank or show_arrows -%}
-      <div class="section-heading{% if section.settings.title == blank %} collection-list__head--arrows{% endif %}">
-        {%- if section.settings.title != blank -%}
+    {%- if section.settings.title != blank or section.settings.subheading != blank or show_arrows -%}
+      <div class="section-heading{% if section.settings.title == blank and section.settings.subheading == blank %} collection-list__head--arrows{% endif %}">
+        {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
           <div class="section-heading__text">
-            {% render 'heading', content: section.settings.title, size: section.settings.title_size %}
+            {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size %}
           </div>
         {%- endif -%}
         {%- if show_arrows -%}
@@ -100,8 +100,8 @@
   </scroll-rail>
   {%- else -%}
   <div class="collection-list__inner page-width">
-    {%- if section.settings.title != blank -%}
-      {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'collection-list__heading' %}
+    {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
+      {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'collection-list__heading' %}
     {%- endif -%}
 
     <ul class="collection-list__list" role="list">
@@ -487,6 +487,17 @@
         }
       ],
       "default": "display-md"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.paragraph"
     },
     {
       "type": "select",

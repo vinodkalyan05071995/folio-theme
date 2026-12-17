@@ -8,15 +8,12 @@
 
 <div class="timeline section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <snap-carousel class="timeline__inner grid grid-single gap-5 page-width" role="region" aria-roledescription="{{ 'sections.timeline.carousel' | t }}" aria-label="{{ region_label }}">
-    {%- if section.settings.title != blank or section.settings.text != blank or count > 1 -%}
+    {%- if section.settings.title != blank or section.settings.subheading != blank or count > 1 -%}
       <div class="timeline__head">
-        {%- if section.settings.title != blank or section.settings.text != blank -%}
+        {%- if section.settings.title != blank or section.settings.subheading != blank -%}
           <div class="timeline__intro">
-            {%- if section.settings.title != blank -%}
-              {% render 'heading', content: section.settings.title, size: section.settings.title_size %}
-            {%- endif -%}
-            {%- if section.settings.text != blank -%}
-              <div class="lede text-muted">{{ section.settings.text }}</div>
+            {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
+              {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size %}
             {%- endif -%}
           </div>
         {%- endif -%}
@@ -86,9 +83,6 @@
                   {%- if block.settings.title != blank -%}
                     {% render 'heading', content: block.settings.title, size: block.settings.title_size %}
                   {%- endif -%}
-                  {%- if block.settings.text != blank -%}
-                    <div class="rte">{{ block.settings.text }}</div>
-                  {%- endif -%}
                 </div>
               {%- endif -%}
             </div>
@@ -140,9 +134,15 @@
       "default": "display-md"
     },
     {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
       "type": "richtext",
       "id": "text",
-      "label": "t:labels.text"
+      "label": "t:labels.paragraph"
     },
     {
       "type": "header",

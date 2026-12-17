@@ -43,7 +43,7 @@
     >
       <div class="section-heading">
         <div class="section-heading__text">
-          {% render 'heading', content: section.settings.title, size: section.settings.title_size %}
+          {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size %}
         </div>
       </div>
       <div recs-content>
@@ -122,6 +122,17 @@
         }
       ],
       "default": "display-md"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.paragraph"
     },
     {
       "type": "range",

@@ -24,11 +24,8 @@
             {%- when 'newsletter' -%}
               {%- assign form_id = 'FooterNewsletter-' | append: section.id -%}
               <div class="site-footer__block site-footer__block--newsletter" {{ block.shopify_attributes }}>
-                {%- if block.settings.title != blank -%}
-                  {% render 'heading', content: block.settings.title, size: block.settings.title_size, class: 'site-footer__newsletter-title' %}
-                {%- endif -%}
-                {%- if block.settings.text != blank -%}
-                  <div class="site-footer__newsletter-text rte">{{ block.settings.text }}</div>
+                {%- if block.settings.title != blank or block.settings.subheading != blank or block.settings.text != blank -%}
+                  {% render 'heading', content: block.settings.title, kicker: block.settings.subheading, paragraph: block.settings.text, size: block.settings.title_size, class: 'site-footer__newsletter-title' %}
                 {%- endif -%}
                 {%- form 'customer', id: form_id, class: 'newsletter-form' -%}
                   <input type="hidden" name="contact[tags]" value="newsletter">
@@ -333,10 +330,15 @@
           "default": "display-md"
         },
         {
+          "type": "text",
+          "id": "subheading",
+          "label": "t:labels.subheading",
+          "info": "t:labels.kicker_info"
+        },
+        {
           "type": "richtext",
           "id": "text",
-          "label": "t:labels.text",
-          "default": "<p>Be the first to know about new collections and exclusive offers.</p>"
+          "label": "t:labels.paragraph"
         },
         {
           "type": "paragraph",

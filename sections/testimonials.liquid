@@ -27,9 +27,9 @@
     class="testimonials__inner page-width"
     {% if single %}role="region" aria-roledescription="{{ 'sections.testimonials.carousel' | t }}" aria-label="{{ label | escape }}"{% endif %}
   >
-    {%- if section.settings.title != blank -%}
+    {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
       <div class="section-heading{% if single %} section-heading--center{% endif %}">
-        {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'section-heading__text' %}
+        {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'section-heading__text' %}
       </div>
     {%- endif -%}
     <ul
@@ -150,6 +150,17 @@
         }
       ],
       "default": "display-md"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.paragraph"
     },
     {
       "type": "select",

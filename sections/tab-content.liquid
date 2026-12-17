@@ -2,8 +2,8 @@
 
 <div class="tab-content section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
-    {%- if section.settings.title != blank -%}
-      {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'tab-content__title' %}
+    {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
+      {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'tab-content__title' %}
     {%- endif -%}
     <tab-group class="tab-content__group">
       <div class="tab-content__tablist" role="tablist" aria-label="{{ section.settings.title | strip_html | default: shop.name | escape }}">
@@ -155,6 +155,17 @@
         }
       ],
       "default": "display-md"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.paragraph"
     },
     {
       "type": "header",

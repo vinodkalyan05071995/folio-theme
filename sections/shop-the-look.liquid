@@ -26,13 +26,10 @@
     role="region"
     aria-label="{{ region_label }}"
   >
-    {%- if section.settings.title != blank or section.settings.text != blank -%}
+    {%- if section.settings.title != blank or section.settings.subheading != blank -%}
       <div class="runway__head grid gap-2">
-        {%- if section.settings.title != blank -%}
-          {% render 'heading', content: section.settings.title, size: section.settings.title_size %}
-        {%- endif -%}
-        {%- if section.settings.text != blank -%}
-          <div class="text-muted">{{ section.settings.text }}</div>
+        {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
+          {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size %}
         {%- endif -%}
       </div>
     {%- endif -%}
@@ -310,7 +307,12 @@
       ],
       "default": "display-md"
     },
-    { "type": "richtext", "id": "text", "label": "t:labels.text", "default": "<p>Choose a look to see every piece in it.</p>" },
+    { "type": "text", "id": "subheading", "label": "t:labels.subheading", "info": "t:labels.kicker_info" },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.paragraph"
+    },
     { "type": "header", "content": "t:sections.shop_the_look.header_layout" },
     {
       "type": "select",
