@@ -30,7 +30,37 @@ Load `shopify-theme-store-checklist` when the section touches a §4 feature.
 
 ---
 
-## 0. Intake — do not start without these
+## 0. Requirements — gather everything before any code
+
+Work through the SDLC analysis phase first. No file is written under `sections/`,
+`blocks/`, `snippets/`, `frontend/` or `locales/` until this phase is complete.
+
+1. **Read the existing spec.** Check `docs/specs/<name>.md`, `docs/design-direction.md`,
+   the design source and any task text. Note what is stated and what is missing.
+2. **Check for reuse.** Search `sections/`, `blocks/`, `snippets/` and
+   `frontend/components/` for an existing section, block, snippet or utility that
+   already covers part of the design (for example `image`, `vite-tag`,
+   `lazy-elements`, `on-visible`). Reuse beats duplication.
+3. **Write a requirements brief** (TodoWrite) with these headings:
+   - Purpose and merchant use case
+   - Placement: which template(s), section group, and whether it takes blocks
+   - Content limits: max item count, title and text lengths, image ratios
+     (from the design or the rules, not guessed)
+   - Behaviour: interactions, keyboard model, whether it overlays the page
+   - Responsive changes between 390, 768 and 1440
+   - Out of scope, with the reason (for example, an app-like feature the Theme
+     Store rules forbid)
+   - Acceptance criteria: one testable line each, which `section-qa` will check
+4. **Resolve open questions.** For each gap, decide it from the rules, the
+   design direction and Shopify docs (`search_docs_chunks`). If confidence in a
+   decision is below 0.7, do not guess: stop and return the question list to the
+   main session. Name the candidate answers so the user can pick one.
+5. **Gate.** Build only once the brief has no open questions. Print the brief in
+   the final report so the user can check the scope before they verify the build.
+
+---
+
+## 0a. Intake — do not start without these
 
 | Input | How to get it |
 |---|---|
@@ -131,6 +161,10 @@ the user has not approved. Leave everything in the working tree.
 
 ```
 ## <section-name> — ready for your verification
+
+Requirements brief
+  Scope, placement, limits, acceptance criteria: <summary, or "in TodoWrite">
+  Reused: <existing files, or "none">   Out of scope: <list or "none">
 
 Files
   sections/<name>.liquid
