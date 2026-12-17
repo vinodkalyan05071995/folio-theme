@@ -110,6 +110,8 @@
   {{ 'section-product-wheel.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-product.scss" or path == "../styles/sections/section-product.scss" %}
   {{ 'section-product.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
+{% elsif path == "/frontend/styles/sections/section-rich-text.scss" or path == "../styles/sections/section-rich-text.scss" %}
+  {{ 'section-rich-text.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-scrolling-gallery.scss" or path == "../styles/sections/section-scrolling-gallery.scss" %}
   {{ 'section-scrolling-gallery.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-search.scss" or path == "../styles/sections/section-search.scss" %}

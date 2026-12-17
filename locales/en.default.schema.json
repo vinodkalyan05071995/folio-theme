@@ -365,11 +365,7 @@
       "image_info": "200 x 200px .jpg recommended"
     },
     "rich_text": {
-      "name": "Rich text",
-      "button": "Button",
-      "button_style": "Button style",
-      "button_primary": "Solid",
-      "button_secondary": "Outline"
+      "name": "Rich text"
     },
     "newsletter": {
       "name": "Email signup",
@@ -800,6 +796,22 @@
     }
   },
   "blocks": {
+    "image": {
+      "link": "Image link",
+      "width": "Width",
+      "ratio": "Image ratio",
+      "radius": "Corner radius",
+      "radius_unit": "Corner radius unit",
+      "pixels": "Pixels",
+      "percent": "Percent",
+      "radius_percent_info": "50% crops the image to a circle."
+    },
+    "button": {
+      "name": "Button",
+      "style": "Button style",
+      "primary": "Solid",
+      "secondary": "Outline"
+    },
     "menu": {
       "mega": "Mega menu",
       "tabs": "Tabbed menu",

@@ -1,0 +1,156 @@
+{%- liquid
+  assign image = block.settings.image
+  assign ratio = block.settings.ratio
+  if ratio == 'adapt'
+    assign ratio = image.aspect_ratio | default: 1.5
+  endif
+  assign radius = block.settings.radius | append: 'px'
+  if block.settings.radius_unit == '%'
+    assign radius = block.settings.radius_percent | append: '%'
+    if block.settings.radius_percent == 50
+      assign ratio = '1 / 1'
+    endif
+  endif
+  assign width_px = block.settings.width | times: 832 | divided_by: 100
+  assign sizes = '(min-width: 750px) ' | append: width_px | append: 'px, 92vw'
+  assign alt = image.alt | default: shop.name | escape
+-%}
+
+<div
+  class="image-block block-spacing"
+  style="--image-width: {{ block.settings.width }}%; --block-padding-top: {{ block.settings.padding_top }}px; --block-padding-bottom: {{ block.settings.padding_bottom }}px;"
+  {{ block.shopify_attributes }}
+>
+  <div class="media media--ratio" style="--ratio: {{ ratio }}; --media-radius: {{ radius }};">
+    {%- if block.settings.link != blank and image != blank -%}
+      <a class="media-fill" href="{{ block.settings.link }}">{% render 'image', image: image, sizes: sizes, alt: alt %}</a>
+    {%- else -%}
+      {% render 'image', image: image, sizes: sizes, placeholder: 'detailed-apparel-1' %}
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:labels.image",
+  "tag": null,
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image"
+    },
+    {
+      "type": "url",
+      "id": "link",
+      "label": "t:blocks.image.link"
+    },
+    {
+      "type": "range",
+      "id": "width",
+      "label": "t:blocks.image.width",
+      "min": 20,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "t:blocks.image.ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:options.adapt"
+        },
+        {
+          "value": "1 / 1",
+          "label": "t:options.square"
+        },
+        {
+          "value": "4 / 5",
+          "label": "t:options.portrait"
+        },
+        {
+          "value": "2 / 3",
+          "label": "t:options.tall"
+        },
+        {
+          "value": "5 / 4",
+          "label": "t:sections.spread.landscape"
+        }
+      ],
+      "default": "adapt"
+    },
+    {
+      "type": "select",
+      "id": "radius_unit",
+      "label": "t:blocks.image.radius_unit",
+      "options": [
+        {
+          "value": "px",
+          "label": "t:blocks.image.pixels"
+        },
+        {
+          "value": "%",
+          "label": "t:blocks.image.percent"
+        }
+      ],
+      "default": "px"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "t:blocks.image.radius",
+      "min": 0,
+      "max": 48,
+      "step": 4,
+      "unit": "px",
+      "default": 16,
+      "visible_if": "{{ block.settings.radius_unit == 'px' }}"
+    },
+    {
+      "type": "range",
+      "id": "radius_percent",
+      "label": "t:blocks.image.radius",
+      "info": "t:blocks.image.radius_percent_info",
+      "min": 0,
+      "max": 50,
+      "step": 5,
+      "unit": "%",
+      "default": 50,
+      "visible_if": "{{ block.settings.radius_unit == '%' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:labels.image"
+    }
+  ]
+}
+{% endschema %}

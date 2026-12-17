@@ -432,6 +432,15 @@
     "src": "frontend/styles/sections/section-product.scss",
     "isEntry": true
   },
+  "frontend/styles/sections/section-rich-text.scss": {
+    "file": "section-rich-text.css",
+    "name": "section-rich-text",
+    "names": [
+      "section-rich-text.css"
+    ],
+    "src": "frontend/styles/sections/section-rich-text.scss",
+    "isEntry": true
+  },
   "frontend/styles/sections/section-scrolling-gallery.scss": {
     "file": "section-scrolling-gallery.css",
     "name": "section-scrolling-gallery",
