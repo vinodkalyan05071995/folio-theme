@@ -32,6 +32,8 @@
   <script src="{{ 'localization-form.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/entrypoints/marquee.js" or path == "marquee.js" %}
   <script src="{{ 'marquee.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
+{% elsif path == "/frontend/entrypoints/multicolumn-card-carousel.js" or path == "multicolumn-card-carousel.js" %}
+  <script src="{{ 'multicolumn-card-carousel.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/entrypoints/overlays.js" or path == "overlays.js" %}
   <script src="{{ 'overlays.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/entrypoints/predictive-search.js" or path == "predictive-search.js" %}
@@ -102,6 +104,8 @@
   {{ 'section-list-collections.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-marquee.scss" or path == "../styles/sections/section-marquee.scss" %}
   {{ 'section-marquee.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
+{% elsif path == "/frontend/styles/sections/section-multicolumn-card-carousel.scss" or path == "../styles/sections/section-multicolumn-card-carousel.scss" %}
+  {{ 'section-multicolumn-card-carousel.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-product-wheel.scss" or path == "../styles/sections/section-product-wheel.scss" %}
   {{ 'section-product-wheel.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-product.scss" or path == "../styles/sections/section-product.scss" %}

@@ -98,6 +98,15 @@
       "frontend/entrypoints/theme.js"
     ]
   },
+  "frontend/entrypoints/multicolumn-card-carousel.js": {
+    "file": "multicolumn-card-carousel.js",
+    "name": "multicolumn-card-carousel",
+    "src": "frontend/entrypoints/multicolumn-card-carousel.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
   "frontend/entrypoints/overlays.js": {
     "file": "overlays.js",
     "name": "overlays",
@@ -394,6 +403,15 @@
       "section-marquee.css"
     ],
     "src": "frontend/styles/sections/section-marquee.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-multicolumn-card-carousel.scss": {
+    "file": "section-multicolumn-card-carousel.css",
+    "name": "section-multicolumn-card-carousel",
+    "names": [
+      "section-multicolumn-card-carousel.css"
+    ],
+    "src": "frontend/styles/sections/section-multicolumn-card-carousel.scss",
     "isEntry": true
   },
   "frontend/styles/sections/section-product-wheel.scss": {

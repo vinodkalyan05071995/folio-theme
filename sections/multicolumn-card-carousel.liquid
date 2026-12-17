@@ -1,0 +1,401 @@
+{% render 'vite-tag' with '@styles/sections/section-multicolumn-card-carousel.scss' %}
+{% render 'vite-tag' with 'multicolumn-card-carousel.js' %}
+
+{%- liquid
+  assign count = section.blocks.size
+  assign layout = section.settings.card_layout
+
+  assign intro_text = section.settings.text | strip_html | strip
+  assign has_intro = false
+  if section.settings.subheading != blank or section.settings.title != blank or intro_text != blank or section.settings.button_label != blank
+    assign has_intro = true
+  endif
+
+  assign label = section.settings.title | strip_html | escape
+  if label == blank
+    assign label = 'sections.multicolumn_card_carousel.cards' | t
+  endif
+
+  assign item_tag = 'h3'
+  if section.settings.title == blank
+    assign item_tag = 'h2'
+  endif
+
+  assign total = count | prepend: '0' | slice: -2, 2
+-%}
+
+<div
+  class="mc section color-{{ section.settings.color_scheme }}"
+  style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;"
+>
+  <card-carousel
+    class="mc__inner page-width mc--{{ layout }} mc--{{ section.settings.image_ratio }}{% unless has_intro %} mc--no-intro{% endunless %}"
+    section-id="{{ section.id }}"
+    layout="{{ layout }}"
+    status-text="{{ 'sections.multicolumn_card_carousel.status' | t: index: '[index]', count: count | escape }}"
+  >
+    {%- if has_intro -%}
+      <div class="mc__intro">
+        {%- if section.settings.subheading != blank -%}
+          <p class="kicker mc__kicker">
+            {%- if section.settings.show_subheading_dot -%}
+              <span class="mc__dot" aria-hidden="true"></span>
+            {%- endif -%}
+            {{ section.settings.subheading }}
+          </p>
+        {%- endif -%}
+        {%- if section.settings.title != blank -%}
+          <h2 class="mc__title">{{ section.settings.title }}</h2>
+        {%- endif -%}
+        {%- if intro_text != blank -%}
+          <div class="mc__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <a
+            class="button mc__button"
+            {% if section.settings.button_link != blank %}
+              href="{{ section.settings.button_link }}"
+            {% else %}
+              role="link" aria-disabled="true"
+            {% endif %}
+          >
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if count > 0 -%}
+      <div class="mc__carousel" role="region" aria-roledescription="{{ 'sections.multicolumn_card_carousel.carousel' | t }}" aria-label="{{ label }}">
+        <div class="mc__viewport" carousel-viewport>
+          <ul class="mc__track" id="CardCarousel-{{ section.id }}" carousel-track role="list">
+            {%- for block in section.blocks -%}
+              {%- liquid
+                assign art = forloop.index0 | modulo: 4 | plus: 1
+                assign placeholder = 'collection-apparel-' | append: art
+                assign eager = false
+                if forloop.index <= 2 and section.index <= 2
+                  assign eager = true
+                endif
+                assign zig = forloop.index0 | modulo: 2 | minus: 2 | abs
+                assign link = block.settings.link
+                assign card_text = block.settings.text | strip_html | strip
+                assign card_tag = 'div'
+                if link != blank
+                  assign card_tag = 'a'
+                endif
+              -%}
+              <li
+                class="mc-card"
+                carousel-card
+                aria-roledescription="{{ 'sections.multicolumn_card_carousel.slide' | t }}"
+                aria-label="{{ 'sections.multicolumn_card_carousel.slide_n' | t: index: forloop.index, count: count }}"
+                {% if forloop.first %}
+                  lead
+                {% else %}
+                  zig="{{ zig }}"
+                {% endif %}
+                {{ block.shopify_attributes }}
+              >
+                <{{ card_tag }} class="mc-card__inner"{% if link != blank %} href="{{ link }}"{% endif %}>
+                  <div class="mc-card__slot">
+                    <div class="mc-card__media">
+                      {% render 'image', image: block.settings.image, sizes: '(min-width: 750px) 340px, 260px', widths: '300, 450, 600, 900', eager: eager, placeholder: placeholder %}
+                      {%- if section.settings.show_image_tag and block.settings.image_tag != blank -%}
+                        <span class="tag mc-card__tag">{{ block.settings.image_tag | escape }}</span>
+                      {%- endif -%}
+                    </div>
+                  </div>
+                  {%- if block.settings.title != blank or card_text != blank -%}
+                    <div class="mc-card__text">
+                      {%- if block.settings.title != blank -%}
+                        <{{ item_tag }} class="mc-card__title">{{ block.settings.title }}</{{ item_tag }}>
+                      {%- endif -%}
+                      {%- if card_text != blank -%}
+                        {%- if link != blank -%}
+                          <p class="mc-card__body">{{ block.settings.text | replace: '</p>', ' ' | strip_html | strip }}</p>
+                        {%- else -%}
+                          <div class="mc-card__body">{{ block.settings.text }}</div>
+                        {%- endif -%}
+                      {%- endif -%}
+                    </div>
+                  {%- endif -%}
+                </{{ card_tag }}>
+              </li>
+            {%- endfor -%}
+          </ul>
+        </div>
+
+        {%- if count > 1 -%}
+          <div class="mc__nav" carousel-nav>
+            {%- if section.settings.show_counter -%}
+              <p class="mc__counter" dir="ltr" aria-hidden="true">
+                <span carousel-current>01</span> / {{ total }}
+              </p>
+            {%- endif -%}
+            <div class="mc__arrows">
+              <button
+                class="mc__arrow"
+                type="button"
+                carousel-prev
+                aria-controls="CardCarousel-{{ section.id }}"
+                aria-label="{{ 'sections.multicolumn_card_carousel.previous' | t }}"
+                aria-disabled="true"
+              >
+                {%- render 'icon', name: 'arrow-left' -%}
+                <span>{{ 'accessibility.previous' | t }}</span>
+              </button>
+              <button
+                class="mc__arrow"
+                type="button"
+                carousel-next
+                aria-controls="CardCarousel-{{ section.id }}"
+                aria-label="{{ 'sections.multicolumn_card_carousel.next' | t }}"
+              >
+                <span>{{ 'accessibility.next' | t }}</span>
+                {%- render 'icon', name: 'arrow-right' -%}
+              </button>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+  </card-carousel>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.multicolumn_card_carousel.name",
+  "tag": "section",
+  "max_blocks": 8,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.kicker",
+      "info": "t:labels.kicker_info",
+      "default": "Our promise"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_subheading_dot",
+      "label": "t:sections.multicolumn_card_carousel.show_dot",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Made for the way you live"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "<p>Introduce the cards with a sentence or two. Shoppers browse them with the arrows.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_name",
+      "default": "Shop all"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link",
+      "default": "/collections/all"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.multicolumn_card_carousel.header_cards"
+    },
+    {
+      "type": "select",
+      "id": "card_layout",
+      "label": "t:sections.multicolumn_card_carousel.card_layout",
+      "info": "t:sections.multicolumn_card_carousel.card_layout_info",
+      "options": [
+        {
+          "value": "aligned",
+          "label": "t:sections.multicolumn_card_carousel.layout_aligned"
+        },
+        {
+          "value": "zigzag",
+          "label": "t:sections.multicolumn_card_carousel.layout_zigzag"
+        }
+      ],
+      "default": "aligned"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:sections.multicolumn.image_ratio",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "t:options.portrait"
+        },
+        {
+          "value": "square",
+          "label": "t:options.square"
+        },
+        {
+          "value": "landscape",
+          "label": "t:sections.spread.landscape"
+        }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_counter",
+      "label": "t:sections.multicolumn_card_carousel.show_counter",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_image_tag",
+      "label": "t:sections.multicolumn_card_carousel.show_image_tag",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "column",
+      "name": "t:sections.multicolumn.column",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:labels.image"
+        },
+        {
+          "type": "text",
+          "id": "image_tag",
+          "label": "t:sections.multicolumn_card_carousel.image_tag",
+          "info": "t:sections.multicolumn_card_carousel.image_tag_info",
+          "default": "Label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:labels.title",
+          "default": "Card heading"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:labels.text",
+          "default": "<p>One or two short lines about this card.</p>"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.multicolumn.link",
+          "info": "t:sections.multicolumn_card_carousel.link_info"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.multicolumn_card_carousel.name",
+      "blocks": [
+        {
+          "type": "column",
+          "settings": {
+            "image_tag": "Materials",
+            "title": "Chosen to last",
+            "text": "<p>Fabrics and finishes picked for daily wear.</p>"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "image_tag": "Fit",
+            "title": "Cut to move with you",
+            "text": "<p>Sizing notes on every product page.</p>"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "image_tag": "Care",
+            "title": "Easy to look after",
+            "text": "<p>Simple care steps that keep pieces looking new.</p>"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "image_tag": "Packaging",
+            "title": "Packed with care",
+            "text": "<p>Wrapped to arrive the way it left us.</p>"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "image_tag": "Returns",
+            "title": "Simple returns",
+            "text": "<p>Send it back if it isn't quite right.</p>"
+          }
+        },
+        {
+          "type": "column",
+          "settings": {
+            "image_tag": "Support",
+            "title": "Real people to help",
+            "text": "<p>Questions answered by our own team.</p>"
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

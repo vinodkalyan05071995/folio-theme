@@ -1,0 +1,341 @@
+/* Multicolumn: Card carousel. An intro beside a row of cards that a transform moves one
+   card at a time. Zigzag grows the lead card and staggers the rest, so card sizes change
+   with the index; that is why this is a transform track and not a scroll-snap rail. */
+.mc__inner {
+  --big-w: 260px;
+  --big-h: 280px;
+  --small-w: 190px;
+  --small-h: 220px;
+  --gap: 14px;
+  --z1: 48px;
+  --z2: 24px;
+  --step: calc(var(--big-w) + var(--gap));
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (width >= 750px) {
+  .mc__inner {
+    --big-w: 340px;
+    --big-h: 360px;
+    --small-w: 240px;
+    --small-h: 280px;
+    --gap: 20px;
+    --z1: 72px;
+    --z2: 36px;
+  }
+}
+@media (width >= 1100px) {
+  .mc__inner {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    column-gap: var(--space-7);
+    align-items: center;
+  }
+  .mc__inner.mc--no-intro {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* After the breakpoints so the ratio wins at every width. */
+.mc--square {
+  --big-h: var(--big-w);
+  --small-h: var(--small-w);
+}
+
+.mc--landscape {
+  --big-h: calc(var(--big-w) * 0.75);
+  --small-h: calc(var(--small-w) * 0.75);
+}
+
+.mc--zigzag {
+  --step: calc(var(--small-w) + var(--gap));
+}
+
+/* ---------- Intro ---------- */
+.mc__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.mc__dot {
+  width: 0.375rem;
+  height: 0.375rem;
+  flex: none;
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+.mc__title {
+  max-width: 15ch;
+  font-size: var(--display-md);
+  overflow-wrap: anywhere;
+}
+
+.mc__text {
+  max-width: 34ch;
+  color: var(--color-foreground-muted);
+}
+
+.mc__button {
+  margin-block-start: var(--space-4);
+}
+
+/* ---------- Carousel ---------- */
+.mc__carousel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+/* Clip, not hidden: a clipped box can't be scrolled by focus, so the transform stays the
+   only thing that moves the row. The bleed leaves room for focus rings. */
+.mc__viewport {
+  margin: calc(-1 * var(--space-2));
+  padding: var(--space-2);
+  overflow: hidden;
+  overflow: clip;
+  touch-action: pan-y;
+}
+
+/* Doubled selector outranks the list reset in base.css. */
+.mc__track.mc__track {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--gap);
+  transform: translateX(calc(var(--index, 0) * var(--step) * var(--flow) * -1));
+  transition: transform var(--duration-long) var(--ease-out);
+}
+
+.mc-card {
+  --card-w: var(--big-w);
+  --card-h: var(--big-h);
+  flex: none;
+  width: var(--card-w);
+  transition: width var(--duration-long) var(--ease-out), transform var(--duration-long) var(--ease-out);
+}
+
+.mc-card__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  border-radius: var(--radius-md);
+  color: inherit;
+  text-decoration: none;
+}
+
+.mc-card__slot {
+  height: var(--slot-h, var(--card-h));
+}
+
+.mc-card__media {
+  position: relative;
+  height: var(--card-h);
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  transition: height var(--duration-long) var(--ease-out);
+}
+
+.mc-card__media img,
+.mc-card__media svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-long) var(--ease-out);
+}
+
+.mc-card__tag {
+  position: absolute;
+  inset-inline-end: var(--space-3);
+  inset-block-end: var(--space-3);
+}
+
+.mc-card__text {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+}
+
+.mc-card__title {
+  font-family: var(--font-body-family);
+  font-size: var(--text-lg);
+  font-weight: var(--font-body-weight-medium);
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.mc-card__body {
+  color: var(--color-foreground-muted);
+  font-size: var(--text-sm);
+  line-height: 1.5;
+}
+
+.mc-card__body > * + * {
+  margin-block-start: 0.5em;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  a.mc-card__inner:hover img,
+  a.mc-card__inner:hover svg {
+    transform: scale(1.03);
+  }
+}
+a.mc-card__inner:focus-visible img,
+a.mc-card__inner:focus-visible svg {
+  transform: scale(1.03);
+}
+
+/* The ring sits inside the media, so the viewport clip can't cut it off at the row's end. */
+.mc-card__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+a.mc-card__inner:focus-visible {
+  outline: none;
+}
+
+a.mc-card__inner:focus-visible .mc-card__media::after {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: -2px;
+  box-shadow: inset 0 0 0 4px var(--color-background);
+}
+
+/* ---------- Zigzag ----------
+   Every slot is lead-height and every text box lead-width, so the row keeps its height as
+   the lead changes; only the lead shows its text. Offsets are transforms, not margins. */
+.mc--zigzag .mc-card {
+  --card-w: var(--small-w);
+  --card-h: var(--small-h);
+}
+
+.mc--zigzag .mc-card[lead] {
+  --card-w: var(--big-w);
+  --card-h: var(--big-h);
+}
+
+.mc--zigzag .mc-card[zig="1"] {
+  transform: translateY(var(--z1));
+}
+
+.mc--zigzag .mc-card[zig="2"] {
+  transform: translateY(var(--z2));
+}
+
+.mc--zigzag .mc-card__slot {
+  --slot-h: var(--big-h);
+}
+
+.mc--zigzag .mc-card__text {
+  width: var(--big-w);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-medium) var(--ease-out);
+}
+
+.mc--zigzag .mc-card[lead] .mc-card__text {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Cards past the last stop never lead: at the row's end (or on focus) their text shows under
+   their own image at card width. The script reserves the height this needs. */
+.mc--zigzag .mc__track.mc__track {
+  min-height: var(--reserve, 0);
+}
+
+.mc--zigzag .mc-card[reveal] .mc-card__slot,
+.mc--zigzag .mc-card:not([lead]):has(:focus-visible) .mc-card__slot {
+  --slot-h: var(--card-h);
+}
+
+.mc--zigzag .mc-card[reveal] .mc-card__text,
+.mc--zigzag .mc-card:not([lead]):has(:focus-visible) .mc-card__text {
+  width: auto;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ---------- Navigation ---------- */
+.mc__nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.mc__nav[hidden] {
+  display: none;
+}
+
+.mc__counter {
+  color: var(--color-foreground-muted);
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.mc__arrows {
+  display: inline-flex;
+  gap: var(--space-1);
+  padding: var(--space-1);
+  border: 1px solid var(--color-hairline);
+  border-radius: 999px;
+}
+
+.mc__arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-md);
+  padding-inline: var(--space-4);
+  border-radius: 999px;
+  color: var(--color-foreground);
+  font-size: var(--text-sm);
+  font-weight: var(--font-body-weight-medium);
+  transition: background-color var(--duration-short);
+}
+
+.mc__arrow .icon {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.mc__arrow:hover {
+  background: var(--color-surface);
+}
+
+.mc__arrow[aria-disabled=true] {
+  color: var(--color-foreground-muted);
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.mc__arrow[aria-disabled=true]:hover {
+  background: transparent;
+}
+
+@media (width >= 750px) {
+  .mc__arrow {
+    min-height: 2.25rem;
+    padding-inline: var(--space-3);
+  }
+}
+/* First paint, resizes and editor reloads jump straight to the new position. */
+.mc__inner[instant] :is(.mc__track, .mc-card, .mc-card__media, .mc-card__text) {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mc__inner :is(.mc__track, .mc-card, .mc-card__media, .mc-card__media img, .mc-card__media svg, .mc-card__text) {
+    transition: none;
+  }
+}

@@ -108,6 +108,7 @@ main {
 
 /* Custom elements default to inline; theme components are blocks. */
 age-gate,
+card-carousel,
 card-options,
 card-stack,
 cart-items,

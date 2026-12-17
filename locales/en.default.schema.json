@@ -777,6 +777,20 @@
       "milestone": "Milestone",
       "label": "Label",
       "label_info": "A year, a date or a short step name."
+    },
+    "multicolumn_card_carousel": {
+      "name": "Multicolumn: Card slider",
+      "show_dot": "Show dot in tagline",
+      "header_cards": "Cards",
+      "card_layout": "Card layout",
+      "card_layout_info": "Zigzag shows the first visible card large with its text and staggers the smaller cards after it.",
+      "layout_aligned": "Aligned",
+      "layout_zigzag": "Zigzag",
+      "show_counter": "Show counter",
+      "show_image_tag": "Show image labels",
+      "image_tag": "Image label",
+      "image_tag_info": "One or two words shown on the image.",
+      "link_info": "Makes the whole card a link."
     }
   },
   "blocks": {
