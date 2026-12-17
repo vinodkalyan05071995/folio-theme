@@ -26,6 +26,8 @@
             autocorrect="off"
             autocapitalize="off"
             required
+            pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
+            title="{{ 'general.newsletter.invalid' | t }}"
             placeholder="{{ 'general.newsletter.email' | t }}"
             {% if form.errors %}
               aria-invalid="true" aria-describedby="NewsletterError-{{ section.id }}"

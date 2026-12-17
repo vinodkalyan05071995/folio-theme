@@ -38,6 +38,8 @@
               name="contact[email]"
               autocomplete="email"
               required
+              pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
+              title="{{ 'general.newsletter.invalid' | t }}"
               placeholder="{{ 'general.newsletter.email' | t }}"
               {% if form.errors %}
                 aria-invalid="true" aria-describedby="PopupError-{{ section.id }}"

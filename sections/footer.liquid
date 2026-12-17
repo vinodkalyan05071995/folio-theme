@@ -40,6 +40,8 @@
                       type="email"
                       name="contact[email]"
                       required
+                      pattern="[^\s@]+@[^\s@]+\.[^\s@]+"
+                      title="{{ 'general.newsletter.invalid' | t }}"
                       autocomplete="email"
                       placeholder="{{ 'general.newsletter.email' | t }}"
                       {% if form.errors %}

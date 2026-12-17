@@ -34,6 +34,7 @@
     },
     "newsletter": {
       "email": "Email address",
+      "invalid": "Enter a complete email address, such as name@example.com.",
       "subscribe": "Subscribe",
       "success": "Thanks for subscribing.",
       "title": "Subscribe to our emails"
