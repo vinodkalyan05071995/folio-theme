@@ -1,11 +1,20 @@
 /* A rounded strip that sits above the island header. */
 .announcement-bar {
   display: block;
-  margin: var(--panel-inset, clamp(var(--space-2), 1.2vw, var(--space-4)));
-  margin-block-end: 0;
+  margin-inline: var(--panel-inset, clamp(var(--space-2), 1.2vw, var(--space-4)));
   border-radius: var(--radius-md);
   background: var(--color-background);
   color: var(--color-foreground);
+}
+
+/* Full width: flush with the top and sides of the page; the text stays in the container. */
+.announcement-bar-section--full {
+  --pad-top: 0;
+}
+
+.announcement-bar-section--full .announcement-bar {
+  margin-inline: 0;
+  border-radius: 0;
 }
 
 .announcement-bar__inner {
@@ -60,6 +69,35 @@
   background: var(--color-hairline);
 }
 
+/* Marquee: the shared marquee strip at the bar's own text size. */
+.announcement-bar .announcement-bar__marquee {
+  --marquee-gap: var(--space-6);
+  --marquee-font: var(--text-sm);
+  flex: 1;
+  min-width: 0;
+}
+
+.announcement-bar__marquee .marquee__viewport {
+  padding-block: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .announcement-bar__marquee .announcement-bar__text {
+    white-space: nowrap;
+  }
+}
+/* Reduced motion: the static copy sits centered, with no dot after the last message. */
+@media (prefers-reduced-motion: reduce) {
+  .announcement-bar .announcement-bar__marquee .marquee__group {
+    flex: 1;
+    min-width: 0;
+    row-gap: 0;
+    padding-inline-end: 0;
+  }
+  .announcement-bar__marquee .marquee__separator:last-child {
+    display: none;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   .announcement-bar__slide:not([hidden]) {
     animation: announcement-in var(--duration-medium) var(--ease-out);

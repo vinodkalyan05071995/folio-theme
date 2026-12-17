@@ -1,80 +1,124 @@
 {% render 'vite-tag' with '@styles/sections/section-announcement-bar.scss' %}
 
-{%- assign count = section.blocks.size -%}
+{%- liquid
+  assign count = section.blocks.size
+  assign is_marquee = false
+  if section.settings.style == 'marquee'
+    assign is_marquee = true
+  endif
+-%}
 
 {%- if count > 0 -%}
-  {%- if count > 1 -%}
+  {%- if is_marquee -%}
+    {% render 'vite-tag' with '@styles/sections/section-marquee.scss' %}
+    {% render 'vite-tag' with 'marquee.js' %}
+  {%- elsif count > 1 -%}
     {% render 'vite-tag' with 'announcement-bar.js' %}
   {%- endif -%}
 
-  <announcement-bar
-    class="announcement-bar color-{{ section.settings.color_scheme }}"
-    {% if count > 1 and section.settings.auto_rotate %}
-      autoplay
-      interval="{{ section.settings.interval | times: 1000 }}"
-    {% endif %}
-    role="region"
-    aria-label="{{ 'announcement.label' | t }}"
-    {% if count > 1 %}
-      aria-roledescription="{{ 'announcement.carousel' | t }}"
-    {% endif %}
+  <div
+    class="announcement-bar-section{% if section.settings.full_width %} announcement-bar-section--full{% endif %} section"
+    style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;"
   >
-    <div class="announcement-bar__inner page-width">
-      {%- if count > 1 -%}
-        <button type="button" class="announcement-bar__control" prev-btn aria-label="{{ 'announcement.previous' | t }}">
-          {% render 'icon', name: 'chevron-left' %}
-        </button>
-      {%- endif -%}
-
-      <div class="announcement-bar__track" slides {% if count > 1 %}aria-live="polite"{% endif %}>
-        {%- for block in section.blocks -%}
-          <div
-            class="announcement-bar__slide"
-            slide
-            {% if count > 1 %}
-              role="group"
-              aria-roledescription="{{ 'announcement.slide' | t }}"
-              aria-label="{{ 'announcement.slide_label' | t: index: forloop.index, total: count }}"
-            {% endif %}
-            {% unless forloop.first %}
-              hidden
-            {% endunless %}
-            {{ block.shopify_attributes }}
-          >
-            <p class="announcement-bar__text">
-              {%- if block.settings.link != blank -%}
-                <a href="{{ block.settings.link }}" class="announcement-bar__link">{{ block.settings.text }}</a>
-              {%- else -%}
-                {{ block.settings.text }}
-              {%- endif -%}
-            </p>
-          </div>
-        {%- endfor -%}
+    {%- if is_marquee -%}
+      <div
+        class="announcement-bar color-{{ section.settings.color_scheme }}"
+        role="region"
+        aria-label="{{ 'announcement.label' | t }}"
+      >
+        <div class="announcement-bar__inner page-width">
+          <marquee-strip class="announcement-bar__marquee marquee" speed="{{ section.settings.speed }}">
+            <div class="marquee__viewport">
+              <div class="marquee__track" marquee-track>
+                {%- comment -%} The second copy keeps the loop seamless before JS fills the width. {%- endcomment -%}
+                {%- for copy in (1..2) -%}
+                  <div
+                    class="marquee__group"
+                    {% if copy == 1 %}
+                      marquee-group
+                    {% else %}
+                      marquee-clone aria-hidden="true" inert
+                    {% endif %}
+                  >
+                    {%- for block in section.blocks -%}
+                      <p
+                        class="announcement-bar__text"
+                        {% if copy == 1 %}
+                          {{ block.shopify_attributes }}
+                        {% endif %}
+                      >
+                        {%- if block.settings.link != blank -%}
+                          <a href="{{ block.settings.link }}" class="announcement-bar__link">{{ block.settings.text }}</a>
+                        {%- else -%}
+                          {{ block.settings.text }}
+                        {%- endif -%}
+                      </p>
+                      <span class="marquee__separator marquee__separator--dot" aria-hidden="true"></span>
+                    {%- endfor -%}
+                  </div>
+                {%- endfor -%}
+              </div>
+            </div>
+          </marquee-strip>
+        </div>
       </div>
-
-      {%- if count > 1 -%}
-        <div class="announcement-bar__controls">
-          {%- if section.settings.auto_rotate -%}
-            <button
-              type="button"
-              class="announcement-bar__control"
-              pause-btn
-              aria-pressed="false"
-              aria-label="{{ 'announcement.pause' | t }}"
-              label-pause="{{ 'announcement.pause' | t }}"
-              label-play="{{ 'announcement.play' | t }}"
-            >
-              <span pause-icon>{% render 'icon', name: 'pause' %}</span>
-              <span play-icon hidden>{% render 'icon', name: 'play' %}</span>
+    {%- else -%}
+      <announcement-bar
+        class="announcement-bar color-{{ section.settings.color_scheme }}"
+        {% if count > 1 and section.settings.auto_rotate %}
+          autoplay
+          interval="{{ section.settings.interval | times: 1000 }}"
+        {% endif %}
+        role="region"
+        aria-label="{{ 'announcement.label' | t }}"
+        {% if count > 1 %}
+          aria-roledescription="{{ 'announcement.carousel' | t }}"
+        {% endif %}
+      >
+        <div class="announcement-bar__inner page-width">
+          {%- if count > 1 -%}
+            <button type="button" class="announcement-bar__control" prev-btn aria-label="{{ 'announcement.previous' | t }}">
+              {% render 'icon', name: 'chevron-left' %}
             </button>
           {%- endif -%}
-          <button type="button" class="announcement-bar__control" next-btn aria-label="{{ 'announcement.next' | t }}">
-            {% render 'icon', name: 'chevron-right' %}
-          </button>
+
+          <div class="announcement-bar__track" slides {% if count > 1 %}aria-live="polite"{% endif %}>
+            {%- for block in section.blocks -%}
+              <div
+                class="announcement-bar__slide"
+                slide
+                {% if count > 1 %}
+                  role="group"
+                  aria-roledescription="{{ 'announcement.slide' | t }}"
+                  aria-label="{{ 'announcement.slide_label' | t: index: forloop.index, total: count }}"
+                {% endif %}
+                {% unless forloop.first %}
+                  hidden
+                {% endunless %}
+                {{ block.shopify_attributes }}
+              >
+                <p class="announcement-bar__text">
+                  {%- if block.settings.link != blank -%}
+                    <a href="{{ block.settings.link }}" class="announcement-bar__link">{{ block.settings.text }}</a>
+                  {%- else -%}
+                    {{ block.settings.text }}
+                  {%- endif -%}
+                </p>
+              </div>
+            {%- endfor -%}
+          </div>
+
+          {%- if count > 1 -%}
+            <div class="announcement-bar__controls">
+              <button type="button" class="announcement-bar__control" next-btn aria-label="{{ 'announcement.next' | t }}">
+                {% render 'icon', name: 'chevron-right' %}
+              </button>
+            </div>
+          {%- endif -%}
         </div>
-      {%- endif -%}
-    </div>
-  </announcement-bar>
+      </announcement-bar>
+    {%- endif -%}
+  </div>
 {%- endif -%}
 
 {% schema %}
@@ -87,10 +131,33 @@
   "max_blocks": 6,
   "settings": [
     {
+      "type": "select",
+      "id": "style",
+      "label": "t:sections.announcement_bar.style",
+      "options": [
+        {
+          "value": "slider",
+          "label": "t:sections.announcement_bar.style_slider"
+        },
+        {
+          "value": "marquee",
+          "label": "t:sections.announcement_bar.style_marquee"
+        }
+      ],
+      "default": "slider"
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "t:sections.custom_liquid.full_width",
+      "default": false
+    },
+    {
       "type": "checkbox",
       "id": "auto_rotate",
       "label": "t:sections.announcement_bar.auto_rotate",
-      "default": false
+      "default": false,
+      "visible_if": "{{ section.settings.style == 'slider' }}"
     },
     {
       "type": "range",
@@ -101,13 +168,50 @@
       "unit": "s",
       "label": "t:sections.announcement_bar.interval",
       "default": 6,
-      "visible_if": "{{ section.settings.auto_rotate }}"
+      "visible_if": "{{ section.settings.style == 'slider' and section.settings.auto_rotate }}"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "t:sections.marquee.speed",
+      "info": "t:sections.marquee.speed_info",
+      "min": 20,
+      "max": 200,
+      "step": 10,
+      "unit": "px",
+      "default": 40,
+      "visible_if": "{{ section.settings.style == 'marquee' }}"
     },
     {
       "type": "color_scheme",
       "id": "color_scheme",
       "label": "t:labels.color_scheme",
       "default": "scheme-3"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 16,
+      "visible_if": "{{ section.settings.full_width == false }}"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 0
     }
   ],
   "blocks": [

@@ -163,9 +163,7 @@
     "slide": "announcement",
     "slide_label": "{{ index }} of {{ total }}",
     "previous": "Previous announcement",
-    "next": "Next announcement",
-    "pause": "Pause announcements",
-    "play": "Play announcements"
+    "next": "Next announcement"
   },
   "footer": {
     "country": "Country/region",
@@ -231,10 +229,6 @@
     },
     "image_banner": {
       "pause_video": "Pause video"
-    },
-    "marquee": {
-      "pause": "Pause marquee",
-      "play": "Play marquee"
     },
     "slideshow": {
       "carousel": "Slideshow",

@@ -1098,13 +1098,13 @@ figure.figure {
 /* ---------- Panels ----------
    Sections with their own color scheme become rounded cards inset from the
    page edge, so the page reads as a stack of tiles. */
-/* Slideshow and image banner draw their own rounded frame, so they never become a panel. */
-.section-style-panels .section:not(.color-scheme-1, .cover--full, .slideshow, .image-banner) {
+/* Slideshow, image banner and announcement bar draw their own rounded frame, so they never become a panel. */
+.section-style-panels .section:not(.color-scheme-1, .cover--full, .slideshow, .image-banner, .announcement-bar-section) {
   margin-inline: var(--panel-inset, clamp(var(--space-2), 1.2vw, var(--space-4)));
   border-radius: var(--radius-lg);
 }
 
-.section-style-panels .shopify-section + .shopify-section > .section:not(.color-scheme-1, .slideshow, .image-banner) {
+.section-style-panels .shopify-section + .shopify-section > .section:not(.color-scheme-1, .slideshow, .image-banner, .announcement-bar-section) {
   margin-block-start: var(--panel-inset, clamp(var(--space-2), 1.2vw, var(--space-4)));
 }
 

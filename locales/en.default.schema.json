@@ -231,6 +231,9 @@
     "announcement_bar": {
       "name": "Announcement bar",
       "block_name": "Announcement",
+      "style": "Style",
+      "style_slider": "Slider",
+      "style_marquee": "Marquee",
       "auto_rotate": "Auto-rotate announcements",
       "interval": "Change announcement every",
       "link": "Link"
