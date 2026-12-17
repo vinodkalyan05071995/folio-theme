@@ -43,7 +43,7 @@
         <p class="kicker">{{ section.settings.kicker }}</p>
       {%- endif -%}
       {%- if section.settings.title != blank -%}
-        <h2 class="spread__title">{{ section.settings.title }}</h2>
+        {% render 'heading', content: section.settings.title, size: 'display-md', class: 'spread__title' %}
       {%- endif -%}
       {%- if section.settings.text != blank -%}
         <div class="rte{% if section.settings.drop_cap %} drop-cap{% endif %}">{{ section.settings.text }}</div>
@@ -158,10 +158,10 @@
       "info": "t:labels.kicker_info"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Share the idea behind the collection"
+      "default": "<h2>Share the idea behind the collection</h2>"
     },
     {
       "type": "richtext",

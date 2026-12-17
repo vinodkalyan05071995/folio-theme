@@ -21,10 +21,6 @@
   if section.index <= 2 and slide_index == 1
     assign eager = true
   endif
-  assign title_tag = 'h2'
-  if section.index == 1 and slide_index == 1
-    assign title_tag = 'h1'
-  endif
   assign placeholder_index = slide_index | minus: 1 | modulo: 3 | plus: 1
   assign placeholder = 'hero-apparel-' | append: placeholder_index
 
@@ -123,7 +119,7 @@
           <p class="tag">{{ block.settings.tag }}</p>
         {%- endif -%}
         {%- if block.settings.title != blank -%}
-          <{{ title_tag }} class="slide__title {{ block.settings.title_size }}">{{ block.settings.title }}</{{ title_tag }}>
+          {% render 'heading', content: block.settings.title, size: block.settings.title_size, class: 'slide__title' %}
         {%- endif -%}
         {%- if block.settings.text != blank -%}
           <div class="slide__text">{{ block.settings.text }}</div>

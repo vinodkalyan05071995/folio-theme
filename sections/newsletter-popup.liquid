@@ -18,7 +18,7 @@
       {%- endif -%}
       <div class="overlay-dialog__inner">
         {%- if section.settings.title != blank -%}
-          <h2 class="display-sm" id="PopupTitle-{{ section.id }}" tabindex="-1" autofocus>{{ section.settings.title }}</h2>
+          <div class="display-sm heading-rich" id="PopupTitle-{{ section.id }}" tabindex="-1" autofocus>{{ section.settings.title }}</div>
         {%- else -%}
           <h2 class="visually-hidden" id="PopupTitle-{{ section.id }}" tabindex="-1" autofocus>{{ 'general.newsletter.title' | t }}</h2>
         {%- endif -%}
@@ -68,7 +68,7 @@
     { "type": "range", "id": "frequency_days", "label": "t:sections.newsletter_popup.frequency", "info": "t:sections.newsletter_popup.frequency_info", "min": 1, "max": 60, "step": 1, "unit": "d", "default": 14 },
     { "type": "checkbox", "id": "show_on_exit", "label": "t:sections.newsletter_popup.on_exit", "info": "t:sections.newsletter_popup.on_exit_info", "default": false },
     { "type": "image_picker", "id": "image", "label": "t:labels.image" },
-    { "type": "text", "id": "title", "label": "t:labels.title", "default": "Subscribe to our emails" },
+    { "type": "richtext", "id": "title", "label": "t:labels.title", "default": "<h2>Subscribe to our emails</h2>" },
     { "type": "richtext", "id": "text", "label": "t:labels.text", "default": "<p>Be the first to know about new collections and exclusive offers.</p>" },
     { "type": "paragraph", "content": "t:sections.newsletter.info" },
     { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-4" }

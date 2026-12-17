@@ -43,7 +43,7 @@
         {%- if show_text -%}
           <div class="section-heading__text">
             {%- if section.settings.title != blank -%}
-              <h2>{{ section.settings.title }}</h2>
+              {% render 'heading', content: section.settings.title %}
             {%- endif -%}
             {%- if section.settings.text != blank -%}
               <div class="lede text-muted">{{ section.settings.text }}</div>
@@ -76,7 +76,7 @@
       class="product-grid{% if feature_every > 0 %} product-grid--rhythm{% endif %}{% if slider %} product-grid--rail{% endif %}"
       role="list"
       style="--cols-desktop: {{ cols }}; --cols-tablet: {{ tablet_cols }}; --cols-mobile: {{ section.settings.columns_mobile }};"
-      {% if slider %}id="Rail-{{ section.id }}" rail-track tabindex="0" aria-label="{{ section.settings.title | default: collection.title | default: shop.name | escape }}"{% endif %}
+      {% if slider %}id="Rail-{{ section.id }}" rail-track tabindex="0" aria-label="{{ section.settings.title | strip_html | default: collection.title | default: shop.name | escape }}"{% endif %}
     >
       {%- if collection != blank and collection.products_count > 0 -%}
         {%- for product in collection.products limit: limit -%}
@@ -215,10 +215,10 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Featured products"
+      "default": "<h2>Featured products</h2>"
     },
     {
       "type": "richtext",

@@ -4,7 +4,7 @@
 <div class="section contents color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
     <header class="contents__header">
-      <h1 class="contents__title display-xl">{{ section.settings.title | escape }}</h1>
+      {% render 'heading', content: section.settings.title, size: 'display-xl', class: 'contents__title' %}
       {%- if section.settings.text != blank -%}
         <div class="contents__intro rte">{{ section.settings.text }}</div>
       {%- endif -%}
@@ -71,10 +71,10 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Collections"
+      "default": "<h2>Collections</h2>"
     },
     {
       "type": "richtext",

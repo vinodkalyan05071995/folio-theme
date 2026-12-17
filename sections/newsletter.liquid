@@ -2,7 +2,7 @@
   <div class="newsletter__inner page-width">
     <div class="newsletter__text stack">
       {%- if section.settings.title != blank -%}
-        <h2 class="newsletter__title">{{ section.settings.title }}</h2>
+        {% render 'heading', content: section.settings.title, class: 'newsletter__title' %}
       {%- endif -%}
       {%- if section.settings.text != blank -%}
         <div class="lede">{{ section.settings.text }}</div>
@@ -84,10 +84,10 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Subscribe to our emails"
+      "default": "<h2>Subscribe to our emails</h2>"
     },
     {
       "type": "richtext",

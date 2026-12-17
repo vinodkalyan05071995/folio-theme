@@ -11,7 +11,7 @@
     {%- if section.settings.title != blank -%}
       <div class="section-heading">
         <div class="section-heading__text">
-          <h2>{{ section.settings.title }}</h2>
+          {% render 'heading', content: section.settings.title %}
         </div>
       </div>
     {%- endif -%}
@@ -41,10 +41,10 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Recently viewed"
+      "default": "<h2>Recently viewed</h2>"
     },
     {
       "type": "range",

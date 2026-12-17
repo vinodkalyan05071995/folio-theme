@@ -1,14 +1,7 @@
-{%- liquid
-  assign item_tag = 'h3'
-  if section.settings.title == blank
-    assign item_tag = 'h2'
-  endif
--%}
-
 <div class="icon-text icon-text--{{ section.settings.layout }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
     {%- if section.settings.title != blank -%}
-      <h2 class="icon-text__title display-sm">{{ section.settings.title }}</h2>
+      {% render 'heading', content: section.settings.title, size: 'display-sm', class: 'icon-text__title' %}
     {%- endif -%}
     <ul class="icon-text__list" role="list">
       {%- for block in section.blocks -%}
@@ -22,7 +15,7 @@
           </span>
           <div class="icon-text__text">
             {%- if block.settings.title != blank -%}
-              <{{ item_tag }} class="icon-text__heading">{{ block.settings.title }}</{{ item_tag }}>
+              {% render 'heading', content: block.settings.title, size: 'display-sm', class: 'icon-text__heading' %}
             {%- endif -%}
             {%- if block.settings.text != blank -%}
               <div class="icon-text__body text-muted">{{ block.settings.text }}</div>
@@ -115,7 +108,7 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title"
     },
@@ -238,10 +231,10 @@
           "info": "t:sections.icon_with_text.custom_icon_info"
         },
         {
-          "type": "text",
+          "type": "richtext",
           "id": "title",
           "label": "t:labels.title",
-          "default": "Free shipping"
+          "default": "<h3>Free shipping</h3>"
         },
         {
           "type": "richtext",
@@ -260,14 +253,14 @@
           "type": "item",
           "settings": {
             "icon": "truck",
-            "title": "Free shipping"
+            "title": "<h3>Free shipping</h3>"
           }
         },
         {
           "type": "item",
           "settings": {
             "icon": "return",
-            "title": "Easy returns",
+            "title": "<h3>Easy returns</h3>",
             "text": "<p>Explain your return window and how returns work.</p>"
           }
         },
@@ -275,7 +268,7 @@
           "type": "item",
           "settings": {
             "icon": "lock",
-            "title": "Secure checkout",
+            "title": "<h3>Secure checkout</h3>",
             "text": "<p>Reassure customers about payment and privacy.</p>"
           }
         },
@@ -283,7 +276,7 @@
           "type": "item",
           "settings": {
             "icon": "chat",
-            "title": "Real support",
+            "title": "<h3>Real support</h3>",
             "text": "<p>Say how and when customers can reach you.</p>"
           }
         }

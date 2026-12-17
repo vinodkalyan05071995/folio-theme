@@ -4,7 +4,7 @@
   <div class="page-width">
     {%- if section.settings.title != blank -%}
       <div class="section-heading">
-        <h2 class="section-heading__text">{{ section.settings.title }}</h2>
+        {% render 'heading', content: section.settings.title, class: 'section-heading__text' %}
       </div>
     {%- endif -%}
 
@@ -112,10 +112,10 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Collage"
+      "default": "<h2>Collage</h2>"
     },
     {
       "type": "select",

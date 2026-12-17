@@ -14,7 +14,7 @@
       <div class="section-heading">
         <div class="section-heading__text">
           {%- if section.settings.title != blank -%}
-            <h2>{{ section.settings.title }}</h2>
+            {% render 'heading', content: section.settings.title %}
           {%- endif -%}
           {%- if section.settings.text != blank -%}
             <div class="text-muted">{{ section.settings.text }}</div>
@@ -97,10 +97,10 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Shop the look"
+      "default": "<h2>Shop the look</h2>"
     },
     {
       "type": "richtext",

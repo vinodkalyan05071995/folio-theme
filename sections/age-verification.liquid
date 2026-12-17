@@ -10,7 +10,7 @@
         {%- if settings.logo -%}
           {{ settings.logo | image_url: width: 400 | image_tag: alt: shop.name, class: 'overlay-dialog__logo', style: 'height: var(--logo-height); width: auto;' }}
         {%- endif -%}
-        <h2 class="display-sm" id="AgeGateTitle-{{ section.id }}">{{ section.settings.title }}</h2>
+        <div class="display-sm heading-rich" id="AgeGateTitle-{{ section.id }}">{{ section.settings.title }}</div>
         {%- if section.settings.text != blank -%}
           <div class="text-muted">{{ section.settings.text }}</div>
         {%- endif -%}
@@ -20,7 +20,7 @@
         </div>
       </div>
       <div class="overlay-dialog__inner" age-declined hidden tabindex="-1">
-        <h2 class="display-sm" id="AgeGateDeclinedTitle-{{ section.id }}">{{ section.settings.declined_title }}</h2>
+        <div class="display-sm heading-rich" id="AgeGateDeclinedTitle-{{ section.id }}">{{ section.settings.declined_title }}</div>
         {%- if section.settings.declined_text != blank -%}
           <div class="text-muted">{{ section.settings.declined_text }}</div>
         {%- endif -%}
@@ -39,12 +39,12 @@
     { "type": "checkbox", "id": "enabled", "label": "t:sections.age_verification.enabled", "default": true },
     { "type": "checkbox", "id": "preview_in_editor", "label": "t:sections.age_verification.preview", "default": true },
     { "type": "range", "id": "remember_days", "label": "t:sections.age_verification.remember_days", "min": 1, "max": 90, "step": 1, "unit": "d", "default": 30 },
-    { "type": "text", "id": "title", "label": "t:labels.title", "default": "Are you of legal age?" },
+    { "type": "richtext", "id": "title", "label": "t:labels.title", "default": "<h2>Are you of legal age?</h2>" },
     { "type": "richtext", "id": "text", "label": "t:labels.text", "default": "<p>You must be of legal drinking age in your country to enter this store.</p>" },
     { "type": "text", "id": "confirm_label", "label": "t:sections.age_verification.confirm_label", "default": "Yes, enter" },
     { "type": "text", "id": "decline_label", "label": "t:sections.age_verification.decline_label", "default": "No, leave" },
     { "type": "header", "content": "t:sections.age_verification.header_declined" },
-    { "type": "text", "id": "declined_title", "label": "t:labels.title", "default": "Come back when you're older" },
+    { "type": "richtext", "id": "declined_title", "label": "t:labels.title", "default": "<h2>Come back when you're older</h2>" },
     { "type": "richtext", "id": "declined_text", "label": "t:labels.text" },
     { "type": "color_scheme", "id": "color_scheme", "label": "t:labels.color_scheme", "default": "scheme-2" }
   ],

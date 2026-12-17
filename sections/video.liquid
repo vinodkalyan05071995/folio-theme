@@ -3,7 +3,7 @@
 {%- liquid
   assign video = section.settings.video
   assign video_url = section.settings.video_url
-  assign title = section.settings.title | default: shop.name
+  assign title = section.settings.title | strip_html | default: shop.name
   assign eager = false
   if section.index <= 2
     assign eager = true
@@ -15,7 +15,7 @@
 <div class="video-section section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
     {%- if section.settings.title != blank -%}
-      <h2 class="video-section__title">{{ section.settings.title }}</h2>
+      {% render 'heading', content: section.settings.title, class: 'video-section__title' %}
     {%- endif -%}
 
     <figure class="video-section__figure">
@@ -114,7 +114,7 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title"
     },

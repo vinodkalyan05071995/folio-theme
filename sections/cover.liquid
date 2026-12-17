@@ -14,10 +14,6 @@
     else
       assign sizes = '(min-width: 1100px) 66vw, 100vw'
   endcase
-  assign title_tag = 'h2'
-  if section.index == 1 and template.name == 'index'
-    assign title_tag = 'h1'
-  endif
 -%}
 
 <div
@@ -47,9 +43,9 @@
           <p class="kicker">{{ section.settings.kicker }}</p>
         {%- endif -%}
         {%- if section.settings.title != blank -%}
-          <{{ title_tag }} class="cover__title display {{ section.settings.title_size }}">
+          <div class="cover__title display {{ section.settings.title_size }} heading-rich">
             {{- section.settings.title -}}
-          </{{ title_tag }}>
+          </div>
         {%- endif -%}
         {%- if section.settings.text != blank -%}
           <div class="cover__text lede">{{ section.settings.text }}</div>
@@ -199,10 +195,10 @@
       "info": "t:labels.kicker_info"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Tell your story in a headline"
+      "default": "<h2>Tell your story in a headline</h2>"
     },
     {
       "type": "select",

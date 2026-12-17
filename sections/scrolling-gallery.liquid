@@ -2,7 +2,7 @@
 {% render 'vite-tag' with 'snap-carousel.js' %}
 
 {%- liquid
-  assign label = section.settings.title | default: shop.name
+  assign label = section.settings.title | strip_html | default: shop.name
   assign count = section.blocks.size
 -%}
 
@@ -10,7 +10,7 @@
   <snap-carousel class="scrolling-gallery__inner page-width" style="--card-width: {{ section.settings.card_width }}; --card-ratio-gallery: {{ section.settings.ratio }};">
     <div class="scrolling-gallery__head">
       {%- if section.settings.title != blank -%}
-        <h2 class="scrolling-gallery__title">{{ section.settings.title }}</h2>
+        {% render 'heading', content: section.settings.title, size: 'display-md', class: 'scrolling-gallery__title' %}
       {%- endif -%}
       {%- if count > 1 -%}
         <div class="scrolling-gallery__buttons">
@@ -96,10 +96,10 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Scrolling gallery"
+      "default": "<h2>Scrolling gallery</h2>"
     },
     {
       "type": "select",

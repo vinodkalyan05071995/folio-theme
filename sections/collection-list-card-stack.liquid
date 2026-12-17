@@ -42,7 +42,7 @@
             <p class="kicker">{{ section.settings.subheading }}</p>
           {%- endif -%}
           {%- if section.settings.title != blank -%}
-            <h2 class="card-stack__title">{{ section.settings.title }}</h2>
+            {% render 'heading', content: section.settings.title, class: 'card-stack__title' %}
           {%- endif -%}
           {%- if section.settings.text != blank -%}
             <div class="card-stack__text rte">{{ section.settings.text }}</div>
@@ -196,10 +196,10 @@
       "default": "Shop by collection"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Everything you need, all in one place"
+      "default": "<h2>Everything you need, all in one place</h2>"
     },
     {
       "type": "richtext",

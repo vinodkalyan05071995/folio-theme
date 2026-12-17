@@ -22,7 +22,7 @@
 
     <div class="image-products__content">
       {%- if section.settings.title != blank -%}
-        <h2 class="image-products__title">{{ section.settings.title }}</h2>
+        {% render 'heading', content: section.settings.title, size: 'display-md', class: 'image-products__title' %}
       {%- endif -%}
       {%- if section.settings.text != blank -%}
         <div class="image-products__text text-muted">{{ section.settings.text }}</div>
@@ -147,10 +147,10 @@
       "info": "t:blocks.tile.tag_info"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Complete the look"
+      "default": "<h2>Complete the look</h2>"
     },
     {
       "type": "richtext",

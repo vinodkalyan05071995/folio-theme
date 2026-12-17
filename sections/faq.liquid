@@ -10,7 +10,7 @@
     {%- if section.settings.title != blank or section.settings.text != blank or section.settings.image != blank -%}
       <div class="faq__intro stack">
         {%- if section.settings.title != blank -%}
-          <h2 class="faq__title">{{ section.settings.title }}</h2>
+          {% render 'heading', content: section.settings.title, size: 'display-md', class: 'faq__title' %}
         {%- endif -%}
         {%- if section.settings.text != blank -%}
           <div class="lede text-muted">{{ section.settings.text }}</div>
@@ -161,10 +161,10 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Collapsible content"
+      "default": "<h2>Collapsible content</h2>"
     },
     {
       "type": "richtext",

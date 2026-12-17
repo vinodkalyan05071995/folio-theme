@@ -8,7 +8,9 @@
     recs-url="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&section_id=product-recommendations&limit={{ block.settings.limit }}&intent=complementary"
     {{ block.shopify_attributes }}
   >
-    <h2 class="complementary__title">{{ block.settings.title | escape }}</h2>
+    {%- if block.settings.title != blank -%}
+      {% render 'heading', content: block.settings.title, class: 'complementary__title' %}
+    {%- endif -%}
     <div recs-content></div>
   </product-recommendations>
 {%- endif -%}
@@ -22,10 +24,10 @@
       "content": "t:blocks.product_complementary.info"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Pairs well with"
+      "default": "<h3>Pairs well with</h3>"
     },
     {
       "type": "range",

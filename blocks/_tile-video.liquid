@@ -1,10 +1,6 @@
 {%- liquid
-  assign tile_heading = 'h3'
-  if section.settings.title == blank
-    assign tile_heading = 'h2'
-  endif
   assign video = block.settings.video
-  assign label = block.settings.title | default: shop.name
+  assign label = block.settings.title | strip_html | default: shop.name
   assign idx = block.id | slice: -1 | plus: 0 | modulo: 3 | plus: 1
   assign placeholder = 'hero-apparel-' | append: idx
   assign eager = false
@@ -36,7 +32,7 @@
   {%- endif -%}
   {%- if block.settings.title != blank -%}
     <div class="tile__body tile__body--overlay">
-      <{{ tile_heading }} class="tile__title display-sm">{{ block.settings.title }}</{{ tile_heading }}>
+      {% render 'heading', content: block.settings.title, size: 'display-sm', class: 'tile__title' %}
     </div>
   {%- endif -%}
 </div>
@@ -84,7 +80,7 @@
       "label": "t:sections.video.cover_image"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title"
     },

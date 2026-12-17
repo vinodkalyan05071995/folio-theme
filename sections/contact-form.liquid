@@ -1,7 +1,7 @@
 <div class="contact section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width contact__inner">
     {%- if section.settings.title != blank -%}
-      <h2 class="contact__title">{{ section.settings.title }}</h2>
+      {% render 'heading', content: section.settings.title, class: 'contact__title' %}
     {%- endif -%}
 
     {%- assign form_id = 'ContactForm-' | append: section.id -%}
@@ -91,10 +91,10 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Contact form"
+      "default": "<h2>Contact form</h2>"
     },
     {
       "type": "header",

@@ -20,7 +20,7 @@
   <div class="page-width">
     <div class="collection-tabs__head">
       {%- if section.settings.title != blank -%}
-        <h2 class="collection-tabs__title" id="TabsTitle-{{ section.id }}">{{ section.settings.title }}</h2>
+        <div class="collection-tabs__title display-md heading-rich" id="TabsTitle-{{ section.id }}">{{ section.settings.title }}</div>
       {%- endif -%}
 
       {%- if section.blocks.size > 0 -%}
@@ -129,10 +129,10 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Shop by collection"
+      "default": "<h2>Shop by collection</h2>"
     },
     {
       "type": "range",

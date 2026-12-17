@@ -21,10 +21,6 @@
   capture sizes
     render 'grid-sizes', cols: cols, tablet_cols: 2, mobile_cols: mobile_cols, mobile_sizes: mobile_sizes
   endcapture
-  assign item_tag = 'h3'
-  if section.settings.title == blank
-    assign item_tag = 'h2'
-  endif
 -%}
 
 {%- if slider -%}
@@ -37,7 +33,7 @@
       <div class="section-heading">
         <div class="section-heading__text">
           {%- if section.settings.title != blank -%}
-            <h2>{{ section.settings.title }}</h2>
+            {% render 'heading', content: section.settings.title, size: 'display-md' %}
           {%- endif -%}
           {%- if section.settings.text != blank -%}
             <div class="lede text-muted">{{ section.settings.text }}</div>
@@ -50,7 +46,7 @@
       class="multicolumn__list"
       role="list"
       style="--mc-cols: {{ cols }}; --mc-cols-mobile: {{ mobile_cols }};"
-      {% if slider %}rail-track tabindex="0" aria-label="{{ section.settings.title | default: shop.name | escape }}"{% endif %}
+      {% if slider %}rail-track tabindex="0" aria-label="{{ section.settings.title | strip_html | default: shop.name | escape }}"{% endif %}
     >
       {%- for block in section.blocks -%}
         {%- liquid
@@ -73,7 +69,7 @@
           {%- endif -%}
           <div class="multicolumn__text">
             {%- if block.settings.title != blank -%}
-              <{{ item_tag }} class="multicolumn__title">{{ block.settings.title }}</{{ item_tag }}>
+              {% render 'heading', content: block.settings.title, size: 'display-sm', class: 'multicolumn__title' %}
             {%- endif -%}
             {%- if block.settings.text != blank -%}
               <div class="multicolumn__body">{{ block.settings.text }}</div>
@@ -217,10 +213,10 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Multicolumn"
+      "default": "<h2>Multicolumn</h2>"
     },
     {
       "type": "richtext",
@@ -364,10 +360,10 @@
           "label": "t:labels.image"
         },
         {
-          "type": "text",
+          "type": "richtext",
           "id": "title",
           "label": "t:labels.title",
-          "default": "Column"
+          "default": "<h3>Column</h3>"
         },
         {
           "type": "richtext",

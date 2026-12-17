@@ -11,7 +11,7 @@
     {%- if section.settings.title != blank or section.settings.show_view_all -%}
       <div class="section-heading">
         {%- if section.settings.title != blank -%}
-          <h2 class="section-heading__text">{{ section.settings.title }}</h2>
+          {% render 'heading', content: section.settings.title, class: 'section-heading__text' %}
         {%- endif -%}
         {%- if section.settings.show_view_all and blog != blank and blog.articles_count > limit -%}
           <a class="button button--secondary" href="{{ blog.url }}">{{ 'sections.featured_blog.view_all' | t }}</a>
@@ -122,10 +122,10 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Blog posts"
+      "default": "<h2>Blog posts</h2>"
     },
     {
       "type": "blog",

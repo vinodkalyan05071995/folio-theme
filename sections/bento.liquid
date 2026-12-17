@@ -7,7 +7,7 @@
   <div class="page-width">
     {%- if section.settings.title != blank -%}
       <div class="section-heading">
-        <h2 class="section-heading__text">{{ section.settings.title }}</h2>
+        {% render 'heading', content: section.settings.title, class: 'section-heading__text' %}
       </div>
     {%- endif -%}
     <div class="bento">
@@ -51,7 +51,7 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title"
     },
@@ -121,7 +121,7 @@
             "rows": "3",
             "span_mobile": "2",
             "rows_mobile": "3",
-            "title": "Make a bold first impression",
+            "title": "<h3>Make a bold first impression</h3>",
             "text": "<p>Pair your best image with a short line about the collection.</p>",
             "button_label": "Shop now",
             "color_scheme": "scheme-3"
@@ -134,7 +134,7 @@
             "rows": "2",
             "span_mobile": "2",
             "rows_mobile": "1",
-            "title": "Introduce what's new",
+            "title": "<h3>Introduce what's new</h3>",
             "text": "<p>Use this tile for a short announcement or the idea behind a drop.</p>",
             "button_label": "See the drop",
             "color_scheme": "scheme-4"
@@ -187,7 +187,7 @@
             "rows": "2",
             "span_mobile": "1",
             "rows_mobile": "2",
-            "title": "Made to last",
+            "title": "<h3>Made to last</h3>",
             "text": "<p>Describe a material, a promise or a care tip.</p>",
             "color_scheme": "scheme-7"
           }

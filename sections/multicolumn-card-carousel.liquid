@@ -16,11 +16,6 @@
     assign label = 'sections.multicolumn_card_carousel.cards' | t
   endif
 
-  assign item_tag = 'h3'
-  if section.settings.title == blank
-    assign item_tag = 'h2'
-  endif
-
   assign total = count | prepend: '0' | slice: -2, 2
 -%}
 
@@ -45,7 +40,7 @@
           </p>
         {%- endif -%}
         {%- if section.settings.title != blank -%}
-          <h2 class="mc__title">{{ section.settings.title }}</h2>
+          {% render 'heading', content: section.settings.title, class: 'mc__title' %}
         {%- endif -%}
         {%- if intro_text != blank -%}
           <div class="mc__text rte">{{ section.settings.text }}</div>
@@ -109,7 +104,7 @@
                   {%- if block.settings.title != blank or card_text != blank -%}
                     <div class="mc-card__text">
                       {%- if block.settings.title != blank -%}
-                        <{{ item_tag }} class="mc-card__title">{{ block.settings.title }}</{{ item_tag }}>
+                        {% render 'heading', content: block.settings.title, class: 'mc-card__title' %}
                       {%- endif -%}
                       {%- if card_text != blank -%}
                         {%- if link != blank -%}
@@ -187,10 +182,10 @@
       "default": true
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Made for the way you live"
+      "default": "<h2>Made for the way you live</h2>"
     },
     {
       "type": "richtext",
@@ -316,10 +311,10 @@
           "default": "Label"
         },
         {
-          "type": "text",
+          "type": "richtext",
           "id": "title",
           "label": "t:labels.title",
-          "default": "Card heading"
+          "default": "<h3>Card heading</h3>"
         },
         {
           "type": "richtext",
@@ -344,7 +339,7 @@
           "type": "column",
           "settings": {
             "image_tag": "Materials",
-            "title": "Chosen to last",
+            "title": "<h3>Chosen to last</h3>",
             "text": "<p>Fabrics and finishes picked for daily wear.</p>"
           }
         },
@@ -352,7 +347,7 @@
           "type": "column",
           "settings": {
             "image_tag": "Fit",
-            "title": "Cut to move with you",
+            "title": "<h3>Cut to move with you</h3>",
             "text": "<p>Sizing notes on every product page.</p>"
           }
         },
@@ -360,7 +355,7 @@
           "type": "column",
           "settings": {
             "image_tag": "Care",
-            "title": "Easy to look after",
+            "title": "<h3>Easy to look after</h3>",
             "text": "<p>Simple care steps that keep pieces looking new.</p>"
           }
         },
@@ -368,7 +363,7 @@
           "type": "column",
           "settings": {
             "image_tag": "Packaging",
-            "title": "Packed with care",
+            "title": "<h3>Packed with care</h3>",
             "text": "<p>Wrapped to arrive the way it left us.</p>"
           }
         },
@@ -376,7 +371,7 @@
           "type": "column",
           "settings": {
             "image_tag": "Returns",
-            "title": "Simple returns",
+            "title": "<h3>Simple returns</h3>",
             "text": "<p>Send it back if it isn't quite right.</p>"
           }
         },
@@ -384,7 +379,7 @@
           "type": "column",
           "settings": {
             "image_tag": "Support",
-            "title": "Real people to help",
+            "title": "<h3>Real people to help</h3>",
             "text": "<p>Questions answered by our own team.</p>"
           }
         }

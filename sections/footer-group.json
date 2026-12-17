@@ -15,14 +15,14 @@
         "menu_1": {
           "type": "menu",
           "settings": {
-            "title": "Quick links",
+            "title": "<h3>Quick links</h3>",
             "menu": "footer"
           }
         },
         "text_1": {
           "type": "text",
           "settings": {
-            "title": "About us",
+            "title": "<h3>About us</h3>",
             "text": "<p>Share information about your store with your customers.</p>"
           }
         }

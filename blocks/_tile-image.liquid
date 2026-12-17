@@ -1,8 +1,4 @@
 {%- liquid
-  assign tile_heading = 'h3'
-  if section.settings.title == blank
-    assign tile_heading = 'h2'
-  endif
   assign idx = block.id | slice: -1 | plus: 0 | modulo: 3 | plus: 1
   assign placeholder = 'hero-apparel-' | append: idx
   assign title_class = 'display-md'
@@ -25,7 +21,7 @@
           <p class="tag">{{ block.settings.tag }}</p>
         {%- endif -%}
         {%- if block.settings.title != blank -%}
-          <{{ tile_heading }} class="tile__title {{ title_class }}">{{ block.settings.title }}</{{ tile_heading }}>
+          {% render 'heading', content: block.settings.title, size: title_class, class: 'tile__title' %}
         {%- endif -%}
         {%- if block.settings.text != blank -%}
           <div class="tile__text">{{ block.settings.text }}</div>
@@ -98,10 +94,10 @@
       "info": "t:blocks.tile.tag_info"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Image tile"
+      "default": "<h3>Image tile</h3>"
     },
     {
       "type": "richtext",

@@ -29,7 +29,7 @@
     {%- if section.settings.title != blank or section.settings.text != blank -%}
       <div class="runway__head">
         {%- if section.settings.title != blank -%}
-          <h2>{{ section.settings.title }}</h2>
+          {% render 'heading', content: section.settings.title %}
         {%- endif -%}
         {%- if section.settings.text != blank -%}
           <div class="text-muted">{{ section.settings.text }}</div>
@@ -285,7 +285,7 @@
   "tag": "section",
   "settings": [
     { "type": "header", "content": "t:labels.header_content" },
-    { "type": "text", "id": "title", "label": "t:labels.title", "default": "Shop the look" },
+    { "type": "richtext", "id": "title", "label": "t:labels.title", "default": "<h2>Shop the look</h2>" },
     { "type": "richtext", "id": "text", "label": "t:labels.text", "default": "<p>Choose a look to see every piece in it.</p>" },
     { "type": "header", "content": "t:sections.shop_the_look.header_layout" },
     {

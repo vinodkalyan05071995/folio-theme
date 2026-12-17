@@ -43,7 +43,7 @@
     >
       <div class="section-heading">
         <div class="section-heading__text">
-          <h2>{{ section.settings.title | escape }}</h2>
+          {% render 'heading', content: section.settings.title %}
         </div>
       </div>
       <div recs-content>
@@ -94,10 +94,10 @@
       "content": "t:sections.product_recommendations.info"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "You may also like"
+      "default": "<h2>You may also like</h2>"
     },
     {
       "type": "range",

@@ -6,7 +6,7 @@
     {%- if section.settings.title != blank or section.settings.text != blank -%}
       <div class="before-after__text stack">
         {%- if section.settings.title != blank -%}
-          <h2>{{ section.settings.title }}</h2>
+          {% render 'heading', content: section.settings.title %}
         {%- endif -%}
         {%- if section.settings.text != blank -%}
           <div class="rte">{{ section.settings.text }}</div>
@@ -70,10 +70,10 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Before and after"
+      "default": "<h2>Before and after</h2>"
     },
     {
       "type": "richtext",

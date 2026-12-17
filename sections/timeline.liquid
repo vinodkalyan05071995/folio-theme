@@ -2,10 +2,6 @@
 {% render 'vite-tag' with 'snap-carousel.js' %}
 
 {%- liquid
-  assign item_tag = 'h3'
-  if section.settings.title == blank
-    assign item_tag = 'h2'
-  endif
   assign count = section.blocks.size
   assign region_label = section.settings.title | default: shop.name | strip_html | escape
 -%}
@@ -17,7 +13,7 @@
         {%- if section.settings.title != blank or section.settings.text != blank -%}
           <div class="timeline__intro">
             {%- if section.settings.title != blank -%}
-              <h2>{{ section.settings.title }}</h2>
+              {% render 'heading', content: section.settings.title, size: 'display-md' %}
             {%- endif -%}
             {%- if section.settings.text != blank -%}
               <div class="lede text-muted">{{ section.settings.text }}</div>
@@ -88,7 +84,7 @@
               {%- if block.settings.title != blank or block.settings.text != blank -%}
                 <div class="timeline__text">
                   {%- if block.settings.title != blank -%}
-                    <{{ item_tag }} class="display-sm">{{ block.settings.title }}</{{ item_tag }}>
+                    {% render 'heading', content: block.settings.title, size: 'display-sm' %}
                   {%- endif -%}
                   {%- if block.settings.text != blank -%}
                     <div class="rte">{{ block.settings.text }}</div>
@@ -114,10 +110,10 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Our story"
+      "default": "<h2>Our story</h2>"
     },
     {
       "type": "richtext",
@@ -177,10 +173,10 @@
           "label": "t:labels.image"
         },
         {
-          "type": "text",
+          "type": "richtext",
           "id": "title",
           "label": "t:labels.title",
-          "default": "Milestone"
+          "default": "<h3>Milestone</h3>"
         },
         {
           "type": "richtext",
@@ -205,7 +201,7 @@
           "type": "milestone",
           "settings": {
             "label": "2019",
-            "title": "The first idea",
+            "title": "<h3>The first idea</h3>",
             "color_scheme": "scheme-4"
           }
         },
@@ -213,7 +209,7 @@
           "type": "milestone",
           "settings": {
             "label": "2021",
-            "title": "Our first collection",
+            "title": "<h3>Our first collection</h3>",
             "color_scheme": "scheme-5"
           }
         },
@@ -221,7 +217,7 @@
           "type": "milestone",
           "settings": {
             "label": "2023",
-            "title": "A home of our own",
+            "title": "<h3>A home of our own</h3>",
             "color_scheme": "scheme-6"
           }
         },
@@ -229,7 +225,7 @@
           "type": "milestone",
           "settings": {
             "label": "2025",
-            "title": "What comes next",
+            "title": "<h3>What comes next</h3>",
             "color_scheme": "scheme-7"
           }
         }

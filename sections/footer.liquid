@@ -71,11 +71,11 @@
             {%- when 'menu' -%}
               <nav
                 class="site-footer__block site-footer__block--menu"
-                aria-label="{{ block.settings.title | default: block.settings.menu.title | escape }}"
+                aria-label="{{ block.settings.title | strip_html | default: block.settings.menu.title | escape }}"
                 {{ block.shopify_attributes }}
               >
                 {%- if block.settings.title != blank -%}
-                  <h2 class="site-footer__heading">{{ block.settings.title | escape }}</h2>
+                  {% render 'heading', content: block.settings.title, class: 'site-footer__heading' %}
                 {%- endif -%}
                 {%- if block.settings.menu.links.size > 0 -%}
                   <ul class="site-footer__links" role="list">
@@ -99,7 +99,7 @@
             {%- when 'text' -%}
               <div class="site-footer__block site-footer__block--text" {{ block.shopify_attributes }}>
                 {%- if block.settings.title != blank -%}
-                  <h2 class="site-footer__heading">{{ block.settings.title | escape }}</h2>
+                  {% render 'heading', content: block.settings.title, class: 'site-footer__heading' %}
                 {%- endif -%}
                 <div class="rte site-footer__text">{{ block.settings.text }}</div>
               </div>
@@ -325,10 +325,10 @@
       "name": "t:sections.footer.menu.name",
       "settings": [
         {
-          "type": "text",
+          "type": "richtext",
           "id": "title",
           "label": "t:labels.title",
-          "default": "Quick links"
+          "default": "<h3>Quick links</h3>"
         },
         {
           "type": "link_list",
@@ -343,10 +343,10 @@
       "name": "t:sections.footer.text.name",
       "settings": [
         {
-          "type": "text",
+          "type": "richtext",
           "id": "title",
           "label": "t:labels.title",
-          "default": "About us"
+          "default": "<h3>About us</h3>"
         },
         {
           "type": "richtext",

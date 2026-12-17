@@ -5,10 +5,6 @@
   if section.index <= 2
     assign eager = true
   endif
-  assign title_tag = 'h2'
-  if section.index == 1 and template.name == 'index'
-    assign title_tag = 'h1'
-  endif
   assign video = section.settings.video
   assign has_content = false
   if section.settings.title != blank or section.settings.text != blank or section.settings.button_label != blank or section.settings.button_label_2 != blank or section.settings.tag != blank
@@ -23,7 +19,7 @@
   >
     <div class="image-banner__media">
       {%- if video != blank -%}
-        {{ video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '1500x', class: 'image-banner__video', aria-label: section.settings.title }}
+        {{ video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '1500x', class: 'image-banner__video', aria-label: section.settings.title | strip_html }}
       {%- else -%}
         {% render 'image',
           image: section.settings.image,
@@ -54,7 +50,7 @@
           <p class="tag">{{ section.settings.tag }}</p>
         {%- endif -%}
         {%- if section.settings.title != blank -%}
-          <{{ title_tag }} class="image-banner__title {{ section.settings.title_size }}">{{ section.settings.title }}</{{ title_tag }}>
+          {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'image-banner__title' %}
         {%- endif -%}
         {%- if section.settings.text != blank -%}
           <div class="image-banner__text">{{ section.settings.text }}</div>
@@ -251,10 +247,10 @@
       "info": "t:blocks.tile.tag_info"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Set the scene with one image"
+      "default": "<h2>Set the scene with one image</h2>"
     },
     {
       "type": "select",
