@@ -33,6 +33,11 @@ sticky-header[overlay]:not([condensed]) .site-header {
   background: transparent;
 }
 
+/* Top padding would leave a strip of page background behind the header. */
+body:has(sticky-header[overlay]) main > .shopify-section:first-child > .slideshow--full {
+  --pad-top: 0;
+}
+
 /* Phones: ends size to their chips so the cart never overflows; logo takes the rest. */
 .site-header__inner {
   display: grid;

@@ -51,6 +51,10 @@
   margin-inline: auto;
 }
 
+.slideshow--full .slideshow__frame {
+  margin-inline: 0;
+}
+
 .slideshow__region {
   position: relative;
   container-type: inline-size;
@@ -138,6 +142,11 @@ slide-show[transition=fade] .slide[active] {
   position: absolute;
   inset: 0;
   border-radius: var(--radius-lg);
+}
+
+.slideshow--full .slideshow__track,
+.slideshow--full .slide__link {
+  border-radius: 0;
 }
 
 /* The track clips anything outside the slide, so the ring goes inside. */
@@ -266,6 +275,17 @@ slide-show[transition=fade] .slide[active] {
   }
   .slide--media-right .slide__content {
     grid-column: 1;
+  }
+}
+/* Under an overlay header, text at the top of a slide starts below it.
+   Split slides on phones already have their text under the media. */
+body:has(sticky-header[overlay]) main > .shopify-section:first-child .slide:not(.slide--split) .slide__content {
+  padding-block-start: calc(var(--header-height) + var(--panel-inset, clamp(var(--space-2), 1.2vw, var(--space-4))) + var(--slide-pad));
+}
+
+@media (width >= 750px) {
+  body:has(sticky-header[overlay]) main > .shopify-section:first-child .slide--split .slide__content {
+    padding-block-start: calc(var(--header-height) + var(--panel-inset, clamp(var(--space-2), 1.2vw, var(--space-4))) + var(--slide-pad));
   }
 }
 /* Controls: progress bars centred along the bottom edge, round buttons at the corner.
