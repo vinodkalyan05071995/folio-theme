@@ -15,6 +15,10 @@
   grid-column: 1/-2;
 }
 
+.spread__image-link {
+  display: block;
+}
+
 .spread__figure--secondary {
   grid-column: 6/-1;
   margin-block-start: calc(var(--space-9) * -1);
