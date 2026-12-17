@@ -6,7 +6,7 @@
   <div class="page-width">
     <div class="comparison__card">
       {%- if section.settings.title != blank -%}
-        {% render 'heading', content: section.settings.title, size: 'display-md', class: 'comparison__title' %}
+        {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'comparison__title' %}
       {%- endif -%}
       <div class="comparison__scroller" role="region" aria-labelledby="ComparisonCaption-{{ section.id }}" tabindex="0">
         <table class="comparison__table{% if section.settings.highlight_first %} comparison__table--highlight{% endif %}">
@@ -101,10 +101,6 @@
   .comparison__title {
     margin: 0;
     padding: var(--space-5) var(--space-4) var(--space-4);
-    font-family: var(--font-display-family);
-    font-weight: var(--font-display-weight);
-    font-size: var(--display-sm);
-    letter-spacing: var(--font-display-tracking);
   }
 
   .comparison__scroller {
@@ -219,6 +215,30 @@
       "id": "title",
       "label": "t:labels.title",
       "default": "<h2>Compare</h2>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-sm"
     },
     {
       "type": "textarea",

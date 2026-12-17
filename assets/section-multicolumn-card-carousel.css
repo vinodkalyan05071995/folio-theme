@@ -69,7 +69,6 @@
 
 .mc__title {
   max-width: 15ch;
-  font-size: var(--display-md);
   overflow-wrap: anywhere;
 }
 

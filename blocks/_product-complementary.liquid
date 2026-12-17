@@ -9,7 +9,7 @@
     {{ block.shopify_attributes }}
   >
     {%- if block.settings.title != blank -%}
-      {% render 'heading', content: block.settings.title, class: 'complementary__title' %}
+      {% render 'heading', content: block.settings.title, size: block.settings.title_size, class: 'complementary__title' %}
     {%- endif -%}
     <div recs-content></div>
   </product-recommendations>
@@ -28,6 +28,30 @@
       "id": "title",
       "label": "t:labels.title",
       "default": "<h3>Pairs well with</h3>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-sm"
     },
     {
       "type": "range",

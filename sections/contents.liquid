@@ -1,12 +1,107 @@
 {%- comment -%}
   Collections as a magazine contents page: large titles in a list; on desktop
   the hovered or focused line shows its image in a pane beside the list.
+  The slider layout shows the same collections as cards in a scroll rail.
 {%- endcomment -%}
 
-<div class="collection-list section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+{%- liquid
+  assign slider = false
+  if section.settings.layout == 'slider'
+    assign slider = true
+    assign cols = section.settings.columns_desktop
+    assign tablet_cols = cols | at_most: 3
+    assign card_heading = 'h3'
+    if section.settings.title == blank
+      assign card_heading = 'h2'
+    endif
+    assign show_arrows = false
+    if section.blocks.size > tablet_cols
+      assign show_arrows = true
+    endif
+    assign card_ratio = settings.card_image_ratio
+    if card_ratio == 'adapt'
+      assign card_ratio = '4 / 5'
+    endif
+    capture sizes
+      render 'grid-sizes', cols: cols, tablet_cols: tablet_cols, mobile_cols: section.settings.columns_mobile
+    endcapture
+  endif
+-%}
+
+{%- if slider -%}
+  {% render 'vite-tag' with 'scroll-rail.js' %}
+{%- endif -%}
+
+<div class="collection-list collection-list--title-{{ section.settings.collection_title_size }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+  {%- if slider -%}
+  <scroll-rail class="collection-list__slider page-width">
+    {%- if section.settings.title != blank or show_arrows -%}
+      <div class="section-heading{% if section.settings.title == blank %} collection-list__head--arrows{% endif %}">
+        {%- if section.settings.title != blank -%}
+          <div class="section-heading__text">
+            {% render 'heading', content: section.settings.title, size: section.settings.title_size %}
+          </div>
+        {%- endif -%}
+        {%- if show_arrows -%}
+          <div class="collection-list__arrows{% if section.blocks.size <= cols %} collection-list__arrows--tablet{% endif %}">
+            <button class="icon-button collection-list__arrow" type="button" rail-prev aria-controls="Rail-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}" aria-disabled="true">
+              {% render 'icon', name: 'arrow-left' %}
+            </button>
+            <button class="icon-button collection-list__arrow" type="button" rail-next aria-controls="Rail-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
+              {% render 'icon', name: 'arrow-right' %}
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <ul
+      class="collection-list__rail"
+      role="list"
+      id="Rail-{{ section.id }}"
+      rail-track
+      tabindex="0"
+      aria-label="{{ section.settings.title | strip_html | default: shop.name | escape }}"
+      style="--cols-desktop: {{ cols }}; --cols-tablet: {{ tablet_cols }}; --cols-mobile: {{ section.settings.columns_mobile }}; --ratio: {{ card_ratio }};"
+    >
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign collection = block.settings.collection
+          assign idx = forloop.index0 | modulo: 4 | plus: 1
+          assign image = block.settings.image | default: collection.featured_image
+          assign placeholder = 'collection-apparel-' | append: idx
+          assign eager = false
+          if section.index == 1 and forloop.index <= 2
+            assign eager = true
+          endif
+        -%}
+        <li class="collection-list__card" rail-item {{ block.shopify_attributes }}>
+          <div class="collection-list__card-media media media--ratio">
+            {% render 'image', image: image, sizes: sizes, eager: eager, alt: '', placeholder: placeholder %}
+          </div>
+          <div class="collection-list__card-info">
+            <{{ card_heading }} class="collection-list__card-title">
+              {%- if collection != blank -%}
+                <a class="collection-list__card-link" href="{{ collection.url }}">{{ collection.title }}</a>
+              {%- else -%}
+                {{ 'sections.contents.placeholder_title' | t }}
+              {%- endif -%}
+            </{{ card_heading }}>
+            {%- if section.settings.show_count and collection != blank -%}
+              <p class="collection-list__card-meta text-muted">{{ 'sections.contents.count' | t: count: collection.products_count }}</p>
+            {%- endif -%}
+            {%- if block.settings.note != blank -%}
+              <p class="collection-list__card-meta text-muted">{{ block.settings.note }}</p>
+            {%- endif -%}
+          </div>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </scroll-rail>
+  {%- else -%}
   <div class="collection-list__inner page-width">
     {%- if section.settings.title != blank -%}
-      <h2 class="collection-list__heading">{{ section.settings.title }}</h2>
+      {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'collection-list__heading' %}
     {%- endif -%}
 
     <ul class="collection-list__list" role="list">
@@ -55,9 +150,25 @@
       {%- endfor -%}
     </ul>
   </div>
+  {%- endif -%}
 </div>
 
 {% stylesheet %}
+  .collection-list {
+    --row-title: var(--display-sm);
+    --row-title-desktop: var(--display-md);
+  }
+
+  .collection-list--title-small {
+    --row-title: var(--text-xl);
+    --row-title-desktop: var(--display-sm);
+  }
+
+  .collection-list--title-large {
+    --row-title: var(--display-md);
+    --row-title-desktop: var(--display-lg);
+  }
+
   .collection-list__inner {
     position: relative;
   }
@@ -109,7 +220,7 @@
   .collection-list__title {
     grid-area: title;
     min-width: 0;
-    font-size: var(--display-sm);
+    font-size: var(--row-title);
     line-height: 1;
     overflow-wrap: break-word;
   }
@@ -127,7 +238,10 @@
       grid-template-columns: repeat(12, minmax(0, 1fr));
       column-gap: var(--gutter);
       min-height: 34rem;
-      align-content: start;
+    }
+
+    .collection-list__inner:has(.collection-list__heading) {
+      grid-template-rows: auto 1fr;
     }
 
     .collection-list__heading {
@@ -135,6 +249,11 @@
     }
 
     .collection-list__list {
+      /* Full content width, worked out from the 7 of 12 columns the list spans. */
+      --content-width: calc((100% * 12 + var(--gutter) * 5) / 7);
+
+      position: relative;
+      align-content: start;
       grid-column: 1 / 8;
     }
 
@@ -147,7 +266,7 @@
     }
 
     .collection-list__title {
-      font-size: var(--display-md);
+      font-size: var(--row-title-desktop);
     }
 
     .collection-list__meta {
@@ -156,20 +275,18 @@
 
     /* The thumbnail becomes a large rounded pane beside the list. */
     .collection-list__link .collection-list__thumb {
+      /* Reset the mobile area, or the list's own grid would place the pane. */
+      grid-area: auto;
       position: absolute;
       inset-block: 0;
-      inset-inline-end: var(--page-margin);
-      width: calc((100% - var(--page-margin) * 2) / 12 * 4.6);
+      inset-inline-start: calc(var(--content-width) * 7.4 / 12);
+      width: calc(var(--content-width) * 4.6 / 12);
       aspect-ratio: auto;
       border-radius: var(--radius-lg);
       opacity: 0;
       pointer-events: none;
       transform: scale(0.97);
       transition: opacity var(--duration-medium) var(--ease-out), transform var(--duration-medium) var(--ease-out);
-    }
-
-    .collection-list__heading ~ .collection-list__list .collection-list__link .collection-list__thumb {
-      inset-block-start: calc(var(--display-md) + var(--space-6));
     }
 
     .collection-list__item:first-child .collection-list__thumb {
@@ -186,6 +303,149 @@
       transform: none;
     }
   }
+
+  /* Slider layout: cards in a snap rail that bleeds to the page edge. */
+  .collection-list__slider {
+    display: block;
+  }
+
+  /* Arrows are hidden on phones, where swipe does the job. */
+  .collection-list__arrows,
+  .collection-list__head--arrows {
+    display: none;
+  }
+
+  .collection-list__arrows {
+    gap: var(--space-2);
+    margin-inline-start: auto;
+  }
+
+  .collection-list__arrow {
+    border: 1px solid var(--color-border);
+  }
+
+  .collection-list__arrow[aria-disabled='true'] {
+    opacity: 0.55;
+    border-color: transparent;
+    color: var(--color-foreground-muted);
+    cursor: not-allowed;
+  }
+
+  /* The attribute outranks the ul[role="list"] reset, which would strip the padding. */
+  .collection-list__rail[rail-track] {
+    /* A quarter of the next card peeks in as the cue to swipe. */
+    --rail-cols: calc(var(--cols-mobile, 1) + 0.25);
+
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - (var(--rail-cols) - 1) * var(--gutter)) / var(--rail-cols));
+    gap: var(--gutter);
+    margin-inline: calc(-1 * var(--page-margin));
+    padding-inline: var(--page-margin);
+    padding-block-end: var(--space-2);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: var(--page-margin);
+    scrollbar-width: none;
+  }
+
+  .collection-list__rail:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .collection-list__card {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+
+  .collection-list__card-media img {
+    transition: transform var(--duration-long) var(--ease-out);
+  }
+
+  .collection-list__card-info {
+    display: grid;
+    gap: var(--space-1);
+    min-width: 0;
+    padding-inline: var(--space-1);
+  }
+
+  .collection-list__card-title {
+    min-width: 0;
+    font-size: var(--display-sm);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+  }
+
+  .collection-list--title-small .collection-list__card-title {
+    font-size: var(--text-xl);
+  }
+
+  /* Scales down as cards get narrower so long words do not break mid-word. */
+  .collection-list--title-large .collection-list__card-title {
+    font-size: clamp(var(--display-sm), 15.5vw / var(--rail-cols), var(--display-md));
+  }
+
+  .collection-list__card-meta {
+    font-size: var(--text-sm);
+  }
+
+  .collection-list__card-link {
+    text-decoration: none;
+  }
+
+  /* The whole card is the link target. */
+  .collection-list__card-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+
+  /* The ring sits inside the image so the scrolling track cannot clip it. */
+  .collection-list__card-link:focus-visible {
+    outline: none;
+  }
+
+  .collection-list__card:has(.collection-list__card-link:focus-visible) .collection-list__card-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 2px solid var(--color-foreground);
+    border-radius: inherit;
+  }
+
+  @media (hover: hover) {
+    .collection-list__card:has(.collection-list__card-link:hover) .collection-list__card-media img {
+      transform: scale(1.04);
+    }
+  }
+
+  @media (width >= 750px) {
+    .collection-list__arrows,
+    .collection-list__head--arrows {
+      display: flex;
+    }
+
+    .collection-list__rail[rail-track] {
+      --rail-cols: calc(var(--cols-tablet, 3) + 0.25);
+    }
+  }
+
+  @media (width >= 1100px) {
+    .collection-list__rail[rail-track] {
+      --rail-cols: var(--cols-desktop, 3);
+    }
+
+    /* Every card already fits on desktop. */
+    .collection-list__arrows--tablet,
+    .collection-list__head--arrows:has(.collection-list__arrows--tablet) {
+      display: none;
+    }
+  }
 {% endstylesheet %}
 
 {% schema %}
@@ -199,16 +459,107 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Browse the collections"
+      "default": "<h2>Browse the collections</h2>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-md"
+    },
+    {
+      "type": "select",
+      "id": "collection_title_size",
+      "label": "t:sections.contents.collection_title_size",
+      "options": [
+        {
+          "value": "small",
+          "label": "t:options.small"
+        },
+        {
+          "value": "medium",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "large",
+          "label": "t:options.large"
+        }
+      ],
+      "default": "medium"
     },
     {
       "type": "checkbox",
       "id": "show_count",
       "label": "t:sections.contents.show_count",
       "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.contents.header_layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.contents.layout",
+      "options": [
+        {
+          "value": "list",
+          "label": "t:sections.contents.layout_list"
+        },
+        {
+          "value": "slider",
+          "label": "t:sections.contents.layout_slider"
+        }
+      ],
+      "default": "list"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "t:labels.columns_desktop",
+      "visible_if": "{{ section.settings.layout == 'slider' }}",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "t:labels.columns_mobile",
+      "visible_if": "{{ section.settings.layout == 'slider' }}",
+      "options": [
+        {
+          "value": "1",
+          "label": "t:sections.collection.one_column"
+        },
+        {
+          "value": "2",
+          "label": "t:sections.collection.two_columns"
+        }
+      ],
+      "default": "1"
     },
     {
       "type": "header",

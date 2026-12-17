@@ -1,7 +1,6 @@
 {%- liquid
   assign idx = block.id | slice: -1 | plus: 0 | modulo: 3 | plus: 1
   assign placeholder = 'hero-apparel-' | append: idx
-  assign title_class = 'display-md'
   assign eager = false
   if section.index == 1
     assign eager = true
@@ -21,7 +20,7 @@
           <p class="tag">{{ block.settings.tag }}</p>
         {%- endif -%}
         {%- if block.settings.title != blank -%}
-          {% render 'heading', content: block.settings.title, size: title_class, class: 'tile__title' %}
+          {% render 'heading', content: block.settings.title, size: block.settings.title_size, class: 'tile__title' %}
         {%- endif -%}
         {%- if block.settings.text != blank -%}
           <div class="tile__text">{{ block.settings.text }}</div>
@@ -97,7 +96,33 @@
       "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "<h3>Image tile</h3>"
+      "default": "<h3>Image tile</h3>",
+      "visible_if": "{{ block.settings.text_position != 'none' }}"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "visible_if": "{{ block.settings.text_position != 'none' }}",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-md"
     },
     {
       "type": "richtext",

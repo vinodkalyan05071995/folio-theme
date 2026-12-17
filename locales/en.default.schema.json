@@ -166,6 +166,7 @@
     "small": "Small",
     "medium": "Medium",
     "large": "Large",
+    "extra_large": "Extra large",
     "rounded": "Rounded",
     "match_corners": "Match corner style",
     "panels": "Panels"
@@ -175,6 +176,7 @@
     "padding_top": "Top padding",
     "padding_bottom": "Bottom padding",
     "title": "Heading",
+    "title_size": "Heading size",
     "text": "Text",
     "kicker": "Tagline",
     "kicker_info": "Short label above the title. Leave blank to hide.",
@@ -277,8 +279,6 @@
       "caption_info": "Shown beside the image, like a photo credit",
       "overlay_opacity": "Image overlay opacity",
       "header_content": "Content",
-      "title_size": "Title size",
-      "title_size_xl": "Extra large",
       "button_name_1": "First button label",
       "button_link_1": "First button link",
       "button_name_2": "Second button label",
@@ -348,7 +348,12 @@
       "show_count": "Show product count",
       "image_info": "Uses the collection image when empty",
       "note": "Note",
-      "note_info": "Short text shown next to the collection title"
+      "note_info": "Short text shown next to the collection title",
+      "header_layout": "Layout",
+      "layout": "Layout",
+      "layout_list": "List",
+      "layout_slider": "Slider",
+      "collection_title_size": "Collection title size"
     },
     "pull_quote": {
       "name": "Pull quote",
@@ -359,7 +364,6 @@
     },
     "rich_text": {
       "name": "Rich text",
-      "size": "Size",
       "button": "Button",
       "button_style": "Button style",
       "button_primary": "Solid",
@@ -925,7 +929,6 @@
       "over_image": "Over image",
       "below_image": "Below image",
       "no_text": "No text",
-      "title_size": "Title size",
       "video_info": "Plays muted on loop. Visitors can pause it."
     },
     "product_rating": {

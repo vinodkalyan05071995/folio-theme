@@ -10,7 +10,7 @@
         {%- if settings.logo -%}
           {{ settings.logo | image_url: width: 400 | image_tag: alt: shop.name, class: 'overlay-dialog__logo', style: 'height: var(--logo-height); width: auto;' }}
         {%- endif -%}
-        <div class="display-sm heading-rich" id="AgeGateTitle-{{ section.id }}">{{ section.settings.title }}</div>
+        <div class="{{ section.settings.title_size }} heading-rich" id="AgeGateTitle-{{ section.id }}">{{ section.settings.title }}</div>
         {%- if section.settings.text != blank -%}
           <div class="text-muted">{{ section.settings.text }}</div>
         {%- endif -%}
@@ -20,7 +20,7 @@
         </div>
       </div>
       <div class="overlay-dialog__inner" age-declined hidden tabindex="-1">
-        <div class="display-sm heading-rich" id="AgeGateDeclinedTitle-{{ section.id }}">{{ section.settings.declined_title }}</div>
+        <div class="{{ section.settings.title_size }} heading-rich" id="AgeGateDeclinedTitle-{{ section.id }}">{{ section.settings.declined_title }}</div>
         {%- if section.settings.declined_text != blank -%}
           <div class="text-muted">{{ section.settings.declined_text }}</div>
         {%- endif -%}
@@ -40,6 +40,14 @@
     { "type": "checkbox", "id": "preview_in_editor", "label": "t:sections.age_verification.preview", "default": true },
     { "type": "range", "id": "remember_days", "label": "t:sections.age_verification.remember_days", "min": 1, "max": 90, "step": 1, "unit": "d", "default": 30 },
     { "type": "richtext", "id": "title", "label": "t:labels.title", "default": "<h2>Are you of legal age?</h2>" },
+    {
+      "type": "select", "id": "title_size", "label": "t:labels.title_size", "options": [
+        { "value": "display-sm", "label": "t:options.small" },
+        { "value": "display-md", "label": "t:options.medium" },
+        { "value": "display-lg", "label": "t:options.large" },
+        { "value": "display-xl", "label": "t:options.extra_large" }
+      ], "default": "display-sm"
+    },
     { "type": "richtext", "id": "text", "label": "t:labels.text", "default": "<p>You must be of legal drinking age in your country to enter this store.</p>" },
     { "type": "text", "id": "confirm_label", "label": "t:sections.age_verification.confirm_label", "default": "Yes, enter" },
     { "type": "text", "id": "decline_label", "label": "t:sections.age_verification.decline_label", "default": "No, leave" },

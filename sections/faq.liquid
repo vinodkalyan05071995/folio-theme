@@ -10,7 +10,7 @@
     {%- if section.settings.title != blank or section.settings.text != blank or section.settings.image != blank -%}
       <div class="faq__intro stack">
         {%- if section.settings.title != blank -%}
-          {% render 'heading', content: section.settings.title, size: 'display-md', class: 'faq__title' %}
+          {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'faq__title' %}
         {%- endif -%}
         {%- if section.settings.text != blank -%}
           <div class="lede text-muted">{{ section.settings.text }}</div>
@@ -165,6 +165,30 @@
       "id": "title",
       "label": "t:labels.title",
       "default": "<h2>Collapsible content</h2>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-md"
     },
     {
       "type": "richtext",

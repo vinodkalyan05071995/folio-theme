@@ -20,7 +20,7 @@
   <div class="page-width">
     <div class="collection-tabs__head">
       {%- if section.settings.title != blank -%}
-        <div class="collection-tabs__title display-md heading-rich" id="TabsTitle-{{ section.id }}">{{ section.settings.title }}</div>
+        <div class="collection-tabs__title {{ section.settings.title_size }} heading-rich" id="TabsTitle-{{ section.id }}">{{ section.settings.title }}</div>
       {%- endif -%}
 
       {%- if section.blocks.size > 0 -%}
@@ -133,6 +133,30 @@
       "id": "title",
       "label": "t:labels.title",
       "default": "<h2>Shop by collection</h2>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-md"
     },
     {
       "type": "range",

@@ -25,7 +25,6 @@
 
 .site-footer__newsletter-title {
   max-width: 14ch;
-  font-size: var(--display-md);
   line-height: 0.95;
 }
 

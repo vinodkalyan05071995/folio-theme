@@ -8,7 +8,7 @@
         "newsletter": {
           "type": "newsletter",
           "settings": {
-            "title": "Subscribe to our emails",
+            "title": "<h2>Subscribe to our emails</h2>",
             "text": "<p>Be the first to know about new collections and exclusive offers.</p>"
           }
         },

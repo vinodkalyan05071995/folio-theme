@@ -3,7 +3,11 @@
     {%- for block in section.blocks -%}
       {%- case block.type -%}
         {%- when 'title' -%}
-          <h2 class="rich-text__title {{ block.settings.size }}" {{ block.shopify_attributes }}>{{ block.settings.title }}</h2>
+          {%- if block.settings.title != blank -%}
+            <div {{ block.shopify_attributes }}>
+              {% render 'heading', content: block.settings.title, size: block.settings.title_size, class: 'rich-text__title' %}
+            </div>
+          {%- endif -%}
         {%- when 'kicker' -%}
           <p class="kicker" {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
         {%- when 'text' -%}
@@ -134,16 +138,20 @@
       "name": "t:labels.title",
       "settings": [
         {
-          "type": "inline_richtext",
+          "type": "richtext",
           "id": "title",
           "label": "t:labels.title",
-          "default": "Talk about your brand"
+          "default": "<h2>Talk about your brand</h2>"
         },
         {
           "type": "select",
-          "id": "size",
-          "label": "t:sections.rich_text.size",
+          "id": "title_size",
+          "label": "t:labels.title_size",
           "options": [
+            {
+              "value": "display-sm",
+              "label": "t:options.small"
+            },
             {
               "value": "display-md",
               "label": "t:options.medium"
@@ -151,6 +159,10 @@
             {
               "value": "display-lg",
               "label": "t:options.large"
+            },
+            {
+              "value": "display-xl",
+              "label": "t:options.extra_large"
             }
           ],
           "default": "display-lg"

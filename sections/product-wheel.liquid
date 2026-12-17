@@ -30,7 +30,7 @@
   <div class="product-wheel section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
     <product-wheel class="product-wheel__inner page-width" role="region" aria-label="{{ region_label }}" {% if count >= loop_from %}endless{% endif %}>
       {%- if section.settings.title != blank -%}
-        {% render 'heading', content: section.settings.title, size: 'display-md', class: 'product-wheel__heading' %}
+        {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'product-wheel__heading' %}
       {%- endif -%}
 
       <div class="product-wheel__body">
@@ -184,6 +184,30 @@
       "type": "richtext",
       "id": "title",
       "label": "t:labels.title"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-md"
     },
     {
       "type": "collection",

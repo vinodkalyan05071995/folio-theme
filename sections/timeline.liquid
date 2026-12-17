@@ -13,7 +13,7 @@
         {%- if section.settings.title != blank or section.settings.text != blank -%}
           <div class="timeline__intro">
             {%- if section.settings.title != blank -%}
-              {% render 'heading', content: section.settings.title, size: 'display-md' %}
+              {% render 'heading', content: section.settings.title, size: section.settings.title_size %}
             {%- endif -%}
             {%- if section.settings.text != blank -%}
               <div class="lede text-muted">{{ section.settings.text }}</div>
@@ -84,7 +84,7 @@
               {%- if block.settings.title != blank or block.settings.text != blank -%}
                 <div class="timeline__text">
                   {%- if block.settings.title != blank -%}
-                    {% render 'heading', content: block.settings.title, size: 'display-sm' %}
+                    {% render 'heading', content: block.settings.title, size: block.settings.title_size %}
                   {%- endif -%}
                   {%- if block.settings.text != blank -%}
                     <div class="rte">{{ block.settings.text }}</div>
@@ -114,6 +114,30 @@
       "id": "title",
       "label": "t:labels.title",
       "default": "<h2>Our story</h2>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-md"
     },
     {
       "type": "richtext",
@@ -177,6 +201,30 @@
           "id": "title",
           "label": "t:labels.title",
           "default": "<h3>Milestone</h3>"
+        },
+        {
+          "type": "select",
+          "id": "title_size",
+          "label": "t:labels.title_size",
+          "options": [
+            {
+              "value": "display-sm",
+              "label": "t:options.small"
+            },
+            {
+              "value": "display-md",
+              "label": "t:options.medium"
+            },
+            {
+              "value": "display-lg",
+              "label": "t:options.large"
+            },
+            {
+              "value": "display-xl",
+              "label": "t:options.extra_large"
+            }
+          ],
+          "default": "display-sm"
         },
         {
           "type": "richtext",

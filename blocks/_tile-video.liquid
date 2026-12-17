@@ -32,7 +32,7 @@
   {%- endif -%}
   {%- if block.settings.title != blank -%}
     <div class="tile__body tile__body--overlay">
-      {% render 'heading', content: block.settings.title, size: 'display-sm', class: 'tile__title' %}
+      {% render 'heading', content: block.settings.title, size: block.settings.title_size, class: 'tile__title' %}
     </div>
   {%- endif -%}
 </div>
@@ -83,6 +83,30 @@
       "type": "richtext",
       "id": "title",
       "label": "t:labels.title"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-sm"
     },
     {
       "type": "header",

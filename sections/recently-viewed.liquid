@@ -11,7 +11,7 @@
     {%- if section.settings.title != blank -%}
       <div class="section-heading">
         <div class="section-heading__text">
-          {% render 'heading', content: section.settings.title %}
+          {% render 'heading', content: section.settings.title, size: section.settings.title_size %}
         </div>
       </div>
     {%- endif -%}
@@ -45,6 +45,30 @@
       "id": "title",
       "label": "t:labels.title",
       "default": "<h2>Recently viewed</h2>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-md"
     },
     {
       "type": "range",

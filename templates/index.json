@@ -16,7 +16,7 @@
           "type": "_slide",
           "settings": {
             "tag": "New season",
-            "title": "Lead with your strongest image",
+            "title": "<h1>Lead with your strongest image</h1>",
             "text": "<p>Use each slide for a collection, a launch or a story.</p>",
             "button_label": "Shop now",
             "button_link": "",
@@ -29,7 +29,7 @@
           "type": "_slide",
           "settings": {
             "tag": "",
-            "title": "Add a second slide",
+            "title": "<h2>Add a second slide</h2>",
             "text": "<p>Show a different collection or a seasonal offer.</p>",
             "button_label": "Explore",
             "button_link": "",
@@ -42,7 +42,7 @@
           "type": "_slide",
           "settings": {
             "tag": "",
-            "title": "Add a second slide",
+            "title": "<h2>Add a second slide</h2>",
             "text": "<p>Show a different collection or a seasonal offer.</p>",
             "button_label": "Explore",
             "button_link": "",
@@ -55,7 +55,7 @@
           "type": "_slide",
           "settings": {
             "tag": "",
-            "title": "Add a second slide",
+            "title": "<h2>Add a second slide</h2>",
             "text": "<p>Show a different collection or a seasonal offer.</p>",
             "button_label": "Explore",
             "button_link": "",
@@ -88,7 +88,7 @@
             "text_position": "overlay",
             "overlay": 35,
             "tag": "",
-            "title": "Make a bold first impression",
+            "title": "<h2>Make a bold first impression</h2>",
             "text": "<p>Pair your best image with a short line about the collection.</p>",
             "button_label": "Shop now",
             "button_link": "",
@@ -104,7 +104,7 @@
           "type": "_tile-text",
           "settings": {
             "tag": "New season",
-            "title": "Introduce what's new",
+            "title": "<h2>Introduce what's new</h2>",
             "text": "<p>Use this tile for a short announcement or the idea behind a drop.</p>",
             "button_label": "",
             "button_link": "",
@@ -146,7 +146,7 @@
     "featured_collection": {
       "type": "featured-collection",
       "settings": {
-        "title": "New arrivals",
+        "title": "<h2>New arrivals</h2>",
         "text": "",
         "collection": "all",
         "products_to_show": 8,
@@ -161,7 +161,7 @@
       "type": "before-after",
       "name": "t:sections.before_after.name",
       "settings": {
-        "title": "Before and after",
+        "title": "<h2>Before and after</h2>",
         "text": "<p>Drag the slider to compare two images, such as a product before and after use.</p>",
         "label_before": "Before",
         "label_after": "After",
@@ -178,7 +178,7 @@
         "after_end": "hide",
         "ended_message": "",
         "tag": "",
-        "title": "Seasonal sale ends soon",
+        "title": "<h2>Seasonal sale ends soon</h2>",
         "text": "",
         "button_label": "Shop the sale",
         "button_link": "",
@@ -194,7 +194,7 @@
         "show_secondary": true,
         "caption_2": "",
         "kicker": "",
-        "title": "Share the idea behind the collection",
+        "title": "<h2>Share the idea behind the collection</h2>",
         "text": "<p>Pair a detail shot with a wider image and tell the story behind it: the material, the maker or the place it came from.</p>",
         "drop_cap": true,
         "button_label": "Read more",
@@ -250,7 +250,7 @@
         "c4"
       ],
       "settings": {
-        "title": "In this issue",
+        "title": "<h2>In this issue</h2>",
         "show_count": true,
         "color_scheme": "scheme-1"
       }

@@ -15,7 +15,7 @@
   <{{ wrap_tag }} class="testimonials__inner page-width">
     {%- if section.settings.title != blank -%}
       <div class="section-heading">
-        {% render 'heading', content: section.settings.title, size: 'display-md', class: 'section-heading__text' %}
+        {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'section-heading__text' %}
       </div>
     {%- endif -%}
     <ul
@@ -232,6 +232,30 @@
       "id": "title",
       "label": "t:labels.title",
       "default": "<h2>What customers say</h2>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-md"
     },
     {
       "type": "select",
