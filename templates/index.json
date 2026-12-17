@@ -15,7 +15,7 @@
         "slide_t3MQCz": {
           "type": "_slide",
           "settings": {
-            "layout": "card",
+            "layout": "plain",
             "media_side": "left",
             "overlay_opacity": 60,
             "tag": "New season",
@@ -249,9 +249,11 @@
       "type": "spread",
       "settings": {
         "media_side": "start",
+        "image": "shopify://shop_images/fashion-editorial-look.png",
         "primary_ratio": "4 / 5",
         "caption": "",
         "show_secondary": true,
+        "image_2": "shopify://shop_images/fashion-lookbook-image_6c99cd03-444d-44d8-a4a0-f6f0b3f299ee.png",
         "caption_2": "",
         "kicker": "",
         "title": "Share the idea behind the collection",
@@ -364,40 +366,12 @@
             "button_label": "Shop now",
             "show_count": true
           }
-        },
-        "collection_x963Pz": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "label": "Finishing touches",
-            "title": "",
-            "background_name": "Bags",
-            "top_line": "Small things,",
-            "bottom_line": "big difference",
-            "button_label": "Shop now",
-            "show_count": true
-          }
-        },
-        "collection_pYzHdB": {
-          "type": "collection",
-          "settings": {
-            "collection": "",
-            "label": "For someone else",
-            "title": "",
-            "background_name": "Gifts",
-            "top_line": "Easy to give,",
-            "bottom_line": "hard to part with",
-            "button_label": "Shop now",
-            "show_count": true
-          }
         }
       },
       "block_order": [
         "collection_qEpfw4",
         "collection_qWrEAV",
-        "collection_VyULRR",
-        "collection_x963Pz",
-        "collection_pYzHdB"
+        "collection_VyULRR"
       ],
       "name": "t:sections.collection_list_card_stack.preset",
       "settings": {
