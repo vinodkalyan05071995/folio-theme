@@ -302,16 +302,13 @@
     animation: card-stack-swap var(--duration-medium) var(--ease-out);
   }
   /* ---------- Progress ---------- */
+  /* Sits behind the cards, so it never covers a card's button as the card slides in. */
   .js .card-stack__progress {
     position: absolute;
     left: 50%;
     bottom: 0.75rem;
-    z-index: 30;
     width: max-content;
     padding: 0.375rem 0.875rem;
-    border-radius: 999px;
-    /* Cards slide past underneath on their way in. */
-    background: var(--color-background);
     transform: translateX(-50%);
     display: flex;
     align-items: center;
