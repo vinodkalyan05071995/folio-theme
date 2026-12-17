@@ -201,6 +201,9 @@
     "featured_collection": {
       "view_all": "View all {{ title }}"
     },
+    "collection_list_card_stack": {
+      "scroll": "Scroll"
+    },
     "contents": {
       "placeholder_title": "Collection title",
       "count": {

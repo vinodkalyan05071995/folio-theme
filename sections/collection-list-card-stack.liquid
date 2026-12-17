@@ -1,0 +1,511 @@
+{% render 'vite-tag' with '@styles/sections/section-collection-list-card-stack.scss' %}
+{% render 'vite-tag' with 'collection-list-card-stack.js' %}
+
+{%- liquid
+  assign count = section.blocks.size
+  assign text_mode = section.settings.text_mode
+
+  assign has_intro = false
+  if section.settings.subheading != blank or section.settings.title != blank or section.settings.text != blank or section.settings.button_label != blank
+    assign has_intro = true
+  endif
+
+  assign layout = section.settings.layout
+  if has_intro == false or count == 0
+    assign layout = 'top'
+  endif
+
+  assign card_heading = 'h3'
+  if section.settings.title == blank
+    assign card_heading = 'h2'
+  endif
+
+  case section.settings.card_ratio
+    when 'landscape'
+      assign sizes = '(min-width: 907px) 780px, (min-width: 750px) 86vw, 92vw'
+    when 'square'
+      assign sizes = '(min-width: 750px) 480px, 80vw'
+    else
+      assign sizes = '(min-width: 750px) 400px, 72vw'
+  endcase
+-%}
+
+<div
+  class="card-stack-section section color-{{ section.settings.color_scheme }}"
+  style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px; --count: {{ count | at_least: 1 }}; --scrim: {{ section.settings.overlay_strength }}%;"
+>
+  <card-stack class="card-stack card-stack--{{ layout }} card-stack--{{ section.settings.card_ratio }}">
+    {%- if has_intro -%}
+      <div class="card-stack__intro page-width">
+        <div class="card-stack__intro-inner">
+          {%- if section.settings.subheading != blank -%}
+            <p class="kicker">{{ section.settings.subheading }}</p>
+          {%- endif -%}
+          {%- if section.settings.title != blank -%}
+            <h2 class="card-stack__title">{{ section.settings.title }}</h2>
+          {%- endif -%}
+          {%- if section.settings.text != blank -%}
+            <div class="card-stack__text rte">{{ section.settings.text }}</div>
+          {%- endif -%}
+          {%- if section.settings.button_label != blank -%}
+            <a
+              class="button card-stack__cta"
+              {% if section.settings.button_link != blank %}
+                href="{{ section.settings.button_link }}"
+              {% else %}
+                role="link" aria-disabled="true"
+              {% endif %}
+            >
+              {{- section.settings.button_label -}}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if count > 0 -%}
+      <div class="card-stack__track" stack-track>
+        <div class="card-stack__panel" stack-panel>
+          {%- if section.settings.show_background_text -%}
+            <div class="card-stack__sentence" aria-hidden="true">
+              <p class="card-stack__line card-stack__line--top" {% if text_mode == 'name' %}name-line{% endif %} {% if section.settings.drift %}drift-line="-1"{% endif %}>
+                {%- case text_mode -%}
+                  {%- when 'per_card' -%}
+                    {%- for block in section.blocks -%}
+                      <span class="card-stack__swap" swap-item="{{ forloop.index0 }}" {% if forloop.first %}active{% endif %}>{{ block.settings.top_line }}</span>
+                    {%- endfor -%}
+                  {%- when 'fixed' -%}
+                    <span>{{ section.settings.fixed_top }}</span>
+                  {%- else -%}
+                    {%- if section.settings.sentence_start != blank -%}
+                      <span>{{ section.settings.sentence_start }}</span>
+                    {%- endif -%}
+                    {%- for block in section.blocks -%}
+                      {%- liquid
+                        assign name = block.settings.background_name
+                        if name == blank
+                          assign name = block.settings.title | default: block.settings.collection.title
+                        endif
+                      -%}
+                      <span class="card-stack__swap card-stack__name" swap-item="{{ forloop.index0 }}" {% if forloop.first %}active{% endif %}>{{ name }}</span>
+                    {%- endfor -%}
+                {%- endcase -%}
+              </p>
+              <p class="card-stack__line card-stack__line--bottom" {% if section.settings.drift %}drift-line="1"{% endif %}>
+                {%- case text_mode -%}
+                  {%- when 'per_card' -%}
+                    {%- for block in section.blocks -%}
+                      <span class="card-stack__swap" swap-item="{{ forloop.index0 }}" {% if forloop.first %}active{% endif %}>{{ block.settings.bottom_line }}</span>
+                    {%- endfor -%}
+                  {%- when 'fixed' -%}
+                    <span>{{ section.settings.fixed_bottom }}</span>
+                  {%- else -%}
+                    <span>{{ section.settings.sentence_end }}</span>
+                {%- endcase -%}
+              </p>
+            </div>
+          {%- endif -%}
+
+          <div class="card-stack__frame page-width">
+            <ul class="card-stack__stage" role="list">
+              {%- for block in section.blocks -%}
+                {%- liquid
+                  assign collection = block.settings.collection
+                  assign image = block.settings.image | default: collection.featured_image
+                  assign art = forloop.index0 | modulo: 4 | plus: 1
+                  assign placeholder = 'collection-apparel-' | append: art
+                  assign eager = false
+                  if section.index == 1 and forloop.first
+                    assign eager = true
+                  endif
+                  assign title = block.settings.title | default: collection.title
+                  if title == blank
+                    assign title = block.settings.background_name
+                  endif
+                -%}
+                <li class="card-stack__item" style="z-index: {{ forloop.index }};" stack-card {{ block.shopify_attributes }}>
+                  <a
+                    class="card-stack__card media"
+                    {% if collection != blank %}
+                      href="{{ collection.url }}"
+                    {% else %}
+                      role="link" aria-disabled="true"
+                    {% endif %}
+                  >
+                    {% render 'image', image: image, sizes: sizes, eager: eager, widths: '300, 450, 600, 900, 1200, 1600', alt: '', placeholder: placeholder %}
+                    {%- if block.settings.show_count and collection != blank -%}
+                      <span class="card-stack__count tag">{{ 'sections.contents.count' | t: count: collection.products_count }}</span>
+                    {%- endif -%}
+                    <div class="card-stack__overlay">
+                      {%- if block.settings.label != blank -%}
+                        <p class="card-stack__label">{{ block.settings.label }}</p>
+                      {%- endif -%}
+                      {%- if block.settings.show_count and collection != blank -%}
+                        <p class="card-stack__label card-stack__label--count">{{ 'sections.contents.count' | t: count: collection.products_count }}</p>
+                      {%- endif -%}
+                      <{{ card_heading }} class="card-stack__name-title">
+                        {%- if title != blank -%}
+                          {{ title }}
+                        {%- else -%}
+                          {{ 'sections.contents.placeholder_title' | t }}
+                        {%- endif -%}
+                      </{{ card_heading }}>
+                      {%- if block.settings.button_label != blank -%}
+                        <span class="button card-stack__button">{{ block.settings.button_label }}</span>
+                      {%- endif -%}
+                    </div>
+                  </a>
+                </li>
+              {%- endfor -%}
+            </ul>
+          </div>
+
+          {%- if section.settings.show_progress and count > 1 -%}
+            {%- assign total = count | prepend: '0' -%}
+            <div class="card-stack__progress" aria-hidden="true">
+              <span class="card-stack__counter" dir="ltr"><span stack-current>01</span> / {{ total }}</span>
+              <span class="card-stack__bars">
+                {%- for block in section.blocks -%}
+                  <span class="card-stack__bar" stack-bar {% if forloop.first %}front reached{% endif %}></span>
+                {%- endfor -%}
+              </span>
+              <span class="card-stack__hint">{{ 'sections.collection_list_card_stack.scroll' | t }}</span>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </card-stack>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.collection_list_card_stack.name",
+  "tag": "section",
+  "max_blocks": 6,
+  "settings": [
+    {
+      "type": "header",
+      "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.kicker",
+      "info": "t:labels.kicker_info",
+      "default": "Shop by collection"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "t:labels.title",
+      "default": "Everything you need, all in one place"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "<p>From everyday staples to the pieces you keep for years, each collection is picked to work together.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_name",
+      "default": "View all collections"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link",
+      "default": "/collections"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.collection_list_card_stack.header_layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.collection_list_card_stack.layout",
+      "info": "t:sections.collection_list_card_stack.layout_info",
+      "options": [
+        {
+          "value": "top",
+          "label": "t:sections.collection_list_card_stack.layout_top"
+        },
+        {
+          "value": "split",
+          "label": "t:sections.collection_list_card_stack.layout_split"
+        }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "select",
+      "id": "card_ratio",
+      "label": "t:sections.collection_list_card_stack.card_ratio",
+      "options": [
+        {
+          "value": "portrait",
+          "label": "t:options.portrait"
+        },
+        {
+          "value": "square",
+          "label": "t:options.square"
+        },
+        {
+          "value": "landscape",
+          "label": "t:sections.collection_list_card_stack.landscape"
+        }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.collection_list_card_stack.header_background_text"
+    },
+    {
+      "type": "select",
+      "id": "text_mode",
+      "label": "t:sections.collection_list_card_stack.text_mode",
+      "options": [
+        {
+          "value": "name",
+          "label": "t:sections.collection_list_card_stack.text_mode_name"
+        },
+        {
+          "value": "per_card",
+          "label": "t:sections.collection_list_card_stack.text_mode_per_card"
+        },
+        {
+          "value": "fixed",
+          "label": "t:sections.collection_list_card_stack.text_mode_fixed"
+        }
+      ],
+      "default": "name"
+    },
+    {
+      "type": "text",
+      "id": "sentence_start",
+      "label": "t:sections.collection_list_card_stack.sentence_start",
+      "default": "The best in",
+      "visible_if": "{{ section.settings.text_mode == 'name' }}"
+    },
+    {
+      "type": "text",
+      "id": "sentence_end",
+      "label": "t:sections.collection_list_card_stack.sentence_end",
+      "default": "for every day",
+      "visible_if": "{{ section.settings.text_mode == 'name' }}"
+    },
+    {
+      "type": "text",
+      "id": "fixed_top",
+      "label": "t:sections.collection_list_card_stack.fixed_top",
+      "default": "Made for",
+      "visible_if": "{{ section.settings.text_mode == 'fixed' }}"
+    },
+    {
+      "type": "text",
+      "id": "fixed_bottom",
+      "label": "t:sections.collection_list_card_stack.fixed_bottom",
+      "default": "the long run",
+      "visible_if": "{{ section.settings.text_mode == 'fixed' }}"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_background_text",
+      "label": "t:sections.collection_list_card_stack.show_background_text",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "drift",
+      "label": "t:sections.collection_list_card_stack.drift",
+      "info": "t:sections.collection_list_card_stack.drift_info",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.collection_list_card_stack.header_progress"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_progress",
+      "label": "t:sections.collection_list_card_stack.show_progress",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_colors"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "overlay_strength",
+      "label": "t:sections.collection_list_card_stack.overlay_strength",
+      "info": "t:sections.collection_list_card_stack.overlay_strength_info",
+      "min": 0,
+      "max": 90,
+      "step": 1,
+      "unit": "%",
+      "default": 72
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "collection",
+      "name": "t:labels.collection",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:labels.collection"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:labels.image",
+          "info": "t:sections.contents.image_info"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:sections.collection_list_card_stack.card_label"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:labels.title",
+          "info": "t:sections.collection_list_card_stack.title_info"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.collection_list_card_stack.header_background_text"
+        },
+        {
+          "type": "text",
+          "id": "background_name",
+          "label": "t:sections.collection_list_card_stack.background_name",
+          "info": "t:sections.collection_list_card_stack.background_name_info"
+        },
+        {
+          "type": "text",
+          "id": "top_line",
+          "label": "t:sections.collection_list_card_stack.top_line",
+          "info": "t:sections.collection_list_card_stack.per_card_info"
+        },
+        {
+          "type": "text",
+          "id": "bottom_line",
+          "label": "t:sections.collection_list_card_stack.bottom_line",
+          "info": "t:sections.collection_list_card_stack.per_card_info"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.collection_list_card_stack.header_details"
+        },
+        {
+          "type": "text",
+          "id": "button_label",
+          "label": "t:labels.button_name",
+          "default": "Shop now"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_count",
+          "label": "t:sections.contents.show_count",
+          "default": true
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.collection_list_card_stack.preset",
+      "blocks": [
+        {
+          "type": "collection",
+          "settings": {
+            "label": "Everyday wear",
+            "background_name": "Basics",
+            "top_line": "Dressed for",
+            "bottom_line": "any occasion"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "label": "Daily rituals",
+            "background_name": "Beauty",
+            "top_line": "Good skin",
+            "bottom_line": "starts here"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "label": "Rooms to live in",
+            "background_name": "Home",
+            "top_line": "Rooms with",
+            "bottom_line": "a point of view"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "label": "Finishing touches",
+            "background_name": "Bags",
+            "top_line": "Small things,",
+            "bottom_line": "big difference"
+          }
+        },
+        {
+          "type": "collection",
+          "settings": {
+            "label": "For someone else",
+            "background_name": "Gifts",
+            "top_line": "Easy to give,",
+            "bottom_line": "hard to part with"
+          }
+        }
+      ]
+    }
+  ],
+  "disabled_on": {
+    "groups": [
+      "header",
+      "footer"
+    ]
+  }
+}
+{% endschema %}

@@ -32,6 +32,12 @@
       "frontend/entrypoints/theme.js"
     ]
   },
+  "frontend/entrypoints/collection-list-card-stack.js": {
+    "file": "collection-list-card-stack.js",
+    "name": "collection-list-card-stack",
+    "src": "frontend/entrypoints/collection-list-card-stack.js",
+    "isEntry": true
+  },
   "frontend/entrypoints/collection-tabs.js": {
     "file": "collection-tabs.js",
     "name": "collection-tabs",
@@ -298,6 +304,15 @@
       "section-collage.css"
     ],
     "src": "frontend/styles/sections/section-collage.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-collection-list-card-stack.scss": {
+    "file": "section-collection-list-card-stack.css",
+    "name": "section-collection-list-card-stack",
+    "names": [
+      "section-collection-list-card-stack.css"
+    ],
+    "src": "frontend/styles/sections/section-collection-list-card-stack.scss",
     "isEntry": true
   },
   "frontend/styles/sections/section-collection-tabs.scss": {

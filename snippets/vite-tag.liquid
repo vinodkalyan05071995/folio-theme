@@ -14,6 +14,8 @@
   <script src="{{ 'before-after.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/entrypoints/cart.js" or path == "cart.js" %}
   <script src="{{ 'cart.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
+{% elsif path == "/frontend/entrypoints/collection-list-card-stack.js" or path == "collection-list-card-stack.js" %}
+  <script src="{{ 'collection-list-card-stack.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/entrypoints/collection-tabs.js" or path == "collection-tabs.js" %}
   <script src="{{ 'collection-tabs.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/entrypoints/contents-list.js" or path == "contents-list.js" %}
@@ -80,6 +82,8 @@
   {{ 'section-bento.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-collage.scss" or path == "../styles/sections/section-collage.scss" %}
   {{ 'section-collage.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
+{% elsif path == "/frontend/styles/sections/section-collection-list-card-stack.scss" or path == "../styles/sections/section-collection-list-card-stack.scss" %}
+  {{ 'section-collection-list-card-stack.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-collection-tabs.scss" or path == "../styles/sections/section-collection-tabs.scss" %}
   {{ 'section-collection-tabs.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-collection.scss" or path == "../styles/sections/section-collection.scss" %}
