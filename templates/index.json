@@ -15,12 +15,23 @@
         "slide_t3MQCz": {
           "type": "_slide",
           "settings": {
+            "layout": "card",
+            "media_side": "left",
+            "overlay_opacity": 60,
             "tag": "New season",
             "title": "Lead with your strongest image",
+            "title_size": "display-md",
             "text": "<p>Use each slide for a collection, a launch or a story.</p>",
             "button_label": "Shop now",
             "button_link": "",
+            "button_label_2": "",
+            "button_link_2": "",
+            "slide_link": "",
             "text_position": "bottom-start",
+            "text_alignment": "left",
+            "content_width": 480,
+            "text_position_mobile": "bottom",
+            "text_alignment_mobile": "left",
             "color_scheme": "scheme-2"
           },
           "blocks": {}
@@ -28,12 +39,23 @@
         "slide_TejgnH": {
           "type": "_slide",
           "settings": {
+            "layout": "card",
+            "media_side": "left",
+            "overlay_opacity": 60,
             "tag": "",
             "title": "Add a second slide",
+            "title_size": "display-md",
             "text": "<p>Show a different collection or a seasonal offer.</p>",
             "button_label": "Explore",
             "button_link": "",
+            "button_label_2": "",
+            "button_link_2": "",
+            "slide_link": "",
             "text_position": "bottom-end",
+            "text_alignment": "left",
+            "content_width": 480,
+            "text_position_mobile": "bottom",
+            "text_alignment_mobile": "left",
             "color_scheme": "scheme-5"
           },
           "blocks": {}
@@ -41,12 +63,23 @@
         "slide_iQFUKy": {
           "type": "_slide",
           "settings": {
+            "layout": "card",
+            "media_side": "left",
+            "overlay_opacity": 60,
             "tag": "",
             "title": "Add a second slide",
+            "title_size": "display-md",
             "text": "<p>Show a different collection or a seasonal offer.</p>",
             "button_label": "Explore",
             "button_link": "",
+            "button_label_2": "",
+            "button_link_2": "",
+            "slide_link": "",
             "text_position": "bottom-end",
+            "text_alignment": "left",
+            "content_width": 480,
+            "text_position_mobile": "bottom",
+            "text_alignment_mobile": "left",
             "color_scheme": "scheme-5"
           },
           "blocks": {}
@@ -54,12 +87,23 @@
         "slide_WeAcit": {
           "type": "_slide",
           "settings": {
+            "layout": "card",
+            "media_side": "left",
+            "overlay_opacity": 60,
             "tag": "",
             "title": "Add a second slide",
+            "title_size": "display-md",
             "text": "<p>Show a different collection or a seasonal offer.</p>",
             "button_label": "Explore",
             "button_link": "",
+            "button_label_2": "",
+            "button_link_2": "",
+            "slide_link": "",
             "text_position": "bottom-end",
+            "text_alignment": "left",
+            "content_width": 480,
+            "text_position_mobile": "bottom",
+            "text_alignment_mobile": "left",
             "color_scheme": "scheme-5"
           },
           "blocks": {}
@@ -73,10 +117,17 @@
       ],
       "name": "t:sections.slideshow.name",
       "settings": {
+        "width": "wide",
         "height": "large",
+        "height_mobile": "large",
+        "navigation": "both",
+        "transition": "slide",
         "autoplay": false,
         "speed": 6,
-        "label": ""
+        "label": "",
+        "color_scheme": "",
+        "padding_top": 96,
+        "padding_bottom": 96
       }
     },
     "bento_hero": {
@@ -140,7 +191,9 @@
         "title": "",
         "row_height": 220,
         "gap": 12,
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
       }
     },
     "featured_collection": {
@@ -151,10 +204,13 @@
         "collection": "all",
         "products_to_show": 8,
         "show_view_all": true,
+        "layout": "grid",
         "columns_desktop": 4,
         "columns_mobile": "2",
         "feature_every": 0,
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
       }
     },
     "before_after_qBRYW3": {
@@ -167,7 +223,9 @@
         "label_after": "After",
         "start": 50,
         "ratio": "4 / 3",
-        "color_scheme": ""
+        "color_scheme": "",
+        "padding_top": 96,
+        "padding_bottom": 96
       }
     },
     "countdown_89eRh7": {
@@ -182,7 +240,9 @@
         "text": "",
         "button_label": "Shop the sale",
         "button_link": "",
-        "color_scheme": ""
+        "color_scheme": "",
+        "padding_top": 96,
+        "padding_bottom": 96
       }
     },
     "spread": {
@@ -199,7 +259,9 @@
         "drop_cap": true,
         "button_label": "Read more",
         "button_link": "",
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
       }
     },
     "pull_quote": {
@@ -208,7 +270,9 @@
         "quote": "Use a pull quote to highlight a review, a press mention or a line from your founder.",
         "attribution": "Name, publication or role",
         "alignment": "left",
-        "color_scheme": "scheme-2"
+        "color_scheme": "scheme-2",
+        "padding_top": 96,
+        "padding_bottom": 96
       }
     },
     "contents": {
@@ -252,7 +316,110 @@
       "settings": {
         "title": "In this issue",
         "show_count": true,
-        "color_scheme": "scheme-1"
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
+    "collection_list_card_stack_3prGQk": {
+      "type": "collection-list-card-stack",
+      "blocks": {
+        "collection_qEpfw4": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/golden-retriever-in-a-sunlit-park.png",
+            "label": "Everyday wear",
+            "title": "",
+            "background_name": "Basics",
+            "top_line": "Dressed for",
+            "bottom_line": "any occasion",
+            "button_label": "Shop now",
+            "show_count": true
+          }
+        },
+        "collection_qWrEAV": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "image": "shopify://shop_images/theme_cover_image.jpg",
+            "label": "Daily rituals",
+            "title": "",
+            "background_name": "Beauty",
+            "top_line": "Good skin",
+            "bottom_line": "starts here",
+            "button_label": "Shop now",
+            "show_count": true
+          }
+        },
+        "collection_VyULRR": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "label": "Rooms to live in",
+            "title": "",
+            "background_name": "Home",
+            "top_line": "Rooms with",
+            "bottom_line": "a point of view",
+            "button_label": "Shop now",
+            "show_count": true
+          }
+        },
+        "collection_x963Pz": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "label": "Finishing touches",
+            "title": "",
+            "background_name": "Bags",
+            "top_line": "Small things,",
+            "bottom_line": "big difference",
+            "button_label": "Shop now",
+            "show_count": true
+          }
+        },
+        "collection_pYzHdB": {
+          "type": "collection",
+          "settings": {
+            "collection": "",
+            "label": "For someone else",
+            "title": "",
+            "background_name": "Gifts",
+            "top_line": "Easy to give,",
+            "bottom_line": "hard to part with",
+            "button_label": "Shop now",
+            "show_count": true
+          }
+        }
+      },
+      "block_order": [
+        "collection_qEpfw4",
+        "collection_qWrEAV",
+        "collection_VyULRR",
+        "collection_x963Pz",
+        "collection_pYzHdB"
+      ],
+      "name": "t:sections.collection_list_card_stack.preset",
+      "settings": {
+        "subheading": "Shop by collection",
+        "title": "Everything you need, all in one place",
+        "text": "<p>From everyday staples to the pieces you keep for years, each collection is picked to work together.</p>",
+        "button_label": "View all collections",
+        "button_link": "shopify://collections",
+        "layout": "top",
+        "card_ratio": "landscape",
+        "text_mode": "name",
+        "sentence_start": "The best in",
+        "sentence_end": "for every day",
+        "fixed_top": "Made for",
+        "fixed_bottom": "the long run",
+        "show_background_text": true,
+        "drift": true,
+        "show_progress": true,
+        "color_scheme": "",
+        "overlay_strength": 72,
+        "padding_top": 96,
+        "padding_bottom": 96
       }
     }
   },
@@ -264,6 +431,7 @@
     "countdown_89eRh7",
     "spread",
     "pull_quote",
-    "contents"
+    "contents",
+    "collection_list_card_stack_3prGQk"
   ]
 }
