@@ -1,0 +1,28 @@
+.contact__inner {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.contact__form {
+  display: grid;
+  gap: var(--space-5);
+  max-width: 44rem;
+}
+
+.contact__row {
+  display: grid;
+  gap: var(--space-5);
+}
+
+@media (width >= 750px) {
+  .contact__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (width >= 1100px) {
+  .contact__inner {
+    grid-template-columns: 5fr 7fr;
+    gap: var(--gutter);
+  }
+}

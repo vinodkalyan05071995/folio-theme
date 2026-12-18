@@ -1,0 +1,28 @@
+.newsletter__inner {
+  display: grid;
+  gap: var(--space-6);
+  align-items: end;
+}
+
+.newsletter__title {
+  max-width: 14ch;
+}
+
+.newsletter__field {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.newsletter__input {
+  flex: 1 1 16rem;
+  border-radius: var(--button-radius);
+  padding-inline: var(--space-5);
+}
+
+@media (width >= 1100px) {
+  .newsletter__inner {
+    grid-template-columns: 7fr 5fr;
+    gap: var(--gutter);
+  }
+}

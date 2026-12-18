@@ -1,0 +1,19 @@
+.not-found__inner {
+  --stack-gap: var(--space-5);
+  max-width: calc(46rem + var(--page-margin) * 2);
+}
+
+.not-found__code {
+  font-size: var(--display-xl);
+  color: var(--color-accent);
+}
+
+.not-found__form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.not-found__form .input {
+  flex: 1 1 16rem;
+}

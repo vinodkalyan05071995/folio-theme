@@ -1,3 +1,5 @@
+{% render 'vite-tag' with '@styles/sections/section-logo-list.scss' %}
+
 <div class="logo-list logo-list--{{ section.settings.layout }}{% if section.settings.grayscale %} logo-list--mono{% endif %} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px; --logo-list-height: {{ section.settings.logo_height }}px;">
   <div class="page-width">
     {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
@@ -25,62 +27,6 @@
   </div>
 </div>
 
-{% stylesheet %}
-  /* A real section heading, not a muted label over the logos. */
-  .logo-list__title {
-    max-width: 20ch;
-    margin-block-end: var(--space-6);
-  }
-
-  .logo-list__list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
-    gap: var(--space-3);
-  }
-
-  .logo-list__item {
-    display: grid;
-    place-items: center;
-    min-height: calc(var(--logo-list-height) + 3rem);
-    padding: var(--space-4);
-  }
-
-  .logo-list--tiles .logo-list__item {
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-  }
-
-  .logo-list__link {
-    display: grid;
-    place-items: center;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-  }
-
-  .logo-list__image,
-  .logo-list__placeholder {
-    width: auto;
-    max-width: 100%;
-    height: var(--logo-list-height);
-    object-fit: contain;
-  }
-
-  .logo-list__placeholder {
-    fill: var(--color-foreground-muted);
-  }
-
-  .logo-list--mono .logo-list__image {
-    filter: grayscale(1);
-    opacity: 0.8;
-    transition: filter var(--duration-medium), opacity var(--duration-medium);
-  }
-
-  .logo-list--mono .logo-list__item:hover .logo-list__image,
-  .logo-list--mono .logo-list__item:focus-within .logo-list__image {
-    filter: none;
-    opacity: 1;
-  }
-{% endstylesheet %}
 
 {% schema %}
 {

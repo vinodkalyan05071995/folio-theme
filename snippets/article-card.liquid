@@ -14,6 +14,8 @@
   {% render 'article-card', article: article, lead: true %}
 {% enddoc %}
 
+{% render 'vite-tag' with '@styles/components/component-article-card.scss' %}
+
 {%- liquid
   assign heading_tag = heading_tag | default: 'h2'
   if sizes == blank
@@ -57,90 +59,3 @@
   </div>
 </article>
 
-{% stylesheet %}
-  .article-card {
-    position: relative;
-    display: grid;
-    gap: var(--space-4);
-    align-content: start;
-    min-width: 0;
-  }
-
-  .article-card__media {
-    --ratio: 4 / 3;
-  }
-
-  .article-card__media img {
-    transition: transform var(--duration-long) var(--ease-out);
-  }
-
-  @media (hover: hover) {
-    .article-card:hover .article-card__media img {
-      transform: scale(1.04);
-    }
-  }
-
-  .article-card__text {
-    display: grid;
-    gap: var(--space-3);
-    min-width: 0;
-  }
-
-  .article-card__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-2) var(--space-3);
-    font-size: var(--text-sm);
-  }
-
-  .article-card__title {
-    font-size: var(--display-sm);
-    overflow-wrap: anywhere;
-  }
-
-  .article-card__link {
-    text-decoration: none;
-  }
-
-  .article-card__link::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-  }
-
-  .article-card__link:focus-visible {
-    outline: none;
-  }
-
-  .article-card:has(.article-card__link:focus-visible) {
-    outline: 2px solid var(--color-foreground);
-    outline-offset: 4px;
-    border-radius: var(--radius-md);
-  }
-
-  .article-card__link:hover {
-    color: var(--color-accent);
-  }
-
-  .article-card__excerpt {
-    color: var(--color-foreground-muted);
-    max-width: 44ch;
-  }
-
-  @media (min-width: 1100px) {
-    .article-card--lead {
-      grid-template-columns: 7fr 5fr;
-      gap: var(--gutter);
-      align-items: end;
-    }
-
-    .article-card--lead .article-card__media {
-      --ratio: 3 / 2;
-    }
-
-    .article-card--lead .article-card__title {
-      font-size: var(--display-lg);
-    }
-  }
-{% endstylesheet %}

@@ -234,6 +234,24 @@
     "src": "frontend/entrypoints/theme.js",
     "isEntry": true
   },
+  "frontend/styles/components/component-article-card.scss": {
+    "file": "component-article-card.css",
+    "name": "component-article-card",
+    "names": [
+      "component-article-card.css"
+    ],
+    "src": "frontend/styles/components/component-article-card.scss",
+    "isEntry": true
+  },
+  "frontend/styles/components/component-breadcrumbs.scss": {
+    "file": "component-breadcrumbs.css",
+    "name": "component-breadcrumbs",
+    "names": [
+      "component-breadcrumbs.css"
+    ],
+    "src": "frontend/styles/components/component-breadcrumbs.scss",
+    "isEntry": true
+  },
   "frontend/styles/components/component-cart.scss": {
     "file": "component-cart.css",
     "name": "component-cart",
@@ -279,6 +297,15 @@
     "src": "frontend/styles/components/component-search.scss",
     "isEntry": true
   },
+  "frontend/styles/sections/section-404.scss": {
+    "file": "section-404.css",
+    "name": "section-404",
+    "names": [
+      "section-404.css"
+    ],
+    "src": "frontend/styles/sections/section-404.scss",
+    "isEntry": true
+  },
   "frontend/styles/sections/section-announcement-bar.scss": {
     "file": "section-announcement-bar.css",
     "name": "section-announcement-bar",
@@ -286,6 +313,15 @@
       "section-announcement-bar.css"
     ],
     "src": "frontend/styles/sections/section-announcement-bar.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-article.scss": {
+    "file": "section-article.css",
+    "name": "section-article",
+    "names": [
+      "section-article.css"
+    ],
+    "src": "frontend/styles/sections/section-article.scss",
     "isEntry": true
   },
   "frontend/styles/sections/section-before-after.scss": {
@@ -304,6 +340,15 @@
       "section-bento.css"
     ],
     "src": "frontend/styles/sections/section-bento.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-blog.scss": {
+    "file": "section-blog.css",
+    "name": "section-blog",
+    "names": [
+      "section-blog.css"
+    ],
+    "src": "frontend/styles/sections/section-blog.scss",
     "isEntry": true
   },
   "frontend/styles/sections/section-collage.scss": {
@@ -351,6 +396,33 @@
     "src": "frontend/styles/sections/section-comparison-table.scss",
     "isEntry": true
   },
+  "frontend/styles/sections/section-contact-form.scss": {
+    "file": "section-contact-form.css",
+    "name": "section-contact-form",
+    "names": [
+      "section-contact-form.css"
+    ],
+    "src": "frontend/styles/sections/section-contact-form.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-contents.scss": {
+    "file": "section-contents.css",
+    "name": "section-contents",
+    "names": [
+      "section-contents.css"
+    ],
+    "src": "frontend/styles/sections/section-contents.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-countdown.scss": {
+    "file": "section-countdown.css",
+    "name": "section-countdown",
+    "names": [
+      "section-countdown.css"
+    ],
+    "src": "frontend/styles/sections/section-countdown.scss",
+    "isEntry": true
+  },
   "frontend/styles/sections/section-cover.scss": {
     "file": "section-cover.css",
     "name": "section-cover",
@@ -358,6 +430,33 @@
       "section-cover.css"
     ],
     "src": "frontend/styles/sections/section-cover.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-faq.scss": {
+    "file": "section-faq.css",
+    "name": "section-faq",
+    "names": [
+      "section-faq.css"
+    ],
+    "src": "frontend/styles/sections/section-faq.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-featured-blog.scss": {
+    "file": "section-featured-blog.css",
+    "name": "section-featured-blog",
+    "names": [
+      "section-featured-blog.css"
+    ],
+    "src": "frontend/styles/sections/section-featured-blog.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-featured-collection.scss": {
+    "file": "section-featured-collection.css",
+    "name": "section-featured-collection",
+    "names": [
+      "section-featured-collection.css"
+    ],
+    "src": "frontend/styles/sections/section-featured-collection.scss",
     "isEntry": true
   },
   "frontend/styles/sections/section-footer.scss": {
@@ -387,6 +486,15 @@
     "src": "frontend/styles/sections/section-header.scss",
     "isEntry": true
   },
+  "frontend/styles/sections/section-icon-with-text.scss": {
+    "file": "section-icon-with-text.css",
+    "name": "section-icon-with-text",
+    "names": [
+      "section-icon-with-text.css"
+    ],
+    "src": "frontend/styles/sections/section-icon-with-text.scss",
+    "isEntry": true
+  },
   "frontend/styles/sections/section-image-banner.scss": {
     "file": "section-image-banner.css",
     "name": "section-image-banner",
@@ -396,6 +504,15 @@
     "src": "frontend/styles/sections/section-image-banner.scss",
     "isEntry": true
   },
+  "frontend/styles/sections/section-image-with-products.scss": {
+    "file": "section-image-with-products.css",
+    "name": "section-image-with-products",
+    "names": [
+      "section-image-with-products.css"
+    ],
+    "src": "frontend/styles/sections/section-image-with-products.scss",
+    "isEntry": true
+  },
   "frontend/styles/sections/section-list-collections.scss": {
     "file": "section-list-collections.css",
     "name": "section-list-collections",
@@ -403,6 +520,15 @@
       "section-list-collections.css"
     ],
     "src": "frontend/styles/sections/section-list-collections.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-logo-list.scss": {
+    "file": "section-logo-list.css",
+    "name": "section-logo-list",
+    "names": [
+      "section-logo-list.css"
+    ],
+    "src": "frontend/styles/sections/section-logo-list.scss",
     "isEntry": true
   },
   "frontend/styles/sections/section-marquee.scss": {
@@ -423,6 +549,42 @@
     "src": "frontend/styles/sections/section-multicolumn-card-carousel.scss",
     "isEntry": true
   },
+  "frontend/styles/sections/section-multicolumn.scss": {
+    "file": "section-multicolumn.css",
+    "name": "section-multicolumn",
+    "names": [
+      "section-multicolumn.css"
+    ],
+    "src": "frontend/styles/sections/section-multicolumn.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-newsletter.scss": {
+    "file": "section-newsletter.css",
+    "name": "section-newsletter",
+    "names": [
+      "section-newsletter.css"
+    ],
+    "src": "frontend/styles/sections/section-newsletter.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-page.scss": {
+    "file": "section-page.css",
+    "name": "section-page",
+    "names": [
+      "section-page.css"
+    ],
+    "src": "frontend/styles/sections/section-page.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-password.scss": {
+    "file": "section-password.css",
+    "name": "section-password",
+    "names": [
+      "section-password.css"
+    ],
+    "src": "frontend/styles/sections/section-password.scss",
+    "isEntry": true
+  },
   "frontend/styles/sections/section-product-wheel.scss": {
     "file": "section-product-wheel.css",
     "name": "section-product-wheel",
@@ -439,6 +601,15 @@
       "section-product.css"
     ],
     "src": "frontend/styles/sections/section-product.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-pull-quote.scss": {
+    "file": "section-pull-quote.css",
+    "name": "section-pull-quote",
+    "names": [
+      "section-pull-quote.css"
+    ],
+    "src": "frontend/styles/sections/section-pull-quote.scss",
     "isEntry": true
   },
   "frontend/styles/sections/section-rich-text.scss": {
@@ -504,6 +675,15 @@
     "src": "frontend/styles/sections/section-spread.scss",
     "isEntry": true
   },
+  "frontend/styles/sections/section-tab-content.scss": {
+    "file": "section-tab-content.css",
+    "name": "section-tab-content",
+    "names": [
+      "section-tab-content.css"
+    ],
+    "src": "frontend/styles/sections/section-tab-content.scss",
+    "isEntry": true
+  },
   "frontend/styles/sections/section-testimonials.scss": {
     "file": "section-testimonials.css",
     "name": "section-testimonials",
@@ -520,6 +700,15 @@
       "section-timeline.css"
     ],
     "src": "frontend/styles/sections/section-timeline.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-video.scss": {
+    "file": "section-video.css",
+    "name": "section-video",
+    "names": [
+      "section-video.css"
+    ],
+    "src": "frontend/styles/sections/section-video.scss",
     "isEntry": true
   }
 }

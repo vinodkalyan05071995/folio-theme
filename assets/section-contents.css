@@ -1,0 +1,275 @@
+.collection-list {
+  --row-title: var(--display-sm);
+  --row-title-desktop: var(--display-md);
+}
+
+.collection-list--title-small {
+  --row-title: var(--text-xl);
+  --row-title-desktop: var(--display-sm);
+}
+
+.collection-list--title-large {
+  --row-title: var(--display-md);
+  --row-title-desktop: var(--display-lg);
+}
+
+.collection-list__inner {
+  position: relative;
+}
+
+.collection-list__heading {
+  margin-block-end: var(--space-6);
+}
+
+.collection-list__list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* Each line is a rounded row; hover/focus fills it and shows the image. */
+.collection-list__link {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  grid-template-areas: "thumb title" "thumb meta";
+  column-gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  text-decoration: none;
+  transition: background-color var(--duration-short), color var(--duration-short);
+}
+
+.collection-list__link:hover,
+.collection-list__link:focus-visible {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+
+.collection-list__thumb {
+  grid-area: thumb;
+  aspect-ratio: 1/1;
+  border-radius: var(--radius-md);
+}
+
+.collection-list__thumb img,
+.collection-list__thumb svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.collection-list__title {
+  grid-area: title;
+  min-width: 0;
+  font-size: var(--row-title);
+  line-height: 1;
+  overflow-wrap: break-word;
+}
+
+.collection-list__meta {
+  grid-area: meta;
+  display: grid;
+  font-size: var(--text-sm);
+  opacity: 0.75;
+}
+
+@media (width >= 1100px) {
+  .collection-list__inner {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    min-height: 34rem;
+  }
+  .collection-list__inner:has(.collection-list__heading) {
+    grid-template-rows: auto 1fr;
+  }
+  .collection-list__heading {
+    grid-column: 1/-1;
+  }
+  .collection-list__list {
+    /* Full content width, worked out from the 7 of 12 columns the list spans. */
+    --content-width: calc((100% * 12 + var(--gutter) * 5) / 7);
+    position: relative;
+    align-content: start;
+    grid-column: 1/8;
+  }
+  .collection-list__link {
+    grid-template-columns: minmax(0, 1fr) fit-content(35%);
+    grid-template-areas: "title meta";
+    align-items: center;
+    min-height: 5.5rem;
+    padding: var(--space-4) var(--space-6);
+  }
+  .collection-list__title {
+    font-size: var(--row-title-desktop);
+  }
+  .collection-list__meta {
+    text-align: end;
+  }
+  /* The thumbnail becomes a large rounded pane beside the list. */
+  .collection-list__link .collection-list__thumb {
+    /* Reset the mobile area, or the list's own grid would place the pane. */
+    grid-area: auto;
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: calc(var(--content-width) * 7.4 / 12);
+    width: calc(var(--content-width) * 4.6 / 12);
+    aspect-ratio: auto;
+    border-radius: var(--radius-lg);
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.97);
+    transition: opacity var(--duration-medium) var(--ease-out), transform var(--duration-medium) var(--ease-out);
+  }
+  .collection-list__item:first-child .collection-list__thumb {
+    opacity: 1;
+    transform: none;
+  }
+  .collection-list__list:has(.collection-list__link:is(:hover, :focus-visible)) .collection-list__thumb {
+    opacity: 0;
+  }
+  .collection-list__list .collection-list__link:is(:hover, :focus-visible) .collection-list__thumb {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Slider layout: cards in a snap rail that bleeds to the page edge. */
+.collection-list__slider {
+  display: block;
+}
+
+/* Arrows are hidden on phones, where swipe does the job. */
+.collection-list__arrows,
+.collection-list__head--arrows {
+  display: none;
+}
+
+.collection-list__arrows {
+  gap: var(--space-2);
+  margin-inline-start: auto;
+}
+
+.collection-list__arrow {
+  border: 1px solid var(--color-border);
+}
+
+.collection-list__arrow[aria-disabled=true] {
+  opacity: 0.55;
+  border-color: transparent;
+  color: var(--color-foreground-muted);
+  cursor: not-allowed;
+}
+
+/* The attribute outranks the ul[role="list"] reset, which would strip the padding. */
+.collection-list__rail[rail-track] {
+  /* A quarter of the next card peeks in as the cue to swipe. */
+  --rail-cols: calc(var(--cols-mobile, 1) + 0.25);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--rail-cols) - 1) * var(--gutter)) / var(--rail-cols));
+  gap: var(--gutter);
+  margin-inline: calc(-1 * var(--page-margin));
+  padding-inline: var(--page-margin);
+  padding-block-end: var(--space-2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--page-margin);
+  scrollbar-width: none;
+}
+
+.collection-list__rail:focus-visible {
+  outline-offset: -2px;
+}
+
+.collection-list__card {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.collection-list__card-media img {
+  transition: transform var(--duration-long) var(--ease-out);
+}
+
+.collection-list__card-info {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  padding-inline: var(--space-1);
+}
+
+.collection-list__card-title {
+  min-width: 0;
+  font-size: var(--display-sm);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.collection-list--title-small .collection-list__card-title {
+  font-size: var(--text-xl);
+}
+
+/* Scales down as cards get narrower so long words do not break mid-word. */
+.collection-list--title-large .collection-list__card-title {
+  font-size: clamp(var(--display-sm), 15.5vw / var(--rail-cols), var(--display-md));
+}
+
+.collection-list__card-meta {
+  font-size: var(--text-sm);
+}
+
+.collection-list__card-link {
+  text-decoration: none;
+}
+
+/* The whole card is the link target. */
+.collection-list__card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+/* The ring sits inside the image so the scrolling track cannot clip it. */
+.collection-list__card-link:focus-visible {
+  outline: none;
+}
+
+.collection-list__card:has(.collection-list__card-link:focus-visible) .collection-list__card-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--color-foreground);
+  border-radius: inherit;
+}
+
+@media (hover: hover) {
+  .collection-list__card:has(.collection-list__card-link:hover) .collection-list__card-media img {
+    transform: scale(1.04);
+  }
+}
+@media (width >= 750px) {
+  .collection-list__arrows,
+  .collection-list__head--arrows {
+    display: flex;
+  }
+  .collection-list__rail[rail-track] {
+    --rail-cols: calc(var(--cols-tablet, 3) + 0.25);
+  }
+}
+@media (width >= 1100px) {
+  .collection-list__rail[rail-track] {
+    --rail-cols: var(--cols-desktop, 3);
+  }
+  /* Every card already fits on desktop. */
+  .collection-list__arrows--tablet,
+  .collection-list__head--arrows:has(.collection-list__arrows--tablet) {
+    display: none;
+  }
+}

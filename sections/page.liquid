@@ -1,3 +1,5 @@
+{% render 'vite-tag' with '@styles/sections/section-page.scss' %}
+
 <article class="main-page section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">{% render 'breadcrumbs' %}</div>
   <div class="page-width main-page__inner">
@@ -6,30 +8,6 @@
   </div>
 </article>
 
-{% stylesheet %}
-  .main-page__inner {
-    display: grid;
-    gap: var(--space-6);
-  }
-
-  @media (min-width: 1100px) {
-    .main-page__inner {
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      column-gap: var(--gutter);
-    }
-
-    .main-page__title {
-      grid-column: 1 / 6;
-      align-self: start;
-      position: sticky;
-      inset-block-start: calc(var(--header-height) + var(--space-5));
-    }
-
-    .main-page__content {
-      grid-column: 6 / -1;
-    }
-  }
-{% endstylesheet %}
 
 {% schema %}
 {

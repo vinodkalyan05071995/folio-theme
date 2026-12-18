@@ -1,0 +1,95 @@
+.multicolumn__inner {
+  display: block;
+}
+
+.multicolumn__list {
+  display: grid;
+  gap: var(--space-4) var(--gutter);
+}
+
+.multicolumn--grid .multicolumn__list {
+  grid-template-columns: repeat(var(--mc-cols-mobile, 1), minmax(0, 1fr));
+}
+
+/* Slider: a snap rail that bleeds to the page edge so the next column peeks in.
+   Column width matches the grid column so both layouts line up with the heading.
+   Two classes so the ul[role="list"] reset does not strip the padding. */
+.multicolumn--slider .multicolumn__list {
+  --rail-cols: calc(var(--mc-cols-mobile, 1) + 0.25);
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--rail-cols) - 1) * var(--gutter)) / var(--rail-cols));
+  margin-inline: calc(-1 * var(--page-margin));
+  padding-inline: var(--page-margin);
+  padding-block-end: var(--space-2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--page-margin);
+  scrollbar-width: none;
+}
+
+.multicolumn--slider .multicolumn__list:focus-visible {
+  outline-offset: -2px;
+}
+
+.multicolumn--slider .multicolumn__item {
+  scroll-snap-align: start;
+}
+
+.multicolumn__item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.multicolumn--tiles .multicolumn__item {
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.multicolumn--tiles .multicolumn__text {
+  padding: var(--space-3) var(--space-3) var(--space-4);
+}
+
+.multicolumn__text {
+  display: grid;
+  gap: var(--space-3);
+  align-content: start;
+}
+
+.multicolumn__title {
+  overflow-wrap: anywhere;
+}
+
+.multicolumn__body > * + * {
+  margin-block-start: 0.5em;
+}
+
+.multicolumn__link {
+  width: fit-content;
+  font-weight: var(--font-body-weight-medium);
+}
+
+.multicolumn__actions {
+  margin-block-start: var(--space-7);
+}
+
+@media (width >= 750px) {
+  .multicolumn--grid .multicolumn__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .multicolumn--slider .multicolumn__list {
+    --rail-cols: 2.25;
+  }
+}
+@media (width >= 1100px) {
+  .multicolumn--grid .multicolumn__list {
+    grid-template-columns: repeat(var(--mc-cols, 3), minmax(0, 1fr));
+  }
+  .multicolumn--slider .multicolumn__list {
+    --rail-cols: var(--mc-cols, 3);
+  }
+}
