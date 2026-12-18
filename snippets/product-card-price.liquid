@@ -1,0 +1,56 @@
+{% doc %}
+  Product card price row: price, compare-at price and at most one price badge
+  (sold out, then sale, then new). Rendered once per card and once per colour
+  swatch, so a swatch click can swap the whole row.
+
+  @param {product} product - The product
+  @param {variant} variant - Variant to price
+  @param {boolean} [show_range] - Show "From" when prices vary
+  @param {boolean} [is_new] - Product counts as new (published date or tag)
+
+  @example
+  {% render 'product-card-price', product: product, variant: current_variant, show_range: true, is_new: badge_new %}
+{% enddoc %}
+
+{%- liquid
+  # With a "From" range the row shows the cheapest variant, so the sale badge must too.
+  assign badge_variant = variant
+  if show_range and product.price_varies
+    assign badge_variant = product.variants | where: 'price', product.price_min | first
+  endif
+  assign badge_text = ''
+  assign badge_type = ''
+  if variant.available == false
+    if settings.card_show_sold_out_badge
+      assign badge_text = 'products.sold_out' | t
+      assign badge_type = 'neutral'
+    endif
+  elsif settings.card_show_sale_badge and badge_variant.compare_at_price > badge_variant.price
+    assign badge_type = 'sale'
+    case settings.card_sale_badge_format
+      when 'percent'
+        assign saved = badge_variant.compare_at_price | minus: badge_variant.price
+        assign percent = saved | times: 100.0 | divided_by: badge_variant.compare_at_price | round
+        assign badge_text = 'products.percent_badge' | t: percent: percent
+      when 'amount'
+        assign saved = badge_variant.compare_at_price | minus: badge_variant.price | money
+        assign badge_text = 'products.save_amount' | t: amount: saved
+      else
+        assign badge_text = 'products.on_sale' | t
+    endcase
+  elsif is_new
+    assign badge_text = 'products.new_badge' | t
+    assign badge_type = 'new'
+  endif
+  assign hide_compare = true
+  if settings.card_show_compare_price
+    assign hide_compare = false
+  endif
+-%}
+
+<div class="product-card__price-row" card-price>
+  {%- render 'price', product: product, variant: variant, show_range: show_range, hide_compare: hide_compare -%}
+  {%- if badge_text != '' -%}
+    <span class="badge badge--{{ badge_type }} product-card__price-badge">{{ badge_text }}</span>
+  {%- endif -%}
+</div>

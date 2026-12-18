@@ -44,7 +44,7 @@ var RecentlyViewed = class extends HTMLElement {
 				const url = `${root}/products/${encodeURIComponent(handle)}?section_id=product-card-render`;
 				const response = await fetch(url, { signal: this.#abort.signal });
 				if (!response.ok) return null;
-				return parser.parseFromString(await response.text(), "text/html").querySelector("[product-card-render] .product-card");
+				return parser.parseFromString(await response.text(), "text/html").querySelector("[product-card-render] [product-card]");
 			} catch {
 				return null;
 			}

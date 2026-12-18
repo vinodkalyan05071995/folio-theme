@@ -128,8 +128,14 @@
     "new_badge": "New",
     "percent_off": "{{ percent }}% off",
     "save_amount": "Save {{ amount }}",
-    "view_options": "View options",
-    "choose_options": "Choose options"
+    "choose_options": "Choose options",
+    "percent_badge": "-{{ percent }}%",
+    "color_label": "Color",
+    "more_count": "+{{ count }}",
+    "more_colors": {
+      "one": "{{ count }} more color",
+      "other": "{{ count }} more colors"
+    }
   },
   "cart": {
     "title": "Cart",

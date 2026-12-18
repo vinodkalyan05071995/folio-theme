@@ -5,6 +5,7 @@
   @param {variant} [variant] - Variant to price; defaults to selected or first available
   @param {boolean} [show_range] - Show "from" range when prices vary (cards)
   @param {string} [class] - Extra class
+  @param {boolean} [hide_compare] - Leave out the struck-through compare-at price (product card setting)
 
   @example
   {% render 'price', product: product, show_range: true %}
@@ -35,7 +36,7 @@
     </span>
     <span class="price__current">{{ price | money }}</span>
   {%- endif -%}
-  {%- if on_sale -%}
+  {%- if on_sale and hide_compare != true -%}
     <span class="visually-hidden">{{ 'products.price.compare_at' | t }}</span>
     <s class="price__compare">{{ compare | money }}</s>
   {%- endif -%}

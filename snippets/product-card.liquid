@@ -1,7 +1,8 @@
 {% doc %}
-  Product card: image (second image on hover), badges, untruncated title,
-  price, rating and badges. The title link covers the whole card.
-  Everything optional is driven by the "Product cards" theme settings.
+  Product card: image (second image on hover), image badge, add to cart and
+  quick view icons, untruncated title, feature chips, price row with one price
+  badge, colour swatches. The title link covers the whole card. Everything
+  optional is driven by the "Product cards" theme settings.
 
   @param {product} [product] - The product; renders a placeholder card when blank
   @param {string} sizes - Image sizes attribute
@@ -16,10 +17,11 @@
   assign heading_tag = 'h3'
   assign idx = index | default: 0 | modulo: 4 | plus: 1
   assign uid = product.id | append: '-' | append: section.id | append: '-' | append: index
-  assign card_class = 'product-card focus-card product-card--' | append: settings.card_info_layout
+  assign card_class = 'product-card focus-card product-card--' | append: settings.card_info_layout | append: ' product-card--fit-' | append: settings.card_image_fit
   unless settings.card_hover_zoom
     assign card_class = card_class | append: ' product-card--no-zoom'
   endunless
+  assign image_widths = '275, 375, 550, 750, 1100'
 -%}
 
 {%- if product != blank -%}
@@ -31,48 +33,73 @@
     endif
     assign current_variant = product.selected_or_first_available_variant
 
-    # Badges: sold out, sale (three text formats), new (by created date), one custom tag.
-    assign badge_sold_out = false
-    assign badge_sale = ''
-    assign badge_new = false
-    assign badge_custom = ''
-    if product.available == false
-      if settings.card_show_sold_out_badge
-        assign badge_sold_out = true
+    # Image badge: the custom.image_badge metafield, else the tag-prefix rule.
+    assign image_badge = ''
+    if settings.card_show_image_badge
+      assign image_badge = product.metafields.custom.image_badge.value | append: '' | strip
+      if image_badge == '' and settings.card_badge_tag_prefix != blank
+        assign prefix = settings.card_badge_tag_prefix | downcase
+        for tag in product.tags
+          assign tag_down = tag | downcase
+          if tag_down contains prefix and tag_down.size > prefix.size
+            assign start = tag_down | split: prefix | first | size
+            if start == 0
+              assign image_badge = tag | slice: prefix.size, tag.size | strip
+              break
+            endif
+          endif
+        endfor
       endif
-    elsif settings.card_show_sale_badge and current_variant.compare_at_price > current_variant.price
-      case settings.card_sale_badge_format
-        when 'percent'
-          assign saved = current_variant.compare_at_price | minus: current_variant.price
-          assign percent = saved | times: 100.0 | divided_by: current_variant.compare_at_price | round
-          assign badge_sale = 'products.percent_off' | t: percent: percent
-        when 'amount'
-          assign saved = current_variant.compare_at_price | minus: current_variant.price | money
-          assign badge_sale = 'products.save_amount' | t: amount: saved
-        else
-          assign badge_sale = 'products.on_sale' | t
-      endcase
     endif
+
+    # New: published within the window, or tagged "new".
+    assign badge_new = false
     if settings.card_show_new_badge
       assign new_window = settings.card_new_badge_days | times: 86400
-      assign created = product.created_at | date: '%s' | plus: 0
+      assign published = product.published_at | date: '%s' | plus: 0
       assign cutoff = 'now' | date: '%s' | minus: new_window
-      if created > cutoff
+      if published > cutoff
         assign badge_new = true
       endif
-    endif
-    if settings.card_badge_tag_prefix != blank
-      assign prefix = settings.card_badge_tag_prefix | downcase
       for tag in product.tags
         assign tag_down = tag | downcase
-        if tag_down contains prefix and tag_down.size > prefix.size
-          assign start = tag_down | split: prefix | first | size
-          if start == 0
-            assign badge_custom = tag | slice: prefix.size, tag.size | strip
-            break
-          endif
+        if tag_down == 'new'
+          assign badge_new = true
+          break
         endif
       endfor
+    endif
+
+    # Colour option: named in the swatch settings or carrying admin swatches.
+    assign color_option = nil
+    if settings.card_show_swatches
+      assign swatch_names = settings.swatch_option_names | downcase | replace: ', ', ',' | split: ','
+      for option in product.options_with_values
+        assign opt_name = option.name | downcase | strip
+        if option.values.first.swatch or swatch_names contains opt_name
+          assign color_option = option
+          break
+        endif
+      endfor
+    endif
+    assign show_swatches = false
+    if color_option and color_option.values.size > 1
+      assign show_swatches = true
+    endif
+
+    assign show_add = false
+    if settings.card_quick_add and product.available
+      assign show_add = true
+    endif
+    # The options popup is for products with something to choose.
+    assign show_options = false
+    if settings.card_variant_options and product.available and product.has_only_default_variant == false
+      assign show_options = true
+    endif
+
+    assign features = nil
+    if settings.card_show_features
+      assign features = product.metafields.custom.features.value
     endif
 
     assign show_rating = false
@@ -88,67 +115,39 @@
         assign show_stock = true
       endif
     endif
-
-    assign show_action = false
-    assign show_options_bar = false
-    if product.available
-      if product.has_only_default_variant
-        if settings.card_quick_add
-          assign show_action = true
-        endif
-      else
-        if settings.card_quick_view
-          assign show_action = true
-        endif
-        if settings.card_variant_options
-          assign show_options_bar = true
-        endif
-      endif
-    endif
   -%}
-  <article class="{{ card_class }}" aria-labelledby="CardTitle-{{ uid }}">
-    <div class="product-card__media" {% if settings.card_image_ratio == 'adapt' and first_media %}style="aspect-ratio: {{ first_media.preview_image.aspect_ratio }};"{% endif %}>
+  <article class="{{ card_class }}" product-card aria-labelledby="CardTitle-{{ uid }}">
+    <div class="product-card__media" card-media {% if settings.card_image_ratio == 'adapt' and first_media %}style="aspect-ratio: {{ first_media.preview_image.aspect_ratio }};"{% endif %}>
       {%- if first_media -%}
         {% render 'image',
           image: first_media.preview_image,
           sizes: sizes,
           eager: eager,
-          widths: '275, 375, 550, 750, 1100',
+          widths: image_widths,
           class: 'product-card__image'
         %}
         {%- if second_media -%}
-          {% render 'image',
-            image: second_media.preview_image,
-            sizes: sizes,
-            widths: '275, 375, 550, 750, 1100',
-            alt: '',
-            class: 'product-card__image product-card__image--second'
-          %}
+          <div class="product-card__second" card-second-image>
+            {% render 'image',
+              image: second_media.preview_image,
+              sizes: sizes,
+              widths: image_widths,
+              alt: '',
+              class: 'product-card__image'
+            %}
+          </div>
         {%- endif -%}
       {%- else -%}
         {{ 'product-apparel-' | append: idx | placeholder_svg_tag: 'placeholder-svg' }}
       {%- endif -%}
 
-      {%- if badge_sold_out or badge_sale != '' or badge_new or badge_custom != '' -%}
-        <div class="product-card__badges product-card__badges--{{ settings.card_badge_position }}">
-          {%- if badge_sold_out -%}
-            <span class="badge">{{ 'products.sold_out' | t }}</span>
-          {%- elsif badge_sale != '' -%}
-            <span class="badge badge--sale">{{ badge_sale }}</span>
-          {%- endif -%}
-          {%- if badge_new -%}
-            <span class="badge badge--new">{{ 'products.new_badge' | t }}</span>
-          {%- endif -%}
-          {%- if badge_custom != '' -%}
-            <span class="badge">{{ badge_custom | escape }}</span>
-          {%- endif -%}
-        </div>
+      {%- if image_badge != '' -%}
+        <span class="product-card__image-badge">{{ image_badge | escape }}</span>
       {%- endif -%}
 
-      {%- if show_action or show_options_bar -%}
-        {%- comment -%} One variant: a bag that adds straight to the cart. Options: an eye for quick view and a plus for the in-card picker. {%- endcomment -%}
-        <div class="product-card__actions product-card__actions--{{ settings.card_action_style }}{% unless settings.card_actions_mobile %} product-card__actions--desktop-only{% endunless %}">
-          {%- if product.has_only_default_variant and show_action -%}
+      {%- if show_add or settings.card_quick_view or show_options -%}
+        <div class="product-card__actions">
+          {%- if show_add -%}
             <button
               type="button"
               class="product-card__action icon-button"
@@ -157,11 +156,14 @@
               variant-id="{{ current_variant.id }}"
               aria-describedby="CardAddError-{{ uid }}"
               aria-label="{{ 'products.add_to_cart' | t }}: {{ product.title | escape }}"
-              title="{{ 'products.add_to_cart' | t }}"
             >
-              {% render 'icon', name: 'bag-plus' %}
+              {% render 'icon', name: 'plus', class: 'product-card__icon-add' %}
+              {% render 'icon', name: 'check', class: 'product-card__icon-added' %}
+              <span class="product-card__spinner" aria-hidden="true"></span>
+              <span class="product-card__tooltip" aria-hidden="true">{{ 'products.add_to_cart' | t }}</span>
             </button>
-          {%- elsif show_action -%}
+          {%- endif -%}
+          {%- if settings.card_quick_view -%}
             <button
               type="button"
               class="product-card__action icon-button"
@@ -169,12 +171,12 @@
               product-url="{{ product.url }}"
               aria-haspopup="dialog"
               aria-label="{{ 'products.quick_view' | t }}: {{ product.title | escape }}"
-              title="{{ 'products.quick_view' | t }}"
             >
-              {% render 'icon', name: 'eye' %}
+              {% render 'icon', name: 'eye', class: 'product-card__icon-view' %}
+              <span class="product-card__tooltip" aria-hidden="true">{{ 'products.quick_view' | t }}</span>
             </button>
           {%- endif -%}
-          {%- if show_options_bar -%}
+          {%- if show_options -%}
             <button
               type="button"
               class="product-card__action icon-button"
@@ -182,17 +184,16 @@
               aria-expanded="false"
               aria-controls="CardOptions-{{ uid }}"
               aria-label="{{ 'products.choose_options' | t }}: {{ product.title | escape }}"
-              title="{{ 'products.choose_options' | t }}"
             >
-              {% render 'icon', name: 'sliders' %}
+              {% render 'icon', name: 'sliders', class: 'product-card__icon-view' %}
+              <span class="product-card__tooltip" aria-hidden="true">{{ 'products.choose_options' | t }}</span>
             </button>
           {%- endif -%}
         </div>
       {%- endif -%}
-
     </div>
 
-    {%- if show_options_bar -%}
+    {%- if show_options -%}
       {%- comment -%} Zero-height anchor so the panel drops from the bar, not the top of the card. {%- endcomment -%}
       <div class="product-card__options-anchor">
         {%- comment -%} In-card options panel: pills or swatches per option, live price, add to cart. {%- endcomment -%}
@@ -201,7 +202,7 @@
           <form class="product-card__options-panel" card-options-form>
             <input type="hidden" name="id" value="{{ current_variant.id }}" card-options-id>
             <div class="product-card__options-head">
-              <span class="product-card__options-title">{{ product.title }}</span>
+              <span class="product-card__options-title">{{ product.title | escape }}</span>
               <button type="button" class="icon-button product-card__options-close" card-options-close aria-label="{{ 'accessibility.close' | t }}">
                 {% render 'icon', name: 'close' %}
               </button>
@@ -297,19 +298,153 @@
       </div>
     {%- endif -%}
 
-    <div class="product-card__info grid gap-1">
+    <div class="product-card__info">
       {%- if settings.card_show_vendor and product.vendor != blank -%}
-        <p class="product-card__vendor text-sm text-muted">{{ product.vendor }}</p>
+        <p class="product-card__vendor">{{ product.vendor }}</p>
       {%- endif -%}
-      <div class="product-card__row">
+
+      {%- capture price_row -%}
+        {% render 'product-card-price', product: product, variant: current_variant, show_range: true, is_new: badge_new %}
+      {%- endcapture -%}
+
+      {%- if settings.card_info_layout == 'row' -%}
+        <div class="product-card__row">
+          <{{ heading_tag }} class="product-card__title" id="CardTitle-{{ uid }}">
+            <a class="product-card__link link-cover link-cover--raised" href="{{ product.url }}">{{ product.title | escape }}</a>
+          </{{ heading_tag }}>
+          {{ price_row }}
+        </div>
+      {%- else -%}
         <{{ heading_tag }} class="product-card__title" id="CardTitle-{{ uid }}">
-          <a class="product-card__link link-cover link-cover--raised" href="{{ product.url }}">{{ product.title }}</a>
+          <a class="product-card__link link-cover link-cover--raised" href="{{ product.url }}">{{ product.title | escape }}</a>
         </{{ heading_tag }}>
-        {% render 'price', product: product, show_range: true %}
-      </div>
-      {%- if product.has_only_default_variant and show_action -%}
-        <p class="form-message--error" id="CardAddError-{{ uid }}" role="alert" hidden></p>
       {%- endif -%}
+
+      {%- if features != blank -%}
+        {%- assign known_icons = 'truck,return,leaf,shield,star,heart,gift,chat,clock,lock,sparkle,recycle' | split: ',' -%}
+        {%- capture chips -%}
+          {%- for entry in features limit: settings.card_max_features -%}
+            {%- liquid
+              assign chip_label = ''
+              assign chip_icon = nil
+              if entry.system
+                assign chip_label = entry.label.value | default: entry.title.value | append: '' | strip
+                assign chip_icon = entry.icon.value
+              else
+                assign chip_label = entry | append: '' | strip
+              endif
+            -%}
+            {%- if chip_label != '' -%}
+              <li class="product-card__chip">
+                {%- if chip_icon.preview_image -%}
+                  {{ chip_icon.preview_image | image_url: width: 56 | image_tag: alt: '', width: 14, height: 14, loading: 'lazy', class: 'product-card__chip-icon' }}
+                {%- elsif chip_icon -%}
+                  {%- assign icon_name = chip_icon | append: '' | handleize -%}
+                  {%- if known_icons contains icon_name -%}
+                    <span class="product-card__chip-icon">{% render 'icon-benefit', name: icon_name %}</span>
+                  {%- endif -%}
+                {%- endif -%}
+                <span>{{ chip_label | escape }}</span>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        {%- endcapture -%}
+        {%- if chips != blank -%}
+          <ul class="product-card__chips" role="list">{{ chips }}</ul>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- unless settings.card_info_layout == 'row' -%}
+        {{ price_row }}
+      {%- endunless -%}
+
+      {%- if show_add -%}
+        <p class="form-message--error product-card__error" id="CardAddError-{{ uid }}" role="alert" hidden></p>
+      {%- endif -%}
+
+      {%- if show_swatches -%}
+        {%- liquid
+          assign total = color_option.values.size
+          assign max_shown = settings.card_max_swatches
+          assign narrow_shown = 3 | at_most: max_shown
+          assign more_wide = total | minus: max_shown
+          assign more_narrow = total | minus: narrow_shown
+          assign opt_key = 'option' | append: color_option.position
+          assign swatch_payload = ''
+          assign tab_index = 0
+          for value in color_option.values limit: max_shown
+            if value.selected
+              assign tab_index = forloop.index0
+            endif
+          endfor
+        -%}
+        <div class="product-card__swatch-row">
+          <div class="product-card__swatches" role="radiogroup" aria-label="{{ 'products.color_label' | t }}" card-swatches>
+          {%- capture swatch_data -%}
+            {%- for value in color_option.values limit: max_shown -%}
+              {%- liquid
+                assign swatch_variant = value.variant
+                if swatch_variant == nil
+                  assign matches = product.variants | where: opt_key, value.name
+                  assign swatch_variant = matches | where: 'available', true | first | default: matches.first
+                endif
+                assign swatch_image = swatch_variant.featured_media.preview_image
+                capture swatch_style
+                  render 'swatch-style', value: value, width: 48
+                endcapture
+                if swatch_style == blank and swatch_image
+                  assign swatch_thumb = swatch_image | image_url: width: 48
+                  assign swatch_style = '--swatch-image: url(' | append: swatch_thumb | append: ');'
+                endif
+              -%}
+              <button
+                type="button"
+                class="product-card__swatch{% if forloop.index > narrow_shown %} product-card__swatch--wide{% endif %}"
+                role="radio"
+                aria-checked="{% if value.selected %}true{% else %}false{% endif %}"
+                aria-label="{{ value.name | escape }}"
+                tabindex="{% if forloop.index0 == tab_index %}0{% else %}-1{% endif %}"
+                card-swatch
+                swatch-index="{{ forloop.index0 }}"
+              >
+                <span class="swatch" style="{{ swatch_style }}" aria-hidden="true"></span>
+              </button>
+              {%- capture swatch_price -%}
+                {% render 'product-card-price', product: product, variant: swatch_variant, is_new: badge_new %}
+              {%- endcapture -%}
+              {%- capture swatch_srcset -%}
+                {%- if swatch_image -%}
+                  {%- assign width_list = image_widths | split: ', ' -%}
+                  {%- for w in width_list -%}
+                    {%- assign w_num = w | plus: 0 -%}
+                    {%- if w_num <= swatch_image.width -%}{{ swatch_image | image_url: width: w_num }} {{ w_num }}w,{%- endif -%}
+                  {%- endfor -%}
+                {%- endif -%}
+              {%- endcapture -%}
+              {%- capture swatch_json -%}
+                {
+                  "id": {{ swatch_variant.id | json }},
+                  "available": {{ swatch_variant.available | json }},
+                  "url": {{ swatch_variant.url | default: product.url | json }},
+                  "price": {{ swatch_price | strip | json }},
+                  "image": {%- if swatch_image -%}{"src": {{ swatch_image | image_url: width: 750 | json }}, "srcset": {{ swatch_srcset | remove_last: ',' | json }}, "alt": {{ swatch_image.alt | default: product.title | json }}}{%- else -%}null{%- endif -%}
+                }{% unless forloop.last %},{% endunless %}
+              {%- endcapture -%}
+              {%- assign swatch_payload = swatch_payload | append: swatch_json -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {{ swatch_data }}
+          </div>
+          {%- if more_narrow > 0 -%}
+            <a class="product-card__swatch-more{% if more_narrow != more_wide %} product-card__swatch-more--narrow{% endif %}" href="{{ product.url }}" aria-label="{{ 'products.more_colors' | t: count: more_narrow }}">{{ 'products.more_count' | t: count: more_narrow }}</a>
+          {%- endif -%}
+          {%- if more_wide > 0 and more_narrow != more_wide -%}
+            <a class="product-card__swatch-more product-card__swatch-more--wide" href="{{ product.url }}" aria-label="{{ 'products.more_colors' | t: count: more_wide }}">{{ 'products.more_count' | t: count: more_wide }}</a>
+          {%- endif -%}
+        </div>
+        <script type="application/json" card-swatch-data>[{{ swatch_payload }}]</script>
+      {%- endif -%}
+
       {%- if show_rating -%}
         <div class="product-card__rating">
           <span class="product-card__stars" style="--rating: {{ rating.rating }}; --scale: {{ rating.scale_max | default: 5 }};" role="img" aria-label="{{ 'products.rating.label' | t: rating: rating.rating, max: rating.scale_max | default: 5 | escape }}">
@@ -326,13 +461,13 @@
     </div>
   </article>
 {%- else -%}
-  <article class="{{ card_class }}" aria-labelledby="CardTitle-placeholder-{{ uid }}">
+  <article class="{{ card_class }}" product-card aria-labelledby="CardTitle-placeholder-{{ uid }}">
     <div class="product-card__media">
       {{ 'product-apparel-' | append: idx | placeholder_svg_tag: 'placeholder-svg' }}
     </div>
-    <div class="product-card__info grid gap-1">
-      <div class="product-card__row">
-        <{{ heading_tag }} class="product-card__title" id="CardTitle-placeholder-{{ uid }}">{{ 'products.placeholder_title' | t }}</{{ heading_tag }}>
+    <div class="product-card__info">
+      <{{ heading_tag }} class="product-card__title" id="CardTitle-placeholder-{{ uid }}">{{ 'products.placeholder_title' | t }}</{{ heading_tag }}>
+      <div class="product-card__price-row">
         <div class="price"><span class="price__current">{{ 4900 | money }}</span></div>
       </div>
     </div>
