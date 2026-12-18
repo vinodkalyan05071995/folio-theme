@@ -1,17 +1,30 @@
 {% render 'vite-tag' with '@styles/sections/section-logo-list.scss' %}
 
-<div class="logo-list logo-list--{{ section.settings.layout }}{% if section.settings.grayscale %} logo-list--mono{% endif %} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px; --logo-list-height: {{ section.settings.logo_height }}px;">
+{%- liquid
+  assign carousel = false
+  if section.settings.layout == 'carousel'
+    assign carousel = true
+  endif
+-%}
+{%- if carousel -%}{% render 'vite-tag' with 'scroll-rail.js' %}{%- endif -%}
+
+<div class="logo-list logo-list--{{ section.settings.layout }}{% if section.settings.show_tiles %} logo-list--tiles{% endif %}{% if section.settings.layout == 'carousel' and section.settings.slides_per_view_mobile > 1 %} logo-list--bleed{% endif %}{% if section.settings.grayscale %} logo-list--mono{% endif %} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px; --logo-list-height: {{ section.settings.logo_height }}px; --logo-list-cols: {{ section.settings.columns }}; --logo-list-slides: {{ section.settings.slides_per_view }}; --logo-list-cols-mobile: {{ section.settings.columns_mobile }}; --logo-list-slides-mobile: {{ section.settings.slides_per_view_mobile }};">
   <div class="page-width">
     {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
       {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size, class: 'logo-list__title' %}
     {%- endif -%}
-    <ul class="logo-list__list" role="list">
+    {%- if carousel -%}<scroll-rail class="logo-list__rail">{%- endif -%}
+    <ul
+      class="logo-list__list"
+      role="list"
+      {%- if carousel %} rail-track tabindex="0" aria-label="{{ section.settings.title | strip_html | default: shop.name | escape }}"{% endif -%}
+    >
       {%- for block in section.blocks -%}
         {%- liquid
           assign logo = block.settings.image
           assign alt = block.settings.name | default: logo.alt | escape
         -%}
-        <li class="logo-list__item" {{ block.shopify_attributes }}>
+        <li class="logo-list__item" {% if carousel %}rail-item {% endif %}{{ block.shopify_attributes }}>
           {%- if block.settings.link != blank -%}<a class="logo-list__link" href="{{ block.settings.link }}"{% if alt == blank %} aria-label="{{ 'sections.logo_list.logo' | t }}"{% endif %}>{%- endif -%}
           {%- if logo != blank -%}
             {%- assign logo_w = section.settings.logo_height | times: logo.aspect_ratio | round -%}
@@ -24,6 +37,13 @@
         </li>
       {%- endfor -%}
     </ul>
+    {%- if carousel -%}
+      <div class="logo-list__controls">
+        <button type="button" class="icon-button" rail-prev aria-label="{{ 'accessibility.previous' | t }}">{% render 'icon', name: 'arrow-left' %}</button>
+        <button type="button" class="icon-button" rail-next aria-label="{{ 'accessibility.next' | t }}">{% render 'icon', name: 'arrow-right' %}</button>
+      </div>
+      </scroll-rail>
+    {%- endif -%}
   </div>
 </div>
 
@@ -111,11 +131,57 @@
           "label": "t:sections.logo_list.layout_grid"
         },
         {
-          "value": "tiles",
-          "label": "t:sections.logo_list.layout_tiles"
+          "value": "carousel",
+          "label": "t:sections.logo_list.layout_carousel"
         }
       ],
-      "default": "tiles"
+      "default": "grid"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tiles",
+      "label": "t:sections.logo_list.show_tiles",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.logo_list.columns",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 5,
+      "visible_if": "{{ section.settings.layout == 'grid' }}"
+    },
+    {
+      "type": "range",
+      "id": "columns_mobile",
+      "label": "t:sections.logo_list.columns_mobile",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2,
+      "visible_if": "{{ section.settings.layout == 'grid' }}"
+    },
+    {
+      "type": "range",
+      "id": "slides_per_view",
+      "label": "t:sections.logo_list.slides_per_view",
+      "min": 2,
+      "max": 8,
+      "step": 1,
+      "default": 4,
+      "visible_if": "{{ section.settings.layout == 'carousel' }}"
+    },
+    {
+      "type": "range",
+      "id": "slides_per_view_mobile",
+      "label": "t:sections.logo_list.slides_per_view_mobile",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 2,
+      "visible_if": "{{ section.settings.layout == 'carousel' }}"
     },
     {
       "type": "header",

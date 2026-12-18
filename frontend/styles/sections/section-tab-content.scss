@@ -15,6 +15,15 @@
   scrollbar-width: none;
 }
 
+/* Logical margins, so "right" follows the reading direction under RTL. */
+.tab-content__tablist--center {
+  margin-inline: auto;
+}
+
+.tab-content__tablist--right {
+  margin-inline-start: auto;
+}
+
 .tab-content__tab {
   flex: none;
   min-height: 2.75rem;

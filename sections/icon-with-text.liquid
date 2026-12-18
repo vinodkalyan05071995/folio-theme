@@ -1,11 +1,27 @@
-<div class="icon-text icon-text--{{ section.settings.layout }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+{% render 'vite-tag' with '@styles/sections/section-icon-with-text.scss' %}
+
+{%- liquid
+  assign carousel = false
+  assign wrap_tag = 'div'
+  if section.settings.layout == 'carousel'
+    assign carousel = true
+    assign wrap_tag = 'scroll-rail'
+  endif
+-%}
+
+{%- if carousel -%}
+  {% render 'vite-tag' with 'scroll-rail.js' %}
+{%- endif -%}
+
+<div class="icon-text icon-text--{{ section.settings.layout }} icon-text--icon-{{ section.settings.icon_position }} icon-text--align-{{ section.settings.content_alignment }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
     {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
       {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size, class: 'icon-text__title' %}
     {%- endif -%}
-    <ul class="icon-text__list" role="list">
+    <{{ wrap_tag }} class="icon-text__wrap">
+    <ul class="icon-text__list" role="list" {% if carousel %}rail-track tabindex="0" aria-label="{{ section.settings.title | strip_html | default: shop.name | escape }}"{% endif %}>
       {%- for block in section.blocks -%}
-        <li class="icon-text__item" {{ block.shopify_attributes }}>
+        <li class="icon-text__item" {% if carousel %}rail-item {% endif %}{{ block.shopify_attributes }}>
           <span class="icon-text__icon">
             {%- if block.settings.image != blank -%}
               {{ block.settings.image | image_url: width: 96 | image_tag: width: 32, height: 32, alt: '', loading: 'lazy', class: 'icon-text__image' }}
@@ -24,78 +40,20 @@
         </li>
       {%- endfor -%}
     </ul>
+    {%- if carousel -%}
+      <div class="icon-text__buttons">
+        <button class="icon-button icon-text__button" type="button" rail-prev aria-label="{{ 'accessibility.previous' | t }}" aria-disabled="true">
+          {% render 'icon', name: 'arrow-left' %}
+        </button>
+        <button class="icon-button icon-text__button" type="button" rail-next aria-label="{{ 'accessibility.next' | t }}">
+          {% render 'icon', name: 'arrow-right' %}
+        </button>
+      </div>
+    {%- endif -%}
+    </{{ wrap_tag }}>
   </div>
 </div>
 
-{% stylesheet %}
-  .icon-text__title {
-    margin-block-end: var(--space-6);
-  }
-
-  .icon-text__list {
-    display: grid;
-    gap: var(--space-5) var(--gutter);
-  }
-
-  .icon-text__item {
-    display: flex;
-    gap: var(--space-4);
-    align-items: flex-start;
-    min-width: 0;
-  }
-
-  /* The icon sits bare on the first text line; no coin behind it. */
-  .icon-text__icon {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 2rem;
-    height: 2rem;
-    margin-block-start: 0.1em;
-    color: var(--color-foreground);
-  }
-
-  .icon-benefit,
-  .icon-text__image {
-    width: 2rem;
-    height: 2rem;
-    object-fit: contain;
-  }
-
-  .icon-text__text {
-    display: grid;
-    gap: var(--space-1);
-    min-width: 0;
-  }
-
-  .icon-text__heading {
-    font-family: var(--font-body-family);
-    font-size: var(--text-lg);
-    font-weight: var(--font-body-weight-bold);
-    letter-spacing: 0;
-    line-height: 1.3;
-    overflow-wrap: anywhere;
-  }
-
-  .icon-text--tiles .icon-text__item {
-    flex-direction: column;
-    padding: var(--space-5);
-    border-radius: var(--radius-lg);
-    background: var(--color-surface);
-  }
-
-  @media (min-width: 750px) {
-    .icon-text__list {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 1100px) {
-    .icon-text__list {
-      grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
-    }
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
@@ -159,15 +117,38 @@
       "label": "t:sections.icon_with_text.layout",
       "options": [
         {
-          "value": "row",
-          "label": "t:sections.icon_with_text.layout_row"
+          "value": "grid",
+          "label": "t:sections.icon_with_text.layout_grid"
         },
         {
-          "value": "tiles",
-          "label": "t:sections.icon_with_text.layout_tiles"
+          "value": "carousel",
+          "label": "t:sections.icon_with_text.layout_carousel"
         }
       ],
-      "default": "row"
+      "default": "grid"
+    },
+    {
+      "type": "select",
+      "id": "icon_position",
+      "label": "t:sections.icon_with_text.icon_position",
+      "options": [
+        {
+          "value": "start",
+          "label": "t:sections.icon_with_text.icon_position_start"
+        },
+        {
+          "value": "top",
+          "label": "t:sections.icon_with_text.icon_position_top"
+        }
+      ],
+      "default": "start"
+    },
+    {
+      "type": "text_alignment",
+      "id": "content_alignment",
+      "label": "t:labels.alignment",
+      "default": "left",
+      "visible_if": "{{ section.settings.icon_position == 'top' }}"
     },
     {
       "type": "header",

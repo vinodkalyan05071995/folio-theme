@@ -1,4 +1,6 @@
-<div class="pull-quote pull-quote--{{ section.settings.alignment }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
+{% render 'vite-tag' with '@styles/sections/section-pull-quote.scss' %}
+
+<div class="pull-quote pull-quote--{{ section.settings.alignment }} pull-quote--mobile-{{ section.settings.mobile_alignment }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <figure class="pull-quote__inner page-width">
     {%- if section.settings.image != blank -%}
       <div class="pull-quote__portrait media media--ratio" style="--ratio: 1 / 1;">
@@ -14,55 +16,6 @@
   </figure>
 </div>
 
-{% stylesheet %}
-  .pull-quote__inner {
-    display: grid;
-    gap: var(--space-5);
-    justify-items: start;
-  }
-
-  .pull-quote__quote {
-    max-width: 22ch;
-    font-size: var(--display-lg);
-    line-height: 1.05;
-    text-wrap: balance;
-  }
-
-  .pull-quote__quote > p {
-    display: inline;
-  }
-
-  /* Hung opening mark so the first letters align with the left edge. */
-  .pull-quote__quote::before {
-    content: '\201C';
-    margin-inline-start: -0.45em;
-  }
-
-  .pull-quote__quote::after {
-    content: '\201D';
-  }
-
-  .pull-quote__portrait {
-    width: 5rem;
-    border-radius: 50%;
-  }
-
-  .pull-quote__attribution {
-    font-size: var(--text-base);
-    color: var(--color-foreground-muted);
-  }
-
-  .pull-quote--center .pull-quote__inner {
-    justify-items: center;
-    text-align: center;
-  }
-
-  @media (min-width: 1100px) {
-    .pull-quote--left .pull-quote__inner {
-      padding-inline-start: calc((100% - var(--page-margin) * 2) / 12 * 2);
-    }
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
@@ -92,19 +45,15 @@
       "info": "t:sections.pull_quote.image_info"
     },
     {
-      "type": "select",
+      "type": "text_alignment",
       "id": "alignment",
       "label": "t:labels.alignment",
-      "options": [
-        {
-          "value": "left",
-          "label": "t:options.left"
-        },
-        {
-          "value": "center",
-          "label": "t:options.center"
-        }
-      ],
+      "default": "left"
+    },
+    {
+      "type": "text_alignment",
+      "id": "mobile_alignment",
+      "label": "t:labels.mobile_alignment",
       "default": "left"
     },
     {

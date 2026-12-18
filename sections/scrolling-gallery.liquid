@@ -7,7 +7,7 @@
 -%}
 
 <div class="scrolling-gallery section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
-  <snap-carousel class="scrolling-gallery__inner page-width" style="--card-width: {{ section.settings.card_width }}; --card-ratio-gallery: {{ section.settings.ratio }};">
+  <snap-carousel class="scrolling-gallery__inner page-width" style="--columns: {{ section.settings.columns }}; --card-ratio-gallery: {{ section.settings.ratio }};">
     <div class="scrolling-gallery__head">
       {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
         {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size, class: 'scrolling-gallery__title' %}
@@ -143,24 +143,13 @@
       "label": "t:labels.paragraph"
     },
     {
-      "type": "select",
-      "id": "card_width",
-      "label": "t:sections.scrolling_gallery.card_width",
-      "options": [
-        {
-          "value": "clamp(14rem, 60vw, 18rem)",
-          "label": "t:options.small"
-        },
-        {
-          "value": "clamp(16rem, 72vw, 24rem)",
-          "label": "t:options.medium"
-        },
-        {
-          "value": "clamp(18rem, 84vw, 32rem)",
-          "label": "t:options.large"
-        }
-      ],
-      "default": "clamp(16rem, 72vw, 24rem)"
+      "type": "range",
+      "id": "columns",
+      "label": "t:sections.scrolling_gallery.columns",
+      "min": 1,
+      "max": 5,
+      "step": 1,
+      "default": 3
     },
     {
       "type": "select",

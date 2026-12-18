@@ -8,7 +8,7 @@
       {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size, class: 'tab-content__title' %}
     {%- endif -%}
     <tab-group class="tab-content__group">
-      <div class="tab-content__tablist" role="tablist" aria-label="{{ section.settings.title | strip_html | default: shop.name | escape }}">
+      <div class="tab-content__tablist tab-content__tablist--{{ section.settings.tab_alignment }}" role="tablist" aria-label="{{ section.settings.title | strip_html | default: shop.name | escape }}">
         {%- for block in section.blocks -%}
           <button
             class="tab-content__tab"
@@ -120,6 +120,12 @@
       "type": "richtext",
       "id": "text",
       "label": "t:labels.paragraph"
+    },
+    {
+      "type": "text_alignment",
+      "id": "tab_alignment",
+      "label": "t:labels.alignment",
+      "default": "left"
     },
     {
       "type": "header",

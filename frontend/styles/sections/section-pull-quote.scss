@@ -1,0 +1,73 @@
+.pull-quote__inner {
+  display: grid;
+  gap: var(--space-5);
+  justify-items: start;
+}
+
+.pull-quote__quote {
+  max-width: 22ch;
+  font-size: var(--display-lg);
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.pull-quote__quote > p {
+  display: inline;
+}
+
+/* Hung opening mark so the first letters align with the left edge. */
+.pull-quote__quote::before {
+  content: '\201C';
+  margin-inline-start: -0.45em;
+}
+
+.pull-quote__quote::after {
+  content: '\201D';
+}
+
+.pull-quote__portrait {
+  width: 5rem;
+  border-radius: 50%;
+}
+
+.pull-quote__attribution {
+  font-size: var(--text-base);
+  color: var(--color-foreground-muted);
+}
+
+.pull-quote--mobile-center .pull-quote__inner {
+  justify-items: center;
+  text-align: center;
+}
+
+.pull-quote--mobile-right .pull-quote__inner {
+  justify-items: end;
+  text-align: end;
+}
+
+@media (width >= 750px) {
+  .pull-quote--left .pull-quote__inner {
+    justify-items: start;
+    text-align: start;
+  }
+
+  .pull-quote--center .pull-quote__inner {
+    justify-items: center;
+    text-align: center;
+  }
+
+  .pull-quote--right .pull-quote__inner {
+    justify-items: end;
+    text-align: end;
+  }
+}
+
+@media (width >= 1100px) {
+  .pull-quote--left .pull-quote__inner {
+    padding-inline-start: calc((100% - var(--page-margin) * 2) / 12 * 2);
+  }
+
+  .pull-quote--right .pull-quote__inner {
+    padding-inline-end: calc((100% - var(--page-margin) * 2) / 12 * 2);
+  }
+}
