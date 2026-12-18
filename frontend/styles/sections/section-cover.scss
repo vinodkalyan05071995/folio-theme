@@ -42,6 +42,11 @@
   --stack-gap: var(--space-5);
 }
 
+/* Muted text loses contrast over the image. */
+.cover--full .subheading {
+  color: inherit;
+}
+
 .cover__title {
   max-width: 12ch;
 }

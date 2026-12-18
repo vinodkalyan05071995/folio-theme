@@ -32,8 +32,8 @@
     {%- if has_intro -%}
       <div class="mc__intro">
         {%- if section.settings.subheading != blank -%}
-          <p class="kicker mc__kicker">
-            {%- if section.settings.show_subheading_dot -%}
+          <p class="{% if section.settings.show_as_tagline %}kicker{% else %}subheading{% endif %} mc__kicker">
+            {%- if section.settings.show_as_tagline and section.settings.show_subheading_dot -%}
               <span class="mc__dot" aria-hidden="true"></span>
             {%- endif -%}
             {{ section.settings.subheading }}
@@ -171,15 +171,22 @@
     {
       "type": "text",
       "id": "subheading",
-      "label": "t:labels.kicker",
+      "label": "t:labels.subheading",
       "info": "t:labels.kicker_info",
       "default": "Our promise"
     },
     {
       "type": "checkbox",
+      "id": "show_as_tagline",
+      "label": "t:labels.show_as_tagline",
+      "default": true
+    },
+    {
+      "type": "checkbox",
       "id": "show_subheading_dot",
       "label": "t:sections.multicolumn_card_carousel.show_dot",
-      "default": true
+      "default": true,
+      "visible_if": "{{ section.settings.show_as_tagline }}"
     },
     {
       "type": "richtext",

@@ -1,7 +1,7 @@
 <div class="icon-text icon-text--{{ section.settings.layout }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
     {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
-      {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'icon-text__title' %}
+      {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size, class: 'icon-text__title' %}
     {%- endif -%}
     <ul class="icon-text__list" role="list">
       {%- for block in section.blocks -%}
@@ -108,6 +108,18 @@
       "content": "t:labels.header_content"
     },
     {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_as_tagline",
+      "label": "t:labels.show_as_tagline",
+      "default": false
+    },
+    {
       "type": "richtext",
       "id": "title",
       "label": "t:labels.title"
@@ -135,12 +147,6 @@
         }
       ],
       "default": "display-sm"
-    },
-    {
-      "type": "text",
-      "id": "subheading",
-      "label": "t:labels.subheading",
-      "info": "t:labels.kicker_info"
     },
     {
       "type": "richtext",

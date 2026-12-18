@@ -186,6 +186,7 @@
     "kicker": "Tagline",
     "kicker_info": "Short label above the title. Leave blank to hide.",
     "subheading": "Sub heading",
+    "show_as_tagline": "Show as tagline",
     "paragraph": "Paragraph",
     "button_name": "Button label",
     "button_link": "Button link",

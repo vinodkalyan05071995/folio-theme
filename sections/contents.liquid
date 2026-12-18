@@ -39,7 +39,7 @@
       <div class="section-heading{% if section.settings.title == blank and section.settings.subheading == blank %} collection-list__head--arrows{% endif %}">
         {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
           <div class="section-heading__text">
-            {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size %}
+            {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size %}
           </div>
         {%- endif -%}
         {%- if show_arrows -%}
@@ -101,7 +101,7 @@
   {%- else -%}
   <div class="collection-list__inner page-width">
     {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
-      {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'collection-list__heading' %}
+      {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size, class: 'collection-list__heading' %}
     {%- endif -%}
 
     <ul class="collection-list__list" role="list">
@@ -459,6 +459,18 @@
       "content": "t:labels.header_content"
     },
     {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_as_tagline",
+      "label": "t:labels.show_as_tagline",
+      "default": false
+    },
+    {
       "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
@@ -487,12 +499,6 @@
         }
       ],
       "default": "display-md"
-    },
-    {
-      "type": "text",
-      "id": "subheading",
-      "label": "t:labels.subheading",
-      "info": "t:labels.kicker_info"
     },
     {
       "type": "richtext",

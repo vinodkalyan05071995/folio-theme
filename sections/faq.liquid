@@ -10,7 +10,7 @@
     {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.image != blank -%}
       <div class="faq__intro stack">
         {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
-          {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'faq__title' %}
+          {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size, class: 'faq__title' %}
         {%- endif -%}
         {%- if section.settings.button_label != blank -%}
           <a
@@ -158,6 +158,18 @@
       "content": "t:labels.header_content"
     },
     {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_as_tagline",
+      "label": "t:labels.show_as_tagline",
+      "default": false
+    },
+    {
       "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
@@ -186,12 +198,6 @@
         }
       ],
       "default": "display-md"
-    },
-    {
-      "type": "text",
-      "id": "subheading",
-      "label": "t:labels.subheading",
-      "info": "t:labels.kicker_info"
     },
     {
       "type": "richtext",

@@ -12,7 +12,7 @@
         {%- endif -%}
         <div class="{{ section.settings.title_size }} heading-rich" id="AgeGateTitle-{{ section.id }}">
           {%- if section.settings.subheading != blank or section.settings.text != blank -%}
-            <p class="heading-rich__kicker">{{ section.settings.subheading }}</p>
+            <p class="heading-rich__kicker{% if section.settings.show_as_tagline %} kicker{% endif %}">{{ section.settings.subheading }}</p>
           {%- endif -%}
           {{- section.settings.title -}}
         {%- if section.settings.text != blank -%}
@@ -44,6 +44,8 @@
     { "type": "checkbox", "id": "enabled", "label": "t:sections.age_verification.enabled", "default": true },
     { "type": "checkbox", "id": "preview_in_editor", "label": "t:sections.age_verification.preview", "default": true },
     { "type": "range", "id": "remember_days", "label": "t:sections.age_verification.remember_days", "min": 1, "max": 90, "step": 1, "unit": "d", "default": 30 },
+    { "type": "text", "id": "subheading", "label": "t:labels.subheading", "info": "t:labels.kicker_info" },
+    { "type": "checkbox", "id": "show_as_tagline", "label": "t:labels.show_as_tagline", "default": false },
     { "type": "richtext", "id": "title", "label": "t:labels.title", "default": "<h2>Are you of legal age?</h2>" },
     {
       "type": "select", "id": "title_size", "label": "t:labels.title_size", "options": [
@@ -53,7 +55,6 @@
         { "value": "display-xl", "label": "t:options.extra_large" }
       ], "default": "display-sm"
     },
-    { "type": "text", "id": "subheading", "label": "t:labels.subheading", "info": "t:labels.kicker_info" },
     {
       "type": "richtext",
       "id": "text",

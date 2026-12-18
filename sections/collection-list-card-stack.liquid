@@ -39,7 +39,9 @@
       <div class="card-stack__intro page-width">
         <div class="card-stack__intro-inner">
           {%- if section.settings.subheading != blank -%}
-            <p class="kicker">{{ section.settings.subheading }}</p>
+            <p class="{% if section.settings.show_as_tagline %}kicker{% else %}subheading{% endif %}">
+              {{- section.settings.subheading -}}
+            </p>
           {%- endif -%}
           {%- if section.settings.title != blank -%}
             {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'card-stack__title' %}
@@ -191,9 +193,15 @@
     {
       "type": "text",
       "id": "subheading",
-      "label": "t:labels.kicker",
+      "label": "t:labels.subheading",
       "info": "t:labels.kicker_info",
       "default": "Shop by collection"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_as_tagline",
+      "label": "t:labels.show_as_tagline",
+      "default": true
     },
     {
       "type": "richtext",

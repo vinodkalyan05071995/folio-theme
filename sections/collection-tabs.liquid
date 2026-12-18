@@ -22,7 +22,7 @@
       {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
         <div class="collection-tabs__title {{ section.settings.title_size }} heading-rich" id="TabsTitle-{{ section.id }}">
           {%- if section.settings.subheading != blank or section.settings.text != blank -%}
-            <p class="heading-rich__kicker">{{ section.settings.subheading }}</p>
+            <p class="heading-rich__kicker{% if section.settings.show_as_tagline %} kicker{% endif %}">{{ section.settings.subheading }}</p>
           {%- endif -%}
           {{- section.settings.title -}}
         {%- if section.settings.text != blank -%}
@@ -137,6 +137,18 @@
       "content": "t:labels.header_content"
     },
     {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_as_tagline",
+      "label": "t:labels.show_as_tagline",
+      "default": false
+    },
+    {
       "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
@@ -165,12 +177,6 @@
         }
       ],
       "default": "display-md"
-    },
-    {
-      "type": "text",
-      "id": "subheading",
-      "label": "t:labels.subheading",
-      "info": "t:labels.kicker_info"
     },
     {
       "type": "richtext",
