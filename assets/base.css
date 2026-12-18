@@ -1,6 +1,87 @@
 @charset "UTF-8";
 /* Hallmark · checked: 2026-12-15 · genre: editorial (inferred) · redesign: polish
  * built: the project · system: docs/design-direction.md (locked) · v2.0.0 */
+/* Single-purpose helpers. Components own their own layout; reach for these only for one-off spacing, alignment or sizing. */
+.flex {
+  display: flex;
+}
+
+.flex-column {
+  flex-direction: column;
+}
+
+.flex-wrap {
+  flex-wrap: wrap;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.flex-shrink-0 {
+  flex-shrink: 0;
+}
+
+.align-center {
+  align-items: center;
+}
+
+.text-start {
+  text-align: start;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-end {
+  text-align: end;
+}
+
+.text-nowrap {
+  white-space: nowrap;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.h-100 {
+  height: 100%;
+}
+
+.min-w-0 {
+  min-width: 0;
+}
+
+.overflow-hidden {
+  overflow: hidden;
+}
+
+.relative {
+  position: relative;
+}
+
+.radius-sm {
+  border-radius: var(--radius-sm);
+}
+
+.radius-md {
+  border-radius: var(--radius-md);
+}
+
+.radius-lg {
+  border-radius: var(--radius-lg);
+}
+
 /* Hallmark · waive 11 · hover scales .tile__media, .product-card__media and gallery images · media scale on hover is a Folio identity rule in docs/design-direction.md */
 /* Hallmark · waive 2b · star ratings fill from --color-foreground to --color-border by --rating percent · the gradient is a partial fill of glyphs, not gradient text */
 /* Folio global styles. Section styles live in assets/section-*.css. */
