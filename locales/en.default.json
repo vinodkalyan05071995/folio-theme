@@ -221,8 +221,17 @@
       "logo": "Logo"
     },
     "comparison": {
-      "column_fallback": "Column",
-      "no_value": "No value"
+      "placeholder_product": "Product",
+      "in_stock": "In stock",
+      "out_of_stock": "Out of stock",
+      "no_value": "No value",
+      "sources": {
+        "custom": "Feature",
+        "price": "Price",
+        "stock": "Stock",
+        "vendor": "Brand",
+        "sku": "SKU"
+      }
     },
     "featured_blog": {
       "view_all": "View all posts"

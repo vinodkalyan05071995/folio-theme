@@ -342,6 +342,15 @@
     "src": "frontend/styles/sections/section-collection.scss",
     "isEntry": true
   },
+  "frontend/styles/sections/section-comparison-table.scss": {
+    "file": "section-comparison-table.css",
+    "name": "section-comparison-table",
+    "names": [
+      "section-comparison-table.css"
+    ],
+    "src": "frontend/styles/sections/section-comparison-table.scss",
+    "isEntry": true
+  },
   "frontend/styles/sections/section-cover.scss": {
     "file": "section-cover.css",
     "name": "section-cover",

@@ -525,14 +525,23 @@
     },
     "comparison": {
       "name": "Comparison table",
-      "rows": "Row names",
-      "rows_info": "One row per line.",
-      "highlight_first": "Highlight the first column",
-      "column": "Column",
-      "label": "Column label",
-      "label_info": "Uses the product title when empty.",
-      "values": "Values",
-      "values_info": "One value per line, in the same order as the rows."
+      "products": "Products",
+      "products_info": "Up to 4 products become columns. Leave empty to show placeholder columns.",
+      "row": {
+        "name": "Row"
+      },
+      "source": "Value source",
+      "source_options": {
+        "custom": "Custom text",
+        "price": "Price",
+        "stock": "Stock status",
+        "vendor": "Brand",
+        "sku": "SKU"
+      },
+      "label": "Row name",
+      "label_info": "Uses the value source name when empty.",
+      "values": "Custom values",
+      "values_info": "One paragraph per product, in column order. Only used with custom text."
     },
     "countdown": {
       "name": "Countdown",
