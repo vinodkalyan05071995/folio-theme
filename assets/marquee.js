@@ -6,7 +6,6 @@ var MAX_BOOST = 4;
 * and optionally speeds up briefly while the page scrolls.
 */
 var MarqueeStrip = class extends HTMLElement {
-	#userPaused = false;
 	#resizeObserver;
 	#visibilityObserver;
 	#boost = 0;
@@ -15,13 +14,8 @@ var MarqueeStrip = class extends HTMLElement {
 	connectedCallback() {
 		this.track = this.querySelector("[marquee-track]");
 		this.group = this.querySelector("[marquee-group]");
-		this.toggle = this.querySelector("[marquee-toggle]");
 		if (!this.track || !this.group) return;
-		this.toggle?.addEventListener("click", () => this.#setPaused(!this.hasAttribute("paused")));
-		if (prefersReducedMotion()) {
-			this.#setPaused(true);
-			return;
-		}
+		if (prefersReducedMotion()) return;
 		this.#resizeObserver = new ResizeObserver(() => this.#fill());
 		this.#resizeObserver.observe(this);
 		this.#resizeObserver.observe(this.group);
@@ -77,14 +71,6 @@ var MarqueeStrip = class extends HTMLElement {
 		this.#frame = this.#boost ? requestAnimationFrame(this.#tick) : 0;
 	};
 	#onBlockSelect = () => this.toggleAttribute("paused", true);
-	#onBlockDeselect = () => this.#setPaused(this.#userPaused);
-	#setPaused(paused) {
-		this.toggleAttribute("paused", paused);
-		this.#userPaused = paused;
-		if (!this.toggle) return;
-		this.toggle.setAttribute("aria-label", this.toggle.getAttribute(paused ? "label-play" : "label-pause"));
-		this.toggle.querySelector("[icon-pause]")?.toggleAttribute("hidden", paused);
-		this.toggle.querySelector("[icon-play]")?.toggleAttribute("hidden", !paused);
-	}
+	#onBlockDeselect = () => this.removeAttribute("paused");
 };
 if (!customElements.get("marquee-strip")) customElements.define("marquee-strip", MarqueeStrip);

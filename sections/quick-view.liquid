@@ -63,7 +63,7 @@
               <legend class="variant-picker__legend">
                 {{ option.name | escape }}<span class="variant-picker__selected" selected-label>{{ option.selected_value | escape }}</span>
               </legend>
-              <div class="variant-picker__values">
+              <div class="variant-picker__values cluster gap-2">
                 {%- for value in option.values -%}
                   {%- liquid
                     assign input_id = 'Option-' | append: id_prefix | append: '-' | append: option.position | append: '-' | append: forloop.index0
@@ -105,7 +105,7 @@
         </div>
       {%- endunless -%}
 
-      {%- form 'product', product, id: form_id, class: 'buy-buttons__form', novalidate: 'novalidate' -%}
+      {%- form 'product', product, id: form_id, class: 'buy-buttons__form grid gap-4', novalidate: 'novalidate' -%}
         <input type="hidden" name="id" value="{{ current_variant.id }}" variant-input>
         {%- if product.requires_selling_plan and product.selling_plan_groups.size > 0 -%}
           <input type="hidden" name="selling_plan" value="{{ product.selling_plan_groups.first.selling_plans.first.id }}">
@@ -145,7 +145,7 @@
       {%- endform -%}
 
       {%- if product.description != blank -%}
-        <p class="quick-view__excerpt text-muted">{{ product.description | strip_html | truncatewords: 32 }}</p>
+        <p class="quick-view__excerpt text-sm text-muted">{{ product.description | strip_html | truncatewords: 32 }}</p>
       {%- endif -%}
 
       <a class="link quick-view__details" href="{{ product.url }}">{{ 'shopping.quick_view.details' | t }}</a>

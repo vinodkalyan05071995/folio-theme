@@ -1,19 +1,8 @@
 /* Bento: tiles of mixed size and color on a dense 12-column grid. */
 
 .tile__media {
-  position: absolute;
-  inset: 0;
   z-index: -1;
   overflow: hidden;
-}
-
-.tile__media img,
-.tile__media svg,
-.tile__media video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--duration-long) var(--ease-out);
 }
 
 @media (hover: hover) {
@@ -113,26 +102,6 @@
   margin-block-start: var(--space-2);
 }
 
-.tile__link {
-  text-decoration: none;
-}
-
-.tile__link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-}
-
-.tile:has(.tile__link:focus-visible) {
-  outline: 2px solid var(--color-foreground);
-  outline-offset: 3px;
-}
-
-/* The ring is drawn on .tile by the :has() rule above; the inset link stays clean. */
-.tile__link:focus-visible {
-  outline: none;
-}
 
 .tile__count {
   font-size: var(--text-sm);
@@ -146,21 +115,9 @@
 }
 
 .tile__product-media {
-  position: relative;
+  aspect-ratio: auto;
   flex: 1;
   min-height: 8rem;
-  border-radius: var(--radius-md);
-  overflow: hidden;
-  background: var(--color-surface);
-}
-
-.tile__product-media img,
-.tile__product-media svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .tile__product-info {

@@ -18,37 +18,6 @@
   max-width: 18ch;
 }
 
-/* Arrows are hidden on phones, where swipe does the job. */
-.scrolling-gallery__buttons {
-  display: none;
-  gap: var(--space-2);
-}
-
-.scrolling-gallery__button {
-  border: 1px solid var(--color-border);
-}
-
-.scrolling-gallery__button[aria-disabled='true'] {
-  opacity: 0.55;
-  border-color: transparent;
-  color: var(--color-foreground-muted);
-  cursor: not-allowed;
-}
-
-.scrolling-gallery__button[aria-disabled='true']:hover {
-  background: transparent;
-}
-
-@media (width >= 750px) {
-  .scrolling-gallery__buttons {
-    display: flex;
-  }
-}
-
-.scrolling-gallery__region {
-  display: grid;
-  gap: var(--space-4);
-}
 
 /* End padding lets the last card snap to the lead position, so every card can be current.
    The small start bleed keeps glyph overhang on captions from clipping at the track edge.
@@ -66,11 +35,6 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scrollbar-width: none;
-}
-
-.scrolling-gallery__track::-webkit-scrollbar {
-  display: none;
 }
 
 .scrolling-gallery__track:focus-visible {
@@ -89,21 +53,8 @@
 }
 
 .scrolling-gallery__media {
-  position: relative;
   aspect-ratio: var(--card-ratio-gallery, 4 / 5);
-  overflow: hidden;
   border-radius: var(--radius-lg);
-  background: var(--color-surface);
-}
-
-.scrolling-gallery__media img,
-.scrolling-gallery__media svg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--duration-long) var(--ease-out);
 }
 
 @media (hover: hover) {
@@ -112,31 +63,12 @@
   }
 }
 
-.scrolling-gallery__caption {
-  display: grid;
-  gap: var(--space-1);
-}
-
 .scrolling-gallery__card-title {
   font-family: var(--font-body-family);
   font-size: var(--text-lg);
   font-weight: var(--font-body-weight-medium);
   letter-spacing: 0;
   line-height: 1.3;
-}
-
-.scrolling-gallery__link {
-  text-decoration: none;
-}
-
-.scrolling-gallery__link::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-
-.scrolling-gallery__link:hover {
-  color: var(--color-accent);
 }
 
 /* Bar pagination under the track. The active bar is wider and solid; widths snap,
@@ -160,33 +92,12 @@
   width: 2.25rem;
 }
 
-.scrolling-gallery__dot-bar {
-  width: 100%;
-  height: 4px;
-  border-radius: 999px;
-  background: var(--color-hairline);
-  transition: background-color var(--duration-short);
-}
-
 .scrolling-gallery__dot:hover .scrolling-gallery__dot-bar {
   background: var(--color-foreground-muted);
 }
 
 .scrolling-gallery__dot[aria-current='true'] .scrolling-gallery__dot-bar {
   background: var(--color-foreground);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .scrolling-gallery__dot[aria-current='true'] .scrolling-gallery__dot-bar {
-    transform-origin: var(--flow-start) center;
-    animation: scrolling-gallery-bar-grow var(--duration-medium) var(--ease-out);
-  }
-}
-
-@keyframes scrolling-gallery-bar-grow {
-  from {
-    transform: scaleX(0.55);
-  }
 }
 
 @media (width >= 750px) {

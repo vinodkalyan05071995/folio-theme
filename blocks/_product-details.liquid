@@ -6,31 +6,31 @@
 {%- capture pairs -%}
     {%- if block.settings.show_vendor and product.vendor != blank -%}
       <div class="product-details__pair">
-        <dt class="product-details__label">{{ 'products.details.vendor' | t }}</dt>
+        <dt class="product-details__label text-muted">{{ 'products.details.vendor' | t }}</dt>
         <dd class="product-details__value">{{ product.vendor | link_to_vendor }}</dd>
       </div>
     {%- endif -%}
     {%- if block.settings.show_type and product.type != blank -%}
       <div class="product-details__pair">
-        <dt class="product-details__label">{{ 'products.details.type' | t }}</dt>
+        <dt class="product-details__label text-muted">{{ 'products.details.type' | t }}</dt>
         <dd class="product-details__value">{{ product.type | link_to_type }}</dd>
       </div>
     {%- endif -%}
     {%- if block.settings.show_sku and current_variant.sku != blank -%}
       <div class="product-details__pair">
-        <dt class="product-details__label">{{ 'products.details.sku' | t }}</dt>
+        <dt class="product-details__label text-muted">{{ 'products.details.sku' | t }}</dt>
         <dd class="product-details__value">{{ current_variant.sku }}</dd>
       </div>
     {%- endif -%}
     {%- if block.settings.show_barcode and current_variant.barcode != blank -%}
       <div class="product-details__pair">
-        <dt class="product-details__label">{{ 'products.details.barcode' | t }}</dt>
+        <dt class="product-details__label text-muted">{{ 'products.details.barcode' | t }}</dt>
         <dd class="product-details__value">{{ current_variant.barcode }}</dd>
       </div>
     {%- endif -%}
     {%- if block.settings.show_tags and product.tags.size > 0 -%}
       <div class="product-details__pair product-details__pair--tags">
-        <dt class="product-details__label">{{ 'products.details.tags' | t }}</dt>
+        <dt class="product-details__label text-muted">{{ 'products.details.tags' | t }}</dt>
         <dd class="product-details__value">
           {%- for tag in product.tags -%}
             <a class="product-details__tag" href="{{ routes.all_products_collection_url }}/{{ tag | handleize }}">{{ tag }}</a>

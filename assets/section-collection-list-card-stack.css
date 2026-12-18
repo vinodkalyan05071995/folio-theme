@@ -15,8 +15,12 @@
 }
 
 .card-stack__title {
-  font-size: calc(2.25rem * var(--font-display-scale));
   line-height: 1.02;
+}
+
+/* The medium size keeps this section's own scale. */
+.card-stack__title.display-md {
+  font-size: calc(2.25rem * var(--font-display-scale));
 }
 
 .card-stack__text {
@@ -32,7 +36,7 @@
   .card-stack__intro {
     margin-block-end: var(--space-7);
   }
-  .card-stack__title {
+  .card-stack__title.display-md {
     font-size: calc(3rem * var(--font-display-scale));
   }
   .card-stack__text {
@@ -40,7 +44,7 @@
   }
 }
 @media (width >= 1100px) {
-  .card-stack__title {
+  .card-stack__title.display-md {
     font-size: calc(3.75rem * var(--font-display-scale));
   }
 }
@@ -419,7 +423,7 @@
     text-align: start;
     pointer-events: auto;
   }
-  .js .card-stack--split .card-stack__title {
+  .js .card-stack--split .card-stack__title.display-md {
     font-size: calc(3.5rem * var(--font-display-scale));
   }
   .js .card-stack--split .card-stack__text {

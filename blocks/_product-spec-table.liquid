@@ -18,7 +18,7 @@
         endif
       -%}
       <div class="product-spec__row">
-        <dt class="product-spec__label">{{ label | escape }}</dt>
+        <dt class="product-spec__label text-muted">{{ label | escape }}</dt>
         <dd class="product-spec__value">{{ value }}</dd>
       </div>
     {%- endfor -%}
@@ -26,7 +26,7 @@
 
 <div class="product-spec" {% if rows == blank %}hidden{% endif %} {{ block.shopify_attributes }}>
   {%- if block.settings.title != blank -%}
-    <h2 class="product-spec__title">{{ block.settings.title | escape }}</h2>
+    {% render 'heading', content: block.settings.title, class: 'product-spec__title' %}
   {%- endif -%}
   <dl class="product-spec__rows">{{ rows }}</dl>
 </div>
@@ -35,7 +35,7 @@
 {
   "name": "t:blocks.product_spec_table.name",
   "settings": [
-    { "type": "text", "id": "title", "label": "t:labels.title", "default": "Specifications" },
+    { "type": "richtext", "id": "title", "label": "t:labels.title", "default": "<h3>Specifications</h3>" },
     {
       "type": "richtext",
       "id": "rows",

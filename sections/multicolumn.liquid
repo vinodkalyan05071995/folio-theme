@@ -21,10 +21,6 @@
   capture sizes
     render 'grid-sizes', cols: cols, tablet_cols: 2, mobile_cols: mobile_cols, mobile_sizes: mobile_sizes
   endcapture
-  assign item_tag = 'h3'
-  if section.settings.title == blank
-    assign item_tag = 'h2'
-  endif
 -%}
 
 {%- if slider -%}
@@ -33,14 +29,11 @@
 
 <div class="multicolumn multicolumn--{{ section.settings.style }}{% if slider %} multicolumn--slider{% else %} multicolumn--grid{% endif %} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <{{ wrap_tag }} class="multicolumn__inner page-width">
-    {%- if section.settings.title != blank or section.settings.text != blank -%}
+    {%- if section.settings.title != blank or section.settings.subheading != blank -%}
       <div class="section-heading">
         <div class="section-heading__text">
-          {%- if section.settings.title != blank -%}
-            <h2>{{ section.settings.title }}</h2>
-          {%- endif -%}
-          {%- if section.settings.text != blank -%}
-            <div class="lede text-muted">{{ section.settings.text }}</div>
+          {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
+            {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size %}
           {%- endif -%}
         </div>
       </div>
@@ -50,7 +43,7 @@
       class="multicolumn__list"
       role="list"
       style="--mc-cols: {{ cols }}; --mc-cols-mobile: {{ mobile_cols }};"
-      {% if slider %}rail-track tabindex="0" aria-label="{{ section.settings.title | default: shop.name | escape }}"{% endif %}
+      {% if slider %}rail-track tabindex="0" aria-label="{{ section.settings.title | strip_html | default: shop.name | escape }}"{% endif %}
     >
       {%- for block in section.blocks -%}
         {%- liquid
@@ -73,10 +66,7 @@
           {%- endif -%}
           <div class="multicolumn__text">
             {%- if block.settings.title != blank -%}
-              <{{ item_tag }} class="multicolumn__title">{{ block.settings.title }}</{{ item_tag }}>
-            {%- endif -%}
-            {%- if block.settings.text != blank -%}
-              <div class="multicolumn__body">{{ block.settings.text }}</div>
+              {% render 'heading', content: block.settings.title, size: block.settings.title_size, class: 'multicolumn__title' %}
             {%- endif -%}
             {%- if block.settings.link_label != blank and block.settings.link != blank -%}
               <a class="link multicolumn__link" href="{{ block.settings.link }}">{{ block.settings.link_label | escape }}</a>
@@ -168,7 +158,6 @@
   }
 
   .multicolumn__title {
-    font-size: var(--display-sm);
     overflow-wrap: anywhere;
   }
 
@@ -217,15 +206,45 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Multicolumn"
+      "default": "<h2>Multicolumn</h2>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-md"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
     },
     {
       "type": "richtext",
       "id": "text",
-      "label": "t:labels.text"
+      "label": "t:labels.paragraph"
     },
     {
       "type": "select",
@@ -364,10 +383,34 @@
           "label": "t:labels.image"
         },
         {
-          "type": "text",
+          "type": "richtext",
           "id": "title",
           "label": "t:labels.title",
-          "default": "Column"
+          "default": "<h3>Column</h3>"
+        },
+        {
+          "type": "select",
+          "id": "title_size",
+          "label": "t:labels.title_size",
+          "options": [
+            {
+              "value": "display-sm",
+              "label": "t:options.small"
+            },
+            {
+              "value": "display-md",
+              "label": "t:options.medium"
+            },
+            {
+              "value": "display-lg",
+              "label": "t:options.large"
+            },
+            {
+              "value": "display-xl",
+              "label": "t:options.extra_large"
+            }
+          ],
+          "default": "display-sm"
         },
         {
           "type": "richtext",

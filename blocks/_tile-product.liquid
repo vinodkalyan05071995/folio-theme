@@ -18,7 +18,7 @@
     {%- if block.settings.tag != blank -%}
       <p class="tag">{{ block.settings.tag }}</p>
     {%- endif -%}
-    <div class="tile__product-media">
+    <div class="tile__product-media media media--ratio">
       {%- if product.featured_media -%}
         {% render 'image', image: product.featured_media.preview_image, sizes: sizes, eager: eager, widths: '275, 375, 550, 750, 1100' %}
       {%- else -%}
@@ -28,7 +28,7 @@
     <div class="tile__product-info">
       <{{ tile_heading }} class="tile__product-title">
         {%- if product != blank -%}
-          <a class="tile__link" href="{{ product.url }}">{{ product.title }}</a>
+          <a class="tile__link link-cover link-cover--raised" href="{{ product.url }}">{{ product.title }}</a>
         {%- else -%}
           {{ 'products.placeholder_title' | t }}
         {%- endif -%}

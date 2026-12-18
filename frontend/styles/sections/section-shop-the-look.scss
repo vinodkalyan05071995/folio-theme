@@ -14,19 +14,6 @@
   initial-value: 0;
 }
 
-.runway__inner,
-.runway__body,
-.runway__show {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
-}
-
-.runway__head {
-  display: grid;
-  gap: var(--space-2);
-}
-
 /* ---------- Stage ---------- */
 
 .runway__stage {
@@ -332,15 +319,8 @@
 }
 
 .piece__media {
-  position: relative;
   aspect-ratio: 1;
   border-radius: var(--radius-sm);
-}
-
-.piece__media > img,
-.piece__media > svg {
-  position: absolute;
-  inset: 0;
 }
 
 .piece__info {
@@ -359,10 +339,6 @@
   display: inline-block;
   min-height: 1.5rem;
   padding-block: 2px;
-}
-
-.piece__title a:hover {
-  color: var(--color-accent);
 }
 
 .piece__select {

@@ -12,7 +12,7 @@
   {% render 'vite-tag' with 'tabs.js' %}
   <tab-group class="menu-tabs" {{ block.shopify_attributes }}>
     <div
-      class="menu-tabs__rail"
+      class="menu-tabs__rail grid gap-1"
       role="tablist"
       aria-orientation="vertical"
       aria-label="{{ block.settings.menu_item | escape }}"

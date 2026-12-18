@@ -8,10 +8,10 @@
     hidden
   {% endunless %} style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
-    {%- if section.settings.title != blank -%}
+    {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
       <div class="section-heading">
         <div class="section-heading__text">
-          <h2>{{ section.settings.title }}</h2>
+          {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size %}
         </div>
       </div>
     {%- endif -%}
@@ -41,10 +41,45 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Recently viewed"
+      "default": "<h2>Recently viewed</h2>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-md"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.paragraph"
     },
     {
       "type": "range",

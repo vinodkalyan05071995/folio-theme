@@ -17,7 +17,7 @@
         {% endif %}
       >
         {%- if block.settings.link != blank -%}
-          <a class="marquee__link" href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>
+          <a class="marquee__link link-accent" href="{{ block.settings.link }}">{{ block.settings.text | escape }}</a>
         {%- else -%}
           {{ block.settings.text | escape }}
         {%- endif -%}
@@ -47,7 +47,7 @@
           {%- endif -%}
         {%- endcapture -%}
         {%- if block.settings.link != blank -%}
-          <a class="marquee__link" href="{{ block.settings.link }}">{{ media }}</a>
+          <a class="marquee__link link-accent" href="{{ block.settings.link }}">{{ media }}</a>
         {%- else -%}
           {{ media }}
         {%- endif -%}

@@ -91,7 +91,7 @@
               {{ option.name | escape }}<span class="variant-picker__selected" selected-label>{{ option.selected_value | escape }}</span>
             </legend>
             {%- if option_has_guide %}{{ guide_button }}{% endif -%}
-            <div class="variant-picker__values">
+            <div class="variant-picker__values cluster gap-2">
               {%- for value in option.values -%}
                 {%- liquid
                   assign input_id = 'Option-' | append: id_prefix | append: '-' | append: option.position | append: '-' | append: forloop.index0

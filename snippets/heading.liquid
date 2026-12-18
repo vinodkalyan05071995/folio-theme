@@ -1,0 +1,23 @@
+{% doc %}
+  Renders a merchant-set title. The setting is richtext, so its h1–h6 tag sets the
+  page structure for SEO; `size` only sets the look.
+
+  @param {string} content - Richtext HTML from the title setting
+  @param {string} [kicker] - Short tagline shown above the title
+  @param {string} [paragraph] - Paragraph shown under the title
+  @param {string} [size] - Display size class: display-sm, display-md, display-lg or display-xl; defaults to display-md
+  @param {string} [class] - Extra classes on the wrapper
+
+  @example
+  {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'x__title' %}
+{% enddoc %}
+
+<div class="heading-rich {{ size | default: 'display-md' }} {{ class }}">
+  {%- if kicker != blank -%}
+    <p class="heading-rich__kicker">{{ kicker }}</p>
+  {%- endif -%}
+  {{- content -}}
+  {%- if paragraph != blank -%}
+    <div class="heading-rich__paragraph rte">{{ paragraph }}</div>
+  {%- endif -%}
+</div>

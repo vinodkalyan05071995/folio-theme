@@ -4,15 +4,12 @@
 <div class="section contents color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
     <header class="contents__header">
-      <h1 class="contents__title display-xl">{{ section.settings.title | escape }}</h1>
-      {%- if section.settings.text != blank -%}
-        <div class="contents__intro rte">{{ section.settings.text }}</div>
-      {%- endif -%}
+      {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'contents__title' %}
     </header>
 
     {%- paginate collections by section.settings.collections_per_page -%}
       <contents-list class="contents__body">
-        <ul class="contents__list" role="list">
+        <ul class="contents__list grid gap-2" role="list">
           {%- for collection in collections -%}
             {%- assign idx = forloop.index0 | modulo: 4 | plus: 1 -%}
             <li class="contents__item" contents-item="{{ forloop.index0 }}">
@@ -71,15 +68,45 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Collections"
+      "default": "<h2>Collections</h2>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-xl"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
     },
     {
       "type": "richtext",
       "id": "text",
-      "label": "t:labels.text"
+      "label": "t:labels.paragraph"
     },
     {
       "type": "range",

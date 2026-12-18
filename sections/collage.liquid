@@ -2,9 +2,9 @@
 
 <div class="collage section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
-    {%- if section.settings.title != blank -%}
+    {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
       <div class="section-heading">
-        <h2 class="section-heading__text">{{ section.settings.title }}</h2>
+        {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'section-heading__text' %}
       </div>
     {%- endif -%}
 
@@ -22,14 +22,14 @@
             assign sizes = '(min-width: 750px) 25vw, 50vw'
           endif
         -%}
-        <li class="collage__item collage__item--{{ block.type }}" {{ block.shopify_attributes }}>
+        <li class="collage__item focus-card collage__item--{{ block.type }}" {{ block.shopify_attributes }}>
           {%- case block.type -%}
             {%- when 'image' -%}
               {%- assign placeholder = 'hero-apparel-' | append: idx | replace: 'hero-apparel-4', 'detailed-apparel-1' -%}
               {%- if block.settings.link != blank and block.settings.caption == blank -%}
                 <a class="collage__media-link" href="{{ block.settings.link }}" aria-label="{{ block.settings.image.alt | default: shop.name | escape }}">
               {%- endif -%}
-              <div class="collage__media">
+              <div class="collage__media fill media-fill media-zoom">
                 {% render 'image', image: block.settings.image, sizes: sizes, eager: eager, placeholder: placeholder %}
               </div>
               {%- if block.settings.link != blank and block.settings.caption == blank -%}
@@ -38,7 +38,7 @@
               {%- if block.settings.caption != blank -%}
                 <div class="collage__label">
                   {%- if block.settings.link != blank -%}
-                    <a class="collage__link" href="{{ block.settings.link }}">{{ block.settings.caption }}</a>
+                    <a class="collage__link link-cover link-cover--raised" href="{{ block.settings.link }}">{{ block.settings.caption }}</a>
                   {%- else -%}
                     <span>{{ block.settings.caption }}</span>
                   {%- endif -%}
@@ -47,7 +47,7 @@
 
             {%- when 'product' -%}
               {%- assign product = block.settings.product -%}
-              <div class="collage__media">
+              <div class="collage__media fill media-fill media-zoom">
                 {%- if product.featured_media -%}
                   {% render 'image', image: product.featured_media.preview_image, sizes: sizes, eager: eager %}
                 {%- else -%}
@@ -56,7 +56,7 @@
               </div>
               <div class="collage__label collage__label--product">
                 {%- if product != blank -%}
-                  <a class="collage__link" href="{{ product.url }}">{{ product.title }}</a>
+                  <a class="collage__link link-cover link-cover--raised" href="{{ product.url }}">{{ product.title }}</a>
                   {% render 'price', product: product, show_range: true %}
                 {%- else -%}
                   <span>{{ 'products.placeholder_title' | t }}</span>
@@ -69,19 +69,19 @@
                 assign image = block.settings.image | default: collection.featured_image
                 assign placeholder = 'collection-apparel-' | append: idx
               -%}
-              <div class="collage__media">
+              <div class="collage__media fill media-fill media-zoom">
                 {% render 'image', image: image, sizes: sizes, eager: eager, alt: '', placeholder: placeholder %}
               </div>
               <div class="collage__label">
                 {%- if collection != blank -%}
-                  <a class="collage__link" href="{{ collection.url }}">{{ collection.title }}</a>
+                  <a class="collage__link link-cover link-cover--raised" href="{{ collection.url }}">{{ collection.title }}</a>
                 {%- else -%}
                   <span>{{ 'sections.contents.placeholder_title' | t }}</span>
                 {%- endif -%}
               </div>
 
             {%- when 'video' -%}
-              <div class="collage__media collage__media--video">
+              <div class="collage__media fill media-fill media-zoom collage__media--video">
                 {%- if block.settings.video != blank -%}
                   {%- liquid
                     assign poster_image = block.settings.image | default: block.settings.video.preview_image
@@ -112,10 +112,45 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Collage"
+      "default": "<h2>Collage</h2>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-md"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.paragraph"
     },
     {
       "type": "select",

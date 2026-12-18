@@ -5,9 +5,9 @@
   style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px; --bento-row-desktop: {{ section.settings.row_height }}px; --bento-row: {{ section.settings.row_height | times: 0.75 | round }}px; --bento-gap: {{ section.settings.gap }}px;"
 >
   <div class="page-width">
-    {%- if section.settings.title != blank -%}
+    {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
       <div class="section-heading">
-        <h2 class="section-heading__text">{{ section.settings.title }}</h2>
+        {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'section-heading__text' %}
       </div>
     {%- endif -%}
     <div class="bento">
@@ -51,9 +51,44 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-md"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.paragraph"
     },
     {
       "type": "range",
@@ -121,7 +156,7 @@
             "rows": "3",
             "span_mobile": "2",
             "rows_mobile": "3",
-            "title": "Make a bold first impression",
+            "title": "<h3>Make a bold first impression</h3>",
             "text": "<p>Pair your best image with a short line about the collection.</p>",
             "button_label": "Shop now",
             "color_scheme": "scheme-3"
@@ -134,7 +169,7 @@
             "rows": "2",
             "span_mobile": "2",
             "rows_mobile": "1",
-            "title": "Introduce what's new",
+            "title": "<h3>Introduce what's new</h3>",
             "text": "<p>Use this tile for a short announcement or the idea behind a drop.</p>",
             "button_label": "See the drop",
             "color_scheme": "scheme-4"
@@ -187,7 +222,7 @@
             "rows": "2",
             "span_mobile": "1",
             "rows_mobile": "2",
-            "title": "Made to last",
+            "title": "<h3>Made to last</h3>",
             "text": "<p>Describe a material, a promise or a care tip.</p>",
             "color_scheme": "scheme-7"
           }

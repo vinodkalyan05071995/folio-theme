@@ -69,14 +69,11 @@
       "hover_zoom": "Zoom image on hover",
       "header_buttons": "Buttons",
       "quick_add": "Show add to cart button",
-      "quick_add_info": "On products with one variant. Adds straight to the cart.",
+      "quick_add_info": "Adds the selected or first available variant straight to the cart.",
       "quick_view": "Show quick view button",
-      "quick_view_info": "On products with options. Opens a dialog with media, options and add to cart.",
-      "actions_mobile": "Show buttons on phones",
-      "actions_mobile_info": "On larger screens the buttons appear on hover.",
-      "action_style": "Button style",
-      "action_light": "Light",
-      "action_dark": "Dark",
+      "quick_view_info": "Opens a dialog with media, options and add to cart.",
+      "variant_options": "Show choose options button",
+      "variant_options_info": "On products with options. Opens a small panel on the card to pick options and add to cart.",
       "header_content": "Content",
       "info_layout": "Title and price",
       "info_row": "Side by side",
@@ -88,9 +85,6 @@
       "show_stock_info": "Shows only when inventory is tracked and at or below the threshold.",
       "low_stock_threshold": "Low stock threshold",
       "header_badges": "Badges",
-      "badge_position": "Badge position",
-      "badge_top_left": "Top left",
-      "badge_top_right": "Top right",
       "show_sale_badge": "Show sale badge",
       "sale_badge_format": "Sale badge text",
       "sale_format_sale": "Sale",
@@ -98,12 +92,23 @@
       "sale_format_amount": "Amount saved",
       "show_sold_out_badge": "Show sold out badge",
       "show_new_badge": "Show new badge",
-      "show_new_badge_info": "On products created within the number of days below.",
+      "show_new_badge_info": "On products tagged new or published within the number of days below.",
       "new_badge_days": "New for",
-      "badge_tag_prefix": "Custom badge tag prefix",
-      "badge_tag_prefix_info": "A product tag starting with this prefix shows the rest as a badge, like badge:Limited.",
-      "variant_options": "Show choose options button",
-      "variant_options_info": "On products with options. A plus button on the image opens a small panel to pick options and add to cart."
+      "badge_tag_prefix": "Image badge tag prefix",
+      "badge_tag_prefix_info": "A product tag starting with this prefix shows the rest as the image badge, like badge:Limited.",
+      "image_fit": "Image fit",
+      "image_fit_contain": "Fit inside",
+      "image_fit_cover": "Crop to fill",
+      "show_features": "Show feature chips",
+      "show_features_info": "Uses the custom.features product metafield, a list of metaobjects with an icon and a label.",
+      "max_features": "Maximum feature chips",
+      "show_compare_price": "Show compare-at price",
+      "show_image_badge": "Show image badge",
+      "show_image_badge_info": "Uses the custom.image_badge product metafield, or a product tag with the prefix below.",
+      "header_swatches": "Swatches",
+      "show_swatches": "Show color swatches",
+      "show_swatches_info": "On products with more than one color. Color options are set under Swatches.",
+      "max_swatches": "Maximum swatches"
     },
     "cart": {
       "name": "Cart",
@@ -166,6 +171,7 @@
     "small": "Small",
     "medium": "Medium",
     "large": "Large",
+    "extra_large": "Extra large",
     "rounded": "Rounded",
     "match_corners": "Match corner style",
     "panels": "Panels"
@@ -175,11 +181,16 @@
     "padding_top": "Top padding",
     "padding_bottom": "Bottom padding",
     "title": "Heading",
+    "title_size": "Heading size",
     "text": "Text",
     "kicker": "Tagline",
     "kicker_info": "Short label above the title. Leave blank to hide.",
+    "subheading": "Sub heading",
+    "paragraph": "Paragraph",
     "button_name": "Button label",
     "button_link": "Button link",
+    "product_link": "Product link",
+    "product_link_info": "Links the primary image to this product.",
     "image": "Image",
     "mobile_image": "Mobile image",
     "caption": "Caption",
@@ -231,6 +242,9 @@
     "announcement_bar": {
       "name": "Announcement bar",
       "block_name": "Announcement",
+      "style": "Style",
+      "style_slider": "Slider",
+      "style_marquee": "Marquee",
       "auto_rotate": "Auto-rotate announcements",
       "interval": "Change announcement every",
       "link": "Link"
@@ -274,8 +288,6 @@
       "caption_info": "Shown beside the image, like a photo credit",
       "overlay_opacity": "Image overlay opacity",
       "header_content": "Content",
-      "title_size": "Title size",
-      "title_size_xl": "Extra large",
       "button_name_1": "First button label",
       "button_link_1": "First button link",
       "button_name_2": "Second button label",
@@ -345,7 +357,12 @@
       "show_count": "Show product count",
       "image_info": "Uses the collection image when empty",
       "note": "Note",
-      "note_info": "Short text shown next to the collection title"
+      "note_info": "Short text shown next to the collection title",
+      "header_layout": "Layout",
+      "layout": "Layout",
+      "layout_list": "List",
+      "layout_slider": "Slider",
+      "collection_title_size": "Collection title size"
     },
     "pull_quote": {
       "name": "Pull quote",
@@ -355,12 +372,7 @@
       "image_info": "200 x 200px .jpg recommended"
     },
     "rich_text": {
-      "name": "Rich text",
-      "size": "Size",
-      "button": "Button",
-      "button_style": "Button style",
-      "button_primary": "Solid",
-      "button_secondary": "Outline"
+      "name": "Rich text"
     },
     "newsletter": {
       "name": "Email signup",
@@ -518,14 +530,23 @@
     },
     "comparison": {
       "name": "Comparison table",
-      "rows": "Row names",
-      "rows_info": "One row per line.",
-      "highlight_first": "Highlight the first column",
-      "column": "Column",
-      "label": "Column label",
-      "label_info": "Uses the product title when empty.",
-      "values": "Values",
-      "values_info": "One value per line, in the same order as the rows."
+      "products": "Products",
+      "products_info": "Up to 4 products become columns. Leave empty to show placeholder columns.",
+      "row": {
+        "name": "Row"
+      },
+      "source": "Value source",
+      "source_options": {
+        "custom": "Custom text",
+        "price": "Price",
+        "stock": "Stock status",
+        "vendor": "Brand",
+        "sku": "SKU"
+      },
+      "label": "Row name",
+      "label_info": "Uses the value source name when empty.",
+      "values": "Custom values",
+      "values_info": "One paragraph per product, in column order. Only used with custom text."
     },
     "countdown": {
       "name": "Countdown",
@@ -757,6 +778,7 @@
       "layout": "Layout",
       "layout_grid": "Grid",
       "layout_rail": "Scrolling rail",
+      "layout_single": "Single slide",
       "card_scheme": "Card style",
       "card_surface": "Surface",
       "card_blocks": "Color blocks",
@@ -774,9 +796,39 @@
       "milestone": "Milestone",
       "label": "Label",
       "label_info": "A year, a date or a short step name."
+    },
+    "multicolumn_card_carousel": {
+      "name": "Multicolumn: Card slider",
+      "show_dot": "Show dot in tagline",
+      "header_cards": "Cards",
+      "card_layout": "Card layout",
+      "card_layout_info": "Zigzag shows the first visible card large with its text and staggers the smaller cards after it.",
+      "layout_aligned": "Aligned",
+      "layout_zigzag": "Zigzag",
+      "show_counter": "Show counter",
+      "show_image_tag": "Show image labels",
+      "image_tag": "Image label",
+      "image_tag_info": "One or two words shown on the image.",
+      "link_info": "Makes the whole card a link."
     }
   },
   "blocks": {
+    "image": {
+      "link": "Image link",
+      "width": "Width",
+      "ratio": "Image ratio",
+      "radius": "Corner radius",
+      "radius_unit": "Corner radius unit",
+      "pixels": "Pixels",
+      "percent": "Percent",
+      "radius_percent_info": "50% crops the image to a circle."
+    },
+    "button": {
+      "name": "Button",
+      "style": "Button style",
+      "primary": "Solid",
+      "secondary": "Outline"
+    },
     "menu": {
       "mega": "Mega menu",
       "tabs": "Tabbed menu",
@@ -908,7 +960,6 @@
       "over_image": "Over image",
       "below_image": "Below image",
       "no_text": "No text",
-      "title_size": "Title size",
       "video_info": "Plays muted on loop. Visitors can pause it."
     },
     "product_rating": {

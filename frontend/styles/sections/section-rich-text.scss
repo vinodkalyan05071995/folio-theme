@@ -1,0 +1,31 @@
+.rich-text__inner {
+  --stack-gap: var(--space-5);
+
+  max-width: calc(52rem + var(--page-margin) * 2);
+}
+
+.rich-text .heading-rich {
+  max-width: 18ch;
+}
+
+.rich-text--center .rich-text__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.rich-text--center .rte {
+  margin-inline: auto;
+}
+
+.rich-text--right .rich-text__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: end;
+}
+
+.rich-text--right .rte {
+  margin-inline-start: auto;
+}

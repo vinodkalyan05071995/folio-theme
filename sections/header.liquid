@@ -44,7 +44,7 @@
     inset-block-start: 0;
     z-index: var(--z-header);
     {%- if overlay %}
-      margin-block-end: calc(var(--header-height) * -1);
+      margin-block-end: calc((var(--header-height) + var(--panel-inset, clamp(var(--space-2), 1.2vw, var(--space-4)))) * -1);
     {%- endif %}
   }
 {% endstyle %}
@@ -119,7 +119,7 @@
                         {% endif %}
                       >
                         <summary
-                          class="site-nav__link{% if link.child_active or link.active %} site-nav__link--active{% endif %}"
+                          class="site-nav__link summary-plain{% if link.child_active or link.active %} site-nav__link--active{% endif %}"
                           {% if link.child_active or link.active %}
                             aria-current="page"
                           {% endif %}
@@ -132,7 +132,7 @@
                           <div class="mega-menu color-{{ section.settings.color_scheme }}">
                             <div class="mega-menu__inner">
                               <p class="mega-menu__title display">
-                                <a href="{{ link.url }}" class="link-plain">{{ link.title | escape }}</a>
+                                <a href="{{ link.url }}" class="link-plain link-accent">{{ link.title | escape }}</a>
                               </p>
                               {% render 'mega-menu-columns', links: link.links %}
                             </div>
@@ -162,7 +162,7 @@
                                       menu-url="{{ child.url }}"
                                     {% endif %}
                                   >
-                                    <summary class="dropdown__link">
+                                    <summary class="dropdown__link summary-plain">
                                       <span>{{ child.title | escape }}</span>
                                       {% render 'icon', name: 'chevron-right', class: 'dropdown__chevron' %}
                                     </summary>
@@ -335,7 +335,7 @@
     </button>
   </div>
   <nav class="drawer__body menu-drawer__nav" aria-label="{{ 'accessibility.main_menu' | t }}">
-    <ul class="menu-drawer__list" role="list">
+    <ul class="menu-drawer__list grid gap-1" role="list">
       {%- for link in menu.links -%}
         {%- liquid
           assign link_name = link.title | strip | downcase
@@ -354,7 +354,7 @@
             {% render 'header-menu-drawer-item', entry: entry, link: link %}
           {%- elsif link.links.size > 0 -%}
             <details class="menu-drawer__details">
-              <summary class="menu-drawer__link display">
+              <summary class="menu-drawer__link summary-plain display">
                 <span>{{ link.title | escape }}</span>
                 {% render 'icon', name: 'plus', class: 'menu-drawer__toggle' %}
               </summary>

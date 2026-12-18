@@ -5,10 +5,6 @@
   if section.index <= 2
     assign eager = true
   endif
-  assign title_tag = 'h2'
-  if section.index == 1 and template.name == 'index'
-    assign title_tag = 'h1'
-  endif
   assign video = section.settings.video
   assign has_content = false
   if section.settings.title != blank or section.settings.text != blank or section.settings.button_label != blank or section.settings.button_label_2 != blank or section.settings.tag != blank
@@ -21,9 +17,9 @@
     class="image-banner__frame image-banner__frame--{{ section.settings.position }} image-banner__frame--{{ section.settings.content_style }}"
     style="--banner-overlay: {{ section.settings.overlay_opacity | divided_by: 100.0 }};"
   >
-    <div class="image-banner__media">
+    <div class="image-banner__media fill media-fill">
       {%- if video != blank -%}
-        {{ video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '1500x', class: 'image-banner__video', aria-label: section.settings.title }}
+        {{ video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, image_size: '1500x', class: 'image-banner__video', aria-label: section.settings.title | strip_html }}
       {%- else -%}
         {% render 'image',
           image: section.settings.image,
@@ -54,13 +50,13 @@
           <p class="tag">{{ section.settings.tag }}</p>
         {%- endif -%}
         {%- if section.settings.title != blank -%}
-          <{{ title_tag }} class="image-banner__title {{ section.settings.title_size }}">{{ section.settings.title }}</{{ title_tag }}>
+          {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'image-banner__title' %}
         {%- endif -%}
         {%- if section.settings.text != blank -%}
           <div class="image-banner__text">{{ section.settings.text }}</div>
         {%- endif -%}
         {%- if section.settings.button_label != blank or section.settings.button_label_2 != blank -%}
-          <div class="image-banner__actions">
+          <div class="image-banner__actions cluster gap-3">
             {%- if section.settings.button_label != blank -%}
               <a
                 class="button"
@@ -251,16 +247,20 @@
       "info": "t:blocks.tile.tag_info"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Set the scene with one image"
+      "default": "<h2>Set the scene with one image</h2>"
     },
     {
       "type": "select",
       "id": "title_size",
-      "label": "t:sections.cover.title_size",
+      "label": "t:labels.title_size",
       "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
         {
           "value": "display-md",
           "label": "t:options.medium"
@@ -271,7 +271,7 @@
         },
         {
           "value": "display-xl",
-          "label": "t:sections.cover.title_size_xl"
+          "label": "t:options.extra_large"
         }
       ],
       "default": "display-lg"

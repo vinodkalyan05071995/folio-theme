@@ -1,0 +1,226 @@
+.testimonials__inner {
+  display: block;
+}
+
+.testimonials__list {
+  display: grid;
+  gap: var(--gutter);
+}
+
+/* Rail: a snap rail that bleeds to the page edge so the next card peeks in as the
+   cue to swipe or drag. Card width matches the grid column so both line up with
+   the heading. Two classes so the ul[role="list"] reset does not strip the padding. */
+.testimonials--rail .testimonials__list {
+  --rail-cols: 1.25;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--rail-cols) - 1) * var(--gutter)) / var(--rail-cols));
+  margin-inline: calc(-1 * var(--page-margin));
+  padding-inline: var(--page-margin);
+  padding-block-end: var(--space-2);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--page-margin);
+  scrollbar-width: none;
+}
+
+.testimonials--rail .testimonials__list:focus-visible {
+  outline-offset: -2px;
+}
+
+.testimonials--rail .testimonials__card {
+  scroll-snap-align: start;
+}
+
+/* Positioned so the hidden rating text stays inside its card and can't widen the page. */
+.testimonials__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-5);
+  min-width: 0;
+  padding: clamp(var(--space-5), 2.5vw, var(--space-6));
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-foreground);
+}
+
+.testimonials__card--scheme {
+  background: var(--color-background);
+}
+
+.testimonials__figure {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.testimonials__stars {
+  --star-fill: calc(var(--rating) / 5 * 100%);
+  font-size: var(--text-lg);
+  letter-spacing: 0.03em;
+  background: linear-gradient(calc(90deg * var(--flow)), var(--color-foreground) var(--star-fill), var(--color-border) var(--star-fill));
+  background-clip: text;
+  color: transparent;
+}
+
+.testimonials__quote {
+  font-family: var(--font-display-family);
+  font-weight: var(--font-display-weight);
+  font-size: var(--text-xl);
+  letter-spacing: var(--font-display-tracking);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.testimonials__author {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.testimonials__avatar {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.testimonials__who {
+  display: grid;
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+.testimonials__name {
+  font-weight: var(--font-body-weight-bold);
+}
+
+.testimonials__role {
+  color: var(--color-foreground-muted);
+}
+
+/* A hairline row, not a second card inside the card. */
+.testimonials__product {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 2.75rem;
+  padding-block-start: var(--space-4);
+  border-block-start: 1px solid var(--color-hairline);
+  font-size: var(--text-sm);
+  font-weight: var(--font-body-weight-medium);
+  text-decoration: none;
+}
+
+.testimonials__product img {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+}
+
+.testimonials__product:hover span {
+  text-decoration: underline;
+}
+
+/* Single: one full-width card per view, with a larger centered quote. */
+.testimonials--single .testimonials__list {
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+
+.testimonials--single .testimonials__list:focus-visible {
+  outline-offset: 4px;
+  border-radius: var(--radius-lg);
+}
+
+.testimonials--single .testimonials__card {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  padding-block: clamp(var(--space-6), 6vw, var(--space-9));
+  text-align: center;
+}
+
+/* Cards share the tallest height, so a short quote sits in the middle of its card. */
+.testimonials--single .testimonials__figure {
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+}
+
+.testimonials--single .testimonials__quote {
+  max-width: 36ch;
+  font-size: var(--display-sm);
+  text-wrap: balance;
+}
+
+.testimonials--single .testimonials__author {
+  flex-direction: column;
+}
+
+.testimonials--single .testimonials__product {
+  justify-content: center;
+}
+
+.testimonials__controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  margin-block-start: var(--space-5);
+}
+
+/* Phones swipe; the arrows join from tablet up. */
+.testimonials__arrow {
+  display: none;
+}
+
+.testimonials__dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-1);
+}
+
+.testimonials__dot {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.75rem;
+}
+
+.testimonials__dot[aria-current=true] {
+  width: 2.25rem;
+}
+
+.testimonials__dot:hover .testimonials__dot-bar {
+  background: var(--color-foreground-muted);
+}
+
+.testimonials__dot[aria-current=true] .testimonials__dot-bar {
+  background: var(--color-foreground);
+}
+
+@media (width >= 750px) {
+  .testimonials__arrow {
+    display: inline-grid;
+  }
+  .testimonials--grid .testimonials__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .testimonials--rail .testimonials__list {
+    --rail-cols: 2.25;
+  }
+}
+@media (width >= 1100px) {
+  .testimonials--grid .testimonials__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .testimonials--rail .testimonials__list {
+    --rail-cols: 3;
+  }
+}

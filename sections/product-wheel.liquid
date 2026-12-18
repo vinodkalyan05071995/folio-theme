@@ -28,12 +28,12 @@
 {%- comment -%} Without products the placeholder wheel shows only in the editor, never to shoppers. {%- endcomment -%}
 {%- if count > 0 -%}
   <div class="product-wheel section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
-    <product-wheel class="product-wheel__inner page-width" role="region" aria-label="{{ region_label }}" {% if count >= loop_from %}endless{% endif %}>
-      {%- if section.settings.title != blank -%}
-        <h2 class="product-wheel__heading">{{ section.settings.title }}</h2>
+    <product-wheel class="product-wheel__inner grid grid-single gap-5 page-width" role="region" aria-label="{{ region_label }}" {% if count >= loop_from %}endless{% endif %}>
+      {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
+        {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'product-wheel__heading' %}
       {%- endif -%}
 
-      <div class="product-wheel__body">
+      <div class="product-wheel__body grid grid-single gap-5">
         <div class="product-wheel__stage" wheel-stage>
           {%- for i in (0..last) -%}
             {%- liquid
@@ -146,7 +146,7 @@
               <div class="product-wheel__panel" wheel-panel="{{ i }}" {% if i == 0 %}active{% endif %}>
                 {%- if picked and product.has_only_default_variant == false -%}
                   <p class="product-wheel__option-name" id="WheelOption-{{ section.id }}-{{ i }}">{{ picked.name }}</p>
-                  <ul class="product-wheel__values" role="list" aria-labelledby="WheelOption-{{ section.id }}-{{ i }}">
+                  <ul class="product-wheel__values cluster gap-2" role="list" aria-labelledby="WheelOption-{{ section.id }}-{{ i }}">
                     {%- for value in picked.values -%}
                       <li>
                         {%- if value.available -%}
@@ -181,9 +181,44 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-md"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.paragraph"
     },
     {
       "type": "collection",

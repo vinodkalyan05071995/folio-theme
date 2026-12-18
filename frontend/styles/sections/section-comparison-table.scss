@@ -1,0 +1,183 @@
+.comparison__card {
+  position: relative;
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  overflow: hidden;
+  timeline-scope: --comparison-x;
+}
+
+/* Scroll hint: a fade on the trailing edge while more columns are hidden. */
+.comparison__card::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  inset-inline: auto 0;
+  width: var(--space-8);
+  background: linear-gradient(calc(90deg * var(--flow)), transparent, var(--color-background));
+  opacity: 0;
+  pointer-events: none;
+  animation: comparison-fade linear both;
+  animation-timeline: --comparison-x;
+}
+
+@keyframes comparison-fade {
+  0%,
+  85% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+.comparison__title {
+  margin: 0;
+  padding: var(--space-5) var(--space-4) var(--space-4);
+}
+
+.comparison__scroller {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+  scroll-timeline: --comparison-x inline;
+  padding: var(--space-2) var(--space-3) var(--space-3);
+}
+
+/* Each cell is its own rounded tile; the gap between them does the separating. */
+.comparison__table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: var(--space-2);
+}
+
+.comparison__table th,
+.comparison__table td {
+  padding: var(--space-3) var(--space-4);
+  text-align: start;
+  vertical-align: top;
+}
+
+.comparison__table tbody td,
+.comparison__row-label {
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.comparison__table .comparison__head {
+  min-width: 10rem;
+  padding: 0;
+  vertical-align: top;
+}
+
+/* Row labels stay put while the columns scroll on narrow screens. */
+.comparison__corner,
+.comparison__row-label {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  width: 1%;
+}
+
+.comparison__corner {
+  background: transparent;
+}
+
+.comparison__row-label {
+  min-width: 6rem;
+  font-weight: var(--font-body-weight-medium);
+  color: var(--color-foreground-muted);
+  overflow-wrap: break-word;
+}
+
+/* The tile holds a small image beside the product name. */
+.comparison__tile {
+  height: 100%;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+/* Phones stack the image above the name; wider screens put them side by side. */
+.comparison__product {
+  display: grid;
+  gap: var(--space-2);
+  text-decoration: none;
+  color: inherit;
+}
+
+.comparison__product:hover .comparison__thumb {
+  transform: scale(1.04);
+}
+
+.comparison__thumb {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  transition: transform 200ms ease;
+}
+
+.comparison__name {
+  font-family: var(--font-display-family);
+  font-size: calc(1.125rem * var(--font-display-scale));
+  font-weight: var(--font-display-weight);
+  letter-spacing: var(--font-display-tracking);
+  line-height: 1.1;
+  overflow-wrap: break-word;
+}
+
+.comparison__price {
+  margin-block-start: var(--space-1);
+  font-weight: var(--font-body-weight);
+}
+
+.comparison__tag--sold-out {
+  color: var(--color-foreground-muted);
+}
+
+/* Richtext cells: drop the outer margins so text lines up with the other cells. */
+.comparison__table .rte > :first-child {
+  margin-block-start: 0;
+}
+
+.comparison__table .rte > :last-child {
+  margin-block-end: 0;
+}
+
+@media (width >= 750px) {
+  .comparison__title {
+    padding: var(--space-6) var(--space-5) var(--space-4);
+  }
+
+  .comparison__scroller {
+    padding: var(--space-3) var(--space-4) var(--space-4);
+  }
+
+  .comparison__table th,
+  .comparison__table td {
+    padding: var(--space-4) var(--space-5);
+  }
+
+  .comparison__product {
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .comparison__thumb {
+    aspect-ratio: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comparison__thumb {
+    transition: none;
+  }
+
+  .comparison__product:hover .comparison__thumb {
+    transform: none;
+  }
+}

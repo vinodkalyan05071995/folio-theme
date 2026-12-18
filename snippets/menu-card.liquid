@@ -22,8 +22,8 @@
   endif
 -%}
 
-<li class="menu-card" {{ attributes }}>
-  <div class="menu-card__media media media--ratio">
+<li class="menu-card focus-card" {{ attributes }}>
+  <div class="menu-card__media media media--ratio media-zoom">
     {%- if video != blank -%}
       {%- assign poster = image | default: video.preview_image | image_url: width: 800 -%}
       {{
@@ -52,7 +52,7 @@
   {%- if title != blank or url != blank -%}
     <div class="menu-card__text">
       {%- if url != blank -%}
-        <a class="menu-card__title menu-card__link" href="{{ url }}">
+        <a class="menu-card__title menu-card__link link-cover link-cover--raised link-accent" href="{{ url }}">
           {%- if title != blank -%}
             {{- title | escape -}}
           {%- else -%}
@@ -65,7 +65,7 @@
       {%- if product != blank -%}
         {% render 'price', product: product, show_range: true %}
       {%- elsif meta != blank -%}
-        <span class="menu-card__meta">{{ meta }}</span>
+        <span class="menu-card__meta text-sm text-muted">{{ meta }}</span>
       {%- endif -%}
     </div>
   {%- endif -%}

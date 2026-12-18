@@ -10,11 +10,6 @@
   color: var(--color-foreground-muted);
 }
 
-.contents__list {
-  display: grid;
-  gap: var(--space-2);
-}
-
 .contents__item {
   border-radius: var(--radius-lg);
   background: var(--color-surface);
@@ -44,14 +39,6 @@
   grid-area: thumb;
   aspect-ratio: 1;
   border-radius: var(--radius-md);
-  overflow: hidden;
-}
-
-.contents__thumb img,
-.contents__thumb svg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .contents__name {
@@ -141,11 +128,5 @@
   /* Only hidden once the script that swaps previews on hover is running. */
   .js .contents__preview:not([active]) {
     opacity: 0;
-  }
-  .contents__preview img,
-  .contents__preview svg {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
   }
 }

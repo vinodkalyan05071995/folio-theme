@@ -1,0 +1,157 @@
+{
+  "sections": {
+    "main": {
+      "type": "page",
+      "settings": {
+        "color_scheme": "scheme-1",
+        "padding_top": 48,
+        "padding_bottom": 0
+      }
+    },
+    "shipping": {
+      "type": "faq",
+      "blocks": {
+        "shipping_time": {
+          "type": "row",
+          "settings": {
+            "heading": "How long does shipping take?",
+            "content": "<p>List your processing time and the delivery estimate for each region you ship to.</p>"
+          }
+        },
+        "shipping_cost": {
+          "type": "row",
+          "settings": {
+            "heading": "How much does shipping cost?",
+            "content": "<p>Explain your shipping rates and any order minimum for free shipping.</p>"
+          }
+        },
+        "order_tracking": {
+          "type": "row",
+          "settings": {
+            "heading": "How do I track my order?",
+            "content": "<p>Tell customers when they receive a tracking link and where to find it.</p>"
+          }
+        },
+        "order_changes": {
+          "type": "row",
+          "settings": {
+            "heading": "Can I change or cancel my order?",
+            "content": "<p>Say how long customers have to make a change and how to ask for one.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "shipping_time",
+        "shipping_cost",
+        "order_tracking",
+        "order_changes"
+      ],
+      "settings": {
+        "title": "<h2>Orders and shipping</h2>",
+        "title_size": "display-sm",
+        "layout": "side",
+        "open_first": true,
+        "color_scheme": "scheme-1",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "returns": {
+      "type": "faq",
+      "blocks": {
+        "return_policy": {
+          "type": "row",
+          "settings": {
+            "heading": "What is your return policy?",
+            "content": "<p>Share your return window and the condition items need to be in.</p>"
+          }
+        },
+        "return_start": {
+          "type": "row",
+          "settings": {
+            "heading": "How do I start a return?",
+            "content": "<p>Walk customers through each step, from the first request to sending the item back.</p>"
+          }
+        },
+        "refund_time": {
+          "type": "row",
+          "settings": {
+            "heading": "When will I get my refund?",
+            "content": "<p>Explain when refunds are issued and how they are paid.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "return_policy",
+        "return_start",
+        "refund_time"
+      ],
+      "settings": {
+        "title": "<h2>Returns and exchanges</h2>",
+        "title_size": "display-sm",
+        "layout": "side",
+        "open_first": false,
+        "color_scheme": "scheme-1",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "products": {
+      "type": "faq",
+      "blocks": {
+        "sizing": {
+          "type": "row",
+          "settings": {
+            "heading": "How do I choose my size?",
+            "content": "<p>Describe how your products fit and where to find measurements.</p>"
+          }
+        },
+        "care": {
+          "type": "row",
+          "settings": {
+            "heading": "How do I care for my order?",
+            "content": "<p>Give washing, cleaning or storage advice for your main materials.</p>"
+          }
+        },
+        "restock": {
+          "type": "row",
+          "settings": {
+            "heading": "Will sold-out items come back?",
+            "content": "<p>Let customers know whether you restock and how they can hear about it.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "sizing",
+        "care",
+        "restock"
+      ],
+      "settings": {
+        "title": "<h2>Sizing and care</h2>",
+        "title_size": "display-sm",
+        "layout": "side",
+        "open_first": false,
+        "color_scheme": "scheme-1",
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "contact": {
+      "type": "contact-form",
+      "settings": {
+        "title": "<h2>Still have a question?</h2>",
+        "title_size": "display-md",
+        "color_scheme": "scheme-4",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    }
+  },
+  "order": [
+    "main",
+    "shipping",
+    "returns",
+    "products",
+    "contact"
+  ]
+}

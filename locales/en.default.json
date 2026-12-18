@@ -128,8 +128,14 @@
     "new_badge": "New",
     "percent_off": "{{ percent }}% off",
     "save_amount": "Save {{ amount }}",
-    "view_options": "View options",
-    "choose_options": "Choose options"
+    "choose_options": "Choose options",
+    "percent_badge": "-{{ percent }}%",
+    "color_label": "Color",
+    "more_count": "+{{ count }}",
+    "more_colors": {
+      "one": "{{ count }} more color",
+      "other": "{{ count }} more colors"
+    }
   },
   "cart": {
     "title": "Cart",
@@ -163,9 +169,7 @@
     "slide": "announcement",
     "slide_label": "{{ index }} of {{ total }}",
     "previous": "Previous announcement",
-    "next": "Next announcement",
-    "pause": "Pause announcements",
-    "play": "Play announcements"
+    "next": "Next announcement"
   },
   "footer": {
     "country": "Country/region",
@@ -223,18 +227,23 @@
       "logo": "Logo"
     },
     "comparison": {
-      "column_fallback": "Column",
-      "no_value": "No value"
+      "placeholder_product": "Product",
+      "in_stock": "In stock",
+      "out_of_stock": "Out of stock",
+      "no_value": "No value",
+      "sources": {
+        "custom": "Feature",
+        "price": "Price",
+        "stock": "Stock",
+        "vendor": "Brand",
+        "sku": "SKU"
+      }
     },
     "featured_blog": {
       "view_all": "View all posts"
     },
     "image_banner": {
       "pause_video": "Pause video"
-    },
-    "marquee": {
-      "pause": "Pause marquee",
-      "play": "Play marquee"
     },
     "slideshow": {
       "carousel": "Slideshow",
@@ -279,10 +288,24 @@
       "go_to": "Go to slide {{ index }} of {{ count }}"
     },
     "testimonials": {
-      "rating_label": "Rated {{ rating }} out of {{ max }} stars"
+      "rating_label": "Rated {{ rating }} out of {{ max }} stars",
+      "carousel": "Carousel",
+      "slide": "Slide",
+      "slide_n": "Testimonial {{ index }} of {{ count }}",
+      "choose": "Choose a testimonial",
+      "go_to": "Go to testimonial {{ index }} of {{ count }}"
     },
     "faq": {
       "question_placeholder": "Add a question"
+    },
+    "multicolumn_card_carousel": {
+      "carousel": "Carousel",
+      "slide": "Slide",
+      "slide_n": "{{ index }} of {{ count }}",
+      "previous": "Previous card",
+      "next": "Next card",
+      "status": "Showing card {{ index }} of {{ count }}",
+      "cards": "Cards"
     }
   },
   "contact": {

@@ -9,7 +9,7 @@
     {% render 'vite-tag' with 'sticky-cart.js' %}
     <div class="sticky-cart__inner">
       {%- if block.settings.show_image -%}
-        <div class="sticky-cart__media" region-id="sticky-media-{{ block.id }}">
+        <div class="sticky-cart__media media" region-id="sticky-media-{{ block.id }}">
           {%- assign media = current_variant.featured_media | default: product.featured_media -%}
           {%- if media -%}
             {% render 'image', image: media.preview_image, sizes: '44px', widths: '88, 132', alt: '' %}
@@ -17,7 +17,7 @@
         </div>
       {%- endif -%}
       <div class="sticky-cart__text">
-        <span class="sticky-cart__title">{{ product.title }}</span>
+        <span class="sticky-cart__title font-medium">{{ product.title }}</span>
         <div class="sticky-cart__meta" region-id="sticky-meta-{{ block.id }}">
           {%- if block.settings.show_price -%}
             {% render 'price', product: product, variant: current_variant %}

@@ -32,6 +32,8 @@
   <script src="{{ 'localization-form.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/entrypoints/marquee.js" or path == "marquee.js" %}
   <script src="{{ 'marquee.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
+{% elsif path == "/frontend/entrypoints/multicolumn-card-carousel.js" or path == "multicolumn-card-carousel.js" %}
+  <script src="{{ 'multicolumn-card-carousel.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/entrypoints/overlays.js" or path == "overlays.js" %}
   <script src="{{ 'overlays.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/entrypoints/predictive-search.js" or path == "predictive-search.js" %}
@@ -88,6 +90,8 @@
   {{ 'section-collection-tabs.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-collection.scss" or path == "../styles/sections/section-collection.scss" %}
   {{ 'section-collection.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
+{% elsif path == "/frontend/styles/sections/section-comparison-table.scss" or path == "../styles/sections/section-comparison-table.scss" %}
+  {{ 'section-comparison-table.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-cover.scss" or path == "../styles/sections/section-cover.scss" %}
   {{ 'section-cover.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-footer.scss" or path == "../styles/sections/section-footer.scss" %}
@@ -102,10 +106,14 @@
   {{ 'section-list-collections.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-marquee.scss" or path == "../styles/sections/section-marquee.scss" %}
   {{ 'section-marquee.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
+{% elsif path == "/frontend/styles/sections/section-multicolumn-card-carousel.scss" or path == "../styles/sections/section-multicolumn-card-carousel.scss" %}
+  {{ 'section-multicolumn-card-carousel.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-product-wheel.scss" or path == "../styles/sections/section-product-wheel.scss" %}
   {{ 'section-product-wheel.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-product.scss" or path == "../styles/sections/section-product.scss" %}
   {{ 'section-product.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
+{% elsif path == "/frontend/styles/sections/section-rich-text.scss" or path == "../styles/sections/section-rich-text.scss" %}
+  {{ 'section-rich-text.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-scrolling-gallery.scss" or path == "../styles/sections/section-scrolling-gallery.scss" %}
   {{ 'section-scrolling-gallery.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-search.scss" or path == "../styles/sections/section-search.scss" %}
@@ -118,6 +126,8 @@
   {{ 'section-slideshow.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-spread.scss" or path == "../styles/sections/section-spread.scss" %}
   {{ 'section-spread.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
+{% elsif path == "/frontend/styles/sections/section-testimonials.scss" or path == "../styles/sections/section-testimonials.scss" %}
+  {{ 'section-testimonials.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/sections/section-timeline.scss" or path == "../styles/sections/section-timeline.scss" %}
   {{ 'section-timeline.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% endif %}

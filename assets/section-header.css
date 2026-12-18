@@ -33,6 +33,11 @@ sticky-header[overlay]:not([condensed]) .site-header {
   background: transparent;
 }
 
+/* Top padding would leave a strip of page background behind the header. */
+body:has(sticky-header[overlay]) main > .shopify-section:first-child > .slideshow--full {
+  --pad-top: 0;
+}
+
 /* Phones: ends size to their chips so the cart never overflows; logo takes the rest. */
 .site-header__inner {
   display: grid;
@@ -156,12 +161,7 @@ sticky-header[overlay]:not([condensed]) .site-header {
   font-weight: var(--font-body-weight-medium);
   text-decoration: none;
   cursor: pointer;
-  list-style: none;
   transition: background-color var(--duration-short), color var(--duration-short);
-}
-
-.site-nav__link::-webkit-details-marker {
-  display: none;
 }
 
 .site-nav__link:hover,
@@ -225,11 +225,6 @@ sticky-header[overlay]:not([condensed]) .site-header {
   border-radius: var(--radius-sm);
   text-decoration: none;
   cursor: pointer;
-  list-style: none;
-}
-
-.dropdown__link::-webkit-details-marker {
-  display: none;
 }
 
 .dropdown__link:hover,
@@ -273,10 +268,6 @@ sticky-header[overlay]:not([condensed]) .site-header {
   line-height: 1;
 }
 
-.mega-menu__title a:hover {
-  color: var(--color-accent);
-}
-
 .mega-menu__columns {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
@@ -318,11 +309,6 @@ sticky-header[overlay]:not([condensed]) .site-header {
   width: min(26rem, 100% - 1rem);
 }
 
-.menu-drawer__list {
-  display: grid;
-  gap: var(--space-1);
-}
-
 .menu-drawer__link {
   display: flex;
   align-items: center;
@@ -332,12 +318,6 @@ sticky-header[overlay]:not([condensed]) .site-header {
   font-size: var(--display-sm);
   text-decoration: none;
   cursor: pointer;
-  list-style: none;
-}
-
-.menu-drawer__link::-webkit-details-marker,
-.menu-drawer__sublink::-webkit-details-marker {
-  display: none;
 }
 
 .menu-drawer__sublist {
@@ -363,7 +343,6 @@ sticky-header[overlay]:not([condensed]) .site-header {
   border-radius: var(--radius-sm);
   text-decoration: none;
   cursor: pointer;
-  list-style: none;
 }
 
 .menu-drawer__sublink:hover {

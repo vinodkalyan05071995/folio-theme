@@ -35,7 +35,7 @@
 {%- if entry_name != blank -%}
   {%- if parent_link.links.size > 0 -%}
     <!--menu-entry-->{{ entry_name }}<!--menu-part-->mega<!--menu-part-->
-    <div class="mega-menu__content{% if desktop_cards != blank %} mega-menu__content--split{% endif %}" {{ block.shopify_attributes }}>
+    <div class="mega-menu__content grid gap-6{% if desktop_cards != blank %} mega-menu__content--split{% endif %}" {{ block.shopify_attributes }}>
       {% render 'mega-menu-columns',
         links: parent_link.links,
         columns: block.settings.columns,

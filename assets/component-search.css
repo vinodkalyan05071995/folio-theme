@@ -141,12 +141,6 @@ predictive-search[loading] .search-dialog__form::after {
   outline-offset: 2px;
 }
 
-.predictive-search__queries {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
 .predictive-search__query {
   display: inline-flex;
   align-items: center;
@@ -166,15 +160,6 @@ predictive-search[loading] .search-dialog__form::after {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-5) var(--gutter);
-}
-
-.predictive-search__product {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.predictive-search__product-title {
-  font-weight: var(--font-body-weight-medium);
 }
 
 .predictive-search__product:hover .predictive-search__product-title {
@@ -209,11 +194,6 @@ predictive-search[loading] .search-dialog__form::after {
 
 .predictive-search__row:hover .predictive-search__row-title {
   color: var(--color-accent);
-}
-
-.predictive-search__row-type {
-  font-size: var(--text-sm);
-  color: var(--color-foreground-muted);
 }
 
 .predictive-search__all {

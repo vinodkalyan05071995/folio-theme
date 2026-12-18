@@ -5,8 +5,6 @@
   --marquee-image: 4.5rem;
   display: flex;
   align-items: center;
-  gap: var(--space-3);
-  padding-inline-end: var(--space-3);
 }
 
 .marquee--small {
@@ -31,7 +29,7 @@
   min-width: 0;
   overflow: hidden;
   padding-block: var(--space-1);
-  /* Items fade at both ends instead of being cut off hard beside the control. */
+  /* Items fade at both ends instead of being cut off hard. */
   mask-image: linear-gradient(to right, transparent, currentcolor var(--marquee-fade), currentcolor calc(100% - var(--marquee-fade)), transparent);
 }
 
@@ -83,10 +81,6 @@
   color: inherit;
   text-decoration: none;
   transition: color var(--duration-short) var(--ease-out);
-}
-
-.marquee__link:hover {
-  color: var(--color-accent);
 }
 
 .marquee__item--outline .marquee__link:hover {
@@ -147,11 +141,6 @@
   color: var(--color-accent);
 }
 
-.marquee__toggle {
-  flex: none;
-  border: 1px solid currentcolor;
-}
-
 @keyframes marquee-scroll {
   to {
     transform: translateX(calc(var(--marquee-shift, -50%) * var(--flow)));
@@ -171,8 +160,7 @@
     justify-content: center;
     row-gap: var(--space-3);
   }
-  .marquee__group[marquee-clone],
-  .marquee__toggle {
+  .marquee__group[marquee-clone] {
     display: none;
   }
 }

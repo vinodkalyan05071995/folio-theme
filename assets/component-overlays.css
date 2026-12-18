@@ -44,12 +44,6 @@
   outline: none;
 }
 
-.overlay-dialog__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-}
-
 .overlay-dialog__form {
   display: grid;
   gap: var(--space-3);
@@ -67,11 +61,6 @@
 .overlay-dialog__media {
   aspect-ratio: 4/3;
   border-radius: 0;
-}
-
-.overlay-dialog__media img {
-  position: absolute;
-  inset: 0;
 }
 
 @media (width >= 750px) {

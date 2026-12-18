@@ -2,34 +2,27 @@
 {% render 'vite-tag' with 'snap-carousel.js' %}
 
 {%- liquid
-  assign item_tag = 'h3'
-  if section.settings.title == blank
-    assign item_tag = 'h2'
-  endif
   assign count = section.blocks.size
   assign region_label = section.settings.title | default: shop.name | strip_html | escape
 -%}
 
 <div class="timeline section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
-  <snap-carousel class="timeline__inner page-width" role="region" aria-roledescription="{{ 'sections.timeline.carousel' | t }}" aria-label="{{ region_label }}">
-    {%- if section.settings.title != blank or section.settings.text != blank or count > 1 -%}
+  <snap-carousel class="timeline__inner grid grid-single gap-5 page-width" role="region" aria-roledescription="{{ 'sections.timeline.carousel' | t }}" aria-label="{{ region_label }}">
+    {%- if section.settings.title != blank or section.settings.subheading != blank or count > 1 -%}
       <div class="timeline__head">
-        {%- if section.settings.title != blank or section.settings.text != blank -%}
+        {%- if section.settings.title != blank or section.settings.subheading != blank -%}
           <div class="timeline__intro">
-            {%- if section.settings.title != blank -%}
-              <h2>{{ section.settings.title }}</h2>
-            {%- endif -%}
-            {%- if section.settings.text != blank -%}
-              <div class="lede text-muted">{{ section.settings.text }}</div>
+            {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
+              {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size %}
             {%- endif -%}
           </div>
         {%- endif -%}
         {%- if count > 1 -%}
-          <div class="timeline__buttons">
-            <button class="icon-button timeline__button" type="button" carousel-prev aria-controls="Timeline-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}" aria-disabled="true">
+          <div class="timeline__buttons arrow-group gap-2">
+            <button class="icon-button timeline__button arrow-button" type="button" carousel-prev aria-controls="Timeline-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}" aria-disabled="true">
               {%- render 'icon', name: 'arrow-left' -%}
             </button>
-            <button class="icon-button timeline__button" type="button" carousel-next aria-controls="Timeline-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
+            <button class="icon-button timeline__button arrow-button" type="button" carousel-next aria-controls="Timeline-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
               {%- render 'icon', name: 'arrow-right' -%}
             </button>
           </div>
@@ -38,7 +31,7 @@
     {%- endif -%}
 
     {%- if count > 1 -%}
-      <ol class="timeline__axis" role="list" carousel-dots aria-label="{{ 'sections.timeline.choose' | t }}">
+      <ol class="timeline__axis no-scrollbar" role="list" carousel-dots aria-label="{{ 'sections.timeline.choose' | t }}">
         {%- for block in section.blocks -%}
           <li class="timeline__step">
             <button
@@ -59,7 +52,7 @@
     {%- endif -%}
 
     {%- if count > 0 -%}
-      <ol class="timeline__track" id="Timeline-{{ section.id }}" role="list" carousel-track tabindex="0" aria-label="{{ region_label }}">
+      <ol class="timeline__track no-scrollbar" id="Timeline-{{ section.id }}" role="list" carousel-track tabindex="0" aria-label="{{ region_label }}">
         {%- for block in section.blocks -%}
           {%- liquid
             assign idx = forloop.index0 | modulo: 3 | plus: 1
@@ -78,7 +71,7 @@
             endif
           -%}
           <li class="timeline__milestone" carousel-item aria-label="{{ 'sections.timeline.milestone_n' | t: index: forloop.index, count: count }}" {{ block.shopify_attributes }}>
-            <div class="timeline__media media">
+            <div class="timeline__media media media--ratio">
               {% render 'image', image: block.settings.image, sizes: '(min-width: 1100px) 56vw, (min-width: 750px) 48vw, 100vw', eager: eager, placeholder: placeholder %}
             </div>
             <div class="timeline__panel color-{{ block.settings.color_scheme }}">
@@ -88,10 +81,7 @@
               {%- if block.settings.title != blank or block.settings.text != blank -%}
                 <div class="timeline__text">
                   {%- if block.settings.title != blank -%}
-                    <{{ item_tag }} class="display-sm">{{ block.settings.title }}</{{ item_tag }}>
-                  {%- endif -%}
-                  {%- if block.settings.text != blank -%}
-                    <div class="rte">{{ block.settings.text }}</div>
+                    {% render 'heading', content: block.settings.title, size: block.settings.title_size %}
                   {%- endif -%}
                 </div>
               {%- endif -%}
@@ -114,15 +104,45 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Our story"
+      "default": "<h2>Our story</h2>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-md"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
     },
     {
       "type": "richtext",
       "id": "text",
-      "label": "t:labels.text"
+      "label": "t:labels.paragraph"
     },
     {
       "type": "header",
@@ -177,10 +197,34 @@
           "label": "t:labels.image"
         },
         {
-          "type": "text",
+          "type": "richtext",
           "id": "title",
           "label": "t:labels.title",
-          "default": "Milestone"
+          "default": "<h3>Milestone</h3>"
+        },
+        {
+          "type": "select",
+          "id": "title_size",
+          "label": "t:labels.title_size",
+          "options": [
+            {
+              "value": "display-sm",
+              "label": "t:options.small"
+            },
+            {
+              "value": "display-md",
+              "label": "t:options.medium"
+            },
+            {
+              "value": "display-lg",
+              "label": "t:options.large"
+            },
+            {
+              "value": "display-xl",
+              "label": "t:options.extra_large"
+            }
+          ],
+          "default": "display-sm"
         },
         {
           "type": "richtext",
@@ -205,7 +249,7 @@
           "type": "milestone",
           "settings": {
             "label": "2019",
-            "title": "The first idea",
+            "title": "<h3>The first idea</h3>",
             "color_scheme": "scheme-4"
           }
         },
@@ -213,7 +257,7 @@
           "type": "milestone",
           "settings": {
             "label": "2021",
-            "title": "Our first collection",
+            "title": "<h3>Our first collection</h3>",
             "color_scheme": "scheme-5"
           }
         },
@@ -221,7 +265,7 @@
           "type": "milestone",
           "settings": {
             "label": "2023",
-            "title": "A home of our own",
+            "title": "<h3>A home of our own</h3>",
             "color_scheme": "scheme-6"
           }
         },
@@ -229,7 +273,7 @@
           "type": "milestone",
           "settings": {
             "label": "2025",
-            "title": "What comes next",
+            "title": "<h3>What comes next</h3>",
             "color_scheme": "scheme-7"
           }
         }

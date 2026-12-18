@@ -69,7 +69,7 @@
       {% section 'cart-drawer' %}
     {%- endif -%}
     {% sections 'overlay-group' %}
-    {%- if settings.card_quick_add or settings.card_quick_view or settings.card_variant_options -%}
+    {%- if settings.card_quick_add or settings.card_quick_view or settings.card_variant_options or settings.card_show_swatches -%}
       {% render 'quick-view-dialog' %}
     {%- endif -%}
 

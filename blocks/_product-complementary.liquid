@@ -8,7 +8,9 @@
     recs-url="{{ routes.product_recommendations_url }}?product_id={{ product.id }}&section_id=product-recommendations&limit={{ block.settings.limit }}&intent=complementary"
     {{ block.shopify_attributes }}
   >
-    <h2 class="complementary__title">{{ block.settings.title | escape }}</h2>
+    {%- if block.settings.title != blank -%}
+      {% render 'heading', content: block.settings.title, size: block.settings.title_size, class: 'complementary__title' %}
+    {%- endif -%}
     <div recs-content></div>
   </product-recommendations>
 {%- endif -%}
@@ -22,10 +24,34 @@
       "content": "t:blocks.product_complementary.info"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Pairs well with"
+      "default": "<h3>Pairs well with</h3>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-sm"
     },
     {
       "type": "range",

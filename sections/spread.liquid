@@ -10,14 +10,27 @@
 <div class="spread spread--media-{{ section.settings.media_side }} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="spread__inner page-width">
     <figure class="spread__figure spread__figure--primary">
-      <div class="media media--ratio" style="--ratio: {{ section.settings.primary_ratio }};">
-        {% render 'image',
-          image: section.settings.image,
-          sizes: '(min-width: 1100px) 42vw, (min-width: 750px) 58vw, 90vw',
-          eager: eager,
-          placeholder: 'hero-apparel-2'
-        %}
-      </div>
+      {%- assign primary_media = section.settings.image -%}
+      {%- if primary_media == blank and section.settings.image_product != blank -%}
+        {%- assign primary_media = section.settings.image_product.featured_image -%}
+      {%- endif -%}
+      {%- capture primary_image -%}
+        <div class="media media--ratio" style="--ratio: {{ section.settings.primary_ratio }};">
+          {% render 'image',
+            image: primary_media,
+            sizes: '(min-width: 1100px) 42vw, (min-width: 750px) 58vw, 90vw',
+            eager: eager,
+            placeholder: 'hero-apparel-2'
+          %}
+        </div>
+      {%- endcapture -%}
+      {%- if section.settings.image_product != blank -%}
+        <a class="spread__image-link" href="{{ section.settings.image_product.url }}" aria-label="{{ section.settings.image_product.title | escape }}">
+          {{- primary_image -}}
+        </a>
+      {%- else -%}
+        {{ primary_image }}
+      {%- endif -%}
       {%- if section.settings.caption != blank -%}
         <figcaption class="caption">{{ section.settings.caption }}</figcaption>
       {%- endif -%}
@@ -43,7 +56,7 @@
         <p class="kicker">{{ section.settings.kicker }}</p>
       {%- endif -%}
       {%- if section.settings.title != blank -%}
-        <h2 class="spread__title">{{ section.settings.title }}</h2>
+        {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'spread__title' %}
       {%- endif -%}
       {%- if section.settings.text != blank -%}
         <div class="rte{% if section.settings.drop_cap %} drop-cap{% endif %}">{{ section.settings.text }}</div>
@@ -99,6 +112,12 @@
       "type": "image_picker",
       "id": "image",
       "label": "t:sections.spread.image_primary"
+    },
+    {
+      "type": "product",
+      "id": "image_product",
+      "label": "t:labels.product_link",
+      "info": "t:labels.product_link_info"
     },
     {
       "type": "select",
@@ -158,10 +177,34 @@
       "info": "t:labels.kicker_info"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Share the idea behind the collection"
+      "default": "<h2>Share the idea behind the collection</h2>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-md"
     },
     {
       "type": "richtext",

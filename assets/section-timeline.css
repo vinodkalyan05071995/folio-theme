@@ -1,11 +1,5 @@
 /* Timeline: a chronological axis drives a stage of milestones. Each milestone pairs an
    image tile with a color tile that carries the date at poster size. */
-.timeline__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-5);
-}
-
 .timeline__head {
   display: flex;
   align-items: end;
@@ -19,27 +13,9 @@
   min-width: 0;
 }
 
-/* Arrows are hidden on phones, where swipe and the axis do the job. */
 .timeline__buttons {
-  display: none;
   flex: none;
-  gap: var(--space-2);
   margin-inline-start: auto;
-}
-
-.timeline__button {
-  border: 1px solid var(--color-border);
-}
-
-.timeline__button[aria-disabled=true] {
-  opacity: 0.55;
-  border-color: transparent;
-  color: var(--color-foreground-muted);
-  cursor: not-allowed;
-}
-
-.timeline__button[aria-disabled=true]:hover {
-  background: transparent;
 }
 
 /* ---------- Axis ---------- */
@@ -51,11 +27,6 @@
   padding: var(--space-1) var(--page-margin);
   overflow-x: auto;
   overscroll-behavior-x: contain;
-  scrollbar-width: none;
-}
-
-.timeline__axis::-webkit-scrollbar {
-  display: none;
 }
 
 .timeline__step {
@@ -153,12 +124,7 @@
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  scrollbar-width: none;
   border-radius: var(--radius-lg);
-}
-
-.timeline__track::-webkit-scrollbar {
-  display: none;
 }
 
 .timeline__milestone {
@@ -173,12 +139,6 @@
 .timeline__media {
   aspect-ratio: 5/4;
   border-radius: var(--radius-lg);
-}
-
-.timeline__media > img,
-.timeline__media > svg {
-  position: absolute;
-  inset: 0;
 }
 
 .timeline__panel {
@@ -222,9 +182,6 @@
 @media (width >= 750px) {
   .timeline__inner {
     gap: var(--space-6);
-  }
-  .timeline__buttons {
-    display: flex;
   }
   .timeline__milestone {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

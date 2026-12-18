@@ -11,10 +11,10 @@
 {%- if recommendations.performed? and intent == 'complementary' -%}
   <div recs-content>
     {%- if recommendations.products_count > 0 -%}
-      <ul class="complementary__list" role="list">
+      <ul class="complementary__list grid gap-4" role="list">
         {%- for item in recommendations.products -%}
           <li class="complementary__item">
-            <a class="complementary__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+            <a class="complementary__media media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
               {%- if item.featured_media -%}
                 {% render 'image', image: item.featured_media.preview_image, sizes: '96px', widths: '96, 192', alt: '' %}
               {%- else -%}
@@ -22,8 +22,8 @@
                 {{ 'product-apparel-' | append: idx | placeholder_svg_tag: 'placeholder-svg' }}
               {%- endif -%}
             </a>
-            <div class="complementary__info">
-              <a class="link-plain complementary__name" href="{{ item.url }}">{{ item.title }}</a>
+            <div class="complementary__info grid gap-1">
+              <a class="complementary__name link-cover link-accent font-medium" href="{{ item.url }}">{{ item.title }}</a>
               {% render 'price', product: item, show_range: true %}
             </div>
           </li>
@@ -43,7 +43,7 @@
     >
       <div class="section-heading">
         <div class="section-heading__text">
-          <h2>{{ section.settings.title | escape }}</h2>
+          {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size %}
         </div>
       </div>
       <div recs-content>
@@ -94,10 +94,45 @@
       "content": "t:sections.product_recommendations.info"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "You may also like"
+      "default": "<h2>You may also like</h2>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-md"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.paragraph"
     },
     {
       "type": "range",

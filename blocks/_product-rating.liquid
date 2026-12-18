@@ -18,7 +18,7 @@
       <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
     </span>
     {%- if block.settings.show_value -%}
-      <span class="product-rating__value" aria-hidden="true">{{ score }}</span>
+      <span class="product-rating__value font-medium" aria-hidden="true">{{ score }}</span>
     {%- endif -%}
     {%- if block.settings.show_count and count > 0 -%}
       <span class="text-muted">{{ 'products.rating.count' | t: count: count }}</span>

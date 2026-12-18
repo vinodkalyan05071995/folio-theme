@@ -110,7 +110,7 @@
         "specs": {
           "type": "_product-spec-table",
           "settings": {
-            "title": "Specifications",
+            "title": "<h3>Specifications</h3>",
             "rows": "<p>Material: Organic cotton</p><p>Weight: 240 gsm</p><p>Care: Machine wash cold</p><p>Made in: Portugal</p>"
           },
           "blocks": {}
@@ -118,7 +118,7 @@
         "complementary": {
           "type": "_product-complementary",
           "settings": {
-            "title": "Pairs well with",
+            "title": "<h3>Pairs well with</h3>",
             "limit": 3
           },
           "blocks": {}
@@ -192,7 +192,7 @@
       "type": "product-recommendations",
       "settings": {
         "color_scheme": "scheme-1",
-        "title": "You may also like",
+        "title": "<h2>You may also like</h2>",
         "products_to_show": 4,
         "columns_desktop": 4,
         "columns_mobile": "2"

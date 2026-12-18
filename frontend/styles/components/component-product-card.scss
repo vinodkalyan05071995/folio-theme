@@ -1,35 +1,8 @@
-/* Product card v2: rounded media on a tinted plate, quick view pill, swatch dots.
-   Loaded globally after base.css. */
+/* Product card: flat plate, image badge, white icon stack, chips, price row, swatches.
+   Loaded globally after base.css. Phone values first, then 750px and up. */
 
 .product-card {
-  gap: var(--space-3);
-}
-
-.product-card__media {
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-}
-
-.product-card__badges .badge {
-  background: var(--color-background);
-  box-shadow: 0 0 0 1px var(--color-hairline);
-}
-
-.product-card__badges .badge--sale {
-  background: var(--color-sale);
-  box-shadow: none;
-}
-
-.product-card__badges .badge--new {
-  background: var(--color-accent);
-  color: var(--color-background);
-  box-shadow: none;
-}
-
-.product-card__badges--end {
-  inset-inline: auto var(--space-3);
-  flex-direction: column;
-  align-items: flex-end;
+  gap: 0;
 }
 
 /* Hover zoom can be turned off in theme settings. */
@@ -37,25 +10,457 @@
   transform: none;
 }
 
-/* Stacked: price under the title instead of beside it. */
-.product-card--stacked .product-card__row {
+/* ---------- Image badge ---------- */
+.product-card__image-badge {
+  position: absolute;
+  inset-block-start: var(--space-4);
+  inset-inline-start: var(--space-4);
+  z-index: 1;
+  max-width: calc(100% - var(--space-4) * 2);
+  padding: calc(var(--space-1) * 1.5) var(--space-3);
+  border-radius: var(--button-radius);
+  background: var(--color-control);
+  color: var(--color-control-icon);
+  box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 8%);
+  font-size: var(--text-xs);
+  font-weight: var(--font-body-weight-bold);
+  line-height: 1.3;
+  pointer-events: none;
+}
+
+@media (width >= 750px) {
+  .product-card__image-badge {
+    inset-block-start: 1.25rem;
+    inset-inline-start: 1.25rem;
+  }
+}
+
+/* ---------- Icon stack: add to cart over quick view, above the card's full-cover link ---------- */
+.product-card__actions {
+  position: absolute;
+  inset-inline-end: var(--space-3);
+  inset-block-end: var(--space-3);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.product-card__action {
+  position: relative;
+  width: var(--control-md);
+  height: var(--control-md);
+  background: var(--color-control);
+  color: var(--color-control-icon);
+  box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 8%);
+  transition: transform var(--duration-short) var(--ease-out), opacity var(--duration-medium) var(--ease-out);
+}
+
+.product-card__action:hover {
+  background: var(--color-control);
+}
+
+/* Inside the white disc, so the ring reads on any photo. */
+.product-card__action:focus-visible {
+  outline: 2px solid var(--color-control-icon);
+  outline-offset: -4px;
+}
+
+.product-card__action[hidden] {
+  display: none;
+}
+
+.product-card__action .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+/* Spec strokes are in a 24-unit viewBox; these are the same weights in the icons' 20-unit box. */
+.product-card__icon-add,
+.product-card__icon-added {
+  stroke-width: 1.67;
+}
+
+.product-card__icon-view {
+  stroke-width: 1.5;
+}
+
+@media (width >= 750px) {
+  .product-card__actions {
+    inset-inline-end: var(--space-4);
+    inset-block-end: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  .product-card__action {
+    width: 3.25rem;
+    height: 3.25rem;
+  }
+
+  .product-card__action .product-card__icon-add,
+  .product-card__action .product-card__icon-added {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .product-card__action .product-card__icon-view {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .product-card__actions .product-card__action:not([aria-disabled='true']):hover {
+    transform: scale(1.06);
+  }
+}
+
+/* States: busy swaps the plus for a spinner, added shows a check for 1.5s. */
+.product-card__icon-added,
+.product-card__spinner {
+  display: none;
+}
+
+.product-card__action[added] .product-card__icon-add {
+  display: none;
+}
+
+.product-card__action[added] .product-card__icon-added {
+  display: block;
+}
+
+.product-card__action[aria-busy='true'] {
+  cursor: progress;
+}
+
+.product-card__action[aria-busy='true'] .icon {
+  display: none;
+}
+
+.product-card__action[aria-busy='true'] .product-card__spinner {
+  display: block;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 2px solid currentcolor;
+  border-inline-end-color: transparent;
+  border-radius: 50%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-card__action[aria-busy='true'] .product-card__spinner {
+    animation: card-spin 0.8s linear infinite;
+  }
+}
+
+@keyframes card-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Tooltip left of the icon; pointer hover and keyboard focus only.
+   Off on phones and touch screens, where a tap would leave it stuck over the image. */
+.product-card__tooltip {
+  display: none;
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: calc(100% + 0.625rem);
+  padding: 0.3125rem 0.5625rem;
+  border-radius: calc(var(--radius-sm) * 0.75);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: var(--text-xs);
+  font-weight: var(--font-body-weight);
+  line-height: 1.3;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity var(--duration-short) var(--ease-out);
+}
+
+@media (hover: hover) and (width >= 750px) {
+  .product-card__tooltip {
+    display: block;
+  }
+
+  .product-card__action:hover .product-card__tooltip {
+    opacity: 1;
+  }
+}
+
+.product-card__action:focus-visible .product-card__tooltip {
+  opacity: 1;
+}
+
+/* On pointer screens the stack waits for hover or focus; touch screens always show it. */
+@media (hover: hover) and (width >= 750px) {
+  .js .product-card__action {
+    opacity: 0;
+  }
+
+  .product-card:hover .product-card__action,
+  .product-card:focus-within .product-card__action {
+    opacity: 1;
+  }
+}
+
+/* Every corner action needs a script, so a page without one shows none of them. */
+.no-js .product-card__actions {
+  display: none;
+}
+
+/* ---------- Text area: per-child spacing, 16 / 12 / 16 / 12 ---------- */
+.product-card__info {
+  display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: flex-start;
+  padding: var(--space-4) var(--space-2) 0;
+}
+
+.product-card__info > * {
+  max-width: 100%;
+}
+
+.product-card__vendor {
+  margin-block-end: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-foreground-muted);
+}
+
+.product-card__title {
+  color: var(--color-foreground);
+}
+
+.product-card__chips {
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-1);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
 }
 
-/* Column flex: the 8rem row basis would become height. */
-.product-card--stacked .product-card__row .product-card__title {
-  flex: 0 0 auto;
+.product-card__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 1.625rem;
+  padding-block: 0.125rem;
+  padding-inline: 0.375rem var(--space-2);
+  border: 1px solid var(--color-hairline);
+  border-radius: calc(var(--radius-sm) * 0.75);
+  background: var(--color-control);
+  color: var(--color-control-icon);
+  font-size: var(--text-xs);
+  font-weight: var(--font-body-weight-medium);
+  line-height: 1.2;
 }
 
-.product-card--stacked .product-card__row .price {
+/* A narrow 2-up phone column holds two chips; the rest live on the product page. */
+.product-card__chip:nth-child(n + 3) {
+  display: none;
+}
+
+.product-card__chip-icon {
+  display: inline-flex;
   flex: none;
+  width: 0.875rem;
+  height: 0.875rem;
+  color: var(--color-success);
 }
 
-.product-card--stacked .product-card__row .price {
-  text-align: start;
+.product-card__chip-icon svg {
+  width: 100%;
+  height: 100%;
+  stroke-width: 2.4; /* 1.8 in a 24-unit box, drawn in icon-benefit's 32-unit box */
+}
+
+.product-card__price-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-block-start: var(--space-4);
+}
+
+.product-card .price {
+  font-size: var(--text-base);
+  font-weight: var(--font-body-weight);
+  color: var(--color-foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.product-card .price--on-sale .price__current {
+  color: var(--color-foreground);
+}
+
+.product-card .price__compare {
+  font-size: var(--text-sm);
+}
+
+.product-card__price-badge {
+  padding: 0.1875rem 0.5625rem;
+  border-radius: var(--button-radius);
+  font-size: var(--text-xs);
+  font-weight: var(--font-body-weight-medium);
+  line-height: 1.3;
+}
+
+.badge--new {
+  background: var(--color-foreground);
+  color: var(--color-background);
+}
+
+.badge--neutral {
+  background: var(--color-surface);
+  color: var(--color-foreground);
+}
+
+.product-card__error {
+  margin-block-start: var(--space-2);
+  font-size: var(--text-xs);
+}
+
+/* Swatches: 24px dots in 32 x 44px targets on phones so three and the count fit a
+   two-column card; 22px dots in 24px targets from tablet up. */
+.product-card__swatch-row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-block-start: var(--space-3);
+  margin-inline-start: -0.25rem;
+}
+
+.product-card__swatches {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.product-card__swatch {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  border-radius: 50%;
+  cursor: pointer;
+
+  --swatch-size: 1.5rem;
+}
+
+.product-card__swatch .swatch {
+  box-shadow: inset 0 0 0 2px var(--color-background), 0 0 0 1px var(--color-border);
+  transition: box-shadow var(--duration-short) var(--ease-out);
+}
+
+.product-card__swatch[aria-checked='true'] .swatch {
+  box-shadow: inset 0 0 0 2px var(--color-background), 0 0 0 1.5px var(--color-foreground);
+}
+
+.product-card__swatch:focus-visible {
+  outline: none;
+}
+
+.product-card__swatch:focus-visible .swatch {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 3px;
+}
+
+.product-card__swatch-more {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2rem;
+  min-height: 2.75rem;
+  font-size: calc(0.8125rem * var(--font-body-scale));
+  color: var(--color-foreground-muted);
+  text-decoration: none;
+}
+
+/* After the base rule so the phone hide wins; the tablet rule repeats the selector to match it. */
+.product-card__swatch--wide:not([aria-checked='true']),
+.product-card__swatch-more--wide {
+  display: none;
+}
+
+.product-card__swatch-more:hover {
+  color: var(--color-foreground);
+  text-decoration: underline;
+}
+
+.product-card__rating,
+.product-card__stock {
+  margin-block-start: var(--space-2);
+}
+
+@media (width >= 750px) {
+  .product-card__chip:nth-child(n + 3) {
+    display: inline-flex;
+  }
+
+  .product-card .price {
+    font-size: var(--text-lg);
+  }
+
+  .product-card .price__compare {
+    font-size: calc(0.9375rem * var(--font-body-scale));
+  }
+
+  .product-card__swatch-row {
+    margin-inline-start: -0.0625rem;
+  }
+
+  .product-card__swatches {
+    gap: 0.375rem;
+  }
+
+  .product-card__swatch {
+    width: 1.5rem;
+    height: 1.5rem;
+
+    --swatch-size: 1.375rem;
+  }
+
+  .product-card__swatch--wide:not([aria-checked='true']) {
+    display: inline-grid;
+  }
+
+  .product-card__swatch-more {
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    margin-inline-start: var(--space-2);
+  }
+
+  .product-card__swatch-more--narrow {
+    display: none;
+  }
+
+  .product-card__swatch-more--wide {
+    display: inline-grid;
+  }
+}
+
+/* Side by side: title left, price row right; the row wraps under a long title. */
+.product-card__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+  width: 100%;
+}
+
+.product-card__row .product-card__title {
+  flex: 1 1 8rem;
+  min-width: 0;
+}
+
+.product-card__row .product-card__price-row {
+  margin-block-start: 0;
 }
 
 .product-card__rating {
@@ -83,99 +488,7 @@
   color: var(--color-accent);
 }
 
-.product-card__info {
-  gap: var(--space-2);
-  padding-inline: var(--space-1);
-}
-
-/* Title left, price right on one line; when the price would squeeze the title
-   below ~8rem the price wraps under it instead of breaking the title mid-word. */
-.product-card__row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: var(--space-1) var(--space-3);
-}
-
-.product-card__row .product-card__title {
-  flex: 1 1 8rem;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.product-card__row .price {
-  flex: none;
-  text-align: end;
-  white-space: nowrap;
-}
-
-.product-card__title {
-  font-size: var(--text-base);
-}
-
-.product-card .price {
-  font-size: var(--text-sm);
-  font-weight: var(--font-body-weight-medium);
-  font-variant-numeric: tabular-nums;
-}
-
-/* Corner actions: quick add and quick view as round icon buttons, above the card's full-cover link. */
-.product-card__actions {
-  position: absolute;
-  inset-inline-end: var(--space-3);
-  inset-block-end: var(--space-3);
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4); /* keeps the 44px hit areas of two 30px buttons apart */
-}
-
-@media (width >= 750px) {
-  .product-card__actions {
-    gap: var(--space-2);
-  }
-}
-
-/* 30px buttons on phones so they sit lightly on the image; 44px from tablet up. */
-.product-card__action {
-  position: relative;
-  width: 1.875rem;
-  height: 1.875rem;
-  background: rgb(var(--paper-rgb) / 94%);
-  color: var(--ink);
-  box-shadow: 0 0 0 1px rgb(var(--ink-rgb) / 8%), 0 8px 20px -10px rgb(var(--ink-rgb) / 40%);
-  transition: transform var(--duration-medium) var(--ease-out), opacity var(--duration-medium) var(--ease-out), background-color var(--duration-short), color var(--duration-short);
-}
-
-/* Invisible 44px hit area around the smaller button (WCAG target size). */
-.product-card__action::before {
-  content: '';
-  position: absolute;
-  inset: -0.4375rem;
-  border-radius: inherit;
-}
-
-.product-card__action .icon {
-  width: 1rem;
-  height: 1rem;
-}
-
-@media (width >= 750px) {
-  .product-card__action {
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-
-  .product-card__action::before {
-    inset: 0;
-  }
-
-  .product-card__action .icon {
-    width: 1.25rem;
-    height: 1.25rem;
-  }
-}
+/* ---------- Options popup ---------- */
 
 /* The options panel drops from just under the image; the plus icon in the corner opens it. */
 
@@ -406,103 +719,10 @@
   pointer-events: none;
 }
 
-/* Open state inverts the button; the sliders glyph does not rotate like the old plus. */
+/* The toggle inverts while its panel is open. */
 .product-card__action[aria-expanded='true'] {
   background: var(--ink);
   color: var(--paper);
-}
-
-.product-card__actions--dark .product-card__action {
-  background: var(--color-button);
-  color: var(--color-button-text);
-  box-shadow: none;
-}
-
-.product-card__actions--dark .product-card__action:hover {
-  background: var(--color-background);
-  color: var(--color-foreground);
-  box-shadow: 0 0 0 1px var(--color-hairline);
-}
-
-/* Corner actions can be limited to pointer screens from tablet up. */
-.product-card__actions--desktop-only {
-  display: none;
-}
-
-@media (hover: hover) and (width >= 750px) {
-  .product-card__actions--desktop-only {
-    display: flex;
-  }
-}
-
-.product-card__action:hover {
-  background: var(--color-button);
-  color: var(--color-button-text);
-}
-
-.product-card__action:active {
-  transform: scale(0.94);
-}
-
-/* Every corner action needs a script, so a page without one shows none of them. */
-.no-js .product-card__actions {
-  display: none;
-}
-
-/* A sold-out quick add stays muted; on hover screens it hides with the others until hover. */
-.product-card__action:disabled {
-  pointer-events: none;
-  cursor: not-allowed;
-  color: var(--color-foreground-muted);
-  background: rgb(var(--paper-rgb) / 70%);
-  opacity: 0.5;
-}
-
-@media (hover: hover) and (width >= 750px) {
-  .product-card__action:disabled {
-    cursor: not-allowed;
-    color: var(--color-foreground-muted);
-    background: rgb(var(--paper-rgb) / 70%);
-    opacity: 1;
-  }
-}
-
-.product-card__action[aria-busy='true'] {
-  cursor: progress;
-}
-
-.product-card__action[aria-busy='true'] .icon {
-  opacity: 0.4;
-}
-
-@media (hover: hover) and (width >= 750px) {
-  /* Hidden at rest only once scripts run; the buttons do nothing without them. */
-  .js .product-card__action {
-    opacity: 0;
-    transform: translateY(0.5rem) scale(0.9);
-  }
-
-  .product-card__action + .product-card__action {
-    transition-delay: 40ms;
-  }
-
-  .product-card:hover .product-card__action,
-  .product-card:focus-within .product-card__action,
-  .product-card__action:focus-visible {
-    opacity: 1;
-    transform: none;
-    transition-delay: 0s;
-  }
-
-  .product-card:hover .product-card__action:disabled {
-    opacity: 0.5;
-    cursor: not-allowed;
-    color: var(--color-foreground-muted);
-  }
-
-  .product-card:hover .product-card__action + .product-card__action {
-    transition-delay: 40ms;
-  }
 }
 
 /* ---------- Quick view dialog ----------
@@ -614,10 +834,6 @@
 /* Programmatic focus target on open, not an interactive control; the dialog's own ring is on its buttons. */
 .quick-view__title:focus {
   outline: none;
-}
-
-.quick-view__excerpt {
-  font-size: var(--text-sm);
 }
 
 @media (width >= 750px) {

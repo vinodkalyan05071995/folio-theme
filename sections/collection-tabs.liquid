@@ -19,16 +19,24 @@
 <div class="collection-tabs section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
     <div class="collection-tabs__head">
-      {%- if section.settings.title != blank -%}
-        <h2 class="collection-tabs__title" id="TabsTitle-{{ section.id }}">{{ section.settings.title }}</h2>
+      {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
+        <div class="collection-tabs__title {{ section.settings.title_size }} heading-rich" id="TabsTitle-{{ section.id }}">
+          {%- if section.settings.subheading != blank or section.settings.text != blank -%}
+            <p class="heading-rich__kicker">{{ section.settings.subheading }}</p>
+          {%- endif -%}
+          {{- section.settings.title -}}
+        {%- if section.settings.text != blank -%}
+          <div class="heading-rich__paragraph rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+        </div>
       {%- endif -%}
 
       {%- if section.blocks.size > 0 -%}
         <collection-tabs>
           <div
-            class="collection-tabs__list"
+            class="collection-tabs__list no-scrollbar"
             role="tablist"
-            {% if section.settings.title != blank %}
+            {% if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank %}
               aria-labelledby="TabsTitle-{{ section.id }}"
             {% else %}
               aria-label="{{ 'shopping.tabs.label' | t }}"
@@ -129,10 +137,45 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Shop by collection"
+      "default": "<h2>Shop by collection</h2>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-md"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.paragraph"
     },
     {
       "type": "range",

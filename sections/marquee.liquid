@@ -24,17 +24,6 @@
           </div>
         </div>
       </div>
-      <button
-        class="marquee__toggle icon-button"
-        type="button"
-        marquee-toggle
-        aria-label="{{ 'sections.marquee.pause' | t }}"
-        label-pause="{{ 'sections.marquee.pause' | t }}"
-        label-play="{{ 'sections.marquee.play' | t }}"
-      >
-        <span icon-pause>{% render 'icon', name: 'pause' %}</span>
-        <span icon-play hidden>{% render 'icon', name: 'play' %}</span>
-      </button>
     </marquee-strip>
   {%- endif -%}
 </div>

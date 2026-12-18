@@ -46,7 +46,7 @@
       aria-roledescription="{{ 'sections.slideshow.carousel' | t }}"
       aria-label="{{ label | escape }}"
     >
-      <div class="slideshow__track" slides-track id="Slides-{{ section.id }}" aria-live="{% if autoplay %}off{% else %}polite{% endif %}">
+      <div class="slideshow__track no-scrollbar" slides-track id="Slides-{{ section.id }}" aria-live="{% if autoplay %}off{% else %}polite{% endif %}">
         {{ slides }}
       </div>
 
@@ -65,7 +65,7 @@
                     aria-current="true"
                   {% endif %}
                 >
-                  <span class="slideshow__dot-bar"></span>
+                  <span class="slideshow__dot-bar dot-bar dot-bar--grow"></span>
                 </button>
               {%- endfor -%}
             </div>
@@ -129,6 +129,10 @@
       "id": "width",
       "label": "t:sections.slideshow.width",
       "options": [
+        {
+          "value": "full",
+          "label": "t:options.full_width"
+        },
         {
           "value": "wide",
           "label": "t:options.wide"
@@ -303,7 +307,7 @@
         "slide_1": {
           "type": "_slide",
           "settings": {
-            "title": "Lead with your strongest image",
+            "title": "<h3>Lead with your strongest image</h3>",
             "text": "<p>Use each slide for a collection, a launch or a story.</p>",
             "button_label": "Shop now",
             "color_scheme": "scheme-2"
@@ -312,7 +316,7 @@
         "slide_2": {
           "type": "_slide-text",
           "settings": {
-            "title": "Say something worth a whole slide",
+            "title": "<h3>Say something worth a whole slide</h3>",
             "text": "<p>Announce a launch, a sale or what your brand stands for.</p>",
             "button_label": "Read more"
           }
@@ -320,7 +324,7 @@
         "slide_3": {
           "type": "_slide-video",
           "settings": {
-            "title": "Show the product in motion",
+            "title": "<h3>Show the product in motion</h3>",
             "text": "<p>Add a short video that loops without sound.</p>",
             "button_label": "See the collection",
             "layout": "split",

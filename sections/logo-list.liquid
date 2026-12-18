@@ -1,7 +1,7 @@
 <div class="logo-list logo-list--{{ section.settings.layout }}{% if section.settings.grayscale %} logo-list--mono{% endif %} section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px; --logo-list-height: {{ section.settings.logo_height }}px;">
   <div class="page-width">
-    {%- if section.settings.title != blank -%}
-      <h2 class="logo-list__title">{{ section.settings.title }}</h2>
+    {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
+      {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'logo-list__title' %}
     {%- endif -%}
     <ul class="logo-list__list" role="list">
       {%- for block in section.blocks -%}
@@ -30,7 +30,6 @@
   .logo-list__title {
     max-width: 20ch;
     margin-block-end: var(--space-6);
-    font-size: var(--display-sm);
   }
 
   .logo-list__list {
@@ -94,10 +93,45 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "As seen in"
+      "default": "<h2>As seen in</h2>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-sm"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.paragraph"
     },
     {
       "type": "range",

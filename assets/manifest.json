@@ -98,6 +98,15 @@
       "frontend/entrypoints/theme.js"
     ]
   },
+  "frontend/entrypoints/multicolumn-card-carousel.js": {
+    "file": "multicolumn-card-carousel.js",
+    "name": "multicolumn-card-carousel",
+    "src": "frontend/entrypoints/multicolumn-card-carousel.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
   "frontend/entrypoints/overlays.js": {
     "file": "overlays.js",
     "name": "overlays",
@@ -333,6 +342,15 @@
     "src": "frontend/styles/sections/section-collection.scss",
     "isEntry": true
   },
+  "frontend/styles/sections/section-comparison-table.scss": {
+    "file": "section-comparison-table.css",
+    "name": "section-comparison-table",
+    "names": [
+      "section-comparison-table.css"
+    ],
+    "src": "frontend/styles/sections/section-comparison-table.scss",
+    "isEntry": true
+  },
   "frontend/styles/sections/section-cover.scss": {
     "file": "section-cover.css",
     "name": "section-cover",
@@ -396,6 +414,15 @@
     "src": "frontend/styles/sections/section-marquee.scss",
     "isEntry": true
   },
+  "frontend/styles/sections/section-multicolumn-card-carousel.scss": {
+    "file": "section-multicolumn-card-carousel.css",
+    "name": "section-multicolumn-card-carousel",
+    "names": [
+      "section-multicolumn-card-carousel.css"
+    ],
+    "src": "frontend/styles/sections/section-multicolumn-card-carousel.scss",
+    "isEntry": true
+  },
   "frontend/styles/sections/section-product-wheel.scss": {
     "file": "section-product-wheel.css",
     "name": "section-product-wheel",
@@ -412,6 +439,15 @@
       "section-product.css"
     ],
     "src": "frontend/styles/sections/section-product.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-rich-text.scss": {
+    "file": "section-rich-text.css",
+    "name": "section-rich-text",
+    "names": [
+      "section-rich-text.css"
+    ],
+    "src": "frontend/styles/sections/section-rich-text.scss",
     "isEntry": true
   },
   "frontend/styles/sections/section-scrolling-gallery.scss": {
@@ -466,6 +502,15 @@
       "section-spread.css"
     ],
     "src": "frontend/styles/sections/section-spread.scss",
+    "isEntry": true
+  },
+  "frontend/styles/sections/section-testimonials.scss": {
+    "file": "section-testimonials.css",
+    "name": "section-testimonials",
+    "names": [
+      "section-testimonials.css"
+    ],
+    "src": "frontend/styles/sections/section-testimonials.scss",
     "isEntry": true
   },
   "frontend/styles/sections/section-timeline.scss": {

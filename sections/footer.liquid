@@ -24,11 +24,8 @@
             {%- when 'newsletter' -%}
               {%- assign form_id = 'FooterNewsletter-' | append: section.id -%}
               <div class="site-footer__block site-footer__block--newsletter" {{ block.shopify_attributes }}>
-                {%- if block.settings.title != blank -%}
-                  <h2 class="site-footer__newsletter-title display">{{ block.settings.title }}</h2>
-                {%- endif -%}
-                {%- if block.settings.text != blank -%}
-                  <div class="site-footer__newsletter-text rte">{{ block.settings.text }}</div>
+                {%- if block.settings.title != blank or block.settings.subheading != blank or block.settings.text != blank -%}
+                  {% render 'heading', content: block.settings.title, kicker: block.settings.subheading, paragraph: block.settings.text, size: block.settings.title_size, class: 'site-footer__newsletter-title' %}
                 {%- endif -%}
                 {%- form 'customer', id: form_id, class: 'newsletter-form' -%}
                   <input type="hidden" name="contact[tags]" value="newsletter">
@@ -71,14 +68,14 @@
             {%- when 'menu' -%}
               <nav
                 class="site-footer__block site-footer__block--menu"
-                aria-label="{{ block.settings.title | default: block.settings.menu.title | escape }}"
+                aria-label="{{ block.settings.title | strip_html | default: block.settings.menu.title | escape }}"
                 {{ block.shopify_attributes }}
               >
                 {%- if block.settings.title != blank -%}
-                  <h2 class="site-footer__heading">{{ block.settings.title | escape }}</h2>
+                  {% render 'heading', content: block.settings.title, class: 'site-footer__heading' %}
                 {%- endif -%}
                 {%- if block.settings.menu.links.size > 0 -%}
-                  <ul class="site-footer__links" role="list">
+                  <ul class="site-footer__links grid gap-1" role="list">
                     {%- for link in block.settings.menu.links -%}
                       <li>
                         <a
@@ -99,7 +96,7 @@
             {%- when 'text' -%}
               <div class="site-footer__block site-footer__block--text" {{ block.shopify_attributes }}>
                 {%- if block.settings.title != blank -%}
-                  <h2 class="site-footer__heading">{{ block.settings.title | escape }}</h2>
+                  {% render 'heading', content: block.settings.title, class: 'site-footer__heading' %}
                 {%- endif -%}
                 <div class="rte site-footer__text">{{ block.settings.text }}</div>
               </div>
@@ -111,7 +108,7 @@
     <div class="site-footer__bottom">
       <div class="site-footer__meta">
         {%- if section.settings.show_social and has_social -%}
-          <ul class="site-footer__social" role="list">
+          <ul class="site-footer__social cluster gap-2" role="list">
             {%- for network in social_networks -%}
               {%- assign social_key = 'social_' | append: network -%}
               {%- assign social_url = settings[social_key] -%}
@@ -196,14 +193,14 @@
         {%- if section.settings.show_payment_icons and shop.enabled_payment_types.size > 0 -%}
           <div class="site-footer__payment">
             <span class="visually-hidden">{{ 'footer.payment_methods' | t }}</span>
-            <ul class="site-footer__payment-list" role="list">
+            <ul class="site-footer__payment-list cluster gap-2" role="list">
               {%- for type in shop.enabled_payment_types -%}
                 <li>{{ type | payment_type_svg_tag: class: 'site-footer__payment-icon' }}</li>
               {%- endfor -%}
             </ul>
           </div>
         {%- endif -%}
-        <p class="site-footer__copyright">
+        <p class="site-footer__copyright text-sm text-muted">
           &copy; {{ 'now' | date: '%Y' }}
           <a href="{{ routes.root_url }}" class="link-plain">{{ shop.name }}</a>.
           {{ powered_by_link }}
@@ -303,16 +300,45 @@
       "limit": 1,
       "settings": [
         {
-          "type": "inline_richtext",
+          "type": "richtext",
           "id": "title",
           "label": "t:labels.title",
-          "default": "Subscribe to our emails"
+          "default": "<h2>Subscribe to our emails</h2>"
+        },
+        {
+          "type": "select",
+          "id": "title_size",
+          "label": "t:labels.title_size",
+          "options": [
+            {
+              "value": "display-sm",
+              "label": "t:options.small"
+            },
+            {
+              "value": "display-md",
+              "label": "t:options.medium"
+            },
+            {
+              "value": "display-lg",
+              "label": "t:options.large"
+            },
+            {
+              "value": "display-xl",
+              "label": "t:options.extra_large"
+            }
+          ],
+          "default": "display-md"
+        },
+        {
+          "type": "text",
+          "id": "subheading",
+          "label": "t:labels.subheading",
+          "info": "t:labels.kicker_info"
         },
         {
           "type": "richtext",
           "id": "text",
-          "label": "t:labels.text",
-          "default": "<p>Be the first to know about new collections and exclusive offers.</p>"
+          "label": "t:labels.paragraph"
         },
         {
           "type": "paragraph",
@@ -325,10 +351,10 @@
       "name": "t:sections.footer.menu.name",
       "settings": [
         {
-          "type": "text",
+          "type": "richtext",
           "id": "title",
           "label": "t:labels.title",
-          "default": "Quick links"
+          "default": "<h3>Quick links</h3>"
         },
         {
           "type": "link_list",
@@ -343,10 +369,10 @@
       "name": "t:sections.footer.text.name",
       "settings": [
         {
-          "type": "text",
+          "type": "richtext",
           "id": "title",
           "label": "t:labels.title",
-          "default": "About us"
+          "default": "<h3>About us</h3>"
         },
         {
           "type": "richtext",

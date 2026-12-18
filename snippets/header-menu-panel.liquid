@@ -32,7 +32,7 @@
   {% endif %}
 >
   <summary
-    class="site-nav__link{% if is_active %} site-nav__link--active{% endif %}"
+    class="site-nav__link summary-plain{% if is_active %} site-nav__link--active{% endif %}"
     {% if is_active %}
       aria-current="page"
     {% endif %}
@@ -44,7 +44,7 @@
     <div class="mega-menu__inner{% if type != 'mega' %} mega-menu__inner--stack{% endif %}{% if show_links %} mega-menu__inner--links{% endif %}">
       <p class="mega-menu__title display">
         {%- if link.url != blank and link.url != '#' -%}
-          <a href="{{ link.url }}" class="link-plain">{{ name | escape }}</a>
+          <a href="{{ link.url }}" class="link-plain link-accent">{{ name | escape }}</a>
         {%- else -%}
           {{- name | escape -}}
         {%- endif -%}

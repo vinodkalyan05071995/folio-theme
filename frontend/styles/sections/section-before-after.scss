@@ -1,10 +1,5 @@
 /* Before/after: the "before" layer is clipped at --position over the "after" layer. */
 
-.before-after__inner {
-  display: grid;
-  gap: var(--space-6);
-}
-
 .before-after__text {
   --stack-gap: var(--space-4);
 
@@ -19,18 +14,6 @@
   border-radius: var(--radius-lg);
   background: var(--color-surface);
   touch-action: pan-y;
-}
-
-.before-after__layer {
-  position: absolute;
-  inset: 0;
-}
-
-.before-after__layer img,
-.before-after__layer svg {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
 
 .before-after__layer--before {

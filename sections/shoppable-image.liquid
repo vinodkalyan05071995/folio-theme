@@ -10,21 +10,18 @@
 
 <div class="shoppable section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
-    {%- if section.settings.title != blank or section.settings.text != blank -%}
+    {%- if section.settings.title != blank or section.settings.subheading != blank -%}
       <div class="section-heading">
         <div class="section-heading__text">
-          {%- if section.settings.title != blank -%}
-            <h2>{{ section.settings.title }}</h2>
-          {%- endif -%}
-          {%- if section.settings.text != blank -%}
-            <div class="text-muted">{{ section.settings.text }}</div>
+          {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
+            {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size %}
           {%- endif -%}
         </div>
       </div>
     {%- endif -%}
 
     <shoppable-image class="shoppable__stage">
-      <div class="shoppable__media media">
+      <div class="shoppable__media media media--ratio">
         {% render 'image',
           image: section.settings.image,
           sizes: '(min-width: 1100px) 90vw, 100vw',
@@ -97,15 +94,45 @@
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
+      "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
-      "default": "Shop the look"
+      "default": "<h2>Shop the look</h2>"
+    },
+    {
+      "type": "select",
+      "id": "title_size",
+      "label": "t:labels.title_size",
+      "options": [
+        {
+          "value": "display-sm",
+          "label": "t:options.small"
+        },
+        {
+          "value": "display-md",
+          "label": "t:options.medium"
+        },
+        {
+          "value": "display-lg",
+          "label": "t:options.large"
+        },
+        {
+          "value": "display-xl",
+          "label": "t:options.extra_large"
+        }
+      ],
+      "default": "display-md"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
     },
     {
       "type": "richtext",
       "id": "text",
-      "label": "t:labels.text"
+      "label": "t:labels.paragraph"
     },
     {
       "type": "image_picker",

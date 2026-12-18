@@ -60,7 +60,7 @@ class RecentlyViewed extends HTMLElement {
           const response = await fetch(url, { signal: this.#abort.signal });
           if (!response.ok) return null;
           const doc = parser.parseFromString(await response.text(), 'text/html');
-          return doc.querySelector('[product-card-render] .product-card');
+          return doc.querySelector('[product-card-render] [product-card]');
         } catch {
           return null;
         }
