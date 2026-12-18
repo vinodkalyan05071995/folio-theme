@@ -1,9 +1,25 @@
 /* Scrolling gallery: a carousel of rounded image cards. The track snaps one card at a
    time and hides its scrollbar. Swipe, drag or the bars move it; arrows join from tablet up. */
+/* Card width comes from the cards-per-row setting: a peeking 80% card on phones,
+   up to 3 across on tablets, the full count on desktop. */
 .scrolling-gallery__inner {
+  --per-view: 1;
+  --card-width: 80cqw;
   display: block;
+  container-type: inline-size;
 }
 
+@media (width >= 750px) {
+  .scrolling-gallery__inner {
+    --per-view: min(var(--columns, 3), 3);
+    --card-width: calc((100cqw - var(--gutter) * (var(--per-view) - 1)) / var(--per-view));
+  }
+}
+@media (width >= 1100px) {
+  .scrolling-gallery__inner {
+    --per-view: var(--columns, 3);
+  }
+}
 .scrolling-gallery__head {
   display: flex;
   flex-wrap: wrap;
@@ -77,6 +93,12 @@
   gap: var(--space-1);
 }
 
+/* Desktop has the arrows, so the bars are phone and tablet only. */
+@media (width >= 1100px) {
+  .scrolling-gallery__dots {
+    display: none;
+  }
+}
 .scrolling-gallery__dot {
   display: grid;
   place-items: center;

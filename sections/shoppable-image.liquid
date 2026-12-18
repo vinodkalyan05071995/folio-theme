@@ -14,7 +14,7 @@
       <div class="section-heading">
         <div class="section-heading__text">
           {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
-            {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size %}
+            {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size %}
           {%- endif -%}
         </div>
       </div>
@@ -65,21 +65,11 @@
             </span>
           </button>
           <div class="hotspot__card color-scheme-2" id="{{ popup_id }}" hidden hotspot-card>
-            {% render 'hotspot-product', product: product, index: forloop.index0 %}
+            {% render 'hotspot-product', product: product, index: forloop.index0, add_to_cart: true %}
           </div>
         </div>
       {%- endfor -%}
     </shoppable-image>
-
-    {%- if section.blocks.size > 0 -%}
-      <ul class="shoppable__list" role="list">
-        {%- for block in section.blocks -%}
-          <li class="shoppable__list-item">
-            {% render 'hotspot-product', product: block.settings.product, index: forloop.index0 %}
-          </li>
-        {%- endfor -%}
-      </ul>
-    {%- endif -%}
   </div>
 </div>
 
@@ -92,6 +82,18 @@
     {
       "type": "header",
       "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_as_tagline",
+      "label": "t:labels.show_as_tagline",
+      "default": false
     },
     {
       "type": "richtext",
@@ -122,12 +124,6 @@
         }
       ],
       "default": "display-md"
-    },
-    {
-      "type": "text",
-      "id": "subheading",
-      "label": "t:labels.subheading",
-      "info": "t:labels.kicker_info"
     },
     {
       "type": "richtext",

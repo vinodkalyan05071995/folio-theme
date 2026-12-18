@@ -3,9 +3,10 @@
 
   @param {product} [product] - The product; renders a placeholder when blank
   @param {number} [index] - Position, used to vary placeholder art
+  @param {boolean} [add_to_cart] - Show the add to cart button, or sold out when unavailable
 
   @example
-  {% render 'hotspot-product', product: block.settings.product, index: forloop.index0 %}
+  {% render 'hotspot-product', product: block.settings.product, index: forloop.index0, add_to_cart: true %}
 {% enddoc %}
 
 {%- assign idx = index | default: 0 | modulo: 4 | plus: 1 -%}
@@ -30,6 +31,31 @@
       {% render 'price', product: product, show_range: true %}
     {%- else -%}
       <div class="price"><span class="price__current">{{ 4900 | money }}</span></div>
+    {%- endif -%}
+
+    {%- if add_to_cart and product != blank -%}
+      <div class="mini-product__buy" hotspot-buy>
+        {%- if product.available == false -%}
+          <button type="button" class="button button--small" disabled>{{ 'products.sold_out' | t }}</button>
+        {%- elsif product.has_only_default_variant == false -%}
+          <button
+            type="button"
+            class="button button--small"
+            quick-view-open
+            product-url="{{ product.url }}"
+            aria-haspopup="dialog"
+          >{{ 'products.quick_view' | t }}</button>
+        {%- else -%}
+          <button
+            type="button"
+            class="button button--small"
+            hotspot-add
+            variant-id="{{ product.selected_or_first_available_variant.id }}"
+            added-label="{{ 'cart.added' | t }}"
+          >{{ 'products.add_to_cart' | t }}</button>
+        {%- endif -%}
+        <p class="mini-product__error" hotspot-error aria-live="polite"></p>
+      </div>
     {%- endif -%}
   </div>
 </div>

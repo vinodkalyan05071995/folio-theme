@@ -1,0 +1,118 @@
+/* A real section heading, not a muted label over the logos. */
+.logo-list__title {
+  max-width: 20ch;
+  margin-block-end: var(--space-6);
+}
+
+.logo-list__list {
+  display: grid;
+  grid-template-columns: repeat(var(--logo-list-cols-mobile, 2), minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (width >= 750px) {
+  .logo-list__list {
+    grid-template-columns: repeat(min(var(--logo-list-cols, 5), 3), minmax(0, 1fr));
+  }
+}
+@media (width >= 1100px) {
+  .logo-list__list {
+    grid-template-columns: repeat(var(--logo-list-cols, 5), minmax(0, 1fr));
+  }
+}
+.logo-list__item {
+  display: grid;
+  place-items: center;
+  min-height: calc(var(--logo-list-height) + 3rem);
+  padding: var(--space-4);
+}
+
+.logo-list--tiles .logo-list__item {
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.logo-list__link {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+}
+
+.logo-list__image,
+.logo-list__placeholder {
+  width: auto;
+  max-width: 100%;
+  height: var(--logo-list-height);
+  object-fit: contain;
+}
+
+.logo-list__placeholder {
+  fill: var(--color-foreground-muted);
+}
+
+.logo-list--mono .logo-list__image {
+  filter: grayscale(1);
+  opacity: 0.8;
+  transition: filter var(--duration-medium), opacity var(--duration-medium);
+}
+
+.logo-list--mono .logo-list__item:hover .logo-list__image,
+.logo-list--mono .logo-list__item:focus-within .logo-list__image {
+  filter: none;
+  opacity: 1;
+}
+
+/* Carousel: a snap rail of logos. Arrows show from tablet up; swipe covers phones. */
+.logo-list--carousel .logo-list__list {
+  --logo-list-peek: var(--logo-list-slides-mobile, 2);
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--logo-list-peek) - 1) * var(--space-3)) / var(--logo-list-peek));
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-block-end: var(--space-2);
+}
+
+.logo-list--bleed .logo-list__list {
+  --logo-list-peek: calc(var(--logo-list-slides-mobile, 2) + 0.25);
+  margin-inline: calc(-1 * var(--page-margin));
+  padding-inline: var(--page-margin);
+  scroll-padding-inline: var(--page-margin);
+}
+
+.logo-list--carousel .logo-list__list:focus-visible {
+  outline-offset: -2px;
+}
+
+.logo-list--carousel .logo-list__item {
+  scroll-snap-align: start;
+}
+
+.logo-list__controls {
+  display: none;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin-block-start: var(--space-4);
+}
+
+@media (width >= 750px) {
+  .logo-list__controls {
+    display: flex;
+  }
+  .logo-list--carousel .logo-list__list {
+    margin-inline: 0;
+    padding-inline: 0;
+    scroll-padding-inline: 0;
+  }
+  .logo-list--carousel .logo-list__list {
+    --logo-list-peek: min(var(--logo-list-slides, 4), 3);
+  }
+}
+@media (width >= 1100px) {
+  .logo-list--carousel .logo-list__list {
+    --logo-list-peek: var(--logo-list-slides, 4);
+  }
+}

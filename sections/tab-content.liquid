@@ -1,12 +1,14 @@
+{% render 'vite-tag' with '@styles/sections/section-tab-content.scss' %}
+
 {% render 'vite-tag' with 'tabs.js' %}
 
 <div class="tab-content section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
     {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
-      {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'tab-content__title' %}
+      {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size, class: 'tab-content__title' %}
     {%- endif -%}
     <tab-group class="tab-content__group">
-      <div class="tab-content__tablist" role="tablist" aria-label="{{ section.settings.title | strip_html | default: shop.name | escape }}">
+      <div class="tab-content__tablist tab-content__tablist--{{ section.settings.tab_alignment }}" role="tablist" aria-label="{{ section.settings.title | strip_html | default: shop.name | escape }}">
         {%- for block in section.blocks -%}
           <button
             class="tab-content__tab"
@@ -61,60 +63,6 @@
   </div>
 </div>
 
-{% stylesheet %}
-  .tab-content__title {
-    margin-block-end: var(--space-6);
-  }
-
-  .tab-content__tablist {
-    display: flex;
-    gap: var(--space-2);
-    overflow-x: auto;
-    margin-block-end: var(--space-6);
-    padding: var(--space-1);
-    border-radius: 999px;
-    background: var(--color-surface);
-    width: fit-content;
-    max-width: 100%;
-    scrollbar-width: none;
-  }
-
-  .tab-content__tab {
-    flex: none;
-    min-height: 2.75rem;
-    padding: var(--space-2) var(--space-5);
-    border-radius: 999px;
-    font-weight: var(--font-body-weight-medium);
-    transition: background-color var(--duration-short), color var(--duration-short);
-  }
-
-  .tab-content__tab[aria-selected='true'] {
-    background: var(--color-foreground);
-    color: var(--color-background);
-  }
-
-  .tab-content__tab[aria-selected='false']:hover {
-    background: var(--color-background);
-  }
-
-  .tab-content__panel {
-    display: grid;
-    gap: var(--space-6);
-    border-radius: var(--radius-md);
-  }
-
-  .tab-content__text {
-    --stack-gap: var(--space-5);
-  }
-
-  @media (min-width: 1100px) {
-    .tab-content__panel--media {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--gutter);
-      align-items: center;
-    }
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
@@ -125,6 +73,18 @@
     {
       "type": "header",
       "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_as_tagline",
+      "label": "t:labels.show_as_tagline",
+      "default": false
     },
     {
       "type": "richtext",
@@ -157,15 +117,15 @@
       "default": "display-md"
     },
     {
-      "type": "text",
-      "id": "subheading",
-      "label": "t:labels.subheading",
-      "info": "t:labels.kicker_info"
-    },
-    {
       "type": "richtext",
       "id": "text",
       "label": "t:labels.paragraph"
+    },
+    {
+      "type": "text_alignment",
+      "id": "tab_alignment",
+      "label": "t:labels.alignment",
+      "default": "left"
     },
     {
       "type": "header",

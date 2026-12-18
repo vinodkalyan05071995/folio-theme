@@ -1,3 +1,5 @@
+{% render 'vite-tag' with '@styles/sections/section-404.scss' %}
+
 <div class="not-found section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width not-found__inner stack">
     <p class="not-found__code display" aria-hidden="true">404</p>
@@ -14,27 +16,6 @@
   </div>
 </div>
 
-{% stylesheet %}
-  .not-found__inner {
-    --stack-gap: var(--space-5);
-    max-width: calc(46rem + var(--page-margin) * 2);
-  }
-
-  .not-found__code {
-    font-size: var(--display-xl);
-    color: var(--color-accent);
-  }
-
-  .not-found__form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-  }
-
-  .not-found__form .input {
-    flex: 1 1 16rem;
-  }
-{% endstylesheet %}
 
 {% schema %}
 {

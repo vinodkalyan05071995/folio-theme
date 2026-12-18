@@ -213,6 +213,41 @@
         "padding_bottom": 96
       }
     },
+    "shoppable_image_home": {
+      "type": "shoppable-image",
+      "blocks": {
+        "hotspot_a1": {
+          "type": "hotspot",
+          "settings": {
+            "product": "the-3p-fulfilled-snowboard",
+            "horizontal": 35,
+            "vertical": 40
+          }
+        },
+        "hotspot_b2": {
+          "type": "hotspot",
+          "settings": {
+            "product": "the-compare-at-price-snowboard",
+            "horizontal": 65,
+            "vertical": 65
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_a1",
+        "hotspot_b2"
+      ],
+      "settings": {
+        "title": "<h2>Shop the look</h2>",
+        "text": "",
+        "show_as_tagline": false,
+        "title_size": "display-md",
+        "subheading": "",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
     "before_after_qBRYW3": {
       "type": "before-after",
       "name": "t:sections.before_after.name",
@@ -255,8 +290,8 @@
         "show_secondary": true,
         "image_2": "shopify://shop_images/fashion-lookbook-image_6c99cd03-444d-44d8-a4a0-f6f0b3f299ee.png",
         "caption_2": "",
-        "kicker": "",
-        "title": "Share the idea behind the collection",
+        "subheading": "",
+        "title": "<h2>Share the idea behind the collection</h2>",
         "text": "<p>Pair a detail shot with a wider image and tell the story behind it: the material, the maker or the place it came from.</p>",
         "drop_cap": true,
         "button_label": "Read more",
@@ -401,6 +436,7 @@
     "slideshow_ibDt9W",
     "bento_hero",
     "featured_collection",
+    "shoppable_image_home",
     "before_after_qBRYW3",
     "countdown_89eRh7",
     "spread",

@@ -25,7 +25,7 @@
               {%- assign form_id = 'FooterNewsletter-' | append: section.id -%}
               <div class="site-footer__block site-footer__block--newsletter" {{ block.shopify_attributes }}>
                 {%- if block.settings.title != blank or block.settings.subheading != blank or block.settings.text != blank -%}
-                  {% render 'heading', content: block.settings.title, kicker: block.settings.subheading, paragraph: block.settings.text, size: block.settings.title_size, class: 'site-footer__newsletter-title' %}
+                  {% render 'heading', content: block.settings.title, kicker: block.settings.subheading, tagline: block.settings.show_as_tagline, paragraph: block.settings.text, size: block.settings.title_size, class: 'site-footer__newsletter-title' %}
                 {%- endif -%}
                 {%- form 'customer', id: form_id, class: 'newsletter-form' -%}
                   <input type="hidden" name="contact[tags]" value="newsletter">
@@ -300,6 +300,18 @@
       "limit": 1,
       "settings": [
         {
+          "type": "text",
+          "id": "subheading",
+          "label": "t:labels.subheading",
+          "info": "t:labels.kicker_info"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_as_tagline",
+          "label": "t:labels.show_as_tagline",
+          "default": false
+        },
+        {
           "type": "richtext",
           "id": "title",
           "label": "t:labels.title",
@@ -328,12 +340,6 @@
             }
           ],
           "default": "display-md"
-        },
-        {
-          "type": "text",
-          "id": "subheading",
-          "label": "t:labels.subheading",
-          "info": "t:labels.kicker_info"
         },
         {
           "type": "richtext",

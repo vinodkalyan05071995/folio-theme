@@ -1,0 +1,127 @@
+.icon-text__title {
+  margin-block-end: var(--space-6);
+}
+
+.icon-text__list {
+  display: grid;
+  gap: var(--space-5) var(--gutter);
+}
+
+.icon-text__item {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+/* The icon sits bare on the first text line; no coin behind it. */
+.icon-text__icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  margin-block-start: 0.1em;
+  color: var(--color-foreground);
+}
+
+.icon-benefit,
+.icon-text__image {
+  width: 2rem;
+  height: 2rem;
+  object-fit: contain;
+}
+
+.icon-text__text {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.icon-text__heading {
+  font-family: var(--font-body-family);
+  font-size: var(--text-lg);
+  font-weight: var(--font-body-weight-bold);
+  letter-spacing: 0;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.icon-text--carousel .icon-text__list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 80%;
+  grid-template-columns: none;
+  margin-inline: calc(-1 * var(--page-margin));
+  padding-inline: var(--page-margin);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--page-margin);
+  scrollbar-width: none;
+}
+
+.icon-text--carousel .icon-text__item {
+  scroll-snap-align: start;
+}
+
+.icon-text__buttons {
+  display: none;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  margin-block-start: var(--space-5);
+}
+
+.icon-text__button {
+  border: 1px solid var(--color-border);
+}
+
+.icon-text__button[aria-disabled='true'] {
+  opacity: 0.55;
+  border-color: transparent;
+  cursor: not-allowed;
+}
+
+.icon-text--icon-top .icon-text__item {
+  flex-direction: column;
+}
+
+.icon-text--icon-top .icon-text__text {
+  width: 100%;
+}
+
+.icon-text--align-center.icon-text--icon-top .icon-text__item {
+  align-items: center;
+  text-align: center;
+}
+
+.icon-text--align-right.icon-text--icon-top .icon-text__item {
+  align-items: flex-end;
+  text-align: end;
+}
+
+@media (width >= 750px) {
+  .icon-text__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .icon-text--carousel .icon-text__list {
+    grid-template-columns: none;
+    grid-auto-columns: calc((100% - var(--gutter)) / 2);
+  }
+
+  .icon-text__buttons {
+    display: flex;
+  }
+}
+
+@media (width >= 1100px) {
+  .icon-text__list {
+    grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  }
+
+  .icon-text--carousel .icon-text__list {
+    grid-template-columns: none;
+    grid-auto-columns: calc((100% - 3 * var(--gutter)) / 4);
+  }
+}

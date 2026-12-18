@@ -1,8 +1,10 @@
+{% render 'vite-tag' with '@styles/sections/section-newsletter.scss' %}
+
 <div class="newsletter section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="newsletter__inner page-width">
     <div class="newsletter__text stack">
       {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
-        {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'newsletter__title' %}
+        {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size, class: 'newsletter__title' %}
       {%- endif -%}
     </div>
 
@@ -40,36 +42,6 @@
   </div>
 </div>
 
-{% stylesheet %}
-  .newsletter__inner {
-    display: grid;
-    gap: var(--space-6);
-    align-items: end;
-  }
-
-  .newsletter__title {
-    max-width: 14ch;
-  }
-
-  .newsletter__field {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-3);
-  }
-
-  .newsletter__input {
-    flex: 1 1 16rem;
-    border-radius: var(--button-radius);
-    padding-inline: var(--space-5);
-  }
-
-  @media (min-width: 1100px) {
-    .newsletter__inner {
-      grid-template-columns: 7fr 5fr;
-      gap: var(--gutter);
-    }
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
@@ -79,6 +51,18 @@
     {
       "type": "header",
       "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_as_tagline",
+      "label": "t:labels.show_as_tagline",
+      "default": false
     },
     {
       "type": "richtext",
@@ -109,12 +93,6 @@
         }
       ],
       "default": "display-md"
-    },
-    {
-      "type": "text",
-      "id": "subheading",
-      "label": "t:labels.subheading",
-      "info": "t:labels.kicker_info"
     },
     {
       "type": "richtext",

@@ -1,3 +1,5 @@
+{% render 'vite-tag' with '@styles/sections/section-featured-collection.scss' %}
+
 {%- liquid
   assign collection = section.settings.collection
   assign limit = section.settings.products_to_show
@@ -43,7 +45,7 @@
         {%- if show_text -%}
           <div class="section-heading__text">
             {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
-              {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size %}
+              {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size %}
             {%- endif -%}
           </div>
         {%- endif -%}
@@ -119,88 +121,6 @@
 </div>
 {%- endif -%}
 
-{% stylesheet %}
-  /* Slider layout: the product grid becomes a snap rail that bleeds to the page
-     edge so the next card peeks in as the scroll cue. */
-  .featured-collection__inner {
-    display: block;
-  }
-
-  .featured-collection__tools {
-    display: flex;
-    align-items: center;
-    gap: var(--space-4);
-  }
-
-  /* Arrows are hidden on phones, where swipe does the job. */
-  .featured-collection__buttons {
-    display: none;
-    gap: var(--space-2);
-  }
-
-  .featured-collection__head--arrows {
-    display: none;
-  }
-
-  .featured-collection__button {
-    border: 1px solid var(--color-border);
-  }
-
-  .featured-collection__button[aria-disabled='true'] {
-    opacity: 0.55;
-    border-color: transparent;
-    color: var(--color-foreground-muted);
-    cursor: not-allowed;
-  }
-
-  /* Card width equals the grid column width, so grid and slider line up with the heading.
-     Two classes so the ul[role="list"] reset does not strip the padding. */
-  .product-grid.product-grid--rail {
-    /* A quarter of the next card peeks in as the cue to swipe where the arrows are hidden. */
-    --rail-cols: calc(var(--cols-mobile, 2) + 0.25);
-
-    grid-auto-flow: column;
-    grid-template-columns: none;
-    grid-auto-columns: calc((100% - (var(--rail-cols) - 1) * var(--gutter)) / var(--rail-cols));
-    margin-inline: calc(-1 * var(--page-margin));
-    padding-inline: var(--page-margin);
-    padding-block-end: var(--space-2);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
-    scroll-padding-inline: var(--page-margin);
-    scrollbar-width: none;
-  }
-
-  .product-grid.product-grid--rail:focus-visible {
-    outline-offset: -2px;
-  }
-
-  .product-grid.product-grid--rail > .product-grid__item {
-    scroll-snap-align: start;
-  }
-
-  @media (width >= 750px) {
-    .featured-collection__buttons,
-    .featured-collection__head--arrows {
-      display: flex;
-    }
-
-    .featured-collection__tools:only-child {
-      margin-inline-start: auto;
-    }
-
-    .product-grid.product-grid--rail {
-      --rail-cols: calc(var(--cols-tablet, 3) + 0.25);
-    }
-  }
-
-  @media (width >= 1100px) {
-    .product-grid.product-grid--rail {
-      --rail-cols: var(--cols-desktop, 4);
-    }
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
@@ -210,6 +130,18 @@
     {
       "type": "header",
       "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_as_tagline",
+      "label": "t:labels.show_as_tagline",
+      "default": false
     },
     {
       "type": "richtext",
@@ -240,12 +172,6 @@
         }
       ],
       "default": "display-md"
-    },
-    {
-      "type": "text",
-      "id": "subheading",
-      "label": "t:labels.subheading",
-      "info": "t:labels.kicker_info"
     },
     {
       "type": "richtext",

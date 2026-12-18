@@ -30,7 +30,7 @@
   <div class="product-wheel section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
     <product-wheel class="product-wheel__inner grid grid-single gap-5 page-width" role="region" aria-label="{{ region_label }}" {% if count >= loop_from %}endless{% endif %}>
       {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
-        {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'product-wheel__heading' %}
+        {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size, class: 'product-wheel__heading' %}
       {%- endif -%}
 
       <div class="product-wheel__body grid grid-single gap-5">
@@ -181,6 +181,18 @@
       "content": "t:labels.header_content"
     },
     {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_as_tagline",
+      "label": "t:labels.show_as_tagline",
+      "default": false
+    },
+    {
       "type": "richtext",
       "id": "title",
       "label": "t:labels.title"
@@ -208,12 +220,6 @@
         }
       ],
       "default": "display-md"
-    },
-    {
-      "type": "text",
-      "id": "subheading",
-      "label": "t:labels.subheading",
-      "info": "t:labels.kicker_info"
     },
     {
       "type": "richtext",

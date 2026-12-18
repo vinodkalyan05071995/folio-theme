@@ -52,8 +52,10 @@
     {%- endif -%}
 
     <div class="spread__text stack">
-      {%- if section.settings.kicker != blank -%}
-        <p class="kicker">{{ section.settings.kicker }}</p>
+      {%- if section.settings.subheading != blank -%}
+        <p class="{% if section.settings.show_as_tagline %}kicker{% else %}subheading{% endif %}">
+          {{- section.settings.subheading -}}
+        </p>
       {%- endif -%}
       {%- if section.settings.title != blank -%}
         {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'spread__title' %}
@@ -172,9 +174,15 @@
     },
     {
       "type": "text",
-      "id": "kicker",
-      "label": "t:labels.kicker",
+      "id": "subheading",
+      "label": "t:labels.subheading",
       "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_as_tagline",
+      "label": "t:labels.show_as_tagline",
+      "default": false
     },
     {
       "type": "richtext",

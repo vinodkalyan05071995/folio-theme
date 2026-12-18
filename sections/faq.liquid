@@ -1,3 +1,5 @@
+{% render 'vite-tag' with '@styles/sections/section-faq.scss' %}
+
 {%- liquid
   assign question_tag = 'h3'
   if section.settings.title == blank
@@ -10,7 +12,7 @@
     {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.image != blank -%}
       <div class="faq__intro stack">
         {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
-          {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'faq__title' %}
+          {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size, class: 'faq__title' %}
         {%- endif -%}
         {%- if section.settings.button_label != blank -%}
           <a
@@ -57,95 +59,6 @@
   </div>
 </div>
 
-{% stylesheet %}
-  .faq__inner {
-    display: grid;
-    gap: var(--space-7);
-  }
-
-  .faq__intro {
-    --stack-gap: var(--space-5);
-    align-self: start;
-  }
-
-  .faq__title {
-    max-width: 14ch;
-  }
-
-  .faq__list {
-    display: grid;
-    gap: var(--space-2);
-    align-content: start;
-  }
-
-  .faq__row {
-    border-radius: var(--radius-md);
-    background: var(--color-surface);
-    interpolate-size: allow-keywords;
-  }
-
-  .faq__summary {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-4);
-    min-height: 3.5rem;
-    padding: var(--space-4) var(--space-5);
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    list-style: none;
-  }
-
-  .faq__summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .faq__question {
-    font-family: var(--font-body-family);
-    font-size: var(--text-lg);
-    font-weight: var(--font-body-weight-medium);
-    letter-spacing: 0;
-    line-height: 1.35;
-    overflow-wrap: anywhere;
-  }
-
-  .faq__toggle {
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 2rem;
-    height: 2rem;
-    border-radius: 50%;
-    background: var(--color-background);
-    transition: transform var(--duration-medium) var(--ease-out);
-  }
-
-  .faq__row[open] .faq__toggle {
-    transform: rotate(45deg);
-  }
-
-  .faq__answer {
-    padding: 0 var(--space-5) var(--space-5);
-    color: var(--color-foreground-muted);
-  }
-
-  @media (min-width: 1100px) {
-    .faq--side .faq__inner {
-      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      gap: var(--gutter);
-    }
-
-    .faq--side .faq__intro {
-      position: sticky;
-      inset-block-start: calc(var(--header-height) + var(--space-5));
-      padding-inline-end: var(--space-7);
-    }
-
-    .faq--stacked .faq__inner {
-      max-width: calc(56rem + var(--page-margin) * 2);
-    }
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
@@ -156,6 +69,18 @@
     {
       "type": "header",
       "content": "t:labels.header_content"
+    },
+    {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_as_tagline",
+      "label": "t:labels.show_as_tagline",
+      "default": false
     },
     {
       "type": "richtext",
@@ -186,12 +111,6 @@
         }
       ],
       "default": "display-md"
-    },
-    {
-      "type": "text",
-      "id": "subheading",
-      "label": "t:labels.subheading",
-      "info": "t:labels.kicker_info"
     },
     {
       "type": "richtext",

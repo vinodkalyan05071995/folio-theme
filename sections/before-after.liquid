@@ -6,7 +6,7 @@
     {%- if section.settings.title != blank or section.settings.subheading != blank -%}
       <div class="before-after__text stack">
         {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
-          {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size %}
+          {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size %}
         {%- endif -%}
       </div>
     {%- endif -%}
@@ -67,6 +67,18 @@
       "content": "t:labels.header_content"
     },
     {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_as_tagline",
+      "label": "t:labels.show_as_tagline",
+      "default": false
+    },
+    {
       "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
@@ -95,12 +107,6 @@
         }
       ],
       "default": "display-md"
-    },
-    {
-      "type": "text",
-      "id": "subheading",
-      "label": "t:labels.subheading",
-      "info": "t:labels.kicker_info"
     },
     {
       "type": "richtext",

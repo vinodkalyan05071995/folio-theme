@@ -1,3 +1,5 @@
+{% render 'vite-tag' with '@styles/sections/section-image-with-products.scss' %}
+
 {%- liquid
   assign eager = false
   if section.index == 1
@@ -22,7 +24,7 @@
 
     <div class="image-products__content">
       {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
-        {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, paragraph: section.settings.text, size: section.settings.title_size, class: 'image-products__title' %}
+        {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size, class: 'image-products__title' %}
       {%- endif -%}
 
       {%- if products.size > 0 or request.design_mode -%}
@@ -42,70 +44,6 @@
   </div>
 </div>
 
-{% stylesheet %}
-  .image-products__inner {
-    display: grid;
-    gap: var(--space-6);
-  }
-
-  .image-products__media {
-    position: relative;
-    aspect-ratio: 4 / 5;
-    border-radius: var(--radius-lg);
-  }
-
-  .image-products__media > img,
-  .image-products__media > svg {
-    position: absolute;
-    inset: 0;
-  }
-
-  .image-products__tag {
-    position: absolute;
-    inset-block-start: var(--space-4);
-    inset-inline-start: var(--space-4);
-    background: rgb(var(--paper-rgb) / 92%);
-    color: var(--ink);
-  }
-
-  .image-products__content {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-5);
-  }
-
-  .image-products__title {
-    max-width: 14ch;
-  }
-
-  .image-products__grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-6) var(--gutter);
-    margin-block-start: auto;
-  }
-
-  @media (width >= 1100px) {
-    .image-products__inner {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      gap: var(--gutter);
-      align-items: stretch;
-    }
-
-    .image-products--media-end .image-products__media {
-      order: 1;
-    }
-
-    .image-products__media {
-      aspect-ratio: auto;
-      min-height: 36rem;
-    }
-
-    .image-products__content {
-      padding-block: var(--space-4);
-    }
-  }
-{% endstylesheet %}
 
 {% schema %}
 {
@@ -144,6 +82,18 @@
       "info": "t:blocks.tile.tag_info"
     },
     {
+      "type": "text",
+      "id": "subheading",
+      "label": "t:labels.subheading",
+      "info": "t:labels.kicker_info"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_as_tagline",
+      "label": "t:labels.show_as_tagline",
+      "default": false
+    },
+    {
       "type": "richtext",
       "id": "title",
       "label": "t:labels.title",
@@ -172,12 +122,6 @@
         }
       ],
       "default": "display-md"
-    },
-    {
-      "type": "text",
-      "id": "subheading",
-      "label": "t:labels.subheading",
-      "info": "t:labels.kicker_info"
     },
     {
       "type": "richtext",

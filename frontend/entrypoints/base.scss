@@ -1,6 +1,8 @@
 /* Hallmark · checked: 2026-12-15 · genre: editorial (inferred) · redesign: polish
  * built: the project · system: docs/design-direction.md (locked) · v2.0.0 */
 
+@use '../styles/utilities';
+
 /* Hallmark · waive 11 · hover scales .tile__media, .product-card__media and gallery images · media scale on hover is a Folio identity rule in docs/design-direction.md */
 
 
@@ -397,6 +399,13 @@ h6 {
   color: var(--color-foreground-muted);
 }
 
+/* "Show as tagline" turns the sub heading into the rounded tag. */
+.heading-rich .heading-rich__kicker.kicker {
+  font-size: var(--text-sm);
+  line-height: 1.3;
+  color: var(--color-foreground);
+}
+
 /* Paragraph under a title: body type, so it doesn't inherit the display face. */
 .heading-rich .heading-rich__paragraph {
   margin-block-start: var(--space-3);
@@ -430,6 +439,15 @@ h6 {
   font-weight: var(--font-body-weight-medium);
   line-height: 1.3;
   letter-spacing: 0;
+}
+
+/* Plain sub heading outside a .heading-rich wrapper. */
+.subheading {
+  margin: 0;
+  font-size: var(--text-base);
+  font-weight: var(--font-body-weight-medium);
+  line-height: 1.4;
+  color: var(--color-foreground-muted);
 }
 
 .caption {
@@ -662,6 +680,13 @@ h6 {
 
 .button--full {
   width: 100%;
+}
+
+/* Compact size for dense spots such as cards and hotspot rows. */
+.button--small {
+  min-height: var(--control-sm);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
 }
 
 .button:disabled,
