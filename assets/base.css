@@ -737,6 +737,13 @@ h6 {
   width: 100%;
 }
 
+/* Compact size for dense spots such as cards and hotspot rows. */
+.button--small {
+  min-height: var(--control-sm);
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-sm);
+}
+
 .button:disabled,
 .button[aria-disabled=true]:not([role=link]) {
   opacity: 0.45;

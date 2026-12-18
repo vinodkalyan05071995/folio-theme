@@ -157,6 +157,41 @@
         "color_scheme": "scheme-1"
       }
     },
+    "shoppable_image_home": {
+      "type": "shoppable-image",
+      "blocks": {
+        "hotspot_a1": {
+          "type": "hotspot",
+          "settings": {
+            "product": "the-3p-fulfilled-snowboard",
+            "horizontal": 35,
+            "vertical": 40
+          }
+        },
+        "hotspot_b2": {
+          "type": "hotspot",
+          "settings": {
+            "product": "the-compare-at-price-snowboard",
+            "horizontal": 65,
+            "vertical": 65
+          }
+        }
+      },
+      "block_order": [
+        "hotspot_a1",
+        "hotspot_b2"
+      ],
+      "settings": {
+        "title": "<h2>Shop the look</h2>",
+        "text": "",
+        "show_as_tagline": false,
+        "title_size": "display-md",
+        "subheading": "",
+        "color_scheme": "scheme-1",
+        "padding_top": 96,
+        "padding_bottom": 96
+      }
+    },
     "before_after_qBRYW3": {
       "type": "before-after",
       "name": "t:sections.before_after.name",
@@ -260,6 +295,7 @@
     "slideshow_ibDt9W",
     "bento_hero",
     "featured_collection",
+    "shoppable_image_home",
     "before_after_qBRYW3",
     "countdown_89eRh7",
     "spread",

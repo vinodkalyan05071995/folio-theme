@@ -183,7 +183,10 @@
     "file": "shoppable-image.js",
     "name": "shoppable-image",
     "src": "frontend/entrypoints/shoppable-image.js",
-    "isEntry": true
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
   },
   "frontend/entrypoints/slider-base.js": {
     "file": "slider-base.js",
