@@ -586,9 +586,36 @@ h6 {
   height: auto;
 }
 
-.rte table {
+/* Merchant-pasted embeds: iframe is not in the global replaced-element reset. */
+.rte :is(iframe, embed, object) {
+  max-width: 100%;
+}
+
+/* Video embeds ship width/height attrs; scale them instead of letterboxing. */
+.rte :is(iframe[src*="youtube.com"],
+iframe[src*="youtube-nocookie.com"],
+iframe[src*="youtu.be"],
+iframe[src*="vimeo.com"]) {
   width: 100%;
+  height: auto;
+  aspect-ratio: 16/9;
+}
+
+/* Wide tables scroll rather than push the page out; sideways scroll is clipped.
+   max-content keeps natural column widths, min-width fills a narrow table out. */
+.rte table {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
   border-collapse: collapse;
+}
+
+/* Columns inherit overflow-wrap: anywhere from the product column and collapse
+   to one character wide; cells wrap on words and the table scrolls instead. */
+.rte :is(th, td) {
+  overflow-wrap: normal;
 }
 
 .rte th,

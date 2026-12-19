@@ -25,6 +25,12 @@
   overflow-wrap: anywhere;
 }
 
+/* Grid items are min-width: auto, so one wide descendant (a table pasted into the
+   description, a long SKU) stretches the whole column past its padding. */
+.product__info-inner > * {
+  min-width: 0;
+}
+
 /* Blocks with nothing to show take no grid gap: no element output (a default-variant
    picker, an app block that only writes a style tag) or a root the block marked hidden. */
 .product__info-inner > .shopify-block:not(:has(:not(style, script))),
