@@ -216,7 +216,9 @@ shoppable-image,
 slide-show,
 slider-base,
 sticky-header,
-tab-group {
+tab-group,
+timeline-pinned,
+timeline-stack {
   display: block;
 }
 

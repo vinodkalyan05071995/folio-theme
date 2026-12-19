@@ -1,0 +1,187 @@
+{%- liquid
+  assign layout = section.settings.layout | default: 'pinned'
+  assign raw_label = block.settings.label | strip
+  assign label = raw_label | escape
+  assign scheme = block.settings.color_scheme
+
+  # Years get the poster size; short and long labels step down so they never overflow a tile.
+  assign label_number = raw_label | plus: 0 | append: ''
+  assign label_size = 'long'
+  if raw_label.size <= 4 and label_number == raw_label
+    assign label_size = 'year'
+  elsif raw_label.size <= 8
+    assign label_size = 'short'
+  endif
+
+  assign idx = block.id | slice: -1 | plus: 0 | modulo: 3 | plus: 1
+  assign placeholder = 'hero-apparel-' | append: idx
+
+  case layout
+    when 'mosaic'
+      assign sizes = '(min-width: 1100px) 55vw, (min-width: 750px) 60vw, 60vw'
+    when 'slider'
+      assign sizes = '(min-width: 1100px) 48vw, (min-width: 750px) 50vw, 86vw'
+    when 'image'
+      assign sizes = '(min-width: 1100px) 55vw, (min-width: 750px) 58vw, 100vw'
+    when 'stacked'
+      assign sizes = '(min-width: 750px) 55vw, 100vw'
+    else
+      assign sizes = '(min-width: 1100px) 52vw, (min-width: 750px) 56vw, 100vw'
+  endcase
+-%}
+
+{%- capture nested -%}{% content_for 'blocks' %}{%- endcapture -%}
+
+{%- liquid
+  # The section and the stacked strip need the title as plain text; it lives in the nested title block.
+  assign title_text = ''
+  if nested contains 'heading-rich'
+    # Prefixing '<x' turns the rest of the wrapper's open tag into a tag that strip_html removes.
+    assign title_text = nested | split: 'heading-rich' | slice: 1 | first | split: '</div>' | first | prepend: '<x' | strip_html | strip | replace: '"', '&quot;'
+  endif
+-%}
+
+{%- capture media -%}
+  <div class="timeline-milestone__media media"{% if layout == 'image' %} pinned-media{% endif %}>
+    {% render 'image', image: block.settings.image, sizes: sizes, placeholder: placeholder %}
+  </div>
+{%- endcapture -%}
+
+{%- capture copy -%}
+  <div class="timeline-milestone__copy">
+    {{ nested }}
+  </div>
+{%- endcapture -%}
+
+{%- capture poster -%}
+  {%- if label != blank -%}
+    <p class="timeline-poster" label-size="{{ label_size }}">{{ label }}</p>
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- comment -%} The section reads the timeline-* attributes from the rendered output, and fills the @@ tokens in order. {%- endcomment -%}
+{%- if layout == 'stacked' -%}
+  {%- comment -%} A pinned card is already "in view", so links target this unpinned marker at the card's place in the flow. {%- endcomment -%}
+  <li id="Milestone-{{ block.id }}" class="timeline-stacked__anchor" style="--i: @@timeline-anchor@@;" aria-hidden="true"></li>
+{%- endif -%}
+<li
+  {% unless layout == 'stacked' %}
+    id="Milestone-{{ block.id }}"
+  {% endunless %}
+  timeline-id="{{ block.id }}"
+  timeline-scheme="{{ scheme }}"
+  timeline-size="{{ label_size }}"
+  timeline-label="{{ label }}"
+  timeline-title="{{ title_text }}"
+  class="timeline-milestone timeline-milestone--{{ layout }}{% if layout == 'stacked' %} color-{{ scheme }}{% endif %}"
+  {% case layout %}
+    {% when 'slider' %}
+      carousel-item aria-roledescription="{{ 'sections.timeline.slide' | t }}"
+      {% if label != blank %}
+        aria-label="{{ label }}"
+      {% endif %}
+    {% when 'pinned', 'image' %}
+      pinned-item tabindex="-1"
+    {% when 'stacked' %}
+      stack-card style="--i: @@timeline-index@@;"
+  {% endcase %}
+  {{ block.shopify_attributes }}
+>
+  {%- case layout -%}
+    {%- when 'mosaic' -%}
+      <div class="timeline-milestone__tile color-{{ scheme }}">{{ poster }}</div>
+      {{ media }}
+      {{ copy }}
+    {%- when 'slider' -%}
+      {{ media }}
+      <div class="timeline-milestone__tile color-{{ scheme }}">
+        {{ poster }}
+        {{ copy }}
+      </div>
+    {%- when 'stacked' -%}
+      <a class="timeline-milestone__strip" href="#Milestone-{{ block.id }}">
+        {%- if label != blank -%}
+          <span class="timeline-milestone__strip-label">{{ label }}</span>
+        {%- endif -%}
+        {%- if title_text != blank -%}
+          <span class="timeline-milestone__strip-title">{{ title_text }}</span>
+        {%- endif -%}
+        <span class="timeline-milestone__strip-count">
+          {{- 'sections.timeline.n_of_m' | t: index: '@@timeline-n@@', count: '@@timeline-count@@' -}}
+        </span>
+      </a>
+      <div class="timeline-milestone__body">
+        {{ poster }}
+        {{ media }}
+        {{ copy }}
+      </div>
+    {%- else -%}
+      {{ media }}
+      {%- if label != blank -%}
+        <p class="timeline-milestone__label">{{ label }}</p>
+      {%- endif -%}
+      {{ copy }}
+  {%- endcase -%}
+</li>
+
+{% schema %}
+{
+  "name": "t:sections.timeline.milestone",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "label",
+      "label": "t:sections.timeline.label",
+      "info": "t:sections.timeline.label_info",
+      "default": "2024"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:sections.multicolumn.tile_color",
+      "default": "scheme-2"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "title"
+    },
+    {
+      "type": "text"
+    },
+    {
+      "type": "button"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.timeline.milestone",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {
+            "title": "<h3>Name this milestone</h3>",
+            "title_size": "display-sm"
+          }
+        },
+        "text": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Describe what happened at this point in your story.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "title",
+        "text"
+      ]
+    }
+  ]
+}
+{% endschema %}

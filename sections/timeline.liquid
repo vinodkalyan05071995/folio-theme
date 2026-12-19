@@ -1,96 +1,201 @@
 {% render 'vite-tag' with '@styles/sections/section-timeline.scss' %}
-{% render 'vite-tag' with 'snap-carousel.js' %}
 
 {%- liquid
-  assign count = section.blocks.size
-  assign region_label = section.settings.title | default: shop.name | strip_html | escape
+  assign layout = section.settings.layout | default: 'pinned'
+  if layout == 'slider'
+    render 'vite-tag' with 'snap-carousel.js'
+  elsif layout == 'pinned' or layout == 'image'
+    render 'vite-tag' with 'timeline-pinned.js'
+  elsif layout == 'stacked'
+    render 'vite-tag' with 'timeline-stack.js'
+  endif
 -%}
 
-<div class="timeline section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
-  <snap-carousel class="timeline__inner grid grid-single gap-5 page-width" role="region" aria-roledescription="{{ 'sections.timeline.carousel' | t }}" aria-label="{{ region_label }}">
-    {%- if section.settings.title != blank or section.settings.subheading != blank or count > 1 -%}
-      <div class="timeline__head">
-        {%- if section.settings.title != blank or section.settings.subheading != blank -%}
-          <div class="timeline__intro">
-            {%- if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank -%}
-              {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size %}
-            {%- endif -%}
+{%- capture milestones -%}{% content_for 'blocks' %}{%- endcapture -%}
+
+{%- liquid
+  assign region_label = section.settings.title | default: shop.name | strip_html | escape
+  assign has_intro = false
+  if section.settings.title != blank or section.settings.subheading != blank or section.settings.text != blank
+    assign has_intro = true
+  endif
+
+  # A section can't read its theme blocks' settings, so the rail and ruler read them from the rendered milestones.
+  assign chunks = milestones | split: 'timeline-id="'
+  assign count = chunks.size | minus: 1 | at_least: 0
+  assign first_chunk = chunks[1]
+  assign first_scheme = first_chunk | split: 'timeline-scheme="' | slice: 1 | first | split: '"' | first
+  assign first_size = first_chunk | split: 'timeline-size="' | slice: 1 | first | split: '"' | first
+  assign first_label = first_chunk | split: 'timeline-label="' | slice: 1 | first | split: '"' | first | default: '1'
+
+  # Blocks can't know their position, so their index and count tokens are filled here in order.
+  assign milestones = milestones | replace: '@@timeline-count@@', count
+  for i in (1..count)
+    assign i0 = i | minus: 1
+    assign milestones = milestones | replace_first: '@@timeline-anchor@@', i0 | replace_first: '@@timeline-index@@', i0 | replace_first: '@@timeline-n@@', i
+  endfor
+  if section.index == 1
+    assign milestones = milestones | replace_first: 'loading="lazy"', 'loading="eager"' | replace_first: 'fetchpriority="auto"', 'fetchpriority="high"'
+  endif
+-%}
+
+<div
+  class="timeline timeline--{{ layout }} section color-{{ section.settings.color_scheme }}"
+  style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px; --count: {{ count | at_least: 1 }};"
+>
+  {%- if layout == 'slider' -%}
+    <snap-carousel class="timeline__inner page-width" role="region" aria-roledescription="{{ 'sections.timeline.carousel' | t }}" aria-label="{{ region_label }}">
+      {%- if has_intro -%}
+        <div class="timeline__intro">
+          {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size %}
+        </div>
+      {%- endif -%}
+
+      {%- if count > 1 -%}
+        <div class="timeline__controls">
+          <div class="timeline-ruler no-scrollbar" carousel-dots>
+            <div class="timeline-ruler__inner">
+              <div class="timeline-ruler__scale" aria-hidden="true">
+                {%- assign tick_count = count | minus: 1 | times: 4 | plus: 1 -%}
+                {%- for i in (1..tick_count) -%}
+                  <span class="timeline-ruler__tick"></span>
+                {%- endfor -%}
+              </div>
+              <span class="timeline-ruler__glide" aria-hidden="true">
+                <span class="timeline-ruler__run" carousel-marker>
+                  <span class="timeline-ruler__marker color-{{ first_scheme }}" marker-dot></span>
+                </span>
+              </span>
+              <ol class="timeline-ruler__stops" role="list" aria-label="{{ 'sections.timeline.choose' | t }}">
+                {%- for chunk in chunks offset: 1 -%}
+                  {%- liquid
+                    assign stop_scheme = chunk | split: 'timeline-scheme="' | slice: 1 | first | split: '"' | first
+                    assign stop_label = chunk | split: 'timeline-label="' | slice: 1 | first | split: '"' | first | default: forloop.index
+                  -%}
+                  <li class="timeline-ruler__step">
+                    <button
+                      class="timeline-ruler__stop"
+                      type="button"
+                      carousel-dot="{{ forloop.index0 }}"
+                      marker-scheme="color-{{ stop_scheme }}"
+                      aria-controls="Timeline-{{ section.id }}"
+                      {% if forloop.first %}
+                        aria-current="true"
+                      {% endif %}
+                    >
+                      {{ stop_label }}
+                    </button>
+                  </li>
+                {%- endfor -%}
+              </ol>
+            </div>
           </div>
-        {%- endif -%}
-        {%- if count > 1 -%}
-          <div class="timeline__buttons arrow-group gap-2">
-            <button class="icon-button timeline__button arrow-button" type="button" carousel-prev aria-controls="Timeline-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}" aria-disabled="true">
+          <div class="timeline__arrows arrow-group gap-2">
+            <button class="icon-button arrow-button" type="button" carousel-prev aria-controls="Timeline-{{ section.id }}" aria-label="{{ 'accessibility.previous' | t }}" aria-disabled="true">
               {%- render 'icon', name: 'arrow-left' -%}
             </button>
-            <button class="icon-button timeline__button arrow-button" type="button" carousel-next aria-controls="Timeline-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
+            <button class="icon-button arrow-button" type="button" carousel-next aria-controls="Timeline-{{ section.id }}" aria-label="{{ 'accessibility.next' | t }}">
               {%- render 'icon', name: 'arrow-right' -%}
             </button>
           </div>
-        {%- endif -%}
-      </div>
-    {%- endif -%}
+        </div>
+      {%- endif -%}
 
-    {%- if count > 1 -%}
-      <ol class="timeline__axis no-scrollbar" role="list" carousel-dots aria-label="{{ 'sections.timeline.choose' | t }}">
-        {%- for block in section.blocks -%}
-          <li class="timeline__step">
-            <button
-              class="timeline__stop"
-              type="button"
-              carousel-dot="{{ forloop.index0 }}"
-              aria-controls="Timeline-{{ section.id }}"
-              {% if forloop.first %}
-                aria-current="true"
-              {% endif %}
-            >
-              <span class="timeline__node"></span>
-              <span class="timeline__stop-label">{{ block.settings.label | default: block.settings.title | default: forloop.index }}</span>
-            </button>
-          </li>
-        {%- endfor -%}
+      <ol
+        class="timeline-slider no-scrollbar"
+        id="Timeline-{{ section.id }}"
+        role="list"
+        carousel-track
+        {% if count > 1 %}
+          tabindex="0" aria-label="{{ 'sections.timeline.track' | t }}"
+        {% endif %}
+      >
+        {{ milestones }}
       </ol>
-    {%- endif -%}
+    </snap-carousel>
+  {%- else -%}
+    <div class="timeline__inner page-width">
+      {%- if has_intro -%}
+        <div class="timeline__intro">
+          {% render 'heading', content: section.settings.title, kicker: section.settings.subheading, tagline: section.settings.show_as_tagline, paragraph: section.settings.text, size: section.settings.title_size %}
+        </div>
+      {%- endif -%}
 
-    {%- if count > 0 -%}
-      <ol class="timeline__track no-scrollbar" id="Timeline-{{ section.id }}" role="list" carousel-track tabindex="0" aria-label="{{ region_label }}">
-        {%- for block in section.blocks -%}
-          {%- liquid
-            assign idx = forloop.index0 | modulo: 3 | plus: 1
-            assign placeholder = 'hero-apparel-' | append: idx
-            assign eager = false
-            if forloop.first and section.index == 1
-              assign eager = true
-            endif
-
-            assign label_class = 'timeline__label'
-            assign label_number = block.settings.label | plus: 0 | append: ''
-            if block.settings.label.size <= 4 and label_number == block.settings.label
-              assign label_class = 'timeline__label timeline__label--year'
-            elsif block.settings.label.size <= 8
-              assign label_class = 'timeline__label timeline__label--short'
-            endif
-          -%}
-          <li class="timeline__milestone" carousel-item aria-label="{{ 'sections.timeline.milestone_n' | t: index: forloop.index, count: count }}" {{ block.shopify_attributes }}>
-            <div class="timeline__media media media--ratio">
-              {% render 'image', image: block.settings.image, sizes: '(min-width: 1100px) 56vw, (min-width: 750px) 48vw, 100vw', eager: eager, placeholder: placeholder %}
-            </div>
-            <div class="timeline__panel color-{{ block.settings.color_scheme }}">
-              {%- if block.settings.label != blank -%}
-                <p class="{{ label_class }}">{{ block.settings.label }}</p>
+      {%- case layout -%}
+        {%- when 'mosaic' -%}
+          <ol class="timeline-mosaic" role="list">
+            {{ milestones }}
+          </ol>
+        {%- when 'stacked' -%}
+          <timeline-stack class="timeline-stacked">
+            <ol class="timeline-stacked__list" role="list">
+              {{ milestones }}
+            </ol>
+          </timeline-stack>
+        {%- else -%}
+          {%- capture tile -%}
+            <div class="timeline-pinned__tile color-{{ first_scheme }}" pinned-tile>
+              <p class="timeline-pinned__count" pinned-count aria-hidden="true">
+                {{- 'sections.timeline.milestone_n' | t: index: 1, count: count -}}
+              </p>
+              <p class="timeline-poster timeline-pinned__poster" pinned-poster label-size="{{ first_size }}" aria-hidden="true">
+                {{- first_label -}}
+              </p>
+              <span class="timeline-pinned__line" aria-hidden="true"></span>
+              {%- if layout == 'pinned' and count > 1 -%}
+                <nav class="timeline-pinned__index" aria-label="{{ 'sections.timeline.choose_in' | t: title: region_label }}">
+                  <ol class="timeline-pinned__stops" role="list">
+                    {%- for chunk in chunks offset: 1 -%}
+                      {%- liquid
+                        assign stop_id = chunk | split: '"' | first
+                        assign stop_label = chunk | split: 'timeline-label="' | slice: 1 | first | split: '"' | first | default: forloop.index
+                        assign stop_title = chunk | split: 'timeline-title="' | slice: 1 | first | split: '"' | first
+                      -%}
+                      <li class="timeline-pinned__step">
+                        <a
+                          class="timeline-pinned__stop"
+                          href="#Milestone-{{ stop_id }}"
+                          pinned-stop
+                          {% if forloop.first %}
+                            aria-current="step"
+                          {% endif %}
+                        >
+                          <span class="timeline-pinned__stop-label">{{ stop_label }}</span>
+                          {%- if stop_title != blank -%}
+                            <span class="timeline-pinned__stop-title">{{ stop_title }}</span>
+                          {%- endif -%}
+                        </a>
+                      </li>
+                    {%- endfor -%}
+                  </ol>
+                </nav>
               {%- endif -%}
-              {%- if block.settings.title != blank or block.settings.text != blank -%}
-                <div class="timeline__text">
-                  {%- if block.settings.title != blank -%}
-                    {% render 'heading', content: block.settings.title, size: block.settings.title_size %}
-                  {%- endif -%}
+            </div>
+          {%- endcapture -%}
+          <timeline-pinned
+            class="timeline-pinned timeline-pinned--{{ layout }}{% if count > 6 %} timeline-pinned--compact{% endif %}"
+            count-template="{{ 'sections.timeline.milestone_n' | t: index: '[n]', count: count }}"
+            {% if layout == 'image' %}
+              line="0.6"
+            {% endif %}
+          >
+            {%- if count > 0 -%}
+              {%- if layout == 'image' -%}
+                <div class="timeline-pinned__stage">
+                  <div class="timeline-pinned__pics media" pinned-pics></div>
+                  {{ tile }}
                 </div>
+              {%- else -%}
+                {{ tile }}
               {%- endif -%}
-            </div>
-          </li>
-        {%- endfor -%}
-      </ol>
-    {%- endif -%}
-  </snap-carousel>
+            {%- endif -%}
+            <ol class="timeline-pinned__list" role="list">
+              {{ milestones }}
+            </ol>
+          </timeline-pinned>
+      {%- endcase -%}
+    </div>
+  {%- endif -%}
 </div>
 
 {% schema %}
@@ -152,6 +257,39 @@
     },
     {
       "type": "header",
+      "content": "t:sections.timeline.header_layout"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.timeline.layout",
+      "info": "t:sections.timeline.layout_info",
+      "options": [
+        {
+          "value": "pinned",
+          "label": "t:sections.timeline.layout_pinned"
+        },
+        {
+          "value": "image",
+          "label": "t:sections.timeline.layout_image"
+        },
+        {
+          "value": "stacked",
+          "label": "t:sections.timeline.layout_stacked"
+        },
+        {
+          "value": "mosaic",
+          "label": "t:sections.timeline.layout_mosaic"
+        },
+        {
+          "value": "slider",
+          "label": "t:sections.timeline.layout_slider"
+        }
+      ],
+      "default": "pinned"
+    },
+    {
+      "type": "header",
       "content": "t:labels.header_colors"
     },
     {
@@ -187,102 +325,130 @@
   ],
   "blocks": [
     {
-      "type": "milestone",
-      "name": "t:sections.timeline.milestone",
-      "settings": [
-        {
-          "type": "text",
-          "id": "label",
-          "label": "t:sections.timeline.label",
-          "info": "t:sections.timeline.label_info",
-          "default": "2024"
-        },
-        {
-          "type": "image_picker",
-          "id": "image",
-          "label": "t:labels.image"
-        },
-        {
-          "type": "richtext",
-          "id": "title",
-          "label": "t:labels.title",
-          "default": "<h3>Milestone</h3>"
-        },
-        {
-          "type": "select",
-          "id": "title_size",
-          "label": "t:labels.title_size",
-          "options": [
-            {
-              "value": "display-sm",
-              "label": "t:options.small"
-            },
-            {
-              "value": "display-md",
-              "label": "t:options.medium"
-            },
-            {
-              "value": "display-lg",
-              "label": "t:options.large"
-            },
-            {
-              "value": "display-xl",
-              "label": "t:options.extra_large"
-            }
-          ],
-          "default": "display-sm"
-        },
-        {
-          "type": "richtext",
-          "id": "text",
-          "label": "t:labels.text",
-          "default": "<p>Describe what happened at this point in your story.</p>"
-        },
-        {
-          "type": "color_scheme",
-          "id": "color_scheme",
-          "label": "t:sections.multicolumn.tile_color",
-          "default": "scheme-2"
-        }
-      ]
+      "type": "_timeline-milestone"
     }
   ],
   "presets": [
     {
       "name": "t:sections.timeline.name",
-      "blocks": [
-        {
-          "type": "milestone",
+      "blocks": {
+        "milestone_1": {
+          "type": "_timeline-milestone",
           "settings": {
             "label": "2019",
-            "title": "<h3>The first idea</h3>",
             "color_scheme": "scheme-4"
-          }
+          },
+          "blocks": {
+            "title": {
+              "type": "title",
+              "settings": {
+                "title": "<h3>The first idea</h3>",
+                "title_size": "display-sm"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Describe what happened at this point in your story.</p>"
+              }
+            }
+          },
+          "block_order": [
+            "title",
+            "text"
+          ]
         },
-        {
-          "type": "milestone",
+        "milestone_2": {
+          "type": "_timeline-milestone",
           "settings": {
             "label": "2021",
-            "title": "<h3>Our first collection</h3>",
             "color_scheme": "scheme-5"
-          }
+          },
+          "blocks": {
+            "title": {
+              "type": "title",
+              "settings": {
+                "title": "<h3>Our first collection</h3>",
+                "title_size": "display-sm"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Describe what happened at this point in your story.</p>"
+              }
+            },
+            "button": {
+              "type": "button",
+              "settings": {
+                "label": "Shop the collection"
+              }
+            }
+          },
+          "block_order": [
+            "title",
+            "text",
+            "button"
+          ]
         },
-        {
-          "type": "milestone",
+        "milestone_3": {
+          "type": "_timeline-milestone",
           "settings": {
             "label": "2023",
-            "title": "<h3>A home of our own</h3>",
             "color_scheme": "scheme-6"
-          }
+          },
+          "blocks": {
+            "title": {
+              "type": "title",
+              "settings": {
+                "title": "<h3>A home of our own</h3>",
+                "title_size": "display-sm"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Describe what happened at this point in your story.</p>"
+              }
+            }
+          },
+          "block_order": [
+            "title",
+            "text"
+          ]
         },
-        {
-          "type": "milestone",
+        "milestone_4": {
+          "type": "_timeline-milestone",
           "settings": {
             "label": "2025",
-            "title": "<h3>What comes next</h3>",
             "color_scheme": "scheme-7"
-          }
+          },
+          "blocks": {
+            "title": {
+              "type": "title",
+              "settings": {
+                "title": "<h3>What comes next</h3>",
+                "title_size": "display-sm"
+              }
+            },
+            "text": {
+              "type": "text",
+              "settings": {
+                "text": "<p>Describe what happened at this point in your story.</p>"
+              }
+            }
+          },
+          "block_order": [
+            "title",
+            "text"
+          ]
         }
+      },
+      "block_order": [
+        "milestone_1",
+        "milestone_2",
+        "milestone_3",
+        "milestone_4"
       ]
     }
   ],

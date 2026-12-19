@@ -1,209 +1,1147 @@
-/* Timeline: a chronological axis drives a stage of milestones. Each milestone pairs an
-   image tile with a color tile that carries the date at poster size. */
+/* Timeline: one set of milestone blocks in three layouts. Pinned year keeps a color tile in
+   view while the milestones scroll; Mosaic sets each milestone as three tiles; Slider is a
+   swipeable stage under a ruler. */
 
-.timeline__head {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
+.timeline__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-5);
 }
 
 .timeline__intro {
-  display: grid;
-  gap: var(--space-3);
   min-width: 0;
 }
 
-.timeline__buttons {
-  flex: none;
-  margin-inline-start: auto;
-}
+/* ---------- Poster label (shared) ---------- */
 
-/* ---------- Axis ---------- */
-
-/* Bleeds to the page edge so a long history scrolls off it.
-   Doubled selector outranks the list reset in base.css. */
-.timeline__axis.timeline__axis {
-  display: flex;
-  margin-inline: calc(-1 * var(--page-margin));
-  padding: var(--space-1) var(--page-margin);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-}
-
-.timeline__step {
-  --node-size: 1rem;
-
-  position: relative;
-  flex: 1 0 auto;
-  min-width: 5rem;
-}
-
-/* The line ends on the last milestone. */
-.timeline__step:last-child {
-  flex-grow: 0;
-  min-width: 0;
-}
-
-.timeline__step:not(:last-child)::before,
-.timeline__step:not(:last-child)::after {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  inset-block-start: calc(var(--space-2) + var(--node-size) / 2 - 1px);
-  height: 2px;
-  background: var(--color-hairline);
-}
-
-.timeline__step:not(:last-child)::after {
-  background: var(--color-foreground);
-  transform: scaleX(0);
-  transform-origin: var(--flow-start) center;
-  transition: transform var(--duration-medium) var(--ease-out);
-}
-
-.timeline__step:not(:last-child):has(~ .timeline__step > [aria-current])::after {
-  transform: scaleX(1);
-}
-
-.timeline__stop {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  gap: var(--space-2);
-  justify-items: start;
-  padding-block: var(--space-2);
-  padding-inline-end: var(--space-5);
-  border-radius: var(--radius-sm);
-  color: var(--color-foreground-muted);
-  text-align: start;
-  transition: color var(--duration-short);
-}
-
-.timeline__step:last-child .timeline__stop {
-  padding-inline-end: 0;
-}
-
-.timeline__stop:hover,
-.timeline__stop[aria-current] {
-  color: var(--color-foreground);
-}
-
-.timeline__node {
-  width: var(--node-size);
-  height: var(--node-size);
-  border: 2px solid currentcolor;
-  border-radius: 50%;
-  background: var(--color-background);
-  transition: background-color var(--duration-short), border-color var(--duration-short);
-}
-
-/* Milestones already passed are solid; the current one is a ring around a dot. */
-.timeline__step:has(~ .timeline__step > [aria-current]) .timeline__node {
-  border-color: var(--color-foreground);
-  background: var(--color-foreground);
-}
-
-.timeline__stop[aria-current] .timeline__node {
-  background: var(--color-foreground);
-  box-shadow: inset 0 0 0 2px var(--color-background);
-}
-
-.timeline__stop-label {
+.timeline-poster {
   font-family: var(--font-display-family);
+  font-style: var(--font-display-style);
   font-weight: var(--font-display-weight);
-  font-size: var(--text-xl);
-  letter-spacing: calc(var(--font-display-tracking) / 2);
-  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--font-display-tracking);
+  line-height: 0.9;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.timeline-poster[label-size='year'] {
   white-space: nowrap;
 }
 
-/* ---------- Stage ---------- */
-.timeline__track.timeline__track {
+.timeline-milestone__tile .timeline-poster[label-size='year'] {
+  font-size: calc(min(40cqi, 9rem) * var(--font-display-scale));
+  line-height: 0.8;
+}
+
+.timeline-milestone__tile .timeline-poster[label-size='short'] {
+  font-size: calc(min(20cqi, 5rem) * var(--font-display-scale));
+}
+
+.timeline-milestone__tile .timeline-poster[label-size='long'] {
+  font-size: var(--display-sm);
+}
+
+.timeline-milestone__copy {
   display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.timeline-milestone__media {
+  border-radius: var(--radius-md);
+}
+
+/* Out of flow, so an image never sets a tile's height; the layout does. */
+.timeline-milestone__media > :is(img, picture, svg) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.timeline-milestone__media > picture > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Mosaic ---------- */
+
+.timeline-mosaic.timeline-mosaic {
+  display: grid;
+  gap: var(--space-3);
+}
+
+/* Phones: label beside the image, swapping sides on every other milestone, copy below. */
+.timeline-milestone--mosaic {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.timeline-milestone--mosaic > * {
+  border-radius: var(--radius-md);
+}
+
+.timeline-milestone--mosaic .timeline-milestone__tile {
+  container-type: inline-size;
+  display: flex;
+  align-items: end;
+  grid-column: 1 / 3;
+  grid-row: 1;
+  padding: var(--space-4);
+}
+
+.timeline-milestone--mosaic .timeline-milestone__media {
+  grid-column: 3 / 6;
+  grid-row: 1;
+  aspect-ratio: 4 / 3;
+}
+
+.timeline-milestone--mosaic .timeline-milestone__copy {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  align-content: center;
+  padding: var(--space-5);
+  background: var(--color-surface);
+}
+
+.timeline-milestone--mosaic:nth-child(even) .timeline-milestone__tile {
+  grid-column: 4 / 6;
+}
+
+.timeline-milestone--mosaic:nth-child(even) .timeline-milestone__media {
+  grid-column: 1 / 4;
+}
+
+/* ---------- Slider ---------- */
+
+.timeline__controls {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.timeline__arrows {
+  flex: none;
+}
+
+.timeline-ruler {
+  --tick-major: 1.25rem;
+  --ruler-ink: var(--color-foreground);
+  --ruler-bg: var(--color-background);
+
+  flex: 1;
+  min-width: 0;
+  max-width: 40rem;
+
+  /* Room for the marker's ring, which the scroll box would otherwise clip. */
+  padding-block-start: var(--space-1);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.timeline-ruler__inner {
+  position: relative;
+  width: max-content;
+  min-width: 100%;
+}
+
+/* Equal columns sized to the longest label, so ticks and stops line up. */
+.timeline-ruler__stops.timeline-ruler__stops {
+  display: grid;
+  grid-auto-columns: 1fr;
   grid-auto-flow: column;
-  grid-auto-columns: 100%;
-  gap: var(--gutter);
+}
+
+.timeline-ruler__step {
+  display: flex;
+  justify-content: center;
+}
+
+.timeline-ruler__stop {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  min-height: 1.5rem;
+  padding: 0 var(--space-2) var(--space-1);
+  border-radius: var(--radius-sm);
+  color: var(--color-foreground-muted);
+  font-family: var(--font-display-family);
+  font-weight: var(--font-display-weight);
+  font-size: var(--text-base);
+  letter-spacing: calc(var(--font-display-tracking) / 2);
+  line-height: 1.2;
+  white-space: nowrap;
+  transition: color var(--duration-short);
+}
+
+.timeline-ruler__stop::before {
+  content: '';
+  width: 2px;
+  height: var(--tick-major);
+  border-radius: 2px;
+  background: currentcolor;
+}
+
+.timeline-ruler__stop:hover,
+.timeline-ruler__stop[aria-current],
+.timeline-ruler__step:has(~ .timeline-ruler__step [aria-current]) .timeline-ruler__stop {
+  color: var(--color-foreground);
+}
+
+/* Minor ticks run from the first stop's centre to the last. */
+.timeline-ruler__scale {
+  position: absolute;
+  inset-inline: calc(50% / var(--count));
+  inset-block-start: 0;
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  height: var(--tick-major);
+  pointer-events: none;
+}
+
+.timeline-ruler__tick {
+  width: 1px;
+  height: calc(var(--tick-major) / 2);
+  background: var(--color-hairline);
+}
+
+/* Clips the moving run, so it never adds scroll range to the ruler; the inset leaves room for the marker. */
+.timeline-ruler__glide {
+  --glide-room: 1rem;
+
+  position: absolute;
+  inset-inline: calc(50% / var(--count) - var(--glide-room));
+  inset-block-start: calc(-1 * var(--glide-room));
+  height: calc(var(--tick-major) + var(--glide-room) * 2);
+  overflow: clip;
+  pointer-events: none;
+}
+
+.timeline-ruler__run {
+  position: absolute;
+  inset: var(--glide-room);
+  translate: calc(var(--progress, 0) * 100% * var(--flow)) 0;
+}
+
+.timeline-ruler__marker {
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block-start: calc(var(--tick-major) / 2 - 0.625rem);
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-inline-start: -0.625rem;
+  border: 2px solid var(--ruler-ink);
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px var(--ruler-bg);
+  transition: background-color var(--duration-short);
+}
+
+/* Where scroll timelines exist the marker is tied to the track in CSS, with no script. */
+@supports (animation-timeline: scroll()) {
+  .timeline--slider .timeline__inner {
+    timeline-scope: --timeline-track;
+  }
+
+  .timeline-slider {
+    scroll-timeline: --timeline-track inline;
+  }
+
+  .timeline-ruler__run {
+    translate: none;
+    animation: timeline-glide linear both;
+    animation-timeline: --timeline-track;
+  }
+
+  /* Scroll-linked, not timed: the reduced-motion duration override must not end it at once. */
+  @media (prefers-reduced-motion: reduce) {
+    .timeline-ruler__run {
+      animation-duration: auto !important;
+    }
+  }
+}
+
+@keyframes timeline-glide {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: calc(100% * var(--flow)) 0;
+  }
+}
+
+/* The next milestone peeks in. An empty last track lets the final one reach the lead position,
+   so each stop on the ruler lines up with its slide. */
+.timeline-slider.timeline-slider {
+  --slide-gap: var(--space-3);
+
+  display: grid;
+  grid-template-columns: repeat(var(--count), 86%) calc(14% - var(--slide-gap));
+  grid-auto-flow: column;
+  gap: var(--slide-gap);
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
 }
 
-.timeline__milestone {
+.timeline-milestone--slider {
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: auto 1fr;
   gap: var(--space-3);
+  min-width: 0;
   scroll-snap-align: start;
   scroll-snap-stop: always;
 }
 
-.timeline__media {
+.timeline-milestone--slider .timeline-milestone__media {
   aspect-ratio: 5 / 4;
-  border-radius: var(--radius-lg);
 }
 
-.timeline__panel {
+.timeline-milestone--slider .timeline-milestone__tile {
   container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
   padding: var(--space-5);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-md);
 }
 
-/* Sized to the tile, so a year fills it at any width. Longer labels step down and wrap. */
-.timeline__label {
-  font-family: var(--font-display-family);
-  font-style: var(--font-display-style);
-  font-weight: var(--font-display-weight);
-  font-size: var(--display-md);
-  letter-spacing: var(--font-display-tracking);
-  line-height: 0.95;
-  overflow-wrap: anywhere;
-  text-wrap: balance;
-}
-
-.timeline__label--year {
-  font-size: calc(min(44cqi, 17rem) * var(--font-display-scale));
-  line-height: 0.8;
-}
-
-.timeline__label--short {
-  font-size: calc(min(19cqi, 7rem) * var(--font-display-scale));
-  line-height: 0.9;
-}
-
-.timeline__text {
-  display: grid;
-  gap: var(--space-3);
+.timeline-milestone--slider .timeline-milestone__copy {
   max-width: 32rem;
   margin-block-start: auto;
 }
+
+/* ---------- Tablet ---------- */
 
 @media (width >= 750px) {
   .timeline__inner {
     gap: var(--space-6);
   }
 
-  .timeline__milestone {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    grid-template-rows: minmax(26rem, auto);
+  .timeline-milestone__media {
+    border-radius: var(--radius-lg);
   }
 
-  .timeline__media {
+  /* Mosaic: a 12-column bento per milestone, three arrangements in rotation. */
+  .timeline-mosaic.timeline-mosaic {
+    gap: var(--gutter);
+  }
+
+  .timeline-milestone--mosaic {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(9rem, auto));
+    gap: var(--gutter);
+  }
+
+  .timeline-milestone--mosaic > * {
+    border-radius: var(--radius-lg);
+  }
+
+  .timeline-milestone--mosaic .timeline-milestone__tile,
+  .timeline-milestone--mosaic .timeline-milestone__copy {
+    padding: var(--space-6);
+  }
+
+  .timeline-milestone--mosaic .timeline-milestone__media {
+    aspect-ratio: auto;
+  }
+
+  /* Label over copy, image tall on the right. */
+  .timeline-milestone--mosaic:nth-child(3n + 1) .timeline-milestone__tile {
+    grid-column: 1 / 5;
+    grid-row: 1;
+  }
+
+  .timeline-milestone--mosaic:nth-child(3n + 1) .timeline-milestone__copy {
+    grid-column: 1 / 5;
+    grid-row: 2;
+  }
+
+  .timeline-milestone--mosaic:nth-child(3n + 1) .timeline-milestone__media {
+    grid-column: 5 / 13;
+    grid-row: 1 / 3;
+  }
+
+  /* Image tall on the left, label over copy on the right. */
+  .timeline-milestone--mosaic:nth-child(3n + 2) .timeline-milestone__media {
+    grid-column: 1 / 8;
+    grid-row: 1 / 3;
+  }
+
+  .timeline-milestone--mosaic:nth-child(3n + 2) .timeline-milestone__tile {
+    grid-column: 8 / 13;
+    grid-row: 1;
+  }
+
+  .timeline-milestone--mosaic:nth-child(3n + 2) .timeline-milestone__copy {
+    grid-column: 8 / 13;
+    grid-row: 2;
+  }
+
+  /* Tall label tile, image over copy. */
+  .timeline-milestone--mosaic:nth-child(3n) .timeline-milestone__tile {
+    grid-column: 1 / 6;
+    grid-row: 1 / 3;
+  }
+
+  .timeline-milestone--mosaic:nth-child(3n) .timeline-milestone__media {
+    grid-column: 6 / 13;
+    grid-row: 1;
+  }
+
+  .timeline-milestone--mosaic:nth-child(3n) .timeline-milestone__copy {
+    grid-column: 6 / 13;
+    grid-row: 2;
+  }
+
+  .timeline-milestone--mosaic:nth-child(3n) .timeline-poster[label-size='year'] {
+    font-size: calc(min(44cqi, 11rem) * var(--font-display-scale));
+  }
+
+  /* Slider: image and color tile side by side. */
+  .timeline-slider.timeline-slider {
+    --slide-gap: var(--gutter);
+
+    border-radius: var(--radius-lg);
+  }
+
+  .timeline-milestone--slider {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-rows: minmax(24rem, auto);
+    gap: var(--gutter);
+  }
+
+  .timeline-milestone--slider .timeline-milestone__media {
+    aspect-ratio: auto;
+  }
+
+  .timeline-milestone--slider .timeline-milestone__tile {
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+  }
+}
+
+/* ---------- Desktop ---------- */
+
+@media (width >= 1100px) {
+  .timeline-milestone--mosaic {
+    grid-template-rows: repeat(2, minmax(12rem, auto));
+  }
+
+  .timeline-milestone--slider {
+    grid-template-rows: minmax(clamp(28rem, 38vw, 38rem), auto);
+  }
+
+  .timeline-ruler__stop {
+    font-size: var(--text-lg);
+  }
+}
+
+/* ---------- Pinned year and Pinned image (shared) ---------- */
+
+.timeline-pinned,
+.timeline-stacked {
+  /* Clears the floating header; a header that doesn't stick leaves just a small gap. */
+  --pin-top: calc(var(--header-height) + var(--panel-inset, clamp(var(--space-2), 1.2vw, var(--space-4))) + var(--space-2));
+
+  /* The page already pads in-page jumps by this much (html scroll-padding-top), so margins subtract it. */
+  --scroll-pad: calc(var(--header-height) + var(--space-4));
+}
+
+:root:has(sticky-header:not([sticky])) :is(.timeline-pinned, .timeline-stacked) {
+  --pin-top: var(--space-2);
+}
+
+.timeline-pinned {
+  display: grid;
+  gap: var(--space-5);
+}
+
+/* Phones: a slim bar with the label, the count and a progress line. */
+.timeline-pinned__tile {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-4);
+  min-height: var(--control-md);
+  padding: var(--space-2) var(--space-4) var(--space-3);
+  border-radius: var(--radius-md);
+  transition:
+    background-color var(--duration-medium) var(--ease-out),
+    color var(--duration-medium) var(--ease-out);
+}
+
+.timeline-pinned--pinned .timeline-pinned__tile,
+.js .timeline-pinned--image .timeline-pinned__stage {
+  position: sticky;
+  inset-block-start: var(--pin-top);
+  z-index: 2;
+  transition:
+    background-color var(--duration-medium) var(--ease-out),
+    color var(--duration-medium) var(--ease-out),
+    translate var(--duration-medium) var(--ease-out);
+}
+
+/* Follows the header when it slides away on scroll down. */
+:root:has(sticky-header[sticky][scrolled-away]) :is(.timeline-pinned--pinned .timeline-pinned__tile, .timeline-pinned__stage) {
+  translate: 0 calc(-1 * (var(--header-height) + var(--panel-inset, clamp(var(--space-2), 1.2vw, var(--space-4)))));
+}
+
+.timeline-pinned__count {
+  font-size: var(--text-sm);
+  font-weight: var(--font-body-weight-medium);
+}
+
+.timeline-pinned__poster {
+  --roll-h: 1.1em;
+
+  min-width: 0;
+  font-size: var(--display-sm);
+  line-height: var(--roll-h);
+}
+
+.timeline-pinned__poster[label-size='short'] {
+  font-size: var(--text-xl);
+}
+
+.timeline-pinned__poster[label-size='long'] {
+  font-size: var(--text-lg);
+}
+
+/* Progress: a faint track with a fill that follows the scroll. */
+.timeline-pinned__line {
+  position: relative;
+  flex-basis: 100%;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.timeline-pinned__line::before,
+.timeline-pinned__line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: currentcolor;
+}
+
+.timeline-pinned__line::before {
+  opacity: 0.22;
+}
+
+.timeline-pinned__line::after {
+  transform: scaleX(var(--progress, 0));
+  transform-origin: var(--flow-start) center;
+}
+
+.timeline-pinned__index {
+  display: none;
+}
+
+.timeline-pinned__list.timeline-pinned__list {
+  display: grid;
+  gap: var(--space-7);
+  min-width: 0;
+}
+
+.timeline-milestone--pinned,
+.timeline-milestone--image {
+  display: grid;
+  gap: var(--space-3);
+  scroll-margin-top: calc(var(--pin-top) + var(--space-10) - var(--scroll-pad));
+}
+
+[pinned-item]:focus-visible {
+  outline-offset: var(--space-2);
+}
+
+.timeline-milestone--pinned .timeline-milestone__media {
+  aspect-ratio: 16 / 10;
+}
+
+.timeline-milestone__label {
+  font-size: var(--text-sm);
+  font-weight: var(--font-body-weight-medium);
+  color: var(--color-foreground-muted);
+}
+
+/* Counter roll: each character is a short strip of glyphs that slides to the new one. */
+.timeline-roll__word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.timeline-roll {
+  display: inline-block;
+  height: var(--roll-h);
+  overflow: hidden;
+  vertical-align: top;
+}
+
+.timeline-roll__strip {
+  display: block;
+  translate: 0 calc(var(--at, 0) * -1 * var(--roll-h));
+}
+
+.timeline-roll__strip > span {
+  display: block;
+  width: fit-content;
+  height: var(--roll-h);
+  margin-inline: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .timeline-roll,
+  .timeline-roll__strip {
+    transition-delay: calc(var(--step, 0) * var(--duration-short) / 4);
+  }
+
+  .timeline-roll {
+    transition-property: width;
+    transition-duration: var(--duration-long);
+    transition-timing-function: var(--ease-out);
+  }
+
+  .timeline-roll__strip {
+    transition-property: translate;
+    transition-duration: var(--duration-long);
+    transition-timing-function: var(--ease-out);
+  }
+
+  .timeline-pinned__poster[swap='up'] {
+    animation: timeline-swap-up var(--duration-medium) var(--ease-out);
+  }
+
+  .timeline-pinned__poster[swap='down'] {
+    animation: timeline-swap-down var(--duration-medium) var(--ease-out);
+  }
+}
+
+@keyframes timeline-swap-up {
+  from {
+    opacity: 0;
+    translate: 0 0.3em;
+  }
+}
+
+@keyframes timeline-swap-down {
+  from {
+    opacity: 0;
+    translate: 0 -0.3em;
+  }
+}
+
+/* ---------- Pinned image ---------- */
+
+/* Without the script there is no stage: each milestone keeps its image in the list. */
+.timeline-pinned__stage {
+  display: none;
+}
+
+.js .timeline-pinned--image .timeline-pinned__stage {
+  display: block;
+  isolation: isolate;
+  height: 12.5rem;
+}
+
+/* Text scrolls under the band on phones; this masks it in the gaps around the rounded stage. */
+.js .timeline-pinned--image .timeline-pinned__stage::before {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--space-3)) calc(-1 * var(--page-margin));
+  z-index: -1;
+  background: var(--color-background);
+}
+
+.timeline-pinned__pics {
+  position: absolute;
+  inset: 0;
+}
+
+.timeline-pinned__pics > [pinned-media] {
+  position: absolute;
+  inset: 0;
+  border-radius: 0;
+  opacity: 0;
+  transition: opacity var(--duration-medium) var(--ease-out);
+}
+
+.timeline-pinned__pics > [pinned-media][current] {
+  opacity: 1;
+}
+
+.timeline-pinned--image .timeline-pinned__tile {
+  position: absolute;
+  inset-inline-start: var(--space-3);
+  inset-block-end: var(--space-3);
+  z-index: 1;
+  display: grid;
+  justify-content: stretch;
+  gap: var(--space-1);
+  min-width: 6rem;
+  max-width: calc(100% - var(--space-6));
+  padding: var(--space-2) var(--space-4) var(--space-3);
+}
+
+.timeline-pinned--image .timeline-pinned__count {
+  display: none;
+}
+
+.js .timeline-milestone--image > .timeline-milestone__media {
+  display: none;
+}
+
+.timeline-milestone--image {
+  padding-block: var(--space-5);
+  transition: color var(--duration-medium) var(--ease-out);
+}
+
+.js .timeline-milestone--image {
+  scroll-margin-top: calc(var(--pin-top) + 12.5rem + var(--space-4) - var(--scroll-pad));
+}
+
+.timeline-milestone--image .timeline-milestone__media {
+  aspect-ratio: 16 / 10;
+}
+
+/* Milestones not in focus fade to the scheme's muted text color, which still meets contrast. */
+timeline-pinned:defined .timeline-milestone--image:not([current]),
+timeline-pinned:defined .timeline-milestone--image:not([current]) .timeline-milestone__label {
+  color: var(--color-foreground-muted);
+}
+
+/* ---------- Stacked ---------- */
+
+.timeline-stacked {
+  --strip: 3rem;
+  --cap: 3;
+}
+
+.timeline-stacked__list.timeline-stacked__list {
+  display: flow-root;
+}
+
+.timeline-stacked__anchor {
+  display: block;
+  height: 0;
+  scroll-margin-top: calc(var(--pin-top) - var(--scroll-pad));
+}
+
+/* Positioned, so cards that scroll through still paint over the pinned ones before them. */
+.timeline-milestone--stacked {
+  position: relative;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+}
+
+.timeline-milestone--stacked:not(:last-child) {
+  margin-block-end: var(--space-3);
+}
+
+/* Each card's strip stays showing above the cards that slide over it, and links back to it. */
+.timeline-milestone__strip {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--strip);
+  padding-inline: var(--space-5);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.timeline-milestone__strip-label {
+  flex: none;
+  font-family: var(--font-display-family);
+  font-weight: var(--font-display-weight);
+  font-size: var(--text-lg);
+  letter-spacing: calc(var(--font-display-tracking) / 2);
+}
+
+.timeline-milestone__strip-title {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--text-sm);
+  color: var(--color-foreground-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.timeline-milestone__strip-count {
+  flex: none;
+  margin-inline-start: auto;
+  font-size: var(--text-sm);
+  font-weight: var(--font-body-weight-medium);
+  white-space: nowrap;
+}
+
+.timeline-milestone__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 0;
+  padding: 0 var(--space-5) var(--space-5);
+}
+
+.timeline-milestone--stacked .timeline-poster[label-size='year'] {
+  font-size: calc(min(34cqi, 7rem, var(--card-h, 100rem) * 0.16) * var(--font-display-scale));
+  line-height: 0.8;
+}
+
+.timeline-milestone--stacked .timeline-poster[label-size='short'] {
+  font-size: calc(min(18cqi, 4rem, var(--card-h, 100rem) * 0.1) * var(--font-display-scale));
+}
+
+.timeline-milestone--stacked .timeline-poster[label-size='long'] {
+  font-size: var(--display-sm);
+}
+
+.timeline-milestone--stacked .timeline-milestone__media {
+  aspect-ratio: 16 / 10;
+}
+
+/* Pinning needs room and the script (which unpins any card that doesn't fit); otherwise a plain list. */
+@media (prefers-reduced-motion: no-preference) and (height >= 640px) {
+  .js .timeline-stacked {
+    --card-h: calc(100svh - var(--pin-top) - min(var(--count) - 1, var(--cap)) * var(--strip) - var(--space-4));
+  }
+
+  .js .timeline-stacked__anchor {
+    scroll-margin-top: calc(var(--pin-top) + min(var(--i), var(--cap)) * var(--strip) - var(--scroll-pad));
+  }
+
+  .js .timeline-milestone--stacked:not([unpinned]) {
+    position: sticky;
+    inset-block-start: calc(var(--pin-top) + min(var(--i), var(--cap)) * var(--strip));
+    height: var(--card-h);
+  }
+
+  .js .timeline-milestone--stacked:not([unpinned]) .timeline-milestone__media {
+    flex: 1 1 0;
+    min-height: 6rem;
     aspect-ratio: auto;
   }
 }
 
-@media (width >= 1100px) {
-  .timeline__milestone {
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-    grid-template-rows: minmax(clamp(30rem, 42vw, 40rem), auto);
+/* ---------- Tablet and up (pinned family) ---------- */
+
+@media (width >= 750px) {
+  /* Pinned year: the tile fills with the label and an index of every milestone. */
+  .timeline-pinned--pinned {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: var(--gutter);
   }
 
-  .timeline__panel {
+  /* A size container: the label is capped by the tile's height too, and keeps one reserved height. */
+  .timeline-pinned--pinned .timeline-pinned__tile {
+    container-type: size;
+    flex-flow: column nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: var(--space-4);
+    height: min(calc(100svh - var(--pin-top) - var(--space-4)), 46rem);
     padding: var(--space-6);
+    border-radius: var(--radius-lg);
+  }
+
+  .timeline-pinned--pinned .timeline-pinned__line {
+    display: none;
+  }
+
+  .timeline-pinned--pinned :is(.timeline-pinned__poster, .timeline-pinned__index) {
+    --row-min: 2.5rem;
+  }
+
+  .timeline-pinned--pinned .timeline-pinned__poster {
+    /* Fills the tile width (the widest four-digit year still fits), capped by the height the index
+       rows need below it, plus the count line and gaps; every label keeps this block size. */
+    --poster-fs: max(3rem, min(46cqi * var(--font-display-scale), 52cqi, (100cqb - var(--count) * var(--row-min) - 3.5rem) / 1.1));
+
+    flex: none;
+    height: calc(var(--poster-fs) * 1.1);
+    overflow: hidden;
+  }
+
+  .timeline-pinned--pinned .timeline-pinned__poster[label-size='year'] {
+    margin-inline: -0.03em;
+    font-size: var(--poster-fs);
+  }
+
+  .timeline-pinned--pinned .timeline-pinned__poster[label-size='short'] {
+    font-size: calc(var(--poster-fs) * 0.55);
+  }
+
+  .timeline-pinned--pinned .timeline-pinned__poster[label-size='long'] {
+    --roll-h: 1.05em;
+
+    font-size: min(var(--display-md), var(--poster-fs) * 0.45);
+  }
+
+  .timeline-pinned__index {
+    --node-col: 1.5rem;
+
+    position: relative;
+    display: block;
+    flex: 1 1 auto;
+    min-height: 0;
+
+    /* Only on very short screens: the rows keep their size and the index scrolls inside the tile. */
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+
+  .timeline-pinned__stops.timeline-pinned__stops {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+  }
+
+  /* The index line runs through the nodes; the fill follows scroll progress. */
+  .timeline-pinned__stops::before,
+  .timeline-pinned__stops::after {
+    content: '';
+    position: absolute;
+    inset-block: calc(50% / var(--count));
+    inset-inline-start: calc(var(--node-col) / 2 - 1px);
+    width: 2px;
+    background: currentcolor;
+  }
+
+  .timeline-pinned__stops::before {
+    opacity: 0.22;
+  }
+
+  .timeline-pinned__stops::after {
+    transform: scaleY(var(--progress, 0));
+    transform-origin: center top;
+  }
+
+  .timeline-pinned__step {
+    display: flex;
+    flex: 1 0 auto;
+    min-height: var(--row-min);
+  }
+
+  .timeline-pinned__stop {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    flex: 1;
+    grid-template-columns: var(--node-col) minmax(0, 1fr);
+    align-content: center;
+    column-gap: var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--color-foreground-muted);
+    text-decoration: none;
+    transition: color var(--duration-short);
+  }
+
+  /* Inset ring: the index scrolls as a last resort, which would clip an outer outline. */
+  .timeline-pinned__stop:focus-visible {
+    outline-offset: -2px;
+  }
+
+  .timeline-pinned__stop::before {
+    content: '';
+    grid-row: 1 / span 2;
+    place-self: center;
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 2px solid currentcolor;
+    border-radius: 50%;
+    background-color: var(--color-background);
+    transition:
+      background-color var(--duration-short),
+      transform var(--duration-medium) var(--ease-out);
+  }
+
+  .timeline-pinned__stop:hover,
+  .timeline-pinned__stop[aria-current] {
+    color: var(--color-foreground);
+  }
+
+  .timeline-pinned__stop[passed]::before,
+  .timeline-pinned__stop[aria-current]::before {
+    background-color: currentcolor;
+  }
+
+  .timeline-pinned__stop[aria-current]::before {
+    transform: scale(1.5);
+  }
+
+  .timeline-pinned__stop-label {
+    grid-column: 2;
+    font-family: var(--font-display-family);
+    font-weight: var(--font-display-weight);
+    font-size: var(--text-lg);
+    letter-spacing: calc(var(--font-display-tracking) / 2);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .timeline-pinned__stop-title {
+    grid-column: 2;
+    overflow: hidden;
+    font-size: var(--text-sm);
+    line-height: 1.3;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Past six milestones on a wide but short tile, each row is one line: the label, then the title.
+     Narrow tiles keep two lines so titles stay readable. */
+  @container (width >= 26rem) and (height < 44rem) {
+    .timeline-pinned--compact :is(.timeline-pinned__poster, .timeline-pinned__index) {
+      --row-min: 1.5rem;
+    }
+
+    .timeline-pinned--compact .timeline-pinned__stop {
+      grid-template-columns: var(--node-col) auto minmax(0, 1fr);
+      align-items: baseline;
+    }
+
+    .timeline-pinned--compact .timeline-pinned__stop::before {
+      grid-row: 1;
+      align-self: center;
+    }
+
+    .timeline-pinned--compact .timeline-pinned__stop-label {
+      font-size: var(--text-base);
+      white-space: nowrap;
+    }
+
+    .timeline-pinned--compact .timeline-pinned__stop-title {
+      grid-column: 3;
+    }
+  }
+
+  .timeline-milestone--pinned,
+  .js .timeline-milestone--image {
+    scroll-margin-top: calc(var(--pin-top) - var(--scroll-pad));
+  }
+
+  /* The tile carries the label once the script runs; without it each milestone keeps its own. */
+  timeline-pinned.timeline-pinned--pinned:defined .timeline-milestone__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Pinned image: the picture pins on the wide side, text only beside it. */
+  .js .timeline-pinned--image {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+    gap: var(--space-7);
+  }
+
+  .js .timeline-pinned--image .timeline-pinned__stage {
+    height: min(calc(100svh - var(--pin-top) - var(--space-4)), 46rem);
+  }
+
+  .js .timeline-pinned--image .timeline-pinned__stage::before {
+    display: none;
+  }
+
+  .timeline-pinned__pics {
+    border-radius: var(--radius-lg);
+  }
+
+  .timeline-pinned--image .timeline-pinned__tile {
+    container-type: inline-size;
+    inset-inline-start: var(--space-4);
+    inset-block-end: var(--space-4);
+    gap: var(--space-2);
+    width: 52%;
+    max-width: none;
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+  }
+
+  .timeline-pinned--image .timeline-pinned__count {
+    display: block;
+  }
+
+  .timeline-pinned--image .timeline-pinned__poster[label-size='year'] {
+    font-size: calc(38cqi * var(--font-display-scale));
+  }
+
+  .timeline-pinned--image .timeline-pinned__poster[label-size='short'] {
+    font-size: calc(20cqi * var(--font-display-scale));
+  }
+
+  .timeline-pinned--image .timeline-pinned__poster[label-size='long'] {
+    font-size: var(--display-sm);
+  }
+
+  .js .timeline-milestone--image {
+    align-content: center;
+    min-height: min(62svh, 34rem);
+    padding-block: var(--space-4);
+  }
+
+  /* Stacked: label top-left, copy bottom-left, image filling the right. */
+  .timeline-stacked {
+    --cap: 4;
+  }
+
+  .timeline-milestone__strip {
+    padding-inline: var(--space-6);
+  }
+
+  .timeline-milestone__body {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-rows: auto 1fr;
+    gap: var(--space-4) var(--space-6);
+    padding: var(--space-2) var(--space-6) var(--space-6);
+  }
+
+  .timeline-milestone--stacked .timeline-poster {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  /* The poster column is about 38% of the card, so 17cqi keeps a four-digit year inside it. */
+  .timeline-milestone--stacked .timeline-poster[label-size='year'] {
+    font-size: calc(min(17cqi, 11rem, var(--card-h, 100rem) * 0.28) * var(--font-display-scale));
+  }
+
+  .timeline-milestone--stacked .timeline-poster[label-size='short'] {
+    font-size: calc(min(11cqi, 6rem, var(--card-h, 100rem) * 0.16) * var(--font-display-scale));
+  }
+
+  .timeline-milestone--stacked .timeline-poster[label-size='long'] {
+    font-size: var(--display-md);
+  }
+
+  .timeline-milestone--stacked .timeline-milestone__copy {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+  }
+
+  .timeline-milestone--stacked .timeline-milestone__media,
+  .js .timeline-milestone--stacked:not([unpinned]) .timeline-milestone__media {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    min-height: 14rem;
+    aspect-ratio: auto;
   }
 }

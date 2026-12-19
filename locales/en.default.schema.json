@@ -822,7 +822,15 @@
       "name": "Timeline",
       "milestone": "Milestone",
       "label": "Label",
-      "label_info": "A year, a date or a short step name."
+      "label_info": "A year, a date or a short step name.",
+      "header_layout": "Layout",
+      "layout": "Layout",
+      "layout_info": "Pinned year, Pinned image and Stacked keep the current milestone in view while the page scrolls.",
+      "layout_pinned": "Pinned year",
+      "layout_mosaic": "Mosaic",
+      "layout_slider": "Slider",
+      "layout_image": "Pinned image",
+      "layout_stacked": "Stacked"
     },
     "multicolumn_card_carousel": {
       "name": "Multicolumn: Card slider",

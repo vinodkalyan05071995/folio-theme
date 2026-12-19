@@ -258,7 +258,11 @@
     "timeline": {
       "carousel": "Timeline",
       "choose": "Choose a milestone",
-      "milestone_n": "Milestone {{ index }} of {{ count }}"
+      "milestone_n": "Milestone {{ index }} of {{ count }}",
+      "slide": "Slide",
+      "choose_in": "Choose a milestone in {{ title }}",
+      "track": "Milestones",
+      "n_of_m": "{{ index }} of {{ count }}"
     },
     "shop_the_look": {
       "choose": "Choose a look",

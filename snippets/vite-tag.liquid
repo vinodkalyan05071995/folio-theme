@@ -66,6 +66,10 @@
   <script src="{{ 'tabs.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/entrypoints/theme.js" or path == "theme.js" %}
   <script src="{{ 'theme.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
+{% elsif path == "/frontend/entrypoints/timeline-pinned.js" or path == "timeline-pinned.js" %}
+  <script src="{{ 'timeline-pinned.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
+{% elsif path == "/frontend/entrypoints/timeline-stack.js" or path == "timeline-stack.js" %}
+  <script src="{{ 'timeline-stack.js' | asset_url }}" type="module" crossorigin="anonymous"></script>
 {% elsif path == "/frontend/styles/components/component-article-card.scss" or path == "../styles/components/component-article-card.scss" %}
   {{ 'component-article-card.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/components/component-breadcrumbs.scss" or path == "../styles/components/component-breadcrumbs.scss" %}

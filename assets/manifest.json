@@ -234,6 +234,24 @@
     "src": "frontend/entrypoints/theme.js",
     "isEntry": true
   },
+  "frontend/entrypoints/timeline-pinned.js": {
+    "file": "timeline-pinned.js",
+    "name": "timeline-pinned",
+    "src": "frontend/entrypoints/timeline-pinned.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
+  "frontend/entrypoints/timeline-stack.js": {
+    "file": "timeline-stack.js",
+    "name": "timeline-stack",
+    "src": "frontend/entrypoints/timeline-stack.js",
+    "isEntry": true,
+    "imports": [
+      "frontend/entrypoints/theme.js"
+    ]
+  },
   "frontend/styles/components/component-article-card.scss": {
     "file": "component-article-card.css",
     "name": "component-article-card",
