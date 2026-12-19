@@ -72,6 +72,8 @@
   {{ 'component-breadcrumbs.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/components/component-cart.scss" or path == "../styles/components/component-cart.scss" %}
   {{ 'component-cart.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
+{% elsif path == "/frontend/styles/components/component-countdown.scss" or path == "../styles/components/component-countdown.scss" %}
+  {{ 'component-countdown.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/components/component-facets.scss" or path == "../styles/components/component-facets.scss" %}
   {{ 'component-facets.css' | asset_url | stylesheet_tag: preload: preload_stylesheet }}
 {% elsif path == "/frontend/styles/components/component-overlays.scss" or path == "../styles/components/component-overlays.scss" %}

@@ -174,7 +174,12 @@
     "extra_large": "Extra large",
     "rounded": "Rounded",
     "match_corners": "Match corner style",
-    "panels": "Panels"
+    "panels": "Panels",
+    "ratio_adapt": "Adapt to image",
+    "ratio_portrait": "Portrait (4:5)",
+    "ratio_square": "Square (1:1)",
+    "ratio_landscape": "Landscape (4:3)",
+    "ratio_wide": "Wide (16:9)"
   },
   "labels": {
     "color_scheme": "Color scheme",
@@ -207,7 +212,10 @@
     "custom_liquid": "Custom Liquid",
     "header_spacing": "Spacing",
     "header_content": "Content",
-    "header_colors": "Colors"
+    "header_colors": "Colors",
+    "header_appearance": "Appearance",
+    "image_ratio": "Image ratio",
+    "mobile_image_ratio": "Image ratio on mobile"
   },
   "sections": {
     "groups": {
@@ -551,13 +559,20 @@
       "values_info": "One paragraph per product, in column order. Only used with custom text."
     },
     "countdown": {
-      "name": "Countdown",
-      "end_date": "End date and time",
-      "end_date_info": "Format: YYYY-MM-DD HH:MM, with an optional time zone offset such as -0500. The countdown follows real time and never restarts.",
-      "after_end": "When the countdown ends",
-      "after_end_message": "Show a message",
-      "after_end_hide": "Hide the section",
-      "ended_message": "Ended message"
+      "name": "Sale banner",
+      "header_media": "Media",
+      "image_info": "1200 x 1500px .jpg recommended. Without an image, the banner shows as a compact band.",
+      "layout": "Layout",
+      "layout_image_left": "Image left",
+      "layout_image_right": "Image right",
+      "layout_full_bleed": "Image behind text",
+      "mobile_image_position": "Image position on mobile",
+      "mobile_image_top": "Above text",
+      "mobile_image_bottom": "Below text",
+      "badge_text": "Badge text",
+      "badge_text_info": "Shows on the image, such as 40% off. 12 characters max.",
+      "mobile_image_info": "Replaces the image on phones. 4:5 aspect ratio recommended.",
+      "content_alignment": "Content alignment"
     },
     "faq": {
       "name": "FAQ",
@@ -728,7 +743,9 @@
       "image_info": "2000 x 1500px .jpg recommended",
       "hotspot": "Hotspot",
       "horizontal": "Horizontal position",
-      "vertical": "Vertical position"
+      "vertical": "Vertical position",
+      "mobile_image_info": "Replaces the image on phones. Hotspots then use their mobile position.",
+      "header_mobile_position": "Mobile position"
     },
     "slideshow": {
       "name": "Slideshow",
@@ -1033,6 +1050,32 @@
     "product_spacer": {
       "name": "Spacer",
       "height": "Height"
+    },
+    "countdown": {
+      "name": "Countdown",
+      "timer_caption": "Timer caption",
+      "timer_caption_info": "Shows above the timer while it runs. Leave blank to hide.",
+      "end_date": "End date",
+      "end_date_info": "Format: YYYY-MM-DD. The countdown follows real time and never restarts.",
+      "end_time": "End time",
+      "end_time_info": "Format: HH:MM in 24-hour time. Leave blank to end at the start of the day.",
+      "time_zone": "Time zone",
+      "time_zone_info": "Store time zone ends the countdown at the same moment for everyone. Visitor time zone ends it at that time on each visitor's own clock.",
+      "time_zone_shop": "Store time zone",
+      "time_zone_visitor": "Visitor time zone",
+      "after_end": "When the countdown ends",
+      "after_end_info": "In a sale banner, hiding the countdown hides the whole banner.",
+      "after_end_message": "Show a message",
+      "after_end_hide": "Hide the countdown",
+      "ended_message": "Ended message",
+      "ended_message_info": "Replaces the timer once the end date has passed. Set a past end date to preview it.",
+      "layout": "Layout",
+      "layout_tiles": "Tiles",
+      "layout_plain": "Plain numbers",
+      "layout_compact": "Compact"
+    },
+    "mini_product": {
+      "product_info": "Single-variant products add to cart; products with several variants open quick view."
     }
   }
 }

@@ -409,7 +409,23 @@
       "hours": "Hours",
       "minutes": "Minutes",
       "seconds": "Seconds",
-      "remaining": "[days] days, [hours] hours and [minutes] minutes left"
+      "days_short": "d",
+      "hours_short": "h",
+      "minutes_short": "m",
+      "seconds_short": "s",
+      "days_count": {
+        "one": "{{ count }} day",
+        "other": "{{ count }} days"
+      },
+      "hours_count": {
+        "one": "{{ count }} hour",
+        "other": "{{ count }} hours"
+      },
+      "minutes_count": {
+        "one": "{{ count }} minute",
+        "other": "{{ count }} minutes"
+      },
+      "remaining": "[days], [hours] and [minutes] left"
     },
     "hotspot": {
       "view": "View {{ title }}"

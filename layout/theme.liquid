@@ -43,7 +43,18 @@
           linkCopied: {{ 'products.link_copied' | t | json }},
           loading: {{ 'accessibility.loading' | t | json }},
           priceCompareAt: {{ 'products.price.compare_at' | t | json }},
-          countdownRemaining: {{ 'shopping.countdown.remaining' | t | json }}
+          countdownRemaining: {{ 'shopping.countdown.remaining' | t | json }},
+          {% # Singular and plural unit phrases with the number swapped for [n], so the script can pick one. %}
+          countdownUnits: {
+            {%- assign countdown_units = 'days,hours,minutes' | split: ',' -%}
+            {%- for unit in countdown_units -%}
+              {%- assign unit_key = 'shopping.countdown.' | append: unit | append: '_count' -%}
+              {{ unit }}: {
+                one: {{ unit_key | t: count: 1 | replace: '1', '[n]' | json }},
+                other: {{ unit_key | t: count: 2 | replace: '2', '[n]' | json }}
+              }{% unless forloop.last %},{% endunless %}
+            {%- endfor -%}
+          }
         }
       };
     </script>

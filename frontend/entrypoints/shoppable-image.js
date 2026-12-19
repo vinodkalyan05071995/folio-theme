@@ -1,8 +1,5 @@
-import { cart } from '@theme';
-
 // Lets the pointer cross the gap between a hotspot dot and its card before it closes.
 const CLOSE_DELAY_MS = 150;
-const ADDED_MS = 1500;
 
 /* Hotspots open on hover (mouse) or tap; one card open at a time. Escape, outside click and focus-out close it. */
 class ShoppableImage extends HTMLElement {
@@ -27,11 +24,6 @@ class ShoppableImage extends HTMLElement {
   }
 
   #onClick = (event) => {
-    const add = event.target.closest('[hotspot-add]');
-    if (add) {
-      this.#add(add);
-      return;
-    }
     const toggle = event.target.closest('[hotspot-toggle]');
     if (!toggle) return;
     const open = toggle.getAttribute('aria-expanded') === 'true';
@@ -72,6 +64,8 @@ class ShoppableImage extends HTMLElement {
     if (!this.#isHoverPointer(event)) return;
     const hotspot = event.target.closest('[hotspot]');
     if (!hotspot || hotspot !== this.#hoverHotspot || hotspot.contains(event.relatedTarget)) return;
+    // A dialog opened from the card (quick view, cart drawer) keeps it open so focus can return to the opener.
+    if (event.relatedTarget?.closest?.('dialog') || document.querySelector('dialog[open]')) return;
     this.#cancelClose();
     this.#closeTimer = setTimeout(() => this.closeAll(), CLOSE_DELAY_MS);
   };
@@ -89,7 +83,9 @@ class ShoppableImage extends HTMLElement {
     if (event.key === 'Escape') this.closeAll(true);
   };
 
+  // Focus moving into a dialog (quick view, cart drawer) keeps the card open, so focus can return to its opener.
   #onFocusOut = (event) => {
+    if (event.relatedTarget?.closest('dialog')) return;
     const hotspot = event.target.closest('[hotspot]');
     if (hotspot && !hotspot.contains(event.relatedTarget)) {
       const toggle = hotspot.querySelector('[hotspot-toggle][aria-expanded="true"]');
@@ -98,31 +94,8 @@ class ShoppableImage extends HTMLElement {
   };
 
   #onDocumentClick = (event) => {
-    if (!this.contains(event.target)) this.closeAll();
+    if (!this.contains(event.target) && !event.target.closest?.('dialog')) this.closeAll();
   };
-
-  // Goes through cart.addForm so the cart drawer, cart sections and events update like any other add.
-  async #add(button) {
-    if (button.getAttribute('aria-busy') === 'true') return;
-    const error = button.closest('[hotspot-buy]').querySelector('[hotspot-error]');
-    const label = button.textContent;
-    const formData = new FormData();
-    formData.set('id', button.getAttribute('variant-id'));
-    formData.set('quantity', '1');
-    error.textContent = '';
-    button.setAttribute('aria-busy', 'true');
-    try {
-      await cart.addForm(formData, button);
-      button.textContent = button.getAttribute('added-label');
-      setTimeout(() => {
-        button.textContent = label;
-      }, ADDED_MS);
-    } catch (reason) {
-      error.textContent = reason.message;
-    } finally {
-      button.removeAttribute('aria-busy');
-    }
-  }
 }
 
 if (!customElements.get('shoppable-image')) customElements.define('shoppable-image', ShoppableImage);

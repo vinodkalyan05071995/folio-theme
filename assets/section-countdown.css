@@ -1,60 +1,314 @@
-.countdown__inner {
-  display: grid;
-  gap: var(--space-6);
-  align-items: center;
+/* The panel carries the scheme; the section root stays page-colored, so no panel inset is needed. */
+.countdown {
+  --panel-inset: 0;
 }
 
-.countdown__text {
+/* An ended countdown set to hide leaves a marker (or flags itself live); the whole banner goes with it. */
+.countdown:has([countdown-ended-hide]) {
+  display: none;
+}
+
+.countdown__panel {
+  --badge-size: 5.75rem;
+  --badge-font: calc(1.5rem * var(--font-display-scale));
+  --badge-offset: var(--space-3);
+  position: relative;
   display: grid;
-  gap: var(--space-3);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+
+.countdown__panel--compact {
+  padding: var(--space-5) var(--space-4);
+}
+
+/* ---------- Media ---------- */
+.countdown__media {
+  aspect-ratio: var(--media-ratio-mobile, 4/5);
+}
+
+.countdown__media > :is(img, svg, picture) {
+  position: absolute;
+  inset: 0;
+}
+
+.countdown__media > picture > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.countdown__panel--media-bottom .countdown__media {
+  order: 2;
+}
+
+/* A still sticker: tilted, never animated. Accent on background holds contrast in every scheme. */
+.countdown__badge {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: var(--badge-offset);
+  inset-inline-start: var(--badge-offset);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--badge-size);
+  min-height: var(--badge-size);
+  padding: var(--space-2);
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: var(--color-background);
+  font-family: var(--font-display-family);
+  font-weight: var(--font-display-weight);
+  font-size: var(--badge-font);
+  letter-spacing: var(--font-display-tracking);
+  line-height: 0.95;
+  text-align: center;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  rotate: -8deg;
+}
+
+/* Longer text gets a smaller face and, past 14 characters, a larger disc and the body font. */
+.countdown__panel--badge-md {
+  --badge-font: calc(1rem * var(--font-display-scale));
+}
+
+.countdown__panel--badge-sm {
+  --badge-size: 7.5rem;
+}
+
+.countdown__panel--badge-sm .countdown__badge {
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight-bold);
+  font-size: var(--text-sm);
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+
+/* ---------- Copy ---------- */
+.countdown__copy {
+  display: grid;
+  gap: var(--space-4);
+  align-content: center;
   justify-items: start;
+  min-width: 0;
+  padding: var(--space-2) var(--space-2) var(--space-3);
 }
 
-.countdown__title {
+/* Blocks the editor keeps but the storefront would hide must not take a gap. */
+.countdown__copy > [hidden] {
+  display: none;
+}
+
+.countdown__panel--compact .countdown__copy {
+  padding: 0;
+}
+
+/* The countdown block spans the column, and its numbers are the loudest thing in the banner, one step above the default title. */
+.countdown__copy > .countdown-block {
+  --countdown-value-size: calc(clamp(2.25rem, 0.6rem + 9vw, 3.5rem) * var(--font-display-scale));
+  justify-self: stretch;
+}
+
+/* Plain and compact timers size to their content, so they follow the content alignment. */
+.countdown__copy > :is(.countdown-block--plain, .countdown-block--compact) {
+  justify-self: auto;
+}
+
+/* Shared title and text blocks, kept to a readable measure inside the copy column. */
+.countdown__copy .heading-rich {
   max-width: 16ch;
 }
 
-.countdown__units {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--space-2);
-}
-
-.countdown__unit {
-  display: grid;
-  gap: var(--space-1);
-  justify-items: center;
-  padding: var(--space-4) var(--space-2);
-  border-radius: var(--radius-md);
-  background: var(--color-surface);
-}
-
-.countdown__value {
-  font-family: var(--font-display-family);
-  font-weight: var(--font-display-weight);
-  font-size: var(--display-md);
-  font-variant-numeric: tabular-nums;
-  letter-spacing: var(--font-display-tracking);
-  line-height: 1;
-}
-
-.countdown__label {
-  font-size: var(--text-sm);
+.countdown__copy > .rte {
+  max-width: 40ch;
   color: var(--color-foreground-muted);
 }
 
-.countdown__ended {
-  font-size: var(--text-lg);
-  font-weight: var(--font-body-weight-medium);
+/* ---------- Content alignment ---------- */
+.countdown__panel--align-center .countdown__copy {
+  text-align: center;
 }
 
-.countdown__button {
-  justify-self: start;
+.countdown__panel--align-center .countdown__copy {
+  justify-items: center;
 }
 
+.countdown__panel--align-center :is(.heading-rich, .countdown__copy > .rte) {
+  margin-inline: auto;
+}
+
+.countdown__panel--align-right .countdown__copy {
+  text-align: end;
+}
+
+.countdown__panel--align-right .countdown__copy {
+  justify-items: end;
+}
+
+.countdown__panel--align-right :is(.heading-rich, .countdown__copy > .rte) {
+  margin-inline-start: auto;
+}
+
+/* ---------- Image behind text ---------- */
+.countdown__panel--full_bleed {
+  --color-surface: var(--paper);
+  --color-foreground: var(--paper);
+  --color-foreground-muted: var(--paper);
+  overflow: hidden;
+  min-height: 35rem;
+  align-content: end;
+  padding: var(--space-5);
+  color: var(--paper);
+}
+
+.countdown__panel--full_bleed .countdown__media {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  border-radius: 0;
+  order: 0;
+}
+
+/* Flat scrim, dark enough that white text holds 4.5:1 over a white photo. */
+.countdown__panel--full_bleed .countdown__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(var(--ink-rgb)/62%);
+}
+
+.countdown__panel--full_bleed .countdown__badge {
+  inset-inline: auto var(--badge-offset);
+}
+
+.countdown__panel--full_bleed .countdown__copy {
+  position: relative;
+  padding: 0;
+}
+
+/* The copy starts below the badge so the two never overlap. */
+.countdown__panel--full_bleed:is(.countdown__panel--badge-lg, .countdown__panel--badge-md, .countdown__panel--badge-sm) .countdown__copy {
+  padding-block-start: calc(var(--badge-offset) + var(--badge-size) + var(--space-3) - var(--space-5));
+}
+
+.countdown__panel--full_bleed :is(.kicker, .countdown-block--tiles .countdown-block__unit) {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.countdown__panel--full_bleed .countdown-block--tiles .countdown-block__label {
+  color: rgb(var(--ink-rgb)/72%);
+}
+
+/* The pill keeps a white surface with ink text, like the tiles; plain numbers stay light on the scrim. */
+.countdown__panel--full_bleed .countdown-block--compact {
+  --color-foreground: var(--ink);
+  --color-foreground-muted: rgb(var(--ink-rgb) / 72%);
+}
+
+.countdown__panel--full_bleed .button {
+  --color-button: var(--paper);
+  --color-button-text: var(--ink);
+  --color-button-hover: var(--ink);
+  --color-button-hover-text: var(--paper);
+}
+
+/* ---------- Tablet up ---------- */
+@media (width >= 750px) {
+  .countdown__panel {
+    --badge-size: 7.75rem;
+    --badge-font: calc(2.125rem * var(--font-display-scale));
+    --badge-offset: var(--space-5);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: var(--space-7);
+    padding: var(--space-5);
+  }
+  .countdown__panel--badge-md {
+    --badge-font: calc(1.375rem * var(--font-display-scale));
+  }
+  .countdown__panel--badge-sm {
+    --badge-size: 9rem;
+  }
+  .countdown__panel--badge-sm .countdown__badge {
+    font-size: var(--text-base);
+  }
+  .countdown__panel--image_right {
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  }
+  /* The ratio sets the tile's minimum height; when the copy runs taller, the tile stretches to fill the panel. */
+  .countdown__media,
+  .countdown__panel--media-bottom .countdown__media {
+    order: 0;
+    align-self: stretch;
+    width: 100%;
+    aspect-ratio: var(--media-ratio, 4/5);
+  }
+  .countdown__panel--image_right .countdown__media {
+    order: 2;
+  }
+  .countdown__copy {
+    gap: var(--space-5);
+    padding: var(--space-6) var(--space-6) var(--space-6) 0;
+  }
+  .countdown__panel--image_right .countdown__copy {
+    padding: var(--space-6) 0 var(--space-6) var(--space-6);
+  }
+  .countdown__copy > .countdown-block {
+    --countdown-value-size: calc(clamp(2.75rem, 1rem + 3.6vw, 5rem) * var(--font-display-scale));
+  }
+  .countdown__panel--compact {
+    grid-template-columns: minmax(0, 1fr);
+    padding: var(--space-6);
+  }
+  .countdown__panel--full_bleed {
+    --badge-offset: var(--space-6);
+    grid-template-columns: minmax(0, 37.5rem);
+    align-content: center;
+    min-height: 37.5rem;
+    padding: var(--space-7);
+  }
+  .countdown__panel--full_bleed .countdown__media {
+    align-self: stretch;
+  }
+  .countdown__panel--full_bleed.countdown__panel--align-center {
+    justify-content: center;
+  }
+  .countdown__panel--full_bleed.countdown__panel--align-right {
+    justify-content: end;
+  }
+  .countdown__panel--full_bleed:is(.countdown__panel--badge-lg, .countdown__panel--badge-md, .countdown__panel--badge-sm) .countdown__copy {
+    padding-block-start: calc(var(--badge-offset) + var(--badge-size) + var(--space-3) - var(--space-7));
+  }
+}
+/* ---------- Desktop ---------- */
 @media (width >= 1100px) {
-  .countdown__inner {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr) auto;
-    gap: var(--gutter);
+  /* Wide enough that a left-aligned copy column clears a top-right badge. */
+  .countdown__panel--full_bleed:is(.countdown__panel--align-left, .countdown__panel--align-center) .countdown__copy {
+    padding-block-start: 0;
+  }
+  /* Compact band: the clock sits beside the other blocks, whatever order they are in. */
+  .countdown__panel--compact {
+    padding: var(--space-7);
+  }
+  .countdown__panel--compact .countdown__copy:has(> .countdown-block) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    grid-auto-flow: row dense;
+    gap: 0 var(--gutter);
+  }
+  .countdown__panel--compact .countdown__copy:has(> .countdown-block) > * {
+    grid-column: 1;
+    margin-block-end: var(--space-4);
+  }
+  .countdown__panel--compact .countdown__copy:has(> .countdown-block) > .countdown-block {
+    grid-column: 2;
+    grid-row: 1/span 8;
+    align-self: center;
+    margin-block-end: 0;
   }
 }

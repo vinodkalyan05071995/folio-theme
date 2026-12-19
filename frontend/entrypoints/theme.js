@@ -201,6 +201,42 @@ export const cart = {
   },
 };
 
+/* ---------- Mini product add ----------
+   Shared by every mini product card (hotspots, sale banner), so a page with several never adds twice.
+   aria-disabled rather than disabled while busy, so keyboard focus stays on the button. */
+document.addEventListener('click', async (event) => {
+  const button = event.target.closest?.('[mini-add]');
+  if (!button) return;
+  event.preventDefault();
+  if (button.getAttribute('aria-disabled') === 'true') return;
+  const error = document.getElementById(button.getAttribute('aria-describedby'));
+  const formData = new FormData();
+  formData.set('id', button.getAttribute('variant-id'));
+  formData.set('quantity', '1');
+  if (error) {
+    error.textContent = '';
+    error.hidden = true;
+  }
+  button.setAttribute('aria-busy', 'true');
+  button.setAttribute('aria-disabled', 'true');
+  try {
+    await cart.addForm(formData, button);
+    button.setAttribute('added', '');
+    setTimeout(() => button.removeAttribute('added'), 1500);
+  } catch (reason) {
+    if (error) {
+      error.hidden = false;
+      // Text lands a frame after the region is shown, or some screen readers miss the alert.
+      requestAnimationFrame(() => {
+        error.textContent = reason.message;
+      });
+    }
+  } finally {
+    button.removeAttribute('aria-busy');
+    button.removeAttribute('aria-disabled');
+  }
+});
+
 /* ---------- Dialog openers ----------
    <button open-dialog="cart-drawer">…</button> opens <dialog id="cart-drawer">.
    <button close-dialog> closes the enclosing dialog. Native <dialog> handles

@@ -5,6 +5,11 @@ var CountdownTimer = class extends HTMLElement {
 	#lastAnnounced = -1;
 	connectedCallback() {
 		this.end = Number(this.getAttribute("end")) * 1e3;
+		const local = this.getAttribute("end-local");
+		if (local) {
+			const [year, month, day, hour, minute] = local.split(",").map(Number);
+			this.end = new Date(year, month - 1, day, hour, minute).getTime();
+		}
 		if (!this.end || this.hasAttribute("ended")) return;
 		this.#tick();
 		this.#timer = setInterval(() => this.#tick(), 1e3);
@@ -33,17 +38,25 @@ var CountdownTimer = class extends HTMLElement {
 			this.#lastAnnounced = totalMinutes;
 			const announce = this.querySelector("[timer-announce]");
 			const template = strings().countdownRemaining;
-			if (announce && template) announce.textContent = template.replace("[days]", parts.days).replace("[hours]", parts.hours).replace("[minutes]", parts.minutes);
+			const units = strings().countdownUnits;
+			if (announce && template && units) {
+				const phrase = (unit) => (parts[unit] === 1 ? units[unit].one : units[unit].other).replace("[n]", parts[unit]);
+				announce.textContent = template.replace("[days]", phrase("days")).replace("[hours]", phrase("hours")).replace("[minutes]", phrase("minutes"));
+			}
 		}
 	}
 	#finish() {
 		clearInterval(this.#timer);
 		if (this.getAttribute("after-end") === "hide" && !window.Shopify?.designMode) {
-			this.closest(".countdown")?.setAttribute("hidden", "");
+			this.setAttribute("countdown-ended-hide", "");
+			this.hidden = true;
 			return;
 		}
 		this.querySelector("[timer-units]")?.setAttribute("hidden", "");
+		this.querySelector("[timer-lead]")?.setAttribute("hidden", "");
 		this.querySelector("[timer-ended]")?.removeAttribute("hidden");
+		const announce = this.querySelector("[timer-announce]");
+		if (announce) announce.textContent = "";
 	}
 };
 if (!customElements.get("countdown-timer")) customElements.define("countdown-timer", CountdownTimer);

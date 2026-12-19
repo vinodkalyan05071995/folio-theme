@@ -1,104 +1,93 @@
 {% render 'vite-tag' with '@styles/sections/section-countdown.scss' %}
 
 {%- liquid
-  assign end_at = section.settings.end_date | strip
-  assign end_ts = 0
-  if end_at != blank
-    assign end_ts = end_at | date: '%s' | plus: 0
+  assign layout = section.settings.layout
+
+  # Each image stands in for the other, so either one alone fills the tile.
+  assign image = section.settings.image | default: section.settings.mobile_image
+  assign mobile_image = section.settings.mobile_image | default: section.settings.image
+  if mobile_image == image
+    assign mobile_image = nil
   endif
-  assign now_ts = 'now' | date: '%s' | plus: 0
-  assign ended = false
-  if end_ts > 0 and end_ts <= now_ts
-    assign ended = true
+  assign mobile_ratio_image = mobile_image | default: image
+
+  # Storefront never shows an empty media tile; the editor shows placeholder art instead.
+  assign show_media = true
+  if image == blank and request.design_mode == false
+    assign show_media = false
   endif
-  assign remaining = end_ts | minus: now_ts | at_least: 0
-  assign t_days = remaining | divided_by: 86400
-  assign t_hours = remaining | modulo: 86400 | divided_by: 3600
-  assign t_minutes = remaining | modulo: 3600 | divided_by: 60
-  assign t_seconds = remaining | modulo: 60
+
+  assign eager = false
+  if section.index == 1
+    assign eager = true
+  endif
+
+  assign image_sizes = '(min-width: 1100px) 42vw, (min-width: 750px) 45vw, 100vw'
+  if layout == 'full_bleed'
+    assign image_sizes = '100vw'
+  endif
+
+  # Longer text, or a longer single word, steps down a size so words stay whole inside the round sticker.
+  assign badge_text = section.settings.badge_text | strip
+  assign badge_words = badge_text | split: ' '
+  assign longest_word = 0
+  for word in badge_words
+    if word.size > longest_word
+      assign longest_word = word.size
+    endif
+  endfor
+  assign badge_size = 'lg'
+  if badge_text.size > 14 or longest_word > 7
+    assign badge_size = 'sm'
+  elsif badge_text.size > 8 or longest_word > 5
+    assign badge_size = 'md'
+  endif
+
+  assign panel_class = 'countdown__panel--compact'
+  if show_media
+    assign panel_class = 'countdown__panel--' | append: layout
+    if layout != 'full_bleed'
+      assign panel_class = panel_class | append: ' countdown__panel--media-' | append: section.settings.mobile_image_position
+    endif
+    if badge_text != blank
+      assign panel_class = panel_class | append: ' countdown__panel--badge-' | append: badge_size
+    endif
+  endif
+  assign panel_class = panel_class | append: ' countdown__panel--align-' | append: section.settings.content_alignment
 -%}
+{%- capture ratio -%}{% render 'media-ratio', value: section.settings.image_ratio, image: image %}{%- endcapture -%}
+{%- capture mobile_ratio -%}{% render 'media-ratio', value: section.settings.mobile_image_ratio, image: mobile_ratio_image %}{%- endcapture -%}
 
-{%- if end_ts > 0 or request.design_mode -%}
-  {%- unless ended and section.settings.after_end == 'hide' and request.design_mode == false -%}
-    <div class="countdown section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
-      <div class="countdown__inner page-width">
-        <div class="countdown__text">
-          {%- if section.settings.tag != blank -%}
-            <p class="tag">{{ section.settings.tag }}</p>
-          {%- endif -%}
-          {%- if section.settings.title != blank -%}
-            {% render 'heading', content: section.settings.title, size: section.settings.title_size, class: 'countdown__title' %}
-          {%- endif -%}
-          {%- if section.settings.text != blank -%}
-            <div class="countdown__copy">{{ section.settings.text }}</div>
-          {%- endif -%}
-        </div>
-
-        <countdown-timer
-          class="countdown__timer"
-          end="{{ end_ts }}"
-          after-end="{{ section.settings.after_end }}"
-          {% if ended %}
-            ended
-          {% endif %}
-        >
-          {%- if end_ts == 0 -%}
-            <p class="text-muted">{{ 'shopping.countdown.set_date' | t }}</p>
-          {%- else -%}
-            <div class="countdown__units" timer-units {% if ended %}hidden{% endif %} aria-hidden="true">
-              {%- assign units = 'days,hours,minutes,seconds' | split: ',' -%}
-              {%- for unit in units -%}
-                <div class="countdown__unit">
-                  {%- case unit -%}
-                    {%- when 'days' -%}
-                      {%- assign unit_value = t_days -%}
-                      {%- assign unit_label = 'shopping.countdown.days' | t -%}
-                    {%- when 'hours' -%}
-                      {%- assign unit_value = t_hours -%}
-                      {%- assign unit_label = 'shopping.countdown.hours' | t -%}
-                    {%- when 'minutes' -%}
-                      {%- assign unit_value = t_minutes -%}
-                      {%- assign unit_label = 'shopping.countdown.minutes' | t -%}
-                    {%- else -%}
-                      {%- assign unit_value = t_seconds -%}
-                      {%- assign unit_label = 'shopping.countdown.seconds' | t -%}
-                  {%- endcase -%}
-                  <span class="countdown__value" unit-value="{{ unit }}">{% if unit_value < 10 %}0{% endif %}{{ unit_value }}</span>
-                  <span class="countdown__label">{{ unit_label }}</span>
-                </div>
-              {%- endfor -%}
-            </div>
-            <p class="visually-hidden" role="timer" aria-live="polite" timer-announce>
-              {{- 'shopping.countdown.remaining' | t | replace: '[days]', t_days | replace: '[hours]', t_hours | replace: '[minutes]', t_minutes -}}
-            </p>
-            <p class="countdown__ended" timer-ended {% unless ended %}hidden{% endunless %}>
-              {%- if section.settings.ended_message != blank -%}
-                {{- section.settings.ended_message -}}
-              {%- else -%}
-                {{- 'shopping.countdown.ended' | t -}}
-              {%- endif -%}
-            </p>
-          {%- endif -%}
-        </countdown-timer>
-
-        {%- if section.settings.button_label != blank -%}
-          <a
-            class="button countdown__button"
-            {% if section.settings.button_link != blank %}
-              href="{{ section.settings.button_link }}"
-            {% else %}
-              role="link" aria-disabled="true"
-            {% endif %}
-          >
-            {{- section.settings.button_label | escape -}}
-          </a>
+  <div
+    class="countdown section"
+    style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;"
+  >
+    <div class="page-width">
+      <div
+        class="countdown__panel {{ panel_class }} color-{{ section.settings.color_scheme }}"
+        style="--media-ratio: {{ ratio | strip }}; --media-ratio-mobile: {{ mobile_ratio | strip }};"
+      >
+        {%- if show_media -%}
+          <div class="countdown__media media">
+            {% render 'image',
+              image: image,
+              mobile_image: mobile_image,
+              sizes: image_sizes,
+              eager: eager,
+              placeholder: 'hero-apparel-2'
+            %}
+            {%- if badge_text != blank -%}
+              <p class="countdown__badge">{{ badge_text | escape }}</p>
+            {%- endif -%}
+          </div>
         {%- endif -%}
+
+        <div class="countdown__copy">
+          {% content_for 'blocks' %}
+        </div>
       </div>
     </div>
-    {% render 'vite-tag' with 'countdown.js' %}
-  {%- endunless -%}
-{%- endif -%}
-
+  </div>
 
 {% schema %}
 {
@@ -107,88 +96,131 @@
   "settings": [
     {
       "type": "header",
+      "content": "t:sections.countdown.header_media"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "t:labels.image",
+      "info": "t:sections.countdown.image_info"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "t:labels.mobile_image",
+      "info": "t:sections.countdown.mobile_image_info"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.countdown.layout",
+      "options": [
+        {
+          "value": "full_bleed",
+          "label": "t:sections.countdown.layout_full_bleed"
+        },
+        {
+          "value": "image_left",
+          "label": "t:sections.countdown.layout_image_left"
+        },
+        {
+          "value": "image_right",
+          "label": "t:sections.countdown.layout_image_right"
+        }
+      ],
+      "default": "full_bleed"
+    },
+    {
+      "type": "select",
+      "id": "mobile_image_position",
+      "label": "t:sections.countdown.mobile_image_position",
+      "options": [
+        {
+          "value": "top",
+          "label": "t:sections.countdown.mobile_image_top"
+        },
+        {
+          "value": "bottom",
+          "label": "t:sections.countdown.mobile_image_bottom"
+        }
+      ],
+      "default": "top",
+      "visible_if": "{{ section.settings.layout != 'full_bleed' }}"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:labels.image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:options.ratio_adapt"
+        },
+        {
+          "value": "portrait",
+          "label": "t:options.ratio_portrait"
+        },
+        {
+          "value": "square",
+          "label": "t:options.ratio_square"
+        },
+        {
+          "value": "landscape",
+          "label": "t:options.ratio_landscape"
+        },
+        {
+          "value": "wide",
+          "label": "t:options.ratio_wide"
+        }
+      ],
+      "default": "portrait",
+      "visible_if": "{{ section.settings.layout != 'full_bleed' }}"
+    },
+    {
+      "type": "select",
+      "id": "mobile_image_ratio",
+      "label": "t:labels.mobile_image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:options.ratio_adapt"
+        },
+        {
+          "value": "portrait",
+          "label": "t:options.ratio_portrait"
+        },
+        {
+          "value": "square",
+          "label": "t:options.ratio_square"
+        },
+        {
+          "value": "landscape",
+          "label": "t:options.ratio_landscape"
+        },
+        {
+          "value": "wide",
+          "label": "t:options.ratio_wide"
+        }
+      ],
+      "default": "portrait",
+      "visible_if": "{{ section.settings.layout != 'full_bleed' }}"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "t:sections.countdown.badge_text",
+      "info": "t:sections.countdown.badge_text_info",
+      "default": "Sale"
+    },
+    {
+      "type": "header",
       "content": "t:labels.header_content"
     },
     {
-      "type": "text",
-      "id": "end_date",
-      "label": "t:sections.countdown.end_date",
-      "info": "t:sections.countdown.end_date_info",
-      "placeholder": "2027-01-31 23:59 -0500"
-    },
-    {
-      "type": "select",
-      "id": "after_end",
-      "label": "t:sections.countdown.after_end",
-      "options": [
-        {
-          "value": "message",
-          "label": "t:sections.countdown.after_end_message"
-        },
-        {
-          "value": "hide",
-          "label": "t:sections.countdown.after_end_hide"
-        }
-      ],
-      "default": "message"
-    },
-    {
-      "type": "text",
-      "id": "ended_message",
-      "label": "t:sections.countdown.ended_message",
-      "visible_if": "{{ section.settings.after_end == 'message' }}"
-    },
-    {
-      "type": "text",
-      "id": "tag",
-      "label": "t:blocks.tile.tag",
-      "info": "t:blocks.tile.tag_info"
-    },
-    {
-      "type": "richtext",
-      "id": "title",
-      "label": "t:labels.title",
-      "default": "<h2>Seasonal sale ends soon</h2>"
-    },
-    {
-      "type": "select",
-      "id": "title_size",
-      "label": "t:labels.title_size",
-      "options": [
-        {
-          "value": "display-sm",
-          "label": "t:options.small"
-        },
-        {
-          "value": "display-md",
-          "label": "t:options.medium"
-        },
-        {
-          "value": "display-lg",
-          "label": "t:options.large"
-        },
-        {
-          "value": "display-xl",
-          "label": "t:options.extra_large"
-        }
-      ],
-      "default": "display-md"
-    },
-    {
-      "type": "richtext",
-      "id": "text",
-      "label": "t:labels.text"
-    },
-    {
-      "type": "text",
-      "id": "button_label",
-      "label": "t:labels.button_name",
-      "default": "Shop the sale"
-    },
-    {
-      "type": "url",
-      "id": "button_link",
-      "label": "t:labels.button_link"
+      "type": "text_alignment",
+      "id": "content_alignment",
+      "label": "t:sections.countdown.content_alignment",
+      "default": "left"
     },
     {
       "type": "header",
@@ -225,9 +257,69 @@
       "default": 96
     }
   ],
+  "blocks": [
+    {
+      "type": "kicker"
+    },
+    {
+      "type": "_countdown"
+    },
+    {
+      "type": "title"
+    },
+    {
+      "type": "text"
+    },
+    {
+      "type": "button"
+    },
+    {
+      "type": "_mini-product"
+    },
+    {
+      "type": "custom-liquid"
+    },
+    {
+      "type": "@app"
+    }
+  ],
   "presets": [
     {
-      "name": "t:sections.countdown.name"
+      "name": "t:sections.countdown.name",
+      "blocks": [
+        {
+          "type": "kicker",
+          "settings": {
+            "text": "Limited time"
+          }
+        },
+        {
+          "type": "_countdown"
+        },
+        {
+          "type": "title",
+          "settings": {
+            "title": "<h2>Seasonal sale ends soon</h2>",
+            "title_size": "display-md"
+          }
+        },
+        {
+          "type": "text",
+          "settings": {
+            "text": "<p>Say what is on sale and when the offer ends.</p>"
+          }
+        },
+        {
+          "type": "button",
+          "settings": {
+            "label": "Shop the sale",
+            "style": "primary"
+          }
+        },
+        {
+          "type": "_mini-product"
+        }
+      ]
     }
   ],
   "disabled_on": {

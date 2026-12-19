@@ -27,6 +27,10 @@
   if alt == nil
     assign alt = image.alt | escape
   endif
+  # image_tag drops the attribute for nil; an empty alt keeps unlabeled images valid and decorative.
+  if alt == nil
+    assign alt = ''
+  endif
   assign width_list = widths | split: ', '
   assign focal_style = ''
   if image.presentation.focal_point

@@ -1,0 +1,110 @@
+{% doc %}
+  Compact product row shared by shoppable image hotspots and the mini product block.
+  One icon action: add to cart for single-variant products, quick view when there are several.
+
+  @param {product} [product] - The product; renders a placeholder when blank
+  @param {number} [index] - Position, used to vary placeholder art
+  @param {boolean} [add_to_cart] - Show the add to cart or quick view button
+  @param {string} [uid] - Unique id for the error region, e.g. section.id plus block.id
+
+  @example
+  {% render 'mini-product', product: block.settings.product, index: forloop.index0, add_to_cart: true, uid: block.id %}
+{% enddoc %}
+
+{%- liquid
+  assign idx = index | default: 0 | modulo: 4 | plus: 1
+  assign show_actions = false
+  if add_to_cart and product != blank
+    assign show_actions = true
+  endif
+  assign error_id = 'MiniProductError-' | append: uid | append: '-' | append: product.id
+  assign title = product.title | escape
+
+  # The quick view dialog is only in the layout when one of these card settings is on.
+  assign quick_view_ready = false
+  if settings.card_quick_add or settings.card_quick_view or settings.card_variant_options or settings.card_show_swatches
+    assign quick_view_ready = true
+  endif
+-%}
+
+<div class="mini-product{% if show_actions %} mini-product--actions{% endif %}">
+  <div class="mini-product__media media">
+    {%- if product.featured_media -%}
+      {% render 'image', image: product.featured_media.preview_image, sizes: '4rem', widths: '100, 200, 300', alt: '' %}
+    {%- else -%}
+      {{ 'product-apparel-' | append: idx | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+
+  <div class="mini-product__info">
+    <p class="mini-product__title">
+      {%- if product != blank -%}
+        <a class="mini-product__link link-cover link-accent" href="{{ product.url }}">{{ title }}</a>
+      {%- else -%}
+        {{ 'products.placeholder_title' | t }}
+      {%- endif -%}
+    </p>
+    {%- if product != blank -%}
+      {% render 'price', product: product, show_range: true %}
+    {%- else -%}
+      <div class="price"><span class="price__current">{{ 4900 | money }}</span></div>
+    {%- endif -%}
+    {%- if show_actions -%}
+      {%- if product.available == false -%}
+        <p class="mini-product__status">{{ 'products.sold_out' | t }}</p>
+      {%- endif -%}
+      <p class="mini-product__error" id="{{ error_id }}" role="alert" hidden></p>
+    {%- endif -%}
+  </div>
+
+  {%- if show_actions -%}
+    <div class="mini-product__actions">
+      {%- comment -%} One button, by variant count: a single variant adds directly; several open quick view so the shopper picks one. {%- endcomment -%}
+      {%- if product.available == false -%}
+        <button
+          type="button"
+          class="icon-button mini-product__action"
+          disabled
+          aria-label="{{ 'products.sold_out' | t }}: {{ title }}"
+        >
+          {% render 'icon', name: 'plus', class: 'mini-product__icon-add' %}
+        </button>
+      {%- elsif product.has_only_default_variant -%}
+        <button
+          type="button"
+          class="icon-button mini-product__action"
+          mini-add
+          variant-id="{{ product.selected_or_first_available_variant.id }}"
+          aria-describedby="{{ error_id }}"
+          aria-label="{{ 'products.add_to_cart' | t }}: {{ title }}"
+        >
+          {% render 'icon', name: 'plus', class: 'mini-product__icon-add' %}
+          {% render 'icon', name: 'check', class: 'mini-product__icon-added' %}
+          <span class="mini-product__tooltip" aria-hidden="true">{{ 'products.add_to_cart' | t }}</span>
+        </button>
+      {%- elsif quick_view_ready -%}
+        <button
+          type="button"
+          class="icon-button mini-product__action"
+          quick-view-open
+          product-url="{{ product.url }}"
+          aria-haspopup="dialog"
+          aria-label="{{ 'products.quick_view' | t }}: {{ title }}"
+        >
+          {% render 'icon', name: 'eye', class: 'mini-product__icon-view' %}
+          <span class="mini-product__tooltip" aria-hidden="true">{{ 'products.quick_view' | t }}</span>
+        </button>
+      {%- else -%}
+        {%- comment -%} No quick view dialog on the page: the product page picks the variant. {%- endcomment -%}
+        <a
+          class="icon-button mini-product__action"
+          href="{{ product.url }}"
+          aria-label="{{ 'products.choose_options' | t }}: {{ title }}"
+        >
+          {% render 'icon', name: 'eye', class: 'mini-product__icon-view' %}
+          <span class="mini-product__tooltip" aria-hidden="true">{{ 'products.choose_options' | t }}</span>
+        </a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>

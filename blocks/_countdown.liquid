@@ -1,0 +1,224 @@
+{% doc %}
+  Countdown to a merchant-set end date: days, hours, minutes and seconds with a caption,
+  shown as tiles, plain numbers or a compact pill. Loads its own CSS and script. Never restarts or loops.
+{% enddoc %}
+{% render 'vite-tag' with '@styles/components/component-countdown.scss' %}
+{% render 'vite-tag' with 'countdown.js' %}
+
+{%- liquid
+  assign end_at = block.settings.end_date | strip
+  assign end_time = block.settings.end_time | strip
+  # A date that already carries a time keeps it, so older saved values still work.
+  unless end_at contains ' '
+    if end_at != blank and end_time != blank
+      assign end_at = end_at | append: ' ' | append: end_time
+    endif
+  endunless
+  assign end_ts = 0
+  assign end_local = ''
+  if end_at != blank
+    assign end_ts = end_at | date: '%s' | plus: 0
+  endif
+  assign now_ts = 'now' | date: '%s' | plus: 0
+  assign ended_after = end_ts
+  if block.settings.time_zone == 'visitor' and end_ts > 0
+    # The script counts to this wall-clock time in the visitor's zone, which can trail shop time by about a day.
+    assign end_local = end_at | date: '%Y,%-m,%-d,%-H,%-M'
+    assign ended_after = end_ts | plus: 93600
+  endif
+  assign ended = false
+  if end_ts > 0 and ended_after <= now_ts
+    assign ended = true
+  endif
+  assign remaining = end_ts | minus: now_ts | at_least: 0
+  assign t_days = remaining | divided_by: 86400
+  assign t_hours = remaining | modulo: 86400 | divided_by: 3600
+  assign t_minutes = remaining | modulo: 3600 | divided_by: 60
+  assign t_seconds = remaining | modulo: 60
+  assign layout = block.settings.layout | default: 'tiles'
+-%}
+
+{%- if ended and block.settings.after_end == 'hide' and request.design_mode == false -%}
+  {%- comment -%} The block hides itself; a section that should go with it can look for this marker. {%- endcomment -%}
+  <span hidden countdown-ended-hide></span>
+{%- elsif end_ts > 0 or request.design_mode -%}
+  <countdown-timer
+    class="countdown-block countdown-block--{{ layout }}"
+    {{ block.shopify_attributes }}
+    end="{{ end_ts }}"
+    {% if end_local != blank %}
+      end-local="{{ end_local }}"
+    {% endif %}
+    after-end="{{ block.settings.after_end }}"
+    {% if ended %}
+      ended
+    {% endif %}
+  >
+    {%- assign show_caption = false -%}
+    {%- if end_ts > 0 and block.settings.timer_caption != blank -%}
+      {%- assign show_caption = true -%}
+    {%- endif -%}
+    {%- if show_caption -%}
+      <p class="countdown-block__caption" timer-lead {% if ended %}hidden{% endif %}>
+        {{- block.settings.timer_caption | escape -}}
+      </p>
+    {%- endif -%}
+
+    {%- if end_ts > 0 -%}
+      <div class="countdown-block__units" timer-units {% if ended %}hidden{% endif %} aria-hidden="true">
+        {%- assign units = 'days,hours,minutes,seconds' | split: ',' -%}
+        {%- for unit in units -%}
+          <div class="countdown-block__unit countdown-block__unit--{{ unit }}">
+            {%- case unit -%}
+              {%- when 'days' -%}
+                {%- assign unit_value = t_days -%}
+                {%- assign unit_label = 'shopping.countdown.days' | t -%}
+                {%- assign unit_short = 'shopping.countdown.days_short' | t -%}
+              {%- when 'hours' -%}
+                {%- assign unit_value = t_hours -%}
+                {%- assign unit_label = 'shopping.countdown.hours' | t -%}
+                {%- assign unit_short = 'shopping.countdown.hours_short' | t -%}
+              {%- when 'minutes' -%}
+                {%- assign unit_value = t_minutes -%}
+                {%- assign unit_label = 'shopping.countdown.minutes' | t -%}
+                {%- assign unit_short = 'shopping.countdown.minutes_short' | t -%}
+              {%- else -%}
+                {%- assign unit_value = t_seconds -%}
+                {%- assign unit_label = 'shopping.countdown.seconds' | t -%}
+                {%- assign unit_short = 'shopping.countdown.seconds_short' | t -%}
+            {%- endcase -%}
+            <span class="countdown-block__value" unit-value="{{ unit }}">
+              {%- if unit_value < 10 %}0{% endif %}{{ unit_value -}}
+            </span>
+            {%- comment -%} Each layout shows either the full label or the short unit; the other stays hidden in CSS. {%- endcomment -%}
+            <span class="countdown-block__short">{{ unit_short }}</span>
+            <span class="countdown-block__label">{{ unit_label }}</span>
+          </div>
+          {%- unless forloop.last -%}
+            <span class="countdown-block__sep">:</span>
+          {%- endunless -%}
+        {%- endfor -%}
+      </div>
+      <p class="visually-hidden" role="timer" aria-live="polite" timer-announce>
+        {%- unless ended -%}
+          {%- liquid
+            assign days_text = 'shopping.countdown.days_count' | t: count: t_days
+            assign hours_text = 'shopping.countdown.hours_count' | t: count: t_hours
+            assign minutes_text = 'shopping.countdown.minutes_count' | t: count: t_minutes
+          -%}
+          {{- 'shopping.countdown.remaining' | t | replace: '[days]', days_text | replace: '[hours]', hours_text | replace: '[minutes]', minutes_text -}}
+        {%- endunless -%}
+      </p>
+      <p class="countdown-block__ended" timer-ended {% unless ended %}hidden{% endunless %}>
+        {%- if block.settings.ended_message != blank -%}
+          {{- block.settings.ended_message | escape -}}
+        {%- else -%}
+          {{- 'shopping.countdown.ended' | t -}}
+        {%- endif -%}
+      </p>
+    {%- elsif request.design_mode -%}
+      <p class="countdown-block__hint">{{ 'shopping.countdown.set_date' | t }}</p>
+    {%- endif -%}
+  </countdown-timer>
+
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:blocks.countdown.name",
+  "tag": null,
+  "settings": [
+    {
+      "type": "text",
+      "id": "timer_caption",
+      "label": "t:blocks.countdown.timer_caption",
+      "info": "t:blocks.countdown.timer_caption_info",
+      "default": "Ends in"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "t:blocks.countdown.end_date",
+      "info": "t:blocks.countdown.end_date_info",
+      "placeholder": "2027-01-31"
+    },
+    {
+      "type": "text",
+      "id": "end_time",
+      "label": "t:blocks.countdown.end_time",
+      "info": "t:blocks.countdown.end_time_info",
+      "placeholder": "23:59"
+    },
+    {
+      "type": "select",
+      "id": "time_zone",
+      "label": "t:blocks.countdown.time_zone",
+      "info": "t:blocks.countdown.time_zone_info",
+      "options": [
+        {
+          "value": "shop",
+          "label": "t:blocks.countdown.time_zone_shop"
+        },
+        {
+          "value": "visitor",
+          "label": "t:blocks.countdown.time_zone_visitor"
+        }
+      ],
+      "default": "shop"
+    },
+    {
+      "type": "select",
+      "id": "after_end",
+      "label": "t:blocks.countdown.after_end",
+      "info": "t:blocks.countdown.after_end_info",
+      "options": [
+        {
+          "value": "message",
+          "label": "t:blocks.countdown.after_end_message"
+        },
+        {
+          "value": "hide",
+          "label": "t:blocks.countdown.after_end_hide"
+        }
+      ],
+      "default": "message"
+    },
+    {
+      "type": "text",
+      "id": "ended_message",
+      "label": "t:blocks.countdown.ended_message",
+      "info": "t:blocks.countdown.ended_message_info",
+      "visible_if": "{{ block.settings.after_end == 'message' }}"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.header_appearance"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:blocks.countdown.layout",
+      "options": [
+        {
+          "value": "tiles",
+          "label": "t:blocks.countdown.layout_tiles"
+        },
+        {
+          "value": "plain",
+          "label": "t:blocks.countdown.layout_plain"
+        },
+        {
+          "value": "compact",
+          "label": "t:blocks.countdown.layout_compact"
+        }
+      ],
+      "default": "tiles"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:blocks.countdown.name"
+    }
+  ]
+}
+{% endschema %}

@@ -199,6 +199,37 @@ var cart = {
 		return json;
 	}
 };
+document.addEventListener("click", async (event) => {
+	const button = event.target.closest?.("[mini-add]");
+	if (!button) return;
+	event.preventDefault();
+	if (button.getAttribute("aria-disabled") === "true") return;
+	const error = document.getElementById(button.getAttribute("aria-describedby"));
+	const formData = new FormData();
+	formData.set("id", button.getAttribute("variant-id"));
+	formData.set("quantity", "1");
+	if (error) {
+		error.textContent = "";
+		error.hidden = true;
+	}
+	button.setAttribute("aria-busy", "true");
+	button.setAttribute("aria-disabled", "true");
+	try {
+		await cart.addForm(formData, button);
+		button.setAttribute("added", "");
+		setTimeout(() => button.removeAttribute("added"), 1500);
+	} catch (reason) {
+		if (error) {
+			error.hidden = false;
+			requestAnimationFrame(() => {
+				error.textContent = reason.message;
+			});
+		}
+	} finally {
+		button.removeAttribute("aria-busy");
+		button.removeAttribute("aria-disabled");
+	}
+});
 function openDialog(id, opener) {
 	const dialog = document.getElementById(id);
 	if (!dialog || dialog.open) return dialog;

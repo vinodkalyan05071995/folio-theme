@@ -1,0 +1,39 @@
+{% doc %}
+  Compact product card: thumb, title, price and one icon button (add to cart for a single variant,
+  quick view when there are several). Same markup as the shoppable image hotspot cards.
+{% enddoc %}
+
+{%- liquid
+  assign product = block.settings.product
+-%}
+{%- if product != blank or request.design_mode -%}
+  <div class="mini-product-block color-{{ block.settings.color_scheme }}" {{ block.shopify_attributes }}>
+    {% render 'mini-product', product: product, add_to_cart: true, uid: block.id %}
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "t:labels.product",
+  "tag": null,
+  "settings": [
+    {
+      "type": "product",
+      "id": "product",
+      "label": "t:labels.product",
+      "info": "t:blocks.mini_product.product_info"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "t:labels.color_scheme",
+      "default": "scheme-2"
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:labels.product"
+    }
+  ]
+}
+{% endschema %}

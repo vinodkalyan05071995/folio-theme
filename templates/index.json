@@ -266,15 +266,38 @@
     "countdown_89eRh7": {
       "type": "countdown",
       "name": "t:sections.countdown.name",
+      "blocks": {
+        "countdown_timer": {
+          "type": "_countdown",
+          "settings": {
+            "timer_caption": "Ends in",
+            "end_date": "2027-01-01",
+            "after_end": "hide",
+            "ended_message": ""
+          }
+        },
+        "title": {
+          "type": "title",
+          "settings": {
+            "title": "<h2>Seasonal sale ends soon</h2>",
+            "title_size": "display-md"
+          }
+        },
+        "button": {
+          "type": "button",
+          "settings": {
+            "label": "Shop the sale",
+            "link": "",
+            "style": "primary"
+          }
+        }
+      },
+      "block_order": [
+        "countdown_timer",
+        "title",
+        "button"
+      ],
       "settings": {
-        "end_date": "2027-01-01",
-        "after_end": "hide",
-        "ended_message": "",
-        "tag": "",
-        "title": "<h2>Seasonal sale ends soon</h2>",
-        "text": "",
-        "button_label": "Shop the sale",
-        "button_link": "",
         "color_scheme": "",
         "padding_top": 96,
         "padding_bottom": 96

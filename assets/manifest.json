@@ -183,10 +183,7 @@
     "file": "shoppable-image.js",
     "name": "shoppable-image",
     "src": "frontend/entrypoints/shoppable-image.js",
-    "isEntry": true,
-    "imports": [
-      "frontend/entrypoints/theme.js"
-    ]
+    "isEntry": true
   },
   "frontend/entrypoints/slider-base.js": {
     "file": "slider-base.js",
@@ -262,6 +259,15 @@
       "component-cart.css"
     ],
     "src": "frontend/styles/components/component-cart.scss",
+    "isEntry": true
+  },
+  "frontend/styles/components/component-countdown.scss": {
+    "file": "component-countdown.css",
+    "name": "component-countdown",
+    "names": [
+      "component-countdown.css"
+    ],
+    "src": "frontend/styles/components/component-countdown.scss",
     "isEntry": true
   },
   "frontend/styles/components/component-facets.scss": {

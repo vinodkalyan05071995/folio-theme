@@ -1,0 +1,159 @@
+/* Countdown block (blocks/_countdown.liquid): caption, four units, ended message.
+   Layouts: --tiles (default), --plain, --compact. Sections size the numbers through --countdown-value-size. */
+.countdown-block {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.countdown-block[hidden] {
+  display: none;
+}
+
+.countdown-block__caption {
+  font-weight: var(--font-body-weight-medium);
+}
+
+.countdown-block__units {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.countdown-block__unit {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: center;
+  min-width: 0;
+  padding: var(--space-4) var(--space-1) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.countdown-block__value {
+  font-family: var(--font-display-family);
+  font-weight: var(--font-display-weight);
+  font-size: var(--countdown-value-size, var(--display-md));
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--font-display-tracking);
+  line-height: 0.9;
+}
+
+.countdown-block__label {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  font-size: var(--text-sm);
+  color: var(--color-foreground-muted);
+  text-align: center;
+}
+
+.countdown-block__short,
+.countdown-block__sep {
+  display: none;
+}
+
+.countdown-block__ended {
+  font-size: var(--text-lg);
+  font-weight: var(--font-body-weight-medium);
+}
+
+.countdown-block__hint {
+  color: var(--color-foreground-muted);
+}
+
+/* ---------- Plain numbers and compact ---------- */
+
+/* The theme fonts ship without tabular figures, so a floor just wider than two zeros keeps the row from twitching. */
+:is(.countdown-block--plain, .countdown-block--compact) .countdown-block__value {
+  display: inline-block;
+  min-width: 2.1ch;
+  text-align: center;
+}
+
+/* The vw cap scales the row down on phones instead of letting it wrap. */
+.countdown-block--plain {
+  --countdown-plain-size: min(var(--countdown-value-size, var(--display-md)), 10vw);
+}
+
+.countdown-block--plain .countdown-block__units {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.countdown-block--plain .countdown-block__unit {
+  flex: none;
+  padding: 0;
+  background: none;
+}
+
+.countdown-block--plain .countdown-block__value,
+.countdown-block--plain .countdown-block__sep {
+  font-size: var(--countdown-plain-size);
+}
+
+.countdown-block--plain .countdown-block__sep {
+  display: block;
+  font-family: var(--font-display-family);
+  font-weight: var(--font-display-weight);
+  line-height: 0.9;
+}
+
+/* ---------- Compact pill ---------- */
+.countdown-block--compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-2);
+  width: fit-content;
+  max-width: 100%;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--button-radius);
+  background: var(--color-surface);
+  color: var(--color-foreground);
+  font-size: var(--text-base);
+  font-weight: var(--font-body-weight-medium);
+  line-height: 1.3;
+}
+
+.countdown-block--compact .countdown-block__units {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.countdown-block--compact .countdown-block__unit {
+  display: block;
+  padding: 0;
+  background: none;
+}
+
+.countdown-block--compact .countdown-block__value {
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: normal;
+  text-align: end;
+}
+
+.countdown-block--compact .countdown-block__short {
+  display: inline;
+}
+
+.countdown-block--compact .countdown-block__label {
+  display: none;
+}
+
+.countdown-block--compact .countdown-block__ended {
+  font-size: inherit;
+}
+
+/* Reduced motion: drop the seconds so nothing changes every second; minutes still update. */
+@media (prefers-reduced-motion: reduce) {
+  .countdown-block__unit--seconds,
+  .countdown-block__unit--minutes + .countdown-block__sep {
+    display: none;
+  }
+
+  .countdown-block--tiles .countdown-block__units {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

@@ -6,7 +6,21 @@
   if section.index == 1
     assign eager = true
   endif
+
+  # Separate phone coordinates only make sense against a separate phone image.
+  assign has_mobile_image = false
+  if section.settings.mobile_image != blank
+    assign has_mobile_image = true
+  endif
+  assign image = section.settings.image | default: section.settings.mobile_image
+  assign mobile_image = section.settings.mobile_image
+  if mobile_image == image
+    assign mobile_image = nil
+  endif
+  assign mobile_ratio_image = section.settings.mobile_image | default: image
 -%}
+{%- capture ratio -%}{% render 'media-ratio', value: section.settings.image_ratio, image: image, fallback: '16 / 9' %}{%- endcapture -%}
+{%- capture mobile_ratio -%}{% render 'media-ratio', value: section.settings.mobile_image_ratio, image: mobile_ratio_image %}{%- endcapture -%}
 
 <div class="shoppable section color-{{ section.settings.color_scheme }}" style="--padding-top: {{ section.settings.padding_top }}px; --padding-bottom: {{ section.settings.padding_bottom }}px;">
   <div class="page-width">
@@ -21,9 +35,13 @@
     {%- endif -%}
 
     <shoppable-image class="shoppable__stage">
-      <div class="shoppable__media media media--ratio">
+      <div
+        class="shoppable__media media media--ratio"
+        style="--media-ratio: {{ ratio | strip }}; --media-ratio-mobile: {{ mobile_ratio | strip }};"
+      >
         {% render 'image',
-          image: section.settings.image,
+          image: image,
+          mobile_image: mobile_image,
           sizes: '(min-width: 1100px) 90vw, 100vw',
           eager: eager,
           placeholder: 'hero-apparel-2'
@@ -42,10 +60,18 @@
           if block.settings.vertical > 60
             assign vside = 'above'
           endif
+          assign mobile_vertical = block.settings.vertical
+          if has_mobile_image
+            assign mobile_vertical = block.settings.mobile_vertical
+          endif
+          assign mobile_vside = 'below'
+          if mobile_vertical > 60
+            assign mobile_vside = 'above'
+          endif
         -%}
         <div
-          class="hotspot hotspot--{{ side }} hotspot--{{ vside }}"
-          style="--hotspot-x: {{ block.settings.horizontal }}%; --hotspot-y: {{ block.settings.vertical }}%;"
+          class="hotspot hotspot--{{ side }} hotspot--{{ vside }} hotspot--mobile-{{ mobile_vside }}"
+          style="--hotspot-x: {{ block.settings.horizontal }}%; --hotspot-y: {{ block.settings.vertical }}%;{% if has_mobile_image %} --hotspot-x-mobile: {{ block.settings.mobile_horizontal }}%; --hotspot-y-mobile: {{ block.settings.mobile_vertical }}%;{% endif %}"
           hotspot
           {{ block.shopify_attributes }}
         >
@@ -65,7 +91,7 @@
             </span>
           </button>
           <div class="hotspot__card color-scheme-2" id="{{ popup_id }}" hidden hotspot-card>
-            {% render 'hotspot-product', product: product, index: forloop.index0, add_to_cart: true %}
+            {% render 'mini-product', product: product, index: forloop.index0, add_to_cart: true, uid: popup_id %}
           </div>
         </div>
       {%- endfor -%}
@@ -137,6 +163,68 @@
       "info": "t:sections.shoppable_image.image_info"
     },
     {
+      "type": "image_picker",
+      "id": "mobile_image",
+      "label": "t:labels.mobile_image",
+      "info": "t:sections.shoppable_image.mobile_image_info"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "t:labels.image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:options.ratio_adapt"
+        },
+        {
+          "value": "portrait",
+          "label": "t:options.ratio_portrait"
+        },
+        {
+          "value": "square",
+          "label": "t:options.ratio_square"
+        },
+        {
+          "value": "landscape",
+          "label": "t:options.ratio_landscape"
+        },
+        {
+          "value": "wide",
+          "label": "t:options.ratio_wide"
+        }
+      ],
+      "default": "wide"
+    },
+    {
+      "type": "select",
+      "id": "mobile_image_ratio",
+      "label": "t:labels.mobile_image_ratio",
+      "options": [
+        {
+          "value": "adapt",
+          "label": "t:options.ratio_adapt"
+        },
+        {
+          "value": "portrait",
+          "label": "t:options.ratio_portrait"
+        },
+        {
+          "value": "square",
+          "label": "t:options.ratio_square"
+        },
+        {
+          "value": "landscape",
+          "label": "t:options.ratio_landscape"
+        },
+        {
+          "value": "wide",
+          "label": "t:options.ratio_wide"
+        }
+      ],
+      "default": "portrait"
+    },
+    {
       "type": "header",
       "content": "t:labels.header_colors"
     },
@@ -200,6 +288,33 @@
           "step": 1,
           "unit": "%",
           "default": 50
+        },
+        {
+          "type": "header",
+          "content": "t:sections.shoppable_image.header_mobile_position",
+          "visible_if": "{{ section.settings.mobile_image != blank }}"
+        },
+        {
+          "type": "range",
+          "id": "mobile_horizontal",
+          "label": "t:sections.shoppable_image.horizontal",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 40,
+          "visible_if": "{{ section.settings.mobile_image != blank }}"
+        },
+        {
+          "type": "range",
+          "id": "mobile_vertical",
+          "label": "t:sections.shoppable_image.vertical",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "unit": "%",
+          "default": 50,
+          "visible_if": "{{ section.settings.mobile_image != blank }}"
         }
       ]
     }
