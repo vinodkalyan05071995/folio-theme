@@ -51,7 +51,11 @@
     {%- for i in (1..4) -%}
       {%- assign placeholder = 'collection-apparel-' | append: i -%}
       {%- assign title = 'sections.contents.placeholder_title' | t -%}
-      {% render 'menu-card', placeholder: placeholder, title: title %}
+      {%- assign meta = '' -%}
+      {%- if block.settings.show_count -%}
+        {%- assign meta = 'sections.contents.count' | t: count: 0 -%}
+      {%- endif -%}
+      {% render 'menu-card', placeholder: placeholder, title: title, meta: meta %}
     {%- endfor -%}
   {%- endif -%}
 {%- endcapture -%}

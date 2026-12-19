@@ -72,6 +72,7 @@
           assign idx = forloop.index0 | modulo: 4 | plus: 1
           assign image = block.settings.image | default: collection.featured_image
           assign placeholder = 'collection-apparel-' | append: idx
+          assign product_total = collection.products_count | default: 0
           assign eager = false
           if section.index == 1 and forloop.index <= 2
             assign eager = true
@@ -89,8 +90,8 @@
                 {{ 'sections.contents.placeholder_title' | t }}
               {%- endif -%}
             </{{ card_heading }}>
-            {%- if section.settings.show_count and collection != blank -%}
-              <p class="collection-list__card-meta text-muted">{{ 'sections.contents.count' | t: count: collection.products_count }}</p>
+            {%- if section.settings.show_count and collection != blank or section.settings.show_count and request.design_mode -%}
+              <p class="collection-list__card-meta text-muted">{{ 'sections.contents.count' | t: count: product_total }}</p>
             {%- endif -%}
             {%- if block.settings.note != blank -%}
               <p class="collection-list__card-meta text-muted">{{ block.settings.note }}</p>
@@ -113,6 +114,7 @@
           assign idx = forloop.index0 | modulo: 4 | plus: 1
           assign image = block.settings.image | default: collection.featured_image
           assign placeholder = 'collection-apparel-' | append: idx
+          assign product_total = collection.products_count | default: 0
         -%}
         <li class="collection-list__item" {{ block.shopify_attributes }}>
           <a
@@ -140,8 +142,8 @@
               {%- endif -%}
             </span>
             <span class="collection-list__meta">
-              {%- if section.settings.show_count and collection != blank -%}
-                <span>{{ 'sections.contents.count' | t: count: collection.products_count }}</span>
+              {%- if section.settings.show_count and collection != blank or section.settings.show_count and request.design_mode -%}
+                <span>{{ 'sections.contents.count' | t: count: product_total }}</span>
               {%- endif -%}
               {%- if block.settings.note != blank -%}
                 <span>{{ block.settings.note }}</span>

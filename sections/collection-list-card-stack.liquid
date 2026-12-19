@@ -116,6 +116,14 @@
                   assign image = block.settings.image | default: collection.featured_image
                   assign art = forloop.index0 | modulo: 4 | plus: 1
                   assign placeholder = 'collection-apparel-' | append: art
+                  # Empty cards show a zero in the editor so the toggle has a visible effect.
+                  assign product_total = collection.products_count | default: 0
+                  assign show_count = false
+                  if block.settings.show_count
+                    if collection != blank or request.design_mode
+                      assign show_count = true
+                    endif
+                  endif
                   assign eager = false
                   if section.index == 1 and forloop.first
                     assign eager = true
@@ -135,15 +143,15 @@
                     {% endif %}
                   >
                     {% render 'image', image: image, sizes: sizes, eager: eager, widths: '300, 450, 600, 900, 1200, 1600', alt: '', placeholder: placeholder %}
-                    {%- if block.settings.show_count and collection != blank -%}
-                      <span class="card-stack__count tag">{{ 'sections.contents.count' | t: count: collection.products_count }}</span>
+                    {%- if show_count -%}
+                      <span class="card-stack__count tag">{{ 'sections.contents.count' | t: count: product_total }}</span>
                     {%- endif -%}
                     <div class="card-stack__overlay">
                       {%- if block.settings.label != blank -%}
                         <p class="card-stack__label">{{ block.settings.label }}</p>
                       {%- endif -%}
-                      {%- if block.settings.show_count and collection != blank -%}
-                        <p class="card-stack__label card-stack__label--count">{{ 'sections.contents.count' | t: count: collection.products_count }}</p>
+                      {%- if show_count -%}
+                        <p class="card-stack__label card-stack__label--count">{{ 'sections.contents.count' | t: count: product_total }}</p>
                       {%- endif -%}
                       <{{ card_heading }} class="card-stack__name-title">
                         {%- if title != blank -%}
